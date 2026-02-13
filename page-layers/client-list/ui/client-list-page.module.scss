@@ -1,0 +1,341 @@
+/* ─── Container ─────────────────────────────────────────── */
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* ─── Header ───────────────────────────────────────────── */
+.header {
+  padding: 20px 20px 0;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #000;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #888;
+  margin: 4px 0 0;
+  font-weight: 500;
+}
+
+/* ─── Search ───────────────────────────────────────────── */
+.searchWrap {
+  position: relative;
+  margin: 16px 20px 0;
+  flex-shrink: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #999;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 14px 44px 14px 44px;
+  background: #f5f5f5;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  color: #000;
+  outline: none;
+  transition: background 0.2s;
+  -webkit-appearance: none;
+
+  &::placeholder {
+    color: #aaa;
+  }
+
+  &:focus {
+    background: #efefef;
+  }
+}
+
+.searchClear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  background: transparent;
+  color: #999;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── List ─────────────────────────────────────────────── */
+.list {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 20px 100px;
+
+  /* Hide scrollbar */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sectionLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin: 16px 0 8px;
+
+  &:first-child {
+    margin-top: 4px;
+  }
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+
+  p {
+    color: #bbb;
+    font-size: 15px;
+  }
+}
+
+/* ─── Car Card ─────────────────────────────────────────── */
+.card {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    transform: scale(0.985);
+    border-color: #ddd;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+}
+
+/* Photo */
+.cardPhoto {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #f5f5f5;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.cardPhotoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  color: #bbb;
+}
+
+.cardStatusDot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+/* Info */
+.cardInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cardName {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardStatus {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cardPlate {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+  font-weight: 500;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+
+  span {
+    font-size: 11px;
+    color: #777;
+    background: #f5f5f5;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+}
+
+/* Price */
+.cardPriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.cardPriceMain {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.cardPriceAmount {
+  font-size: 16px;
+  font-weight: 800;
+  color: #000;
+}
+
+.cardPriceUnit {
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+}
+
+.cardPriceSecondary {
+  font-size: 12px;
+  color: #aaa;
+  font-weight: 500;
+}
+
+/* CTA */
+.cardButton {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: #333;
+    transform: scale(0.98);
+  }
+}
+
+/* ─── Tablet ───────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .header {
+    padding: 24px 24px 0;
+  }
+
+  .searchWrap {
+    margin: 16px 24px 0;
+  }
+
+  .list {
+    padding: 12px 24px 100px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .sectionLabel {
+    grid-column: 1 / -1;
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+  }
+
+  .card {
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .cardPhoto {
+    width: 100%;
+    height: 140px;
+    border-radius: 0;
+  }
+
+  .cardInfo {
+    padding: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

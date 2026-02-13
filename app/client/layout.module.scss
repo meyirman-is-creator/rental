@@ -1,0 +1,77 @@
+/* ─── Layout ───────────────────────────────────────────── */
+.layout {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─── Bottom Navigation ────────────────────────────────── */
+.bottomNav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  padding: 6px 0;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+  flex-shrink: 0;
+  z-index: 50;
+}
+
+.navItem {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 0;
+  text-decoration: none;
+  color: #999;
+  font-size: 12px;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 12px;
+  margin: 0 4px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s;
+  }
+
+  &:active svg {
+    transform: scale(0.9);
+  }
+}
+
+.navItemActive {
+  color: #000;
+  background: #f0f0f0;
+  font-weight: 600;
+
+  svg {
+    color: #000;
+  }
+}
+
+/* ─── Tablet / Desktop ─────────────────────────────────── */
+@media (min-width: 768px) {
+  .bottomNav {
+    max-width: 320px;
+    margin: 0 auto;
+    border-radius: 20px 20px 0 0;
+    border-left: 1px solid #f0f0f0;
+    border-right: 1px solid #f0f0f0;
+  }
+}
