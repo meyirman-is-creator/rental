@@ -53,6 +53,7 @@ import {
   MdBuild,
   MdCheckCircle,
   MdCreditCard,
+  MdHelpOutline,
 } from "react-icons/md";
 import styles from "./client-map-page.module.scss";
 
@@ -265,125 +266,208 @@ function TripCalculator({
   }, [calcMode, hours, minutes, days, car.price_per_hour, car.price_per_minute, car.price_per_day]);
 
   const total = tripCalculation + DEPOSIT + car.open_price;
+  const [isFlipped, setIsFlipped] = useState(false);
 
   // Notify parent when total changes
   useEffect(() => {
     onTotalChange(total);
   }, [total, onTotalChange]);
 
+  const tariff = calcMode;
+
   return (
     <div className={styles.calculator}>
-      <button
-        type="button"
-        className={styles.calculatorHeader}
-        onClick={() => setCalculatorOpen((o) => !o)}
-        aria-expanded={calculatorOpen}
-        aria-label={calculatorOpen ? "Свернуть калькулятор" : "Развернуть калькулятор"}
-      >
-        <h4 className={styles.calculatorTitle}>Рассчитать поездку</h4>
-        <MdKeyboardArrowDown
-          size={20}
-          className={`${styles.calculatorChevron} ${calculatorOpen ? "" : styles.calculatorChevronClosed}`}
-          aria-hidden
-        />
-      </button>
-
-      <div
-        className={`${styles.calcBody} ${calculatorOpen ? styles.calcBodyOpen : ""}`}
-      >
-      <p className={styles.calcSubline}>
-        Выберите нужное время
-        {calcMode !== "minute" && (
-          <span className={styles.calcOverrun}>
-            Перерасход — {formatPrice(car.price_per_minute)}/минута
-          </span>
-        )}
-      </p>
-
-      {calcMode === "hour" && (
-        <div className={styles.timeSelector}>
-          <button type="button" className={styles.timeBtn} onClick={() => setHours((h) => Math.max(1, h - 1))}>
-            <MdRemove size={24} aria-hidden />
-          </button>
-          <div className={styles.timeValue}>
-            <span className={styles.timeNum}>{hours}</span>
-            <span className={styles.timeUnit}>{pluralHours(hours)}</span>
-          </div>
-          <button type="button" className={styles.timeBtn} onClick={() => setHours((h) => h + 1)}>
-            <MdAdd size={24} aria-hidden />
-          </button>
-        </div>
-      )}
-
-      {calcMode === "minute" && (
-        <div className={styles.minutePresets}>
-          {MINUTE_PRESETS.map((m) => (
+      <div className={`${styles.calculatorFlip} ${isFlipped ? styles.calculatorFlipped : ""}`}>
+        <div className={styles.calculatorFlipInner}>
+          {/* Лицевая сторона: калькулятор */}
+          <div className={styles.calculatorFront}>
             <button
-              key={m}
               type="button"
-              className={`${styles.minutePreset} ${minutes === m ? styles.minutePresetActive : ""}`}
-              onClick={() => setMinutes(m)}
+              className={styles.calculatorHeader}
+              onClick={() => setCalculatorOpen((o) => !o)}
+              aria-expanded={calculatorOpen}
+              aria-label={calculatorOpen ? "Свернуть калькулятор" : "Развернуть калькулятор"}
             >
-              {m} мин
+              <h4 className={styles.calculatorTitle}>Рассчитать поездку</h4>
+              <MdKeyboardArrowDown
+                size={20}
+                className={`${styles.calculatorChevron} ${calculatorOpen ? "" : styles.calculatorChevronClosed}`}
+                aria-hidden
+              />
             </button>
-          ))}
-        </div>
-      )}
 
-      {calcMode === "day" && (
-        <div className={styles.timeSelector}>
-          <button type="button" className={styles.timeBtn} onClick={() => setDays((d) => Math.max(1, d - 1))}>
-            <MdRemove size={24} aria-hidden />
-          </button>
-          <div className={styles.timeValue}>
-            <span className={styles.timeNum}>{days}</span>
-            <span className={styles.timeUnit}>{pluralDays(days)}</span>
+            <div
+              className={`${styles.calcBody} ${calculatorOpen ? styles.calcBodyOpen : ""}`}
+            >
+              <p className={styles.calcSubline}>
+                Выберите нужное время
+                {calcMode !== "minute" && (
+                  <span className={styles.calcOverrun}>
+                    Перерасход — {formatPrice(car.price_per_minute)}/минута
+                  </span>
+                )}
+              </p>
+
+              {calcMode === "hour" && (
+                <div className={styles.timeSelector}>
+                  <button type="button" className={styles.timeBtn} onClick={() => setHours((h) => Math.max(1, h - 1))}>
+                    <MdRemove size={24} aria-hidden />
+                  </button>
+                  <div className={styles.timeValue}>
+                    <span className={styles.timeNum}>{hours}</span>
+                    <span className={styles.timeUnit}>{pluralHours(hours)}</span>
+                  </div>
+                  <button type="button" className={styles.timeBtn} onClick={() => setHours((h) => h + 1)}>
+                    <MdAdd size={24} aria-hidden />
+                  </button>
+                </div>
+              )}
+
+              {calcMode === "minute" && (
+                <div className={styles.minutePresets}>
+                  {MINUTE_PRESETS.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      className={`${styles.minutePreset} ${minutes === m ? styles.minutePresetActive : ""}`}
+                      onClick={() => setMinutes(m)}
+                    >
+                      {m} мин
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {calcMode === "day" && (
+                <div className={styles.timeSelector}>
+                  <button type="button" className={styles.timeBtn} onClick={() => setDays((d) => Math.max(1, d - 1))}>
+                    <MdRemove size={24} aria-hidden />
+                  </button>
+                  <div className={styles.timeValue}>
+                    <span className={styles.timeNum}>{days}</span>
+                    <span className={styles.timeUnit}>{pluralDays(days)}</span>
+                  </div>
+                  <button type="button" className={styles.timeBtn} onClick={() => setDays((d) => d + 1)}>
+                    <MdAdd size={24} aria-hidden />
+                  </button>
+                </div>
+              )}
+
+              <div className={styles.calcInfoLines}>
+                <span className={styles.calcInfoLine}>
+                  <MdLocalGasStation size={18} aria-hidden />
+                  Стоимость заправки — {formatPrice(FUEL_PER_LITER)}/литр
+                </span>
+                <span className={styles.calcInfoLine}>
+                  <MdAccessTime size={18} aria-hidden />
+                  {FREE_WAITING_MIN} минут бесплатное ожидание
+                </span>
+              </div>
+
+              <div className={styles.calcBreakdown}>
+                <div className={styles.calcRow}>
+                  <span>Расчет поездки</span>
+                  <span className={styles.calcRowValue}>{formatPrice(tripCalculation)}</span>
+                </div>
+                <div className={styles.calcRow}>
+                  <span>Депозит</span>
+                  <span className={styles.calcRowValue}>{formatPrice(DEPOSIT)}</span>
+                </div>
+                <div className={styles.calcRow}>
+                  <span>Открытие двери</span>
+                  <span className={styles.calcRowValue}>{formatPrice(car.open_price)}</span>
+                </div>
+              </div>
+
+              <div className={styles.calcTotal}>
+                <span>Итого</span>
+                <span className={styles.calcTotalValue}>{formatPrice(total)}</span>
+              </div>
+
+              <p className={styles.calcNote}>
+                <MdInfoOutline size={16} aria-hidden />
+                Стоимость за открытие двери {formatPrice(car.open_price)}, включено в стоимость
+              </p>
+
+              <button type="button" className={styles.calcWalletBtn}>
+                Пополнить кошелёк
+              </button>
+
+              <button
+                type="button"
+                className={styles.calculatorHowItWorks}
+                onClick={() => setIsFlipped(true)}
+                aria-label="Как это работает?"
+              >
+                <MdHelpOutline size={20} className={styles.calculatorHowItWorksIcon} aria-hidden />
+                <span className={styles.calculatorHowItWorksText}>Как это работает?</span>
+              </button>
+            </div>
           </div>
-          <button type="button" className={styles.timeBtn} onClick={() => setDays((d) => d + 1)}>
-            <MdAdd size={24} aria-hidden />
-          </button>
+
+          {/* Оборотная сторона: информация о депозите */}
+          <div className={styles.calculatorBack}>
+            <h4 className={styles.depositTitle}>Депозит не требуется</h4>
+            <div className={styles.depositContent}>
+              <p className={styles.depositIntro}>
+                Однако для начала поездки на вашем балансе должна быть сумма не менее:
+              </p>
+              {tariff === "minute" ? (
+                <div className={styles.depositBullets}>
+                  <div className={styles.depositBullet}>
+                    <span className={styles.depositBulletNum}>1</span>
+                    <span>
+                      Двум часам аренды в минутном тарифе (Списание средств за аренду производится с
+                      баланса в зависимости от фактического времени использования автомобиля)
+                    </span>
+                  </div>
+                  <div className={styles.depositBullet}>
+                    <span className={styles.depositBulletNum}>2</span>
+                    <span>Сумма «старта поездки»</span>
+                  </div>
+                </div>
+              ) : (
+                <div className={styles.depositBullets}>
+                  <div className={styles.depositBullet}>
+                    <span className={styles.depositBulletNum}>1</span>
+                    <span>Выбранному вами тарифу</span>
+                  </div>
+                  <div className={styles.depositBullet}>
+                    <span className={styles.depositBulletNum}>2</span>
+                    <span>
+                      Сумма «старта поездки»
+                      {tariff === "hour" ? " (для минутного и часового тарифа)" : " (для суточного тарифа)"}
+                    </span>
+                  </div>
+                  <div className={styles.depositBullet}>
+                    <span className={styles.depositBulletNum}>3</span>
+                    <span>Резерв суммы на 20л топлива</span>
+                  </div>
+                  <div className={styles.depositBullet}>
+                    <span className={styles.depositBulletNum}>4</span>
+                    <span>
+                      Резерв суммы на дополнительные {tariff === "hour" ? "60мин" : "1 день"} аренды авто
+                    </span>
+                  </div>
+                </div>
+              )}
+              <div className={styles.depositFooter}>
+                <MdCreditCard size={18} className={styles.depositFooterIcon} aria-hidden />
+                <span>
+                  Остаток от ранее пополненной суммы сохраняется на вашем балансе после завершения аренды
+                  в указанный вами срок.
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              className={styles.calculatorBackBtn}
+              onClick={() => setIsFlipped(false)}
+            >
+              Вернуться к калькулятору
+            </button>
+          </div>
         </div>
-      )}
-
-      <div className={styles.calcInfoLines}>
-        <span className={styles.calcInfoLine}>
-          <MdLocalGasStation size={18} aria-hidden />
-          Стоимость заправки — {formatPrice(FUEL_PER_LITER)}/литр
-        </span>
-        <span className={styles.calcInfoLine}>
-          <MdAccessTime size={18} aria-hidden />
-          {FREE_WAITING_MIN} минут бесплатное ожидание
-        </span>
-      </div>
-
-      <div className={styles.calcBreakdown}>
-        <div className={styles.calcRow}>
-          <span>Расчет поездки</span>
-          <span className={styles.calcRowValue}>{formatPrice(tripCalculation)}</span>
-        </div>
-        <div className={styles.calcRow}>
-          <span>Депозит</span>
-          <span className={styles.calcRowValue}>{formatPrice(DEPOSIT)}</span>
-        </div>
-        <div className={styles.calcRow}>
-          <span>Открытие двери</span>
-          <span className={styles.calcRowValue}>{formatPrice(car.open_price)}</span>
-        </div>
-      </div>
-
-      <div className={styles.calcTotal}>
-        <span>Итого</span>
-        <span className={styles.calcTotalValue}>{formatPrice(total)}</span>
-      </div>
-
-      <p className={styles.calcNote}>
-        <MdInfoOutline size={16} aria-hidden />
-        Стоимость за открытие двери {formatPrice(car.open_price)}, включено в стоимость
-      </p>
-
-      <button type="button" className={styles.calcWalletBtn}>
-        Пополнить кошелёк
-      </button>
       </div>
     </div>
   );
@@ -508,38 +592,39 @@ function CarBottomSheet({
           <PhotoSlider photos={car.photos} name={car.name} />
         )}
 
-        <div className={styles.sheetHeader}>
-          <h3 className={styles.sheetCarName}>{car.name}</h3>
-          <div className={styles.sheetHeaderRight}>
-            {car.fuel_level != null && (
-              <span className={styles.fuelBadge}>
-                {car.body_type === "ELECTRIC" ? (
-                  <MdBatteryChargingFull size={16} aria-hidden />
-                ) : (
-                  <MdLocalGasStation size={16} aria-hidden />
-                )}
-                {Math.round(car.fuel_level)}%
-              </span>
-            )}
-            <span className={styles.plateBadge}>{car.plate_number}</span>
+        <div className={styles.sheetStickyHeader}>
+          <div className={styles.sheetHeader}>
+            <h3 className={styles.sheetCarName}>{car.name}</h3>
+            <div className={styles.sheetHeaderRight}>
+              {car.fuel_level != null && (
+                <span className={styles.fuelBadge}>
+                  {car.body_type === "ELECTRIC" ? (
+                    <MdBatteryChargingFull size={16} aria-hidden />
+                  ) : (
+                    <MdLocalGasStation size={16} aria-hidden />
+                  )}
+                  {Math.round(car.fuel_level)}%
+                </span>
+              )}
+              <span className={styles.plateBadge}>{car.plate_number}</span>
+            </div>
           </div>
-        </div>
 
-        {/* Tariff selector */}
+          
+        </div>
         <div className={styles.tariffSelector}>
-          {(["minute", "hour", "day"] as TariffType[]).map((t) => (
-            <button
-              key={t}
-              type="button"
-              className={`${styles.tariffTab} ${tariff === t ? styles.tariffTabActive : ""}`}
-              onClick={() => handleTariffClick(t)}
-            >
-              <span className={styles.tariffTabLabel}>{TARIFF_LABELS[t]}</span>
-              <span className={styles.tariffTabPrice}>{formatPrice(tariffPrice[t])}</span>
-            </button>
-          ))}
-        </div>
-
+            {(["minute", "hour", "day"] as TariffType[]).map((t) => (
+              <button
+                key={t}
+                type="button"
+                className={`${styles.tariffTab} ${tariff === t ? styles.tariffTabActive : ""}`}
+                onClick={() => handleTariffClick(t)}
+              >
+                <span className={styles.tariffTabLabel}>{TARIFF_LABELS[t]}</span>
+                <span className={styles.tariffTabPrice}>{formatPrice(tariffPrice[t])}</span>
+              </button>
+            ))}
+          </div>
         <TripCalculator car={car} activeTariff={tariff} onTotalChange={handleTotalChange} forceOpen={expanded} />
 
         {/* Точка авто + Заказать доставку */}
@@ -621,62 +706,6 @@ function CarBottomSheet({
             </div>
           </div>
         )}
-
-        {/* ─── Депозит не требуется (контент зависит от тарифа) ─── */}
-        <div className={styles.depositBlock}>
-          <h4 className={styles.depositTitle}>Депозит не требуется</h4>
-          <div className={styles.depositContent}>
-            <p className={styles.depositIntro}>
-              Однако для начала поездки на вашем балансе должна быть сумма не менее:
-            </p>
-            {tariff === "minute" ? (
-              <div className={styles.depositBullets}>
-                <div className={styles.depositBullet}>
-                  <span className={styles.depositBulletNum}>1</span>
-                  <span>
-                    Двум часам аренды в минутном тарифе (Списание средств за аренду производится с
-                    баланса в зависимости от фактического времени использования автомобиля)
-                  </span>
-                </div>
-                <div className={styles.depositBullet}>
-                  <span className={styles.depositBulletNum}>2</span>
-                  <span>Сумма «старта поездки»</span>
-                </div>
-              </div>
-            ) : (
-              <div className={styles.depositBullets}>
-                <div className={styles.depositBullet}>
-                  <span className={styles.depositBulletNum}>1</span>
-                  <span>Выбранному вами тарифу</span>
-                </div>
-                <div className={styles.depositBullet}>
-                  <span className={styles.depositBulletNum}>2</span>
-                  <span>
-                    Сумма «старта поездки»
-                    {tariff === "hour" ? " (для минутного и часового тарифа)" : " (для суточного тарифа)"}
-                  </span>
-                </div>
-                <div className={styles.depositBullet}>
-                  <span className={styles.depositBulletNum}>3</span>
-                  <span>Резерв суммы на 20л топлива</span>
-                </div>
-                <div className={styles.depositBullet}>
-                  <span className={styles.depositBulletNum}>4</span>
-                  <span>
-                    Резерв суммы на дополнительные {tariff === "hour" ? "60мин" : "1 день"} аренды авто
-                  </span>
-                </div>
-              </div>
-            )}
-            <div className={styles.depositFooter}>
-              <MdCreditCard size={18} className={styles.depositFooterIcon} aria-hidden />
-              <span>
-                Остаток от ранее пополненной суммы сохраняется на вашем балансе после завершения аренды
-                в указанный вами срок.
-              </span>
-            </div>
-          </div>
-        </div>
 
         {/* ─── Info Sections ─── */}
         <div className={styles.infoSections}>
