@@ -145,6 +145,17 @@
   background: transparent;
 }
 
+/* Точка местоположения пользователя */
+.userLocationDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1a73e8;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
 /* ─── Bottom Sheet ─────────────────────────────────────── */
 .bottomSheet {
   position: fixed;
@@ -1516,7 +1527,7 @@ button.infoRow {
 
 .detailCard {
   flex: 1;
-  min-width: 96px;
+  min-width: 120px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1528,8 +1539,11 @@ button.infoRow {
 }
 
 .detailCardIcon {
-  color: #555;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
+  display: block;
+  object-fit: contain;
 }
 
 .detailCardTitle {

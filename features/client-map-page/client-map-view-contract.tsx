@@ -1,0 +1,57 @@
+"use client";
+
+import React, { useEffect } from "react";
+import { MdClose } from "react-icons/md";
+import styles from "@/page-layers/client-map/ui/client-map-page.module.scss";
+
+export function ClientMapViewContract({
+  url,
+  title,
+  onClose,
+}: {
+  url: string;
+  title: string;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className={styles.contractViewerOverlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onClick={onClose}
+    >
+      <div
+        className={styles.contractViewerPanel}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.contractViewerHeader}>
+          <h2 className={styles.contractViewerTitle}>{title}</h2>
+          <button
+            type="button"
+            className={styles.contractViewerClose}
+            onClick={onClose}
+            aria-label="Закрыть"
+          >
+            <MdClose size={24} aria-hidden />
+          </button>
+        </div>
+        <div className={styles.contractViewerBody}>
+          <iframe
+            src={url}
+            title={title}
+            className={styles.contractViewerIframe}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
