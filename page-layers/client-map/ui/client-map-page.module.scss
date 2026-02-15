@@ -65,7 +65,8 @@
   z-index: 10;
 }
 
-.zoomBtn {
+.zoomBtn,
+.geoBtn {
   width: 44px;
   height: 44px;
   background: #fff;
@@ -402,6 +403,268 @@
 
 .fullscreenPhotoViewerDotActive {
   background: #fff;
+}
+
+/* Contract Viewer (договор без перехода на новую вкладку) */
+.contractViewerOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.contractViewerPanel {
+  width: 100%;
+  max-width: 480px;
+  height: 90vh;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.contractViewerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.contractViewerTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  padding-right: 8px;
+}
+
+.contractViewerClose {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #f4f4f4;
+  color: #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:active {
+    background: #e8e8e8;
+  }
+}
+
+.contractViewerBody {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.contractViewerIframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* User Agreement Modal */
+.userAgreementOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+.userAgreementPanel {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.userAgreementHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.userAgreementTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+}
+
+.userAgreementClose {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #f4f4f4;
+  color: #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:active {
+    background: #e8e8e8;
+  }
+}
+
+.userAgreementBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.userAgreementDescription {
+  font-size: 14px;
+  color: #666;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.userAgreementMeta {
+  font-size: 12px;
+  color: #999;
+  margin: 0 0 20px;
+}
+
+.userAgreementSection {
+  margin-bottom: 24px;
+
+  &:last-of-type {
+    margin-bottom: 16px;
+  }
+}
+
+.userAgreementSectionTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  margin: 0 0 10px;
+}
+
+.userAgreementSectionDesc {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.userAgreementList {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+
+  li {
+    margin-bottom: 6px;
+  }
+}
+
+.userAgreementContractLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: #f4f4f4;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:active {
+    background: #e8e8e8;
+  }
+}
+
+.userAgreementContractLinkText {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.userAgreementRequirements {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-left: 20px;
+  }
+
+  dt {
+    color: #666;
+    margin: 0;
+    font-weight: 500;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    color: #000;
+  }
+}
+
+.userAgreementFooter {
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 8px;
+
+  p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin: 0 0 8px;
+  }
+}
+
+.userAgreementCopyright {
+  font-size: 12px !important;
+  color: #999 !important;
+  margin-top: 12px !important;
 }
 
 .sliderBtn {
@@ -842,6 +1105,37 @@
   color: #666;
 }
 
+.calcDayDiscountBlock {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.calcDayDiscountTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin: 0 0 10px;
+}
+
+.calcDayDiscountRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #555;
+
+  &:not(:last-child) {
+    margin-bottom: 6px;
+  }
+}
+
+.calcDayDiscountPercent {
+  font-weight: 600;
+  color: #222;
+}
+
 .calcBreakdown {
   display: flex;
   flex-direction: column;
@@ -858,6 +1152,11 @@
 }
 
 .calcRowValue {
+  font-weight: 700;
+  color: #222;
+}
+
+.calcRowValueDiscount {
   font-weight: 700;
   color: #222;
 }
@@ -1010,11 +1309,16 @@
   }
 }
 
-/* Interactive infoRow (phone link) — выделяется жирностью, цветом иконки и стрелкой */
-a.infoRow {
+/* Interactive infoRow (phone link, button) — выделяется жирностью, цветом иконки и стрелкой */
+a.infoRow,
+button.infoRow {
   cursor: pointer;
   font-weight: 600;
   color: #111;
+  border: none;
+  width: 100%;
+  text-align: left;
+  background: transparent;
 
   &:active {
     background: #f4f4f4;
@@ -1072,24 +1376,11 @@ a.infoRow {
   gap: 10px;
 }
 
-.tariffIncludedIcon {
-  color: #999;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
 .tariffIncludedTitle {
   font-size: 13px;
   font-weight: 500;
   color: #999;
   margin: 0 0 2px;
-}
-
-.tariffIncludedSubtitle {
-  font-size: 12px;
-  color: #bbb;
-  margin: 0;
-  line-height: 1.4;
 }
 
 .tariffIncludedList {

@@ -40,6 +40,7 @@ import {
   MdAccessTime,
   MdInfoOutline,
   MdLocationOn,
+  MdMyLocation,
   MdLocalShipping,
   MdBadge,
   MdAccountBalanceWallet,
@@ -51,7 +52,6 @@ import {
   MdDirectionsCar,
   MdSettings,
   MdBuild,
-  MdCheckCircle,
   MdCreditCard,
   MdHelpOutline,
 } from "react-icons/md";
@@ -218,11 +218,154 @@ const TRANSMISSION_LABELS: Record<string, string> = {
   semi_automatic: "Робот",
 };
 
+// Контент «Пользовательское соглашение» (соответствует ru.json userAgreement)
+const USER_AGREEMENT = {
+  title: "Пользовательское соглашение",
+  mainTitle: "Пользовательское соглашение",
+  description: "Условия использования сервиса аренды автомобилей AZV Motors",
+  effectiveFrom: "Действует с",
+  version: "Версия 3.0",
+  sections: {
+    generalProvisions: {
+      title: "1. Общие положения",
+      items: [
+        "Настоящее Пользовательское соглашение (далее — «Соглашение») заключается между AZV Motors (далее — «Компания», «мы») и пользователем (далее — «Пользователь», «вы») наших услуг по аренде автомобилей.",
+        "Использование наших услуг означает полное согласие с условиями данного соглашения.",
+      ],
+    },
+    serviceDescription: {
+      title: "2. Описание услуг",
+      items: [
+        "Мы предоставляем услуги по аренде автомобилей через наши мобильные и веб-приложения.",
+        "Наши услуги включают краткосрочную аренду автомобилей поминутно, почасово или посуточно.",
+      ],
+    },
+    userObligations: {
+      title: "3. Обязанности пользователя",
+      description: "Пользователь обязуется соблюдать следующие требования:",
+      items: [
+        "Иметь действующее водительское удостоверение",
+        "Соблюдать правила дорожного движения",
+        "Поддерживать чистоту и исправное состояние автомобиля",
+        "Немедленно сообщать о любых повреждениях или проблемах",
+        "Своевременно возвращать автомобиль",
+      ],
+    },
+    costAndPayment: {
+      title: "4. Стоимость и оплата",
+      items: [
+        "Стоимость аренды рассчитывается на основе выбранного тарифа (поминутно/почасово/посуточно).",
+        "Дополнительные платежи могут применяться за несвоевременный возврат, повреждения или нарушения.",
+      ],
+    },
+    insuranceAndLiability: {
+      title: "5. Страхование и ответственность",
+      items: [
+        "Наши автомобили застрахованы в соответствии с местным законодательством.",
+        "Пользователи несут ответственность за ущерб, причиненный по неосторожности или в результате нарушения условий.",
+      ],
+    },
+  },
+  requirements: {
+    title: "6. Требования к водителю",
+    age: { label: "Возраст", value: "от 18 лет" },
+    drivingExperience: { label: "Стаж вождения", value: "от 2 лет" },
+    documents: { label: "Документы", value: "Паспорт + ВУ" },
+    violations: { label: "Нарушения", value: "Отсутствие серьезных" },
+  },
+  rules: {
+    title: "7. Правила использования",
+    items: [
+      "Использовать автомобиль только в пределах разрешенной территории",
+      "Не передавать управление третьим лицам",
+      "Не использовать автомобиль в коммерческих целях без согласования",
+      "Соблюдать правила парковки и стоянки",
+    ],
+  },
+  footer: {
+    agreementText:
+      "Принимая условия данного соглашения, вы подтверждаете, что ознакомились со всеми пунктами и согласны их соблюдать.",
+    supportText: "При возникновении вопросов обратитесь в службу поддержки.",
+    copyright: "© 2024 AZV Motors. Все права защищены.",
+  },
+  readContract: "Прочитать договор",
+  readContractTitle: "Договор присоединения (для аренды)",
+};
+
+const RENTAL_MAIN_CONTRACT_URL = "/docs/html/rental_main_contract.html";
+
+// ─── Contract Viewer (договор в том же экране, без перехода) ─────────
+function ContractViewerModal({
+  url,
+  title,
+  onClose,
+}: {
+  url: string;
+  title: string;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className={styles.contractViewerOverlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+      onClick={onClose}
+    >
+      <div
+        className={styles.contractViewerPanel}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.contractViewerHeader}>
+          <h2 className={styles.contractViewerTitle}>{title}</h2>
+          <button
+            type="button"
+            className={styles.contractViewerClose}
+            onClick={onClose}
+            aria-label="Закрыть"
+          >
+            <MdClose size={24} aria-hidden />
+          </button>
+        </div>
+        <div className={styles.contractViewerBody}>
+          <iframe
+            src={url}
+            title={title}
+            className={styles.contractViewerIframe}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Калькулятор поездки: константы
 const DEPOSIT = 5000;
 const FUEL_PER_LITER = 350;
 const FREE_WAITING_MIN = 15;
 const MINUTE_PRESETS = [5, 10, 15, 20, 30, 60] as const;
+
+// Скидки при длительной аренде (суточный тариф)
+const DAY_DISCOUNT_TIERS: { minDays: number; percent: number }[] = [
+  { minDays: 30, percent: 15 },
+  { minDays: 7, percent: 10 },
+  { minDays: 3, percent: 5 },
+];
+
+function getDayDiscountPercent(days: number): number {
+  if (days >= 30) return 15;
+  if (days >= 7) return 10;
+  if (days >= 3) return 5;
+  return 0;
+}
 
 function pluralHours(n: number) {
   if (n === 1) return "Час";
@@ -259,11 +402,18 @@ function TripCalculator({
   const [minutes, setMinutes] = useState(15);
   const [days, setDays] = useState(1);
 
-  const tripCalculation = useMemo(() => {
+  const tripCalculationBase = useMemo(() => {
     if (calcMode === "hour") return hours * car.price_per_hour;
     if (calcMode === "minute") return minutes * car.price_per_minute;
     return days * car.price_per_day;
   }, [calcMode, hours, minutes, days, car.price_per_hour, car.price_per_minute, car.price_per_day]);
+
+  const dayDiscountPercent = calcMode === "day" ? getDayDiscountPercent(days) : 0;
+  const dayDiscountAmount =
+    calcMode === "day" && dayDiscountPercent > 0
+      ? Math.round((tripCalculationBase * dayDiscountPercent) / 100)
+      : 0;
+  const tripCalculation = tripCalculationBase - dayDiscountAmount;
 
   const total = tripCalculation + DEPOSIT + car.open_price;
   const [isFlipped, setIsFlipped] = useState(false);
@@ -353,6 +503,18 @@ function TripCalculator({
                 </div>
               )}
 
+              {calcMode === "day" && (
+                <div className={styles.calcDayDiscountBlock}>
+                  <h5 className={styles.calcDayDiscountTitle}>Скидки при длительной аренде</h5>
+                  {DAY_DISCOUNT_TIERS.map(({ minDays, percent }) => (
+                    <div key={minDays} className={styles.calcDayDiscountRow}>
+                      <span>От {minDays} дней:</span>
+                      <span className={styles.calcDayDiscountPercent}>скидка {percent}%</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               <div className={styles.calcInfoLines}>
                 <span className={styles.calcInfoLine}>
                   <MdLocalGasStation size={18} aria-hidden />
@@ -367,8 +529,16 @@ function TripCalculator({
               <div className={styles.calcBreakdown}>
                 <div className={styles.calcRow}>
                   <span>Расчет поездки</span>
-                  <span className={styles.calcRowValue}>{formatPrice(tripCalculation)}</span>
+                  <span className={styles.calcRowValue}>
+                    {formatPrice(calcMode === "day" && dayDiscountAmount > 0 ? tripCalculationBase : tripCalculation)}
+                  </span>
                 </div>
+                {calcMode === "day" && dayDiscountAmount > 0 && (
+                  <div className={styles.calcRow}>
+                    <span>Скидка {dayDiscountPercent}%</span>
+                    <span className={styles.calcRowValueDiscount}>−{formatPrice(dayDiscountAmount)}</span>
+                  </div>
+                )}
                 <div className={styles.calcRow}>
                   <span>Депозит</span>
                   <span className={styles.calcRowValue}>{formatPrice(DEPOSIT)}</span>
@@ -573,6 +743,133 @@ function FullscreenPhotoViewer({
   );
 }
 
+// ─── User Agreement Modal ───────────────────────────────────────
+function UserAgreementModal({ onClose }: { onClose: () => void }) {
+  const [contractViewerOpen, setContractViewerOpen] = useState(false);
+  const s = USER_AGREEMENT;
+  const sections = [
+    s.sections.generalProvisions,
+    s.sections.serviceDescription,
+    s.sections.userObligations,
+    s.sections.costAndPayment,
+    s.sections.insuranceAndLiability,
+  ];
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  return (
+    <div
+      className={styles.userAgreementOverlay}
+      role="dialog"
+      aria-modal="true"
+      aria-label={s.title}
+      onClick={onClose}
+    >
+      <div
+        className={styles.userAgreementPanel}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.userAgreementHeader}>
+          <h2 className={styles.userAgreementTitle}>{s.mainTitle}</h2>
+          <button
+            type="button"
+            className={styles.userAgreementClose}
+            onClick={onClose}
+            aria-label="Закрыть"
+          >
+            <MdClose size={24} aria-hidden />
+          </button>
+        </div>
+        <div className={styles.userAgreementBody}>
+          <p className={styles.userAgreementDescription}>{s.description}</p>
+          <p className={styles.userAgreementMeta}>
+            {s.version} · {s.effectiveFrom} 2024
+          </p>
+
+          {sections.map((section, i) => (
+            <section key={i} className={styles.userAgreementSection}>
+              <h3 className={styles.userAgreementSectionTitle}>{section.title}</h3>
+              {"description" in section && (section as { description?: string }).description ? (
+                <p className={styles.userAgreementSectionDesc}>
+                  {(section as { description: string }).description}
+                </p>
+              ) : null}
+              <ul className={styles.userAgreementList}>
+                {section.items.map((item, j) => (
+                  <li key={j}>{item}</li>
+                ))}
+              </ul>
+              {i === 0 && (
+                <button
+                  type="button"
+                  className={styles.userAgreementContractLink}
+                  onClick={() => setContractViewerOpen(true)}
+                  aria-label={s.readContractTitle}
+                >
+                  <span className={styles.userAgreementContractLinkText}>
+                    {s.readContract}
+                  </span>
+                  <MdChevronRight size={20} aria-hidden />
+                </button>
+              )}
+            </section>
+          ))}
+
+          <section className={styles.userAgreementSection}>
+            <h3 className={styles.userAgreementSectionTitle}>{s.requirements.title}</h3>
+            <dl className={styles.userAgreementRequirements}>
+              <div>
+                <dt>{s.requirements.age.label}</dt>
+                <dd>{s.requirements.age.value}</dd>
+              </div>
+              <div>
+                <dt>{s.requirements.drivingExperience.label}</dt>
+                <dd>{s.requirements.drivingExperience.value}</dd>
+              </div>
+              <div>
+                <dt>{s.requirements.documents.label}</dt>
+                <dd>{s.requirements.documents.value}</dd>
+              </div>
+              <div>
+                <dt>{s.requirements.violations.label}</dt>
+                <dd>{s.requirements.violations.value}</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section className={styles.userAgreementSection}>
+            <h3 className={styles.userAgreementSectionTitle}>{s.rules.title}</h3>
+            <ul className={styles.userAgreementList}>
+              {s.rules.items.map((item, j) => (
+                <li key={j}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <footer className={styles.userAgreementFooter}>
+            <p>{s.footer.agreementText}</p>
+            <p>{s.footer.supportText}</p>
+            <p className={styles.userAgreementCopyright}>{s.footer.copyright}</p>
+          </footer>
+        </div>
+      </div>
+      {contractViewerOpen && (
+        <ContractViewerModal
+          url={RENTAL_MAIN_CONTRACT_URL}
+          title={s.readContractTitle}
+          onClose={() => setContractViewerOpen(false)}
+        />
+      )}
+    </div>
+  );
+}
+
 // ─── Photo Slider ───────────────────────────────────────────────
 function PhotoSlider({ photos, name }: { photos: string[]; name: string }) {
   const [idx, setIdx] = useState(0);
@@ -660,6 +957,7 @@ function CarBottomSheet({
 }) {
   const [tariff, setTariff] = useState<TariffType>("minute");
   const [totalPrice, setTotalPrice] = useState(0);
+  const [userAgreementOpen, setUserAgreementOpen] = useState(false);
 
   const handleTotalChange = useCallback((t: number) => setTotalPrice(t), []);
 
@@ -798,13 +1096,7 @@ function CarBottomSheet({
         {(tariff === "hour" || tariff === "day") && (
           <div className={styles.tariffIncludedBlock}>
             <div className={styles.tariffIncludedHeader}>
-              <MdCheckCircle size={24} className={styles.tariffIncludedIcon} aria-hidden />
-              <div>
-                <h4 className={styles.tariffIncludedTitle}>Что включено в тариф</h4>
-                <p className={styles.tariffIncludedSubtitle}>
-                  Все необходимое для комфортной поездки уже включено в стоимость
-                </p>
-              </div>
+              <h4 className={styles.tariffIncludedTitle}>Что включено в тариф</h4>
             </div>
             <div className={styles.tariffIncludedList}>
               <div className={styles.tariffIncludedRow}>
@@ -879,9 +1171,24 @@ function CarBottomSheet({
                 <MdLocalParking size={22} className={styles.infoRowIcon} aria-hidden />
                 <span>Парковка в специальных местах</span>
               </div>
+              <div className={styles.infoRowDivider} />
+              <button
+                type="button"
+                className={styles.infoRow}
+                onClick={() => setUserAgreementOpen(true)}
+                aria-label="Пользовательское соглашение"
+              >
+                <MdInfoOutline size={22} className={styles.infoRowIcon} aria-hidden />
+                <span>Пользовательское соглашение</span>
+                <MdChevronRight size={22} className={styles.actionLinkArrow} aria-hidden />
+              </button>
             </div>
           </div>
         </div>
+
+        {userAgreementOpen && (
+          <UserAgreementModal onClose={() => setUserAgreementOpen(false)} />
+        )}
 
         <div className={styles.sheetButtonWrap}>
           <button className={styles.sheetButton}>
@@ -939,6 +1246,21 @@ export function ClientMapPage() {
   const handleCloseSheet = useCallback(() => {
     dispatch(setSelectedCar(null));
   }, [dispatch]);
+
+  const handleMyLocation = useCallback(() => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        setCameraProps({
+          center: { lat: latitude, lng: longitude },
+          zoom: ZOOM.CAR_FOCUS,
+        });
+      },
+      () => {},
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+    );
+  }, []);
 
   const [sheetExpanded, setSheetExpanded] = useState(false);
   const handleExpandToggle = useCallback(() => {
@@ -1010,8 +1332,8 @@ export function ClientMapPage() {
         </div>
       </APIProvider>
 
-      {/* Zoom controls */}
-      <div className={styles.zoomControls} role="group" aria-label="Масштаб карты">
+      {/* Zoom controls + геолокация (browser-first) */}
+      <div className={styles.zoomControls} role="group" aria-label="Масштаб и местоположение">
         <button
           type="button"
           className={styles.zoomBtn}
@@ -1037,6 +1359,15 @@ export function ClientMapPage() {
           aria-label="Отдалить"
         >
           <MdRemove size={20} aria-hidden />
+        </button>
+        <button
+          type="button"
+          className={styles.geoBtn}
+          onClick={handleMyLocation}
+          aria-label="Моё местоположение"
+          title="Моё местоположение"
+        >
+          <MdMyLocation size={22} aria-hidden />
         </button>
       </div>
 
