@@ -270,14 +270,138 @@
   }
 }
 
-.sliderImg {
+.sliderSlide {
   flex: 0 0 100%;
   width: 100%;
   height: 100%;
-  object-fit: cover;
   scroll-snap-align: center;
+  border: none;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  display: block;
+}
+
+.sliderImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   user-select: none;
+  display: block;
   pointer-events: none;
+}
+
+.fullscreenPhotoViewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+  box-sizing: border-box;
+}
+
+.fullscreenPhotoViewerClose {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 1;
+  transition: background 0.2s;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.fullscreenPhotoViewerImgWrap {
+  width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fullscreenPhotoViewerImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.fullscreenPhotoViewerBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  z-index: 1;
+  transition: background 0.2s;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.35);
+  }
+}
+
+.fullscreenPhotoViewerBtnLeft {
+  left: 16px;
+}
+
+.fullscreenPhotoViewerBtnRight {
+  right: 16px;
+}
+
+.fullscreenPhotoViewerDots {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 1;
+}
+
+.fullscreenPhotoViewerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  padding: 0;
+  border: none;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.fullscreenPhotoViewerDotActive {
+  background: #fff;
 }
 
 .sliderBtn {
@@ -531,23 +655,37 @@
 }
 
 .calculatorBackBtn {
-  width: 100%;
-  padding: 12px 16px;
-  margin-top: 8px;
-  background: #000;
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  background: none;
   border: none;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition: color 0.2s, background 0.2s;
   -webkit-tap-highlight-color: transparent;
 
   &:active {
-    background: #333;
-    transform: scale(0.98);
+    color: #222;
+    background: rgba(0, 0, 0, 0.04);
   }
+}
+
+.calculatorBackBtnIcon {
+  color: #888;
+  flex-shrink: 0;
+}
+
+.calculatorBackBtnText {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .calculatorHeader {
