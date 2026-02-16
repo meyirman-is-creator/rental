@@ -14,6 +14,7 @@ import {
   MapCameraChangedEvent,
   MapCameraProps,
 } from "@vis.gl/react-google-maps";
+import { useTranslations } from "next-intl";
 import { MOCK_CARS } from "@/shared/constants/mock-cars";
 import { Car, CarStatus } from "@/shared/types/car";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
@@ -42,6 +43,7 @@ const ZOOM = { MIN: 10, MAX: 18, DEFAULT: 13, CAR_FOCUS: 15 } as const;
 export function ClientMapPage() {
   const dispatch = useAppDispatch();
   const selectedCar = useAppSelector(selectSelectedCar);
+  const t = useTranslations("clientMap");
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -101,7 +103,6 @@ export function ClientMapPage() {
     );
   }, []);
 
-  // Позиция пользователя (показывается после запроса геолокации)
   const [userPosition, setUserPosition] = useState<{ lat: number; lng: number } | null>(null);
 
   const [sheetExpanded, setSheetExpanded] = useState(false);
@@ -110,12 +111,10 @@ export function ClientMapPage() {
     setSheetExpanded((prev) => !prev);
   }, []);
 
-  // Reset expanded when sheet closes
   useEffect(() => {
     if (!selectedCar) setSheetExpanded(false);
   }, [selectedCar]);
 
-  // Центрировать камеру на выбранной машине (напр. при переходе со списка)
   useEffect(() => {
     if (
       selectedCar?.latitude != null &&
@@ -143,7 +142,7 @@ export function ClientMapPage() {
   if (!apiKey) {
     return (
       <div className={styles.loading}>
-        <p>Google Maps API Key not found</p>
+        <p>{t("apiKeyNotFound")}</p>
       </div>
     );
   }
@@ -183,25 +182,23 @@ export function ClientMapPage() {
               type="button"
               className={styles.mapClickOverlay}
               onClick={handleCloseSheet}
-              aria-label="Закрыть панель"
+              aria-label={t("closePanel")}
             />
           )}
         </div>
       </APIProvider>
 
-      {/* Кнопка поддержки (top-right) */}
       <button
         type="button"
         className={styles.supportBtn}
         onClick={() => setSupportOpen(true)}
-        aria-label="Поддержка"
-        title="Поддержка"
+        aria-label={t("support")}
+        title={t("support")}
       >
         <MdHeadsetMic size={22} aria-hidden />
       </button>
 
-      {/* Zoom controls + геолокация (browser-first) */}
-      <div className={styles.zoomControls} role="group" aria-label="Масштаб и местоположение">
+      <div className={styles.zoomControls} role="group" aria-label={t("zoomAndLocation")}>
         <button
           type="button"
           className={styles.zoomBtn}
@@ -211,7 +208,7 @@ export function ClientMapPage() {
               zoom: Math.min((p.zoom || ZOOM.DEFAULT) + 1, ZOOM.MAX),
             }))
           }
-          aria-label="Приблизить"
+          aria-label={t("zoomIn")}
         >
           <MdAdd size={20} aria-hidden />
         </button>
@@ -224,7 +221,7 @@ export function ClientMapPage() {
               zoom: Math.max((p.zoom || ZOOM.DEFAULT) - 1, ZOOM.MIN),
             }))
           }
-          aria-label="Отдалить"
+          aria-label={t("zoomOut")}
         >
           <MdRemove size={20} aria-hidden />
         </button>
@@ -232,14 +229,13 @@ export function ClientMapPage() {
           type="button"
           className={styles.geoBtn}
           onClick={handleMyLocation}
-          aria-label="Моё местоположение"
-          title="Моё местоположение"
+          aria-label={t("myLocation")}
+          title={t("myLocation")}
         >
           <MdMyLocation size={22} aria-hidden />
         </button>
       </div>
 
-      {/* Bottom Sheet */}
       {selectedCar && (
         <ClientMapCarBottomSheet
           car={selectedCar}
@@ -248,7 +244,6 @@ export function ClientMapPage() {
           onExpandToggle={handleExpandToggle}
         />
       )}
-      {/* Support sheet */}
       <ClientMapSupports
         open={supportOpen}
         onClose={() => setSupportOpen(false)}

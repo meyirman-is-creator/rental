@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Car } from "@/shared/types/car";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { formatPrice } from "@/shared/lib/utils";
+import { useTranslations } from "next-intl";
 import { IoCarSportOutline } from "react-icons/io5";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import styles from "@/page-layers/client-list/ui/client-list-page.module.scss";
@@ -18,6 +19,7 @@ function CardPhotoSlider({
   name: string;
   rented: boolean;
 }) {
+  const t = useTranslations("clientList.card");
   const [index, setIndex] = useState(0);
   const urls = useMemo(
     () => photos.map((p) => getImageUrl(p)).filter(Boolean) as string[],
@@ -54,7 +56,7 @@ function CardPhotoSlider({
               e.stopPropagation();
               prev();
             }}
-            aria-label="Предыдущее фото"
+            aria-label={t("prevPhoto")}
           >
             <MdChevronLeft size={22} />
           </button>
@@ -65,7 +67,7 @@ function CardPhotoSlider({
               e.stopPropagation();
               next();
             }}
-            aria-label="Следующее фото"
+            aria-label={t("nextPhoto")}
           >
             <MdChevronRight size={22} />
           </button>
@@ -79,7 +81,7 @@ function CardPhotoSlider({
                   e.stopPropagation();
                   setIndex(i);
                 }}
-                aria-label={`Фото ${i + 1}`}
+                aria-label={t("photo", { number: i + 1 })}
               />
             ))}
           </div>
@@ -97,6 +99,8 @@ function CarListCard({
   car: Car;
   onFreeCarClick?: (car: Car) => void;
 }) {
+  const t = useTranslations("clientList.card");
+  const tPricing = useTranslations("common.pricing");
   const isFree = car.status.toUpperCase() === "FREE";
 
   const handleClick = () => {
@@ -118,28 +122,28 @@ function CarListCard({
           <span
             className={`${styles.cardStatus} ${isFree ? styles.cardStatusFree : styles.cardStatusRented}`}
           >
-            {isFree ? "Свободна" : "В аренде"}
+            {isFree ? t("free") : t("rented")}
           </span>
         </div>
         <span className={styles.cardPlate}>{car.plate_number}</span>
       </div>
       <div className={styles.cardPrices}>
         <div className={styles.cardPriceItem}>
-          <span className={styles.cardPriceLabel}>мин</span>
+          <span className={styles.cardPriceLabel}>{tPricing("minute")}</span>
           <span className={styles.cardPriceValue}>
             {formatPrice(car.price_per_minute)}
           </span>
         </div>
         <div className={styles.cardPriceDivider} />
         <div className={styles.cardPriceItem}>
-          <span className={styles.cardPriceLabel}>час</span>
+          <span className={styles.cardPriceLabel}>{tPricing("hour")}</span>
           <span className={styles.cardPriceValue}>
             {formatPrice(car.price_per_hour)}
           </span>
         </div>
         <div className={styles.cardPriceDivider} />
         <div className={styles.cardPriceItem}>
-          <span className={styles.cardPriceLabel}>сутки</span>
+          <span className={styles.cardPriceLabel}>{tPricing("day")}</span>
           <span className={styles.cardPriceValue}>
             {formatPrice(car.price_per_day)}
           </span>
@@ -157,6 +161,8 @@ export function CarList({
   cars: Car[];
   onFreeCarClick?: (car: Car) => void;
 }) {
+  const t = useTranslations("clientList");
+
   return (
     <div className={styles.list}>
       {cars.map((car) => (
@@ -168,7 +174,7 @@ export function CarList({
       ))}
       {cars.length === 0 && (
         <div className={styles.empty}>
-          <p>Ничего не найдено</p>
+          <p>{t("empty")}</p>
         </div>
       )}
     </div>

@@ -3,6 +3,7 @@
 import React, { useState, useRef, useMemo, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { MdClose, MdChevronLeft, MdChevronRight } from "react-icons/md";
+import { useTranslations } from "next-intl";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "@/page-layers/client-map/ui/client-map-page.module.scss";
 
@@ -15,6 +16,7 @@ function FullscreenPhotoViewer({
   initialIndex: number;
   onClose: () => void;
 }) {
+  const t = useTranslations("clientMap.photoSlider");
   const [idx, setIdx] = useState(initialIndex);
   const currentUrl = urls[idx] ?? urls[0];
 
@@ -36,14 +38,14 @@ function FullscreenPhotoViewer({
       className={styles.fullscreenPhotoViewer}
       role="dialog"
       aria-modal="true"
-      aria-label="Фото на весь экран"
+      aria-label={t("fullscreen")}
       onClick={onClose}
     >
       <button
         type="button"
         className={styles.fullscreenPhotoViewerClose}
         onClick={onClose}
-        aria-label="Закрыть"
+        aria-label={t("close")}
       >
         <MdClose size={24} aria-hidden />
       </button>
@@ -67,7 +69,7 @@ function FullscreenPhotoViewer({
               e.stopPropagation();
               prev();
             }}
-            aria-label="Предыдущее фото"
+            aria-label={t("prevPhoto")}
           >
             <MdChevronLeft size={28} aria-hidden />
           </button>
@@ -78,7 +80,7 @@ function FullscreenPhotoViewer({
               e.stopPropagation();
               next();
             }}
-            aria-label="Следующее фото"
+            aria-label={t("nextPhoto")}
           >
             <MdChevronRight size={28} aria-hidden />
           </button>
@@ -92,7 +94,7 @@ function FullscreenPhotoViewer({
                   e.stopPropagation();
                   setIdx(i);
                 }}
-                aria-label={`Фото ${i + 1}`}
+                aria-label={t("photo", { number: i + 1 })}
                 aria-current={i === idx ? "true" : undefined}
               />
             ))}
@@ -104,6 +106,7 @@ function FullscreenPhotoViewer({
 }
 
 export function ClientMapPhotoSlider({ photos, name }: { photos: string[]; name: string }) {
+  const t = useTranslations("clientMap.photoSlider");
   const [idx, setIdx] = useState(0);
   const [fullscreen, setFullscreen] = useState<{ urls: string[]; index: number } | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -136,7 +139,7 @@ export function ClientMapPhotoSlider({ photos, name }: { photos: string[]; name:
               type="button"
               className={styles.sliderSlide}
               onClick={() => setFullscreen({ urls, index: i })}
-              aria-label={`Открыть фото ${i + 1} на весь экран`}
+              aria-label={t("openPhoto", { number: i + 1 })}
             >
               <img
                 src={url}
@@ -149,10 +152,10 @@ export function ClientMapPhotoSlider({ photos, name }: { photos: string[]; name:
         </div>
         {urls.length > 1 && (
           <>
-            <button type="button" className={`${styles.sliderBtn} ${styles.sliderBtnLeft}`} onClick={prev} aria-label="Предыдущее фото">
+            <button type="button" className={`${styles.sliderBtn} ${styles.sliderBtnLeft}`} onClick={prev} aria-label={t("prevPhoto")}>
               <MdChevronLeft size={24} aria-hidden />
             </button>
-            <button type="button" className={`${styles.sliderBtn} ${styles.sliderBtnRight}`} onClick={next} aria-label="Следующее фото">
+            <button type="button" className={`${styles.sliderBtn} ${styles.sliderBtnRight}`} onClick={next} aria-label={t("nextPhoto")}>
               <MdChevronRight size={24} aria-hidden />
             </button>
             <div className={styles.sliderDots}>

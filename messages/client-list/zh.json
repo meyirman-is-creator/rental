@@ -1,0 +1,22 @@
+{
+  "title": "车辆列表",
+  "availableCars": "可用车辆：{count}",
+  "search": {
+    "placeholder": "按名称搜索...",
+    "label": "搜索车辆",
+    "clear": "清除搜索"
+  },
+  "filters": {
+    "bodyType": "车身类型",
+    "bodyTypeSubtitle": "选择一种或多种类型",
+    "freeOnly": "仅空闲"
+  },
+  "card": {
+    "free": "空闲",
+    "rented": "已租出",
+    "prevPhoto": "上一张照片",
+    "nextPhoto": "下一张照片",
+    "photo": "照片 {number}"
+  },
+  "empty": "未找到"
+}

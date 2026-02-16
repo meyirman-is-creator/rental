@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "map": "地图",
+    "list": "列表"
+  },
+  "actions": {
+    "close": "关闭",
+    "back": "返回"
+  },
+  "bodyTypes": {
+    "SEDAN": "轿车",
+    "SUV": "越野车",
+    "CROSSOVER": "跨界车",
+    "COUPE": "轿跑",
+    "HATCHBACK": "掀背车",
+    "CONVERTIBLE": "敞篷车",
+    "WAGON": "旅行车",
+    "MINIBUS": "小型货车",
+    "ELECTRIC": "电动车"
+  },
+  "driveTypes": {
+    "1": "前驱",
+    "2": "后驱",
+    "3": "四驱"
+  },
+  "pricing": {
+    "minute": "分钟",
+    "hour": "小时",
+    "day": "天"
+  },
+  "metadata": {
+    "description": "共享汽车 — 阿拉木图汽车租赁"
+  },
+  "sidebar": {
+    "myProfile": "我的资料",
+    "trips": "行程与罚款",
+    "rentOut": "出租汽车",
+    "myCars": "我的汽车",
+    "wallet": "钱包",
+    "carList": "车辆列表",
+    "guarantor": "担保人",
+    "support": "客服",
+    "notifications": "通知",
+    "rules": "规则",
+    "language": "语言",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
+  }
+}

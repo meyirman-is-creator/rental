@@ -2,21 +2,10 @@
 
 import React from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
+import { useTranslations } from "next-intl";
 import { CarBodyType } from "@/shared/types/car";
 import { CarListBottomSheet } from "../../widgets/car-list";
 import styles from "@/page-layers/client-list/ui/client-list-page.module.scss";
-
-const BODY_TYPE_LABELS: Record<string, string> = {
-  [CarBodyType.SEDAN]: "Седан",
-  [CarBodyType.SUV]: "Внедорожник",
-  [CarBodyType.CROSSOVER]: "Кроссовер",
-  [CarBodyType.COUPE]: "Купе",
-  [CarBodyType.HATCHBACK]: "Хэтчбек",
-  [CarBodyType.CONVERTIBLE]: "Кабриолет",
-  [CarBodyType.WAGON]: "Универсал",
-  [CarBodyType.MINIBUS]: "Минивэн",
-  [CarBodyType.ELECTRIC]: "Электро",
-};
 
 export function CarListFilters({
   bodyTypes,
@@ -33,6 +22,9 @@ export function CarListFilters({
   bodySheetOpen: boolean;
   onBodySheetOpenChange: (open: boolean) => void;
 }) {
+  const t = useTranslations("clientList.filters");
+  const tBody = useTranslations("common.bodyTypes");
+
   const toggleBodyType = (val: string) => {
     onBodyTypesChange((prev) => {
       const next = new Set(prev);
@@ -50,7 +42,7 @@ export function CarListFilters({
           className={`${styles.filterPill} ${bodyTypes.size > 0 ? styles.filterPillActive : ""}`}
           onClick={() => onBodySheetOpenChange(true)}
         >
-          <span>Тип кузова</span>
+          <span>{t("bodyType")}</span>
           {bodyTypes.size > 0 ? (
             <span className={styles.filterBadge}>{bodyTypes.size}</span>
           ) : (
@@ -63,15 +55,15 @@ export function CarListFilters({
           className={`${styles.filterPill} ${freeOnly ? styles.filterPillActive : ""}`}
           onClick={() => onFreeOnlyChange(!freeOnly)}
         >
-          <span>Только свободные</span>
+          <span>{t("freeOnly")}</span>
         </button>
       </div>
 
       <CarListBottomSheet
         open={bodySheetOpen}
         onClose={() => onBodySheetOpenChange(false)}
-        title="Тип кузова"
-        subtitle="Выберите несколько из типов"
+        title={t("bodyType")}
+        subtitle={t("bodyTypeSubtitle")}
       >
         {Object.values(CarBodyType).map((val) => (
           <button
@@ -80,7 +72,7 @@ export function CarListFilters({
             className={`${styles.sheetOption} ${bodyTypes.has(val) ? styles.sheetOptionActive : ""}`}
             onClick={() => toggleBodyType(val)}
           >
-            {BODY_TYPE_LABELS[val] ?? val}
+            {tBody(val)}
           </button>
         ))}
       </CarListBottomSheet>

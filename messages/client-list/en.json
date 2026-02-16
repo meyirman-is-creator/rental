@@ -1,0 +1,22 @@
+{
+  "title": "Car list",
+  "availableCars": "Available cars: {count}",
+  "search": {
+    "placeholder": "Search by name...",
+    "label": "Search cars",
+    "clear": "Clear search"
+  },
+  "filters": {
+    "bodyType": "Body type",
+    "bodyTypeSubtitle": "Select one or more types",
+    "freeOnly": "Free only"
+  },
+  "card": {
+    "free": "Available",
+    "rented": "Rented",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "photo": "Photo {number}"
+  },
+  "empty": "Nothing found"
+}

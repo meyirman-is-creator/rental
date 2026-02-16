@@ -1,0 +1,49 @@
+{
+  "nav": {
+    "map": "Map",
+    "list": "List"
+  },
+  "actions": {
+    "close": "Close",
+    "back": "Back"
+  },
+  "bodyTypes": {
+    "SEDAN": "Sedan",
+    "SUV": "SUV",
+    "CROSSOVER": "Crossover",
+    "COUPE": "Coupe",
+    "HATCHBACK": "Hatchback",
+    "CONVERTIBLE": "Convertible",
+    "WAGON": "Wagon",
+    "MINIBUS": "Minivan",
+    "ELECTRIC": "Electric"
+  },
+  "driveTypes": {
+    "1": "Front-wheel",
+    "2": "Rear-wheel",
+    "3": "All-wheel"
+  },
+  "pricing": {
+    "minute": "min",
+    "hour": "hour",
+    "day": "day"
+  },
+  "metadata": {
+    "description": "Car sharing — car rental in Almaty"
+  },
+  "sidebar": {
+    "myProfile": "My Profile",
+    "trips": "Trips & Penalties",
+    "rentOut": "Rent Out a Car",
+    "myCars": "My Cars",
+    "wallet": "Wallet",
+    "carList": "Car List",
+    "guarantor": "Guarantor",
+    "support": "Support",
+    "notifications": "Notifications",
+    "rules": "Rules",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  }
+}

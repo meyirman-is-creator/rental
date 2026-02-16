@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { MOCK_CARS } from "@/shared/constants/mock-cars";
 import { Car } from "@/shared/types/car";
 import { useAppDispatch } from "@/shared/lib/hooks";
@@ -12,6 +13,7 @@ import styles from "./client-list-page.module.scss";
 export function ClientListPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const t = useTranslations("clientList");
   const [search, setSearch] = useState("");
   const [bodyTypes, setBodyTypes] = useState<Set<string>>(new Set());
   const [freeOnly, setFreeOnly] = useState(false);
@@ -53,7 +55,7 @@ export function ClientListPage() {
       />
 
       <p className={styles.carCount}>
-        Доступные машины: {filteredCars.length}
+        {t("availableCars", { count: filteredCars.length })}
       </p>
 
       <CarList cars={filteredCars} onFreeCarClick={handleFreeCarClick} />

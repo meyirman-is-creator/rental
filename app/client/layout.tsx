@@ -1,9 +1,36 @@
 "use client";
 
+import { useState, useCallback, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { MdMap, MdList } from "react-icons/md";
+import {
+  MdMap,
+  MdList,
+  MdMenu,
+  MdClose,
+  MdChevronRight,
+  MdDirectionsCar,
+  MdCarRental,
+  MdAccountBalanceWallet,
+  MdFormatListBulleted,
+  MdSecurity,
+  MdHeadsetMic,
+  MdNotifications,
+  MdGavel,
+  MdLanguage,
+  MdCheck,
+} from "react-icons/md";
+import { useTranslations, useLocale } from "next-intl";
+import { locales, type Locale } from "@/i18n/config";
+import { setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
 import styles from "./layout.module.scss";
+
+const LOCALE_FLAGS: Record<Locale, string> = {
+  ru: "RU",
+  kz: "KZ",
+  en: "EN",
+  zh: "ZH",
+};
 
 export default function ClientLayout({
   children,
@@ -11,8 +38,11 @@ export default function ClientLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const t = useTranslations("common");
+  const currentLocale = useLocale() as Locale;
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
 
-  // Determine if we're in rental flow (hide bottom nav)
   const isRentalFlow =
     pathname.includes("/before-rental") ||
     pathname.includes("/rental") ||
@@ -22,8 +52,147 @@ export default function ClientLayout({
   const isMapActive = pathname === "/client/map";
   const isListActive = pathname === "/client/list";
 
+  const closeSidebar = useCallback(() => {
+    setSidebarOpen(false);
+    setLangOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (sidebarOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [sidebarOpen]);
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeSidebar();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [closeSidebar]);
+
+  const handleLocaleChange = (locale: Locale) => {
+    if (locale !== currentLocale) {
+      setLocale(locale);
+    }
+  };
+
+  const menuItems = [
+    { label: t("sidebar.trips"), icon: <MdDirectionsCar size={22} />, href: "#" },
+    { label: t("sidebar.rentOut"), icon: <MdCarRental size={22} />, href: "#" },
+    { label: t("sidebar.myCars"), icon: <MdDirectionsCar size={22} />, href: "#" },
+    { label: t("sidebar.wallet"), icon: <MdAccountBalanceWallet size={22} />, href: "#" },
+    { label: t("sidebar.carList"), icon: <MdFormatListBulleted size={22} />, href: "/client/list" },
+    { label: t("sidebar.guarantor"), icon: <MdSecurity size={22} />, href: "#" },
+    { label: t("sidebar.support"), icon: <MdHeadsetMic size={22} />, href: "#" },
+    { label: t("sidebar.notifications"), icon: <MdNotifications size={22} />, href: "#" },
+    { label: t("sidebar.rules"), icon: <MdGavel size={22} />, href: "#" },
+  ];
+
   return (
     <div className={styles.layout}>
+      {/* Hamburger button */}
+      {!isRentalFlow && (
+        <button
+          type="button"
+          className={styles.hamburger}
+          onClick={() => setSidebarOpen(true)}
+          aria-label={t("sidebar.openMenu")}
+        >
+          <MdMenu size={26} />
+        </button>
+      )}
+
+      {/* Sidebar backdrop */}
+      <div
+        className={`${styles.sidebarBackdrop} ${sidebarOpen ? styles.sidebarBackdropOpen : ""}`}
+        onClick={closeSidebar}
+        aria-hidden
+      />
+
+      {/* Sidebar panel */}
+      <aside
+        className={`${styles.sidebar} ${sidebarOpen ? styles.sidebarOpen : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+      >
+        {/* Language switcher at top */}
+        <div className={styles.sidebarLangSection}>
+          <button
+            type="button"
+            className={styles.sidebarLangToggle}
+            onClick={() => setLangOpen((o) => !o)}
+          >
+            <MdLanguage size={20} />
+            <span>{LOCALE_FLAGS[currentLocale]}</span>
+            <MdChevronRight
+              size={18}
+              className={`${styles.sidebarLangChevron} ${langOpen ? styles.sidebarLangChevronOpen : ""}`}
+            />
+          </button>
+
+          {langOpen && (
+            <div className={styles.sidebarLangDropdown}>
+              {locales.map((loc) => (
+                <button
+                  key={loc}
+                  type="button"
+                  className={`${styles.sidebarLangOption} ${loc === currentLocale ? styles.sidebarLangOptionActive : ""}`}
+                  onClick={() => handleLocaleChange(loc)}
+                >
+                  <span className={styles.sidebarLangFlag}>{LOCALE_FLAGS[loc]}</span>
+                  <span className={styles.sidebarLangLabel}>{LOCALE_LABELS[loc]}</span>
+                  {loc === currentLocale && <MdCheck size={18} className={styles.sidebarLangCheck} />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Profile */}
+        <div className={styles.sidebarProfile}>
+          <span className={styles.sidebarProfileLabel}>{t("sidebar.myProfile")}</span>
+          <button type="button" className={styles.sidebarProfileRow}>
+            <span className={styles.sidebarProfileName}>---</span>
+            <MdChevronRight size={22} />
+          </button>
+        </div>
+
+        {/* Divider */}
+        <div className={styles.sidebarDivider} />
+
+        {/* Menu items */}
+        <nav className={styles.sidebarMenu}>
+          {menuItems.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              className={styles.sidebarMenuItem}
+              onClick={closeSidebar}
+            >
+              <span className={styles.sidebarMenuIcon}>{item.icon}</span>
+              <span className={styles.sidebarMenuLabel}>{item.label}</span>
+            </Link>
+          ))}
+        </nav>
+
+        {/* Close button */}
+        <button
+          type="button"
+          className={styles.sidebarClose}
+          onClick={closeSidebar}
+          aria-label={t("sidebar.closeMenu")}
+        >
+          <MdClose size={24} />
+        </button>
+      </aside>
+
       <main className={styles.content}>{children}</main>
 
       {!isRentalFlow && (
@@ -34,7 +203,7 @@ export default function ClientLayout({
             aria-current={isMapActive ? "page" : undefined}
           >
             <MdMap size={24} aria-hidden />
-            <span>Карта</span>
+            <span>{t("nav.map")}</span>
           </Link>
           <Link
             href="/client/list"
@@ -42,7 +211,7 @@ export default function ClientLayout({
             aria-current={isListActive ? "page" : undefined}
           >
             <MdList size={24} aria-hidden />
-            <span>Список</span>
+            <span>{t("nav.list")}</span>
           </Link>
         </nav>
       )}

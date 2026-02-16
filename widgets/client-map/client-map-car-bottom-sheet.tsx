@@ -18,6 +18,7 @@ import {
   MdLocalParking,
   MdBatteryChargingFull,
 } from "react-icons/md";
+import { useTranslations } from "next-intl";
 import { Car } from "@/shared/types/car";
 import { formatPrice } from "@/shared/lib/utils";
 import {
@@ -27,30 +28,6 @@ import {
 } from "@/features/client-map-page";
 import { ClientMapPhotoSlider } from "./client-map-photo-slider";
 import styles from "@/page-layers/client-map/ui/client-map-page.module.scss";
-
-const TARIFF_LABELS: Record<TariffType, string> = {
-  minute: "Минута",
-  hour: "Час",
-  day: "День",
-};
-
-const DRIVE_TYPE_LABELS: Record<number, string> = {
-  1: "Передний",
-  2: "Задний",
-  3: "Полноприводный",
-};
-
-const BODY_TYPE_LABELS: Record<string, string> = {
-  SEDAN: "Седан",
-  SUV: "Внедорожник",
-  CROSSOVER: "Кроссовер",
-  COUPE: "Купе",
-  HATCHBACK: "Хэтчбек",
-  CONVERTIBLE: "Кабриолет",
-  WAGON: "Универсал",
-  MINIBUS: "Минивэн",
-  ELECTRIC: "Электро",
-};
 
 export function ClientMapCarBottomSheet({
   car,
@@ -63,6 +40,10 @@ export function ClientMapCarBottomSheet({
   expanded: boolean;
   onExpandToggle: () => void;
 }) {
+  const t = useTranslations("clientMap");
+  const tBody = useTranslations("common.bodyTypes");
+  const tDrive = useTranslations("common.driveTypes");
+
   const [tariff, setTariff] = useState<TariffType>("minute");
   const [totalPrice, setTotalPrice] = useState(0);
   const [userAgreementOpen, setUserAgreementOpen] = useState(false);
@@ -92,7 +73,7 @@ export function ClientMapCarBottomSheet({
           type="button"
           className={styles.sheetExpandBtn}
           onClick={onExpandToggle}
-          aria-label={expanded ? "Свернуть" : "Развернуть"}
+          aria-label={expanded ? t("sheet.collapse") : t("sheet.expand")}
         >
           {expanded ? (
             <MdKeyboardArrowDown size={28} aria-hidden />
@@ -104,7 +85,7 @@ export function ClientMapCarBottomSheet({
           type="button"
           className={styles.bottomSheetClose}
           onClick={onClose}
-          aria-label="Закрыть"
+          aria-label={t("sheet.close")}
         >
           <MdClose size={24} aria-hidden />
         </button>
@@ -134,15 +115,15 @@ export function ClientMapCarBottomSheet({
           </div>
         </div>
         <div className={styles.tariffSelector}>
-          {(["minute", "hour", "day"] as TariffType[]).map((t) => (
+          {(["minute", "hour", "day"] as TariffType[]).map((tf) => (
             <button
-              key={t}
+              key={tf}
               type="button"
-              className={`${styles.tariffTab} ${tariff === t ? styles.tariffTabActive : ""}`}
-              onClick={() => handleTariffClick(t)}
+              className={`${styles.tariffTab} ${tariff === tf ? styles.tariffTabActive : ""}`}
+              onClick={() => handleTariffClick(tf)}
             >
-              <span className={styles.tariffTabLabel}>{TARIFF_LABELS[t]}</span>
-              <span className={styles.tariffTabPrice}>{formatPrice(tariffPrice[t])}</span>
+              <span className={styles.tariffTabLabel}>{t(`tariff.${tf}`)}</span>
+              <span className={styles.tariffTabPrice}>{formatPrice(tariffPrice[tf])}</span>
             </button>
           ))}
         </div>
@@ -156,56 +137,56 @@ export function ClientMapCarBottomSheet({
             rel="noopener noreferrer"
           >
             <MdLocationOn size={22} className={styles.actionLinkIcon} aria-hidden />
-            <span className={styles.actionLinkText}>Точка авто</span>
+            <span className={styles.actionLinkText}>{t("actions.carLocation")}</span>
             <MdChevronRight size={22} className={styles.actionLinkArrow} aria-hidden />
           </a>
           <div className={styles.actionLinkDivider} />
           <button type="button" className={styles.actionLink}>
             <MdLocalShipping size={22} className={styles.actionLinkIcon} aria-hidden />
-            <span className={styles.actionLinkText}>Заказать доставку машины</span>
+            <span className={styles.actionLinkText}>{t("actions.orderDelivery")}</span>
             <MdChevronRight size={22} className={styles.actionLinkArrow} aria-hidden />
           </button>
         </div>
 
         <div className={styles.sheetDetails}>
-          {car.drive_type != null && DRIVE_TYPE_LABELS[car.drive_type] && (
+          {car.drive_type != null && (
             <div className={styles.detailCard}>
               <img src="/client-map/mingcute_four-wheel-drive-fill.svg" alt="" className={styles.detailCardIcon} aria-hidden />
-              <span className={styles.detailCardTitle}>Привод</span>
-              <span className={styles.detailCardValue}>{DRIVE_TYPE_LABELS[car.drive_type]}</span>
+              <span className={styles.detailCardTitle}>{t("carDetails.driveType")}</span>
+              <span className={styles.detailCardValue}>{tDrive(String(car.drive_type))}</span>
             </div>
           )}
           {(car.engine_volume != null || car.body_type === "ELECTRIC") && (
             <div className={styles.detailCard}>
               <img src="/client-map/mdi_motor.svg" alt="" className={styles.detailCardIcon} aria-hidden />
-              <span className={styles.detailCardTitle}>Двигатель</span>
+              <span className={styles.detailCardTitle}>{t("carDetails.engine")}</span>
               <span className={styles.detailCardValue}>
                 {car.body_type === "ELECTRIC"
-                  ? "Электро"
-                  : `Бензин, ${car.engine_volume} л`}
+                  ? t("carDetails.electric")
+                  : t("carDetails.gasoline", { volume: car.engine_volume ?? 0 })}
               </span>
             </div>
           )}
           {car.body_type && (
             <div className={styles.detailCard}>
               <img src="/client-map/maki_car.svg" alt="" className={styles.detailCardIcon} aria-hidden />
-              <span className={styles.detailCardTitle}>Кузов</span>
+              <span className={styles.detailCardTitle}>{t("carDetails.body")}</span>
               <span className={styles.detailCardValue}>
-                {BODY_TYPE_LABELS[String(car.body_type)] ?? String(car.body_type)}
+                {tBody(String(car.body_type))}
               </span>
             </div>
           )}
           {car.year != null && car.year > 0 && (
             <div className={styles.detailCard}>
               <img src="/client-map/gravity-ui_calendar.svg" alt="" className={styles.detailCardIcon} aria-hidden />
-              <span className={styles.detailCardTitle}>Год выпуска</span>
+              <span className={styles.detailCardTitle}>{t("carDetails.year")}</span>
               <span className={styles.detailCardValue}>{car.year}</span>
             </div>
           )}
           {car.auto_class != null && (
             <div className={styles.detailCard}>
               <img src="/client-map/iconoir_star-solid.svg" alt="" className={styles.detailCardIcon} aria-hidden />
-              <span className={styles.detailCardTitle}>Класс</span>
+              <span className={styles.detailCardTitle}>{t("carDetails.class")}</span>
               <span className={styles.detailCardValue}>{car.auto_class}</span>
             </div>
           )}
@@ -214,21 +195,18 @@ export function ClientMapCarBottomSheet({
         {(tariff === "hour" || tariff === "day") && (
           <div className={styles.tariffIncludedBlock}>
             <div className={styles.tariffIncludedHeader}>
-              <h4 className={styles.tariffIncludedTitle}>Что включено в тариф</h4>
+              <h4 className={styles.tariffIncludedTitle}>{t("tariffIncluded.title")}</h4>
             </div>
             <div className={styles.tariffIncludedList}>
               <div className={styles.tariffIncludedRow}>
                 <MdAccessTime size={22} className={styles.tariffIncludedRowIcon} aria-hidden />
                 <span>
-                  Минимальное время аренды: {tariff === "hour" ? "1 час" : "1 день"}
+                  {tariff === "hour" ? t("tariffIncluded.minRentalHour") : t("tariffIncluded.minRentalDay")}
                 </span>
               </div>
               <div className={styles.tariffIncludedRow}>
                 <MdLocalGasStation size={22} className={styles.tariffIncludedRowIcon} aria-hidden />
-                <span>
-                  Бензин не включен в стоимость. Приложение автоматически списывает сумму с
-                  баланса за потраченное топливо во время поездки
-                </span>
+                <span>{t("tariffIncluded.fuelNotIncluded")}</span>
               </div>
             </div>
           </div>
@@ -236,61 +214,61 @@ export function ClientMapCarBottomSheet({
 
         <div className={styles.infoSections}>
           <div className={styles.infoBlock}>
-            <h5 className={styles.infoBlockTitle}>Требования для аренды</h5>
+            <h5 className={styles.infoBlockTitle}>{t("requirements.title")}</h5>
             <div className={styles.infoList}>
               <div className={styles.infoRow}>
                 <MdBadge size={22} className={styles.infoRowIcon} aria-hidden />
-                <span>Действующий паспорт и водительское удостоверение</span>
+                <span>{t("requirements.documents")}</span>
               </div>
               <div className={styles.infoRowDivider} />
               <div className={styles.infoRow}>
                 <MdAccountBalanceWallet size={22} className={styles.infoRowIcon} aria-hidden />
-                <span>Депозит зависит от класса автомобиля</span>
+                <span>{t("requirements.deposit")}</span>
               </div>
             </div>
           </div>
 
           <div className={styles.infoBlock}>
-            <h5 className={styles.infoBlockTitle}>Страховка</h5>
+            <h5 className={styles.infoBlockTitle}>{t("insurance.title")}</h5>
             <div className={styles.insuranceTags}>
               <span className={styles.insuranceTag}>
                 <MdVerified size={18} aria-hidden />
-                ОГПО включены
+                {t("insurance.ogpo")}
               </span>
               <span className={styles.insuranceTag}>
                 <MdVerified size={18} aria-hidden />
-                Помощь на дороге
+                {t("insurance.roadHelp")}
               </span>
             </div>
           </div>
 
           <div className={styles.infoBlock}>
-            <h5 className={styles.infoBlockTitle}>Дополнительные услуги</h5>
+            <h5 className={styles.infoBlockTitle}>{t("additionalServices.title")}</h5>
             <div className={styles.infoList}>
               <a href="tel:+77027227583" className={styles.infoRow}>
                 <MdPhone size={22} className={styles.infoRowIcon} aria-hidden />
-                <span>Техническое поддержка - 24/7</span>
+                <span>{t("additionalServices.techSupport")}</span>
                 <MdChevronRight size={22} className={styles.actionLinkArrow} aria-hidden />
               </a>
               <div className={styles.infoRowDivider} />
               <div className={styles.infoRow}>
                 <MdLocalGasStation size={22} className={styles.infoRowIcon} aria-hidden />
-                <span>Заправка за наш счет при случаи, если ваш тариф поминутный</span>
+                <span>{t("additionalServices.fuelInfo")}</span>
               </div>
               <div className={styles.infoRowDivider} />
               <div className={styles.infoRow}>
                 <MdLocalParking size={22} className={styles.infoRowIcon} aria-hidden />
-                <span>Парковка в специальных местах</span>
+                <span>{t("additionalServices.parking")}</span>
               </div>
               <div className={styles.infoRowDivider} />
               <button
                 type="button"
                 className={styles.infoRow}
                 onClick={() => setUserAgreementOpen(true)}
-                aria-label="Пользовательское соглашение"
+                aria-label={t("additionalServices.userAgreement")}
               >
                 <MdInfoOutline size={22} className={styles.infoRowIcon} aria-hidden />
-                <span>Пользовательское соглашение</span>
+                <span>{t("additionalServices.userAgreement")}</span>
                 <MdChevronRight size={22} className={styles.actionLinkArrow} aria-hidden />
               </button>
             </div>
@@ -303,7 +281,7 @@ export function ClientMapCarBottomSheet({
 
         <div className={styles.sheetButtonWrap}>
           <button className={styles.sheetButton}>
-            Забронировать · {formatPrice(totalPrice)}
+            {t("book", { price: formatPrice(totalPrice) })}
           </button>
         </div>
       </div>

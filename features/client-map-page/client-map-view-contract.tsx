@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { MdClose } from "react-icons/md";
+import { useTranslations } from "next-intl";
 import styles from "@/page-layers/client-map/ui/client-map-page.module.scss";
 
 export function ClientMapViewContract({
@@ -14,6 +15,8 @@ export function ClientMapViewContract({
   title: string;
   onClose: () => void;
 }) {
+  const tCommon = useTranslations("common.actions");
+
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -40,7 +43,7 @@ export function ClientMapViewContract({
             type="button"
             className={styles.contractViewerClose}
             onClick={onClose}
-            aria-label="Закрыть"
+            aria-label={tCommon("close")}
           >
             <MdClose size={24} aria-hidden />
           </button>

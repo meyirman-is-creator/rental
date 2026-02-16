@@ -1,0 +1,26 @@
+import { getRequestConfig } from "next-intl/server";
+import { cookies } from "next/headers";
+import { defaultLocale, type Locale, locales } from "./config";
+
+export default getRequestConfig(async () => {
+  const cookieStore = await cookies();
+  const raw = cookieStore.get("locale")?.value;
+  const locale: Locale = locales.includes(raw as Locale)
+    ? (raw as Locale)
+    : defaultLocale;
+
+  const [common, clientList, clientMap] = await Promise.all([
+    import(`../messages/common/${locale}.json`).then((m) => m.default),
+    import(`../messages/client-list/${locale}.json`).then((m) => m.default),
+    import(`../messages/client-map/${locale}.json`).then((m) => m.default),
+  ]);
+
+  return {
+    locale,
+    messages: {
+      common,
+      clientList,
+      clientMap,
+    },
+  };
+});

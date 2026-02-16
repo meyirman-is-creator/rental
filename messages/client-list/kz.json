@@ -1,0 +1,22 @@
+{
+  "title": "Автокөліктер тізімі",
+  "availableCars": "Қолжетімді көліктер: {count}",
+  "search": {
+    "placeholder": "Атауы бойынша іздеу...",
+    "label": "Автокөлік іздеу",
+    "clear": "Іздеуді тазалау"
+  },
+  "filters": {
+    "bodyType": "Шанақ түрі",
+    "bodyTypeSubtitle": "Бірнеше түрін таңдаңыз",
+    "freeOnly": "Тек бос"
+  },
+  "card": {
+    "free": "Бос",
+    "rented": "Жалға берілген",
+    "prevPhoto": "Алдыңғы фото",
+    "nextPhoto": "Келесі фото",
+    "photo": "Фото {number}"
+  },
+  "empty": "Ештеңе табылмады"
+}
