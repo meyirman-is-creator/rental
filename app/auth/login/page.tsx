@@ -1,0 +1,105 @@
+"use client";
+
+import React, { useState, useCallback } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { MdArrowBack } from "react-icons/md";
+import styles from "./page.module.scss";
+
+const COUNTRY_CODE = "+7";
+const DIGITS_ONLY = /^\d*$/;
+
+function formatPhone(digits: string): string {
+  const d = digits.slice(0, 10);
+  if (d.length <= 3) return d;
+  if (d.length <= 6) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+  if (d.length <= 8) return `(${d.slice(0, 3)}) ${d.slice(3, 6)} - ${d.slice(6)}`;
+  return `(${d.slice(0, 3)}) ${d.slice(3, 6)} - ${d.slice(6, 8)} - ${d.slice(8)}`;
+}
+
+function parseDigits(value: string): string {
+  let d = value.replace(/\D/g, "");
+  if (d.length === 11 && (d[0] === "8" || d[0] === "7")) d = d.slice(1);
+  return d.slice(0, 10);
+}
+
+export default function AuthLoginPage() {
+  const t = useTranslations("authLogin");
+  const tCommon = useTranslations("common");
+  const router = useRouter();
+  const [digits, setDigits] = useState("");
+
+  const displayValue = formatPhone(digits);
+  const isValid = digits.length === 10;
+
+  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const raw = e.target.value;
+    const next = parseDigits(raw);
+    if (raw === "" || DIGITS_ONLY.test(raw.replace(/\D/g, ""))) setDigits(next);
+  }, []);
+
+  const handleSubmit = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!isValid) return;
+      // TODO: отправка номера, переход на ввод кода
+      router.push("/auth");
+    },
+    [isValid, router]
+  );
+
+  return (
+    <div className={styles.container}>
+      <header className={styles.header}>
+        <Link
+          href="/auth"
+          className={styles.backLink}
+          aria-label={tCommon("actions.back")}
+        >
+          <MdArrowBack size={26} />
+        </Link>
+      </header>
+
+      <form className={styles.content} onSubmit={handleSubmit}>
+        <h1 className={styles.headline}>{t("headline")}</h1>
+        <p className={styles.subheadline}>{t("subheadline")}</p>
+
+        <div className={styles.phoneWrap}>
+          <span className={styles.countryCode} aria-hidden>
+            {COUNTRY_CODE}
+          </span>
+          <input
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            className={styles.phoneInput}
+            placeholder={t("phonePlaceholder")}
+            value={displayValue}
+            onChange={handleInputChange}
+            aria-label={t("headline")}
+          />
+        </div>
+
+        <button
+          type="submit"
+          className={styles.submitBtn}
+          disabled={!isValid}
+        >
+          {t("submit")}
+        </button>
+
+        <p className={styles.legal}>
+          {t.rich("legal", {
+            userAgreement: (chunks) => (
+              <Link href="/legal/user-agreement">{chunks}</Link>
+            ),
+            privacyPolicy: (chunks) => (
+              <Link href="/legal/privacy">{chunks}</Link>
+            ),
+          })}
+        </p>
+      </form>
+    </div>
+  );
+}

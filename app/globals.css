@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
-/* Gotham (добавьте файлы в public/fonts/gotham/) */
+/* Gotham (файлы в public/fonts/gotham/: .woff2 и .woff) */
 @font-face {
   font-family: "Gotham";
-  src: url("/fonts/gotham/Gotham-Book.woff2") format("woff2");
+  src: url("/fonts/gotham/Gotham-Book.woff2") format("woff2"),
+       url("/fonts/gotham/Gotham-Book.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,7 +12,8 @@
 
 @font-face {
   font-family: "Gotham";
-  src: url("/fonts/gotham/Gotham-Medium.woff2") format("woff2");
+  src: url("/fonts/gotham/Gotham-Medium.woff2") format("woff2"),
+       url("/fonts/gotham/Gotham-Medium.woff") format("woff");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -19,8 +21,18 @@
 
 @font-face {
   font-family: "Gotham";
-  src: url("/fonts/gotham/Gotham-Bold.woff2") format("woff2");
+  src: url("/fonts/gotham/Gotham-Bold.woff2") format("woff2"),
+       url("/fonts/gotham/Gotham-Bold.woff") format("woff");
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gotham";
+  src: url("/fonts/gotham/Gotham-Black.woff2") format("woff2"),
+       url("/fonts/gotham/Gotham-Black.woff") format("woff");
+  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
@@ -31,6 +43,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: var(--font-gotham);
 }
 
 :root {
