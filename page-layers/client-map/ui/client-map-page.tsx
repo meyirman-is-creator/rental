@@ -112,6 +112,19 @@ export function ClientMapPage() {
     if (!selectedCar) setSheetExpanded(false);
   }, [selectedCar]);
 
+  // Центрировать камеру на выбранной машине (напр. при переходе со списка)
+  useEffect(() => {
+    if (
+      selectedCar?.latitude != null &&
+      selectedCar?.longitude != null
+    ) {
+      setCameraProps({
+        center: { lat: selectedCar.latitude, lng: selectedCar.longitude },
+        zoom: ZOOM.CAR_FOCUS,
+      });
+    }
+  }, [selectedCar?.id]);
+
   const apiKey = isMounted
     ? process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""
     : "";

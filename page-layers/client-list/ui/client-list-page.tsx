@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { MOCK_CARS } from "@/shared/constants/mock-cars";
 import { Car, CarBodyType } from "@/shared/types/car";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { formatPrice } from "@/shared/lib/utils";
+import { useAppDispatch } from "@/shared/lib/hooks";
+import { setSelectedCar } from "@/page-layers/client-map/model/clientMapSlice";
 import { IoCarSportOutline } from "react-icons/io5";
 import {
   MdKeyboardArrowDown,
@@ -87,10 +90,7 @@ function CardPhotoSlider({
     setIndex((i) => (i + 1) % urls.length);
 
   return (
-    <div
-      className={`${styles.cardPhoto} ${rented ? styles.cardPhotoRented : ""}`}
-      onClick={(e) => e.stopPropagation()}
-    >
+    <div className={`${styles.cardPhoto} ${rented ? styles.cardPhotoRented : ""}`}>
       <img
         src={urls[index] ?? urls[0]}
         alt={name}
@@ -142,11 +142,23 @@ function CardPhotoSlider({
 }
 
 // ─── Карточка авто ────────────────────────────────────────────
-function CarCard({ car }: { car: Car }) {
+function CarCard({
+  car,
+  onFreeCarClick,
+}: {
+  car: Car;
+  onFreeCarClick?: (car: Car) => void;
+}) {
   const isFree = car.status.toUpperCase() === "FREE";
 
+  const handleClick = () => {
+    if (isFree && onFreeCarClick) {
+      onFreeCarClick(car);
+    }
+  };
+
   return (
-    <div className={styles.card} onClick={() => {}}>
+    <div className={styles.card} onClick={handleClick}>
       <CardPhotoSlider
         photos={car.photos ?? []}
         name={car.name}
@@ -192,10 +204,17 @@ function CarCard({ car }: { car: Car }) {
 
 // ─── Main List Page ───────────────────────────────────────────
 export function ClientListPage() {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
   const [search, setSearch] = useState("");
   const [bodyTypes, setBodyTypes] = useState<Set<string>>(new Set());
   const [freeOnly, setFreeOnly] = useState(false);
   const [activeSheet, setActiveSheet] = useState<"body" | null>(null);
+
+  const handleFreeCarClick = (car: Car) => {
+    dispatch(setSelectedCar(car));
+    router.push("/client/map");
+  };
 
   const filteredCars = useMemo(() => {
     let list = MOCK_CARS;
@@ -289,7 +308,11 @@ export function ClientListPage() {
       {/* ── Car list ── */}
       <div className={styles.list}>
         {filteredCars.map((car) => (
-          <CarCard key={car.id} car={car} />
+          <CarCard
+            key={car.id}
+            car={car}
+            onFreeCarClick={handleFreeCarClick}
+          />
         ))}
         {filteredCars.length === 0 && (
           <div className={styles.empty}>
