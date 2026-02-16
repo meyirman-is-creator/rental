@@ -3,5 +3,9 @@
   "subheadline": "我们将发送验证码。请勿将验证码告知他人。",
   "phonePlaceholder": "(747) 206 - 10 - 55",
   "submit": "注册",
-  "legal": "使用应用即表示您同意<userAgreement>用户协议</userAgreement>和<privacyPolicy>隐私政策</privacyPolicy>"
+  "legal": "使用应用即表示您同意<userAgreement>用户协议</userAgreement>和<privacyPolicy>隐私政策</privacyPolicy>",
+  "docTitleUserAgreement": "用户协议",
+  "docTitlePrivacyPolicy": "隐私政策",
+  "newUserPrompt": "如果您是新用户，请",
+  "register": "注册"
 }

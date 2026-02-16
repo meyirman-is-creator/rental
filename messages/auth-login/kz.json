@@ -3,5 +3,9 @@
   "subheadline": "Кіру кодын жібереміз. Кодты ешкімге бермеңіз.",
   "phonePlaceholder": "(747) 206 - 10 - 55",
   "submit": "Тіркелу",
-  "legal": "Қолданбаны пайдалана отырып, сіз <userAgreement>Пайдаланушы келісімі</userAgreement> мен <privacyPolicy>Құпиялылық саясаты</privacyPolicy>мен келісесіз"
+  "legal": "Қолданбаны пайдалана отырып, сіз <userAgreement>Пайдаланушы келісімі</userAgreement> мен <privacyPolicy>Құпиялылық саясаты</privacyPolicy>мен келісесіз",
+  "docTitleUserAgreement": "Пайдаланушы келісімі",
+  "docTitlePrivacyPolicy": "Құпиялылық саясаты",
+  "newUserPrompt": "Жаңа пайдаланушы болсаңыз, өтіңіз",
+  "register": "Тіркелу"
 }

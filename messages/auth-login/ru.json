@@ -3,5 +3,9 @@
   "subheadline": "Мы отправим код для входа. Никому не сообщайте код.",
   "phonePlaceholder": "(747) 206 - 10 - 55",
   "submit": "Зарегистрироваться",
-  "legal": "Используя приложение, вы соглашаетесь с <userAgreement>Пользовательским соглашением</userAgreement> и <privacyPolicy>Политикой конфиденциальности</privacyPolicy>"
+  "legal": "Используя приложение, вы соглашаетесь с <userAgreement>Пользовательским соглашением</userAgreement> и <privacyPolicy>Политикой конфиденциальности</privacyPolicy>",
+  "docTitleUserAgreement": "Пользовательское соглашение",
+  "docTitlePrivacyPolicy": "Политика конфиденциальности",
+  "newUserPrompt": "Если вы новый пользователь, то пройдите",
+  "register": "Регистрация"
 }

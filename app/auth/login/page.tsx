@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
+import { AuthLoginDocViewer } from "@/features/auth-login-page";
 import styles from "./page.module.scss";
 
 const COUNTRY_CODE = "+7";
@@ -29,6 +30,7 @@ export default function AuthLoginPage() {
   const tCommon = useTranslations("common");
   const router = useRouter();
   const [digits, setDigits] = useState("");
+  const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
 
   const displayValue = formatPhone(digits);
   const isValid = digits.length === 10;
@@ -92,14 +94,51 @@ export default function AuthLoginPage() {
         <p className={styles.legal}>
           {t.rich("legal", {
             userAgreement: (chunks) => (
-              <Link href="/legal/user-agreement">{chunks}</Link>
+              <button
+                type="button"
+                className={styles.legalLink}
+                onClick={() =>
+                  setDocView({
+                    url: "/docs/html/user_agreement.html",
+                    title: t("docTitleUserAgreement"),
+                  })
+                }
+              >
+                {chunks}
+              </button>
             ),
             privacyPolicy: (chunks) => (
-              <Link href="/legal/privacy">{chunks}</Link>
+              <button
+                type="button"
+                className={styles.legalLink}
+                onClick={() =>
+                  setDocView({
+                    url: "/docs/html/privacy_policy.html",
+                    title: t("docTitlePrivacyPolicy"),
+                  })
+                }
+              >
+                {chunks}
+              </button>
             ),
           })}
         </p>
+
+        <div className={styles.registerPrompt}>
+          <span className={styles.registerPromptText}>{t("newUserPrompt")}</span>
+          <Link href="/auth/register" className={styles.registerLink}>
+            {t("register")}
+          </Link>
+        </div>
       </form>
+
+      {docView && (
+        <AuthLoginDocViewer
+          url={docView.url}
+          title={docView.title}
+          onClose={() => setDocView(null)}
+        />
+      )}
     </div>
   );
 }

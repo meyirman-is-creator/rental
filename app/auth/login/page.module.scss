@@ -156,14 +156,66 @@ $radius-btn: 12px;
   color: $text-secondary;
   text-align: center;
 
-  a {
+  a,
+  .legalLink {
     color: $link-color;
     text-decoration: underline;
     text-underline-offset: 2px;
     -webkit-tap-highlight-color: transparent;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
 
     &:hover {
       opacity: 0.9;
     }
+  }
+
+  .legalLink {
+    display: inline;
+  }
+}
+
+/* ─── Register prompt (new user) ────────────────────────── */
+.registerPrompt {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid $border-input;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: $text-secondary;
+  text-align: center;
+}
+
+.registerPromptText {
+  display: block;
+}
+
+.registerLink {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: $radius-btn;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: $link-color;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, border-color 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  &:active {
+    opacity: 0.9;
   }
 }
