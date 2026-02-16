@@ -1,0 +1,13 @@
+{
+  "headline": "Создайте аккаунт",
+  "subheadline": "Заполните свои данные, чтобы создать аккаунт",
+  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "namePlaceholder": "Ваше имя",
+  "surnamePlaceholder": "Ваша фамилия",
+  "patronymicPlaceholder": "Ваше отчество (не обязательно)",
+  "emailPlaceholder": "Ваша почта",
+  "legal": "Используя приложение, вы соглашаетесь с <userAgreement>Пользовательским соглашением</userAgreement> и <privacyPolicy>Политикой конфиденциальности</privacyPolicy>",
+  "docTitleUserAgreement": "Пользовательское соглашение",
+  "docTitlePrivacyPolicy": "Политика конфиденциальности",
+  "submit": "Зарегистрироваться"
+}

@@ -1,0 +1,13 @@
+{
+  "headline": "创建账户",
+  "subheadline": "填写您的信息以创建账户",
+  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "namePlaceholder": "您的名字",
+  "surnamePlaceholder": "您的姓氏",
+  "patronymicPlaceholder": "您的父称（选填）",
+  "emailPlaceholder": "您的邮箱",
+  "legal": "使用应用即表示您同意<userAgreement>用户协议</userAgreement>和<privacyPolicy>隐私政策</privacyPolicy>",
+  "docTitleUserAgreement": "用户协议",
+  "docTitlePrivacyPolicy": "隐私政策",
+  "submit": "注册"
+}

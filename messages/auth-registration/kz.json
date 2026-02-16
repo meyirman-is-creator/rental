@@ -1,0 +1,13 @@
+{
+  "headline": "Аккаунт жасаңыз",
+  "subheadline": "Аккаунт жасау үшін деректеріңізді толтырыңыз",
+  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "namePlaceholder": "Сіздің атыңыз",
+  "surnamePlaceholder": "Сіздің тегіңіз",
+  "patronymicPlaceholder": "Сіздің әкеңіздің аты (міндетті емес)",
+  "emailPlaceholder": "Сіздің поштаңыз",
+  "legal": "Қолданбаны пайдалана отырып, сіз <userAgreement>Пайдаланушы келісімі</userAgreement> мен <privacyPolicy>Құпиялылық саясаты</privacyPolicy> мен келісесіз",
+  "docTitleUserAgreement": "Пайдаланушы келісімі",
+  "docTitlePrivacyPolicy": "Құпиялылық саясаты",
+  "submit": "Тіркелу"
+}

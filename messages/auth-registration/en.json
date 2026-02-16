@@ -1,0 +1,13 @@
+{
+  "headline": "Create an account",
+  "subheadline": "Fill in your details to create an account",
+  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "namePlaceholder": "Your first name",
+  "surnamePlaceholder": "Your surname",
+  "patronymicPlaceholder": "Your patronymic (optional)",
+  "emailPlaceholder": "Your email",
+  "legal": "By using the app, you agree to the <userAgreement>User Agreement</userAgreement> and <privacyPolicy>Privacy Policy</privacyPolicy>",
+  "docTitleUserAgreement": "User Agreement",
+  "docTitlePrivacyPolicy": "Privacy Policy",
+  "submit": "Register"
+}
