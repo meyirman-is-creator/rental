@@ -1,0 +1,252 @@
+/* ─── Variables (dark luxury theme) ───────────────────── */
+$color-bg-overlay: rgba(0, 0, 0, 0.5);
+$color-text: #ffffff;
+$color-text-muted: rgba(255, 255, 255, 0.92);
+$color-btn-outline-bg: rgba(0, 0, 0, 0.4);
+$color-btn-outline-border: rgba(255, 255, 255, 0.9);
+$color-btn-primary-bg: #ffffff;
+$color-btn-primary-text: #0a0a0a;
+$radius-btn: 12px;
+$font-weight-headline: 700;
+$font-weight-sub: 400;
+
+/* ─── Container ───────────────────────────────────────── */
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.backgroundWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      $color-bg-overlay 0%,
+      rgba(0, 0, 0, 0.35) 45%,
+      transparent 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+.backgroundImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* ─── Language switcher (top right) ────────────────────── */
+.langWrap {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  z-index: 10;
+}
+
+.langToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  svg:first-of-type {
+    opacity: 0.9;
+  }
+}
+
+.langChevron {
+  transition: transform 0.25s;
+  opacity: 0.7;
+
+  &Open {
+    transform: rotate(90deg);
+  }
+}
+
+.langBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: transparent;
+}
+
+.langDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 160px;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  z-index: 11;
+  animation: langFadeIn 0.2s ease;
+}
+
+@keyframes langFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.langOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  &Active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.langFlag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.6);
+  width: 24px;
+  text-align: center;
+}
+
+.langLabel {
+  flex: 1;
+  text-align: left;
+}
+
+.langCheck {
+  color: #4ade80;
+  flex-shrink: 0;
+}
+
+/* ─── Content block ────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 32px 20px max(28px, env(safe-area-inset-bottom));
+  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 480px;
+}
+
+.headline {
+  font-size: clamp(22px, 5.2vw, 28px);
+  font-weight: $font-weight-headline;
+  line-height: 1.25;
+  color: $color-text;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.subheadline {
+  font-size: clamp(14px, 3.2vw, 16px);
+  font-weight: $font-weight-sub;
+  line-height: 1.4;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+/* ─── Buttons ──────────────────────────────────────────── */
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: $radius-btn;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid transparent;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.register {
+  background: $color-btn-outline-bg;
+  color: $color-text;
+  border-color: $color-btn-outline-border;
+
+  &:hover {
+    opacity: 0.95;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.login {
+  background: $color-btn-primary-bg;
+  color: $color-btn-primary-text;
+
+  &:hover {
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.25);
+  }
+}

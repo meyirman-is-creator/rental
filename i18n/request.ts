@@ -9,10 +9,11 @@ export default getRequestConfig(async () => {
     ? (raw as Locale)
     : defaultLocale;
 
-  const [common, clientList, clientMap] = await Promise.all([
+  const [common, clientList, clientMap, auth] = await Promise.all([
     import(`../messages/common/${locale}.json`).then((m) => m.default),
     import(`../messages/client-list/${locale}.json`).then((m) => m.default),
     import(`../messages/client-map/${locale}.json`).then((m) => m.default),
+    import(`../messages/auth/${locale}.json`).then((m) => m.default),
   ]);
 
   return {
@@ -21,6 +22,7 @@ export default getRequestConfig(async () => {
       common,
       clientList,
       clientMap,
+      auth,
     },
   };
 });
