@@ -1,0 +1,8 @@
+{
+  "headline": "SMS code",
+  "descriptionLine1": "We sent a code to {phoneNumber}",
+  "descriptionLine2": "Do not share the code with anyone.",
+  "resendPrompt": "You can resend the code in <seconds>{count}</seconds> seconds",
+  "resendReady": "Resend code",
+  "submitButton": "Send code"
+}

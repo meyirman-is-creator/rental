@@ -1,0 +1,8 @@
+{
+  "headline": "Пошта коды",
+  "descriptionLine1": "Біз {email} поштасына код жібердік",
+  "descriptionLine2": "Кодты ешкімге бермеңіз.",
+  "resendPrompt": "Кодты <seconds>{count}</seconds> секундтан кейін қайта жібере аласыз",
+  "resendReady": "Кодты қайта жіберу",
+  "submitButton": "Кодты жіберу"
+}

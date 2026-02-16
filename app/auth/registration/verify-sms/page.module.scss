@@ -1,0 +1,166 @@
+/* ─── Dark theme (match registration/login) ───────────────── */
+$bg-page: #121212;
+$bg-input: #1e1e1e;
+$border-input: rgba(255, 255, 255, 0.08);
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.65);
+$btn-bg: rgba(255, 255, 255, 0.18);
+$btn-text: rgba(255, 255, 255, 0.9);
+$btn-bg-active: rgba(255, 255, 255, 0.28);
+$radius-input: 12px;
+$radius-btn: 12px;
+
+/* ─── Container ─────────────────────────────────────────── */
+.container {
+  min-height: 100dvh;
+  background: $bg-page;
+  color: $text-primary;
+  display: flex;
+  flex-direction: column;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+/* ─── Header / Back ─────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 24px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px 0 0 -10px;
+  color: $text-primary;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+/* ─── Content ───────────────────────────────────────────── */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+}
+
+.headline {
+  font-size: clamp(24px, 5.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: $text-primary;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: $text-secondary;
+  margin: 0 0 28px;
+}
+
+/* ─── Code inputs (4 boxes) ─────────────────────────────── */
+.codeRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.codeInput {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 1;
+  max-width: 72px;
+  padding: 0;
+  border: 1px solid $border-input;
+  border-radius: $radius-input;
+  background: $bg-input;
+  color: $text-primary;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+/* ─── Resend timer ──────────────────────────────────────── */
+.resend {
+  font-size: 12px;
+  line-height: 1.5;
+  color: $text-secondary;
+  margin: 20px 0 0;
+}
+
+.resendSeconds {
+  font-weight: 600;
+  color: $text-primary;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.resendBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: $text-primary;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+/* ─── Submit button ─────────────────────────────────────── */
+.submitBtn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  border: none;
+  border-radius: $radius-btn;
+  background: $btn-bg;
+  color: $btn-text;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, transform 0.15s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    background: $btn-bg-active;
+  }
+}

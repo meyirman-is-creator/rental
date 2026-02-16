@@ -9,7 +9,7 @@ export default getRequestConfig(async () => {
     ? (raw as Locale)
     : defaultLocale;
 
-  const [common, clientList, clientMap, auth, authLogin, authLoginVerify, authRegistration] =
+  const [common, clientList, clientMap, auth, authLogin, authLoginVerify, authRegistration, authRegistrationVerify, authRegistrationVerifyEmail] =
     await Promise.all([
       import(`../messages/common/${locale}.json`).then((m) => m.default),
       import(`../messages/client-list/${locale}.json`).then((m) => m.default),
@@ -18,6 +18,8 @@ export default getRequestConfig(async () => {
       import(`../messages/auth-login/${locale}.json`).then((m) => m.default),
       import(`../messages/auth-login-verify/${locale}.json`).then((m) => m.default),
       import(`../messages/auth-registration/${locale}.json`).then((m) => m.default),
+      import(`../messages/auth-registration-verify/${locale}.json`).then((m) => m.default),
+      import(`../messages/auth-registration-verify-email/${locale}.json`).then((m) => m.default),
     ]);
 
   return {
@@ -30,6 +32,8 @@ export default getRequestConfig(async () => {
       authLogin,
       authLoginVerify,
       authRegistration,
+      authRegistrationVerify,
+      authRegistrationVerifyEmail,
     },
   };
 });
