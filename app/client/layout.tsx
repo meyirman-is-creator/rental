@@ -10,7 +10,6 @@ import {
   MdClose,
   MdChevronRight,
   MdDirectionsCar,
-  MdCarRental,
   MdAccountBalanceWallet,
   MdFormatListBulleted,
   MdSecurity,
@@ -19,6 +18,7 @@ import {
   MdGavel,
   MdLanguage,
   MdCheck,
+  MdLogout,
 } from "react-icons/md";
 import { useTranslations, useLocale } from "next-intl";
 import { locales, type Locale } from "@/i18n/config";
@@ -84,7 +84,6 @@ export default function ClientLayout({
 
   const menuItems = [
     { label: t("sidebar.trips"), icon: <MdDirectionsCar size={22} />, href: "#" },
-    { label: t("sidebar.rentOut"), icon: <MdCarRental size={22} />, href: "#" },
     { label: t("sidebar.myCars"), icon: <MdDirectionsCar size={22} />, href: "#" },
     { label: t("sidebar.wallet"), icon: <MdAccountBalanceWallet size={22} />, href: "#" },
     { label: t("sidebar.carList"), icon: <MdFormatListBulleted size={22} />, href: "/client/list" },
@@ -181,6 +180,22 @@ export default function ClientLayout({
             </Link>
           ))}
         </nav>
+
+        {/* Logout */}
+        <div className={styles.sidebarLogoutWrap}>
+          <div className={styles.sidebarDivider} />
+          <button
+            type="button"
+            className={styles.sidebarLogout}
+            onClick={() => {
+              closeSidebar();
+              // TODO: вызов API выхода, редирект на логин
+            }}
+          >
+            <MdLogout size={22} />
+            <span>{t("sidebar.logout")}</span>
+          </button>
+        </div>
 
         {/* Close button */}
         <button

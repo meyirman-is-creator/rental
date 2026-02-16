@@ -14,13 +14,15 @@ export function ClientMapOpenUserAgreement({ onClose }: { onClose: () => void })
   const tCommon = useTranslations("common.actions");
   const [contractViewerOpen, setContractViewerOpen] = useState(false);
 
-  const sectionKeys = [
-    "generalProvisions",
-    "serviceDescription",
-    "userObligations",
-    "costAndPayment",
-    "insuranceAndLiability",
-  ] as const;
+  const sections: { key: string; itemCount: number; hasDescription: boolean }[] = [
+    { key: "generalProvisions", itemCount: 2, hasDescription: false },
+    { key: "serviceDescription", itemCount: 2, hasDescription: false },
+    { key: "userObligations", itemCount: 5, hasDescription: true },
+    { key: "costAndPayment", itemCount: 2, hasDescription: false },
+    { key: "insuranceAndLiability", itemCount: 2, hasDescription: false },
+  ];
+
+  const rulesItemCount = 4;
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -59,28 +61,16 @@ export function ClientMapOpenUserAgreement({ onClose }: { onClose: () => void })
             {t("version")} · {t("effectiveFrom")} 2024
           </p>
 
-          {sectionKeys.map((key, i) => {
+          {sections.map(({ key, itemCount, hasDescription }, i) => {
             const sectionTitle = t(`sections.${key}.title`);
             const items: string[] = [];
-            for (let j = 0; j < 10; j++) {
-              try {
-                const item = t(`sections.${key}.items.${j}`);
-                if (item && !item.startsWith("clientMap.")) items.push(item);
-                else break;
-              } catch {
-                break;
-              }
+            for (let j = 0; j < itemCount; j++) {
+              items.push(t(`sections.${key}.items.${j}`));
             }
-            let description: string | undefined;
-            try {
-              const desc = t(`sections.${key}.description`);
-              if (desc && !desc.startsWith("clientMap.")) description = desc;
-            } catch {
-              /* no description */
-            }
+            const description = hasDescription ? t(`sections.${key}.description`) : undefined;
 
             return (
-              <section key={i} className={styles.userAgreementSection}>
+              <section key={key} className={styles.userAgreementSection}>
                 <h3 className={styles.userAgreementSectionTitle}>{sectionTitle}</h3>
                 {description && (
                   <p className={styles.userAgreementSectionDesc}>{description}</p>
@@ -132,19 +122,9 @@ export function ClientMapOpenUserAgreement({ onClose }: { onClose: () => void })
           <section className={styles.userAgreementSection}>
             <h3 className={styles.userAgreementSectionTitle}>{t("rules.title")}</h3>
             <ul className={styles.userAgreementList}>
-              {(() => {
-                const items: string[] = [];
-                for (let j = 0; j < 10; j++) {
-                  try {
-                    const item = t(`rules.items.${j}`);
-                    if (item && !item.startsWith("clientMap.")) items.push(item);
-                    else break;
-                  } catch {
-                    break;
-                  }
-                }
-                return items.map((item, j) => <li key={j}>{item}</li>);
-              })()}
+              {Array.from({ length: rulesItemCount }, (_, j) => (
+                <li key={j}>{t(`rules.items.${j}`)}</li>
+              ))}
             </ul>
           </section>
 

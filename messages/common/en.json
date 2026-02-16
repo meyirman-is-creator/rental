@@ -34,7 +34,6 @@
   "sidebar": {
     "myProfile": "My Profile",
     "trips": "Trips & Penalties",
-    "rentOut": "Rent Out a Car",
     "myCars": "My Cars",
     "wallet": "Wallet",
     "carList": "Car List",
@@ -43,6 +42,7 @@
     "notifications": "Notifications",
     "rules": "Rules",
     "language": "Language",
+    "logout": "Log out",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   }

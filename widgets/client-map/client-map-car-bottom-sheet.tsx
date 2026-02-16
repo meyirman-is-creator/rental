@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import {
   MdClose,
   MdKeyboardArrowUp,
@@ -64,11 +64,49 @@ export function ClientMapCarBottomSheet({
     day: car.price_per_day,
   };
 
+  const touchStartY = useRef<number | null>(null);
+  const touchStartTime = useRef<number>(0);
+  const touchStartScrollTop = useRef<number>(0);
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStartY.current = e.touches[0].clientY;
+    touchStartTime.current = Date.now();
+    touchStartScrollTop.current = sheetRef.current?.scrollTop ?? 0;
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      if (touchStartY.current === null) return;
+      const deltaY = e.changedTouches[0].clientY - touchStartY.current;
+      const elapsed = Date.now() - touchStartTime.current;
+      const velocity = Math.abs(deltaY) / elapsed;
+      const threshold = 30;
+      const wasAtTop = touchStartScrollTop.current <= 5;
+
+      if (deltaY < -threshold && !expanded) {
+        onExpandToggle();
+      } else if (deltaY > threshold && wasAtTop) {
+        if (expanded) {
+          onExpandToggle();
+        } else if (velocity > 0.4 || deltaY > 100) {
+          onClose();
+        }
+      }
+      touchStartY.current = null;
+    },
+    [expanded, onExpandToggle, onClose]
+  );
+
   return (
     <div
+      ref={sheetRef}
       className={`${styles.bottomSheet} ${expanded ? styles.bottomSheetExpanded : ""}`}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
       <div className={styles.bottomSheetTop}>
+        <div className={styles.sheetDragHandle} />
         <button
           type="button"
           className={styles.sheetExpandBtn}

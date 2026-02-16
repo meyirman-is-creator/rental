@@ -175,7 +175,7 @@
   will-change: max-height;
 
   &.bottomSheetExpanded {
-    max-height: 95dvh;
+    max-height: 92dvh;
   }
 }
 
@@ -195,6 +195,16 @@
   margin: 0 -20px 8px;
   padding: 8px 20px 4px;
   position: relative;
+  flex-direction: column;
+}
+
+.sheetDragHandle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: #d0d0d0;
+  margin-bottom: 6px;
+  flex-shrink: 0;
 }
 
 .sheetExpandBtn {

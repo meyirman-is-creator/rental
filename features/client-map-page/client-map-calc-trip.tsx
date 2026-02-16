@@ -22,7 +22,6 @@ export type TariffType = "minute" | "hour" | "day";
 const DEPOSIT = 5000;
 const FUEL_PER_LITER = 350;
 const FREE_WAITING_MIN = 15;
-const MINUTE_PRESETS = [5, 10, 15, 20, 30, 60] as const;
 
 const DAY_DISCOUNT_TIERS: { minDays: number; percent: number }[] = [
   { minDays: 30, percent: 15 },
@@ -136,20 +135,7 @@ export function ClientMapCalcTrip({
                 </div>
               )}
 
-              {calcMode === "minute" && (
-                <div className={styles.minutePresets}>
-                  {MINUTE_PRESETS.map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      className={`${styles.minutePreset} ${minutes === m ? styles.minutePresetActive : ""}`}
-                      onClick={() => setMinutes(m)}
-                    >
-                      {m} {t("min")}
-                    </button>
-                  ))}
-                </div>
-              )}
+              {/* minutePresets removed */}
 
               {calcMode === "day" && (
                 <div className={styles.timeSelector}>

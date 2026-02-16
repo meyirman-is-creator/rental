@@ -34,7 +34,6 @@
   "sidebar": {
     "myProfile": "我的资料",
     "trips": "行程与罚款",
-    "rentOut": "出租汽车",
     "myCars": "我的汽车",
     "wallet": "钱包",
     "carList": "车辆列表",
@@ -43,6 +42,7 @@
     "notifications": "通知",
     "rules": "规则",
     "language": "语言",
+    "logout": "退出",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单"
   }
