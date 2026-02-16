@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useMemo, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { MdClose, MdChevronLeft, MdChevronRight } from "react-icons/md";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "@/page-layers/client-map/ui/client-map-page.module.scss";
@@ -162,13 +163,16 @@ export function ClientMapPhotoSlider({ photos, name }: { photos: string[]; name:
           </>
         )}
       </div>
-      {fullscreen && (
-        <FullscreenPhotoViewer
-          urls={fullscreen.urls}
-          initialIndex={fullscreen.index}
-          onClose={() => setFullscreen(null)}
-        />
-      )}
+      {fullscreen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <FullscreenPhotoViewer
+            urls={fullscreen.urls}
+            initialIndex={fullscreen.index}
+            onClose={() => setFullscreen(null)}
+          />,
+          document.body
+        )}
     </>
   );
 }

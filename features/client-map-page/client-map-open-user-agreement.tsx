@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { MdClose, MdChevronRight } from "react-icons/md";
 import { ClientMapViewContract } from "./client-map-view-contract";
 import styles from "@/page-layers/client-map/ui/client-map-page.module.scss";
@@ -99,7 +100,7 @@ export function ClientMapOpenUserAgreement({ onClose }: { onClose: () => void })
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose]);
 
-  return (
+  const content = (
     <div
       className={styles.userAgreementOverlay}
       role="dialog"
@@ -204,4 +205,8 @@ export function ClientMapOpenUserAgreement({ onClose }: { onClose: () => void })
       )}
     </div>
   );
+
+  return typeof document !== "undefined"
+    ? createPortal(content, document.body)
+    : null;
 }

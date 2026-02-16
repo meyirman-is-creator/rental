@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { MdClose } from "react-icons/md";
 import styles from "@/page-layers/client-map/ui/client-map-page.module.scss";
 
@@ -21,7 +22,7 @@ export function ClientMapViewContract({
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose]);
 
-  return (
+  const content = (
     <div
       className={styles.contractViewerOverlay}
       role="dialog"
@@ -54,4 +55,8 @@ export function ClientMapViewContract({
       </div>
     </div>
   );
+
+  return typeof document !== "undefined"
+    ? createPortal(content, document.body)
+    : null;
 }
