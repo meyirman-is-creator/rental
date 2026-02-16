@@ -9,13 +9,15 @@ export default getRequestConfig(async () => {
     ? (raw as Locale)
     : defaultLocale;
 
-  const [common, clientList, clientMap, auth, authLogin] = await Promise.all([
-    import(`../messages/common/${locale}.json`).then((m) => m.default),
-    import(`../messages/client-list/${locale}.json`).then((m) => m.default),
-    import(`../messages/client-map/${locale}.json`).then((m) => m.default),
-    import(`../messages/auth/${locale}.json`).then((m) => m.default),
-    import(`../messages/auth-login/${locale}.json`).then((m) => m.default),
-  ]);
+  const [common, clientList, clientMap, auth, authLogin, authLoginVerify] =
+    await Promise.all([
+      import(`../messages/common/${locale}.json`).then((m) => m.default),
+      import(`../messages/client-list/${locale}.json`).then((m) => m.default),
+      import(`../messages/client-map/${locale}.json`).then((m) => m.default),
+      import(`../messages/auth/${locale}.json`).then((m) => m.default),
+      import(`../messages/auth-login/${locale}.json`).then((m) => m.default),
+      import(`../messages/auth-login-verify/${locale}.json`).then((m) => m.default),
+    ]);
 
   return {
     locale,
@@ -25,6 +27,7 @@ export default getRequestConfig(async () => {
       clientMap,
       auth,
       authLogin,
+      authLoginVerify,
     },
   };
 });

@@ -1,0 +1,8 @@
+{
+  "headline": "Код из СМС",
+  "descriptionLine1": "Мы отправили код на номер {phoneNumber}",
+  "descriptionLine2": "Никому не сообщайте код.",
+  "resendPrompt": "Можете отправить код занова через <seconds>{count}</seconds> секунд",
+  "resendReady": "Отправить код заново",
+  "submitButton": "Отправить код"
+}
