@@ -24,6 +24,7 @@ import {
   MdRemove,
   MdClose,
   MdMyLocation,
+  MdHeadsetMic,
 } from "react-icons/md";
 import styles from "./client-map-page.module.scss";
 import {
@@ -31,6 +32,7 @@ import {
   ClientMapServiceZonePolygon,
   ClientMapCarMarker,
   ClientMapUserLocationMarker,
+  ClientMapSupports,
 } from "@/widgets/client-map";
 
 // ─── Zoom constraints ───────────────────────────────────────────
@@ -103,6 +105,7 @@ export function ClientMapPage() {
   const [userPosition, setUserPosition] = useState<{ lat: number; lng: number } | null>(null);
 
   const [sheetExpanded, setSheetExpanded] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
   const handleExpandToggle = useCallback(() => {
     setSheetExpanded((prev) => !prev);
   }, []);
@@ -186,6 +189,17 @@ export function ClientMapPage() {
         </div>
       </APIProvider>
 
+      {/* Кнопка поддержки (top-right) */}
+      <button
+        type="button"
+        className={styles.supportBtn}
+        onClick={() => setSupportOpen(true)}
+        aria-label="Поддержка"
+        title="Поддержка"
+      >
+        <MdHeadsetMic size={22} aria-hidden />
+      </button>
+
       {/* Zoom controls + геолокация (browser-first) */}
       <div className={styles.zoomControls} role="group" aria-label="Масштаб и местоположение">
         <button
@@ -234,6 +248,11 @@ export function ClientMapPage() {
           onExpandToggle={handleExpandToggle}
         />
       )}
+      {/* Support sheet */}
+      <ClientMapSupports
+        open={supportOpen}
+        onClose={() => setSupportOpen(false)}
+      />
     </div>
   );
 }
