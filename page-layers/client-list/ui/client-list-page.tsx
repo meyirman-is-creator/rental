@@ -2,134 +2,245 @@
 
 import React, { useMemo, useState } from "react";
 import { MOCK_CARS } from "@/shared/constants/mock-cars";
-import { Car } from "@/shared/types/car";
-import {
-  formatPrice,
-  getStatusColor,
-  getStatusLabel,
-} from "@/shared/lib/utils";
+import { Car, CarBodyType } from "@/shared/types/car";
 import { getImageUrl } from "@/shared/utils/imageUtils";
-import { useRouter } from "next/navigation";
-import { MdSearch, MdClose } from "react-icons/md";
+import { formatPrice } from "@/shared/lib/utils";
 import { IoCarSportOutline } from "react-icons/io5";
+import {
+  MdKeyboardArrowDown,
+  MdSearch,
+  MdClose,
+  MdChevronLeft,
+  MdChevronRight,
+} from "react-icons/md";
 import styles from "./client-list-page.module.scss";
 
-// ─── Car Card (inline — not in shared) ──────────────────────────
-function CarCard({ car }: { car: Car }) {
-  const router = useRouter();
-  const statusColor = getStatusColor(car.status);
-  const photoUrl = getImageUrl(car.photos?.[0] ?? null);
-  const isFree = car.status.toUpperCase() === "FREE";
+const BODY_TYPE_LABELS: Record<string, string> = {
+  SEDAN: "Седан",
+  SUV: "Внедорожник",
+  CROSSOVER: "Кроссовер",
+  COUPE: "Купе",
+  HATCHBACK: "Хэтчбек",
+  CONVERTIBLE: "Кабриолет",
+  WAGON: "Универсал",
+  MINIBUS: "Минивэн",
+  ELECTRIC: "Электро",
+};
 
+// ─── Bottom Sheet ─────────────────────────────────────────────
+function BottomSheet({
+  open,
+  onClose,
+  title,
+  subtitle,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  subtitle?: string;
+  children: React.ReactNode;
+}) {
+  if (!open) return null;
   return (
-    <div
-      className={styles.card}
-      onClick={() => {
-        /* TODO: navigate to car detail / rental flow */
-      }}
-    >
-      {/* Photo */}
-      <div className={styles.cardPhoto}>
-        {photoUrl ? (
-          <img src={photoUrl} alt={car.name} />
-        ) : (
-          <div className={styles.cardPhotoPlaceholder}>
-            <IoCarSportOutline size={32} />
-          </div>
-        )}
-        <div
-          className={styles.cardStatusDot}
-          style={{ backgroundColor: statusColor }}
-        />
-      </div>
-
-      {/* Info */}
-      <div className={styles.cardInfo}>
-        <div className={styles.cardTop}>
-          <h3 className={styles.cardName}>{car.name}</h3>
-          <span
-            className={styles.cardStatus}
-            style={{ backgroundColor: `${statusColor}18`, color: statusColor }}
-          >
-            {getStatusLabel(car.status)}
-          </span>
-        </div>
-
-        <p className={styles.cardPlate}>{car.plate_number}</p>
-
-        <div className={styles.cardMeta}>
-          {car.year && <span>{car.year}</span>}
-          {car.body_type && <span>{car.body_type}</span>}
-          {car.transmission_type === "automatic" && <span>AT</span>}
-          {car.fuel_level != null && <span>⛽ {Math.round(car.fuel_level)}%</span>}
-        </div>
-
-        <div className={styles.cardPriceRow}>
-          <div className={styles.cardPriceMain}>
-            <span className={styles.cardPriceAmount}>
-              {formatPrice(car.price_per_minute)}
-            </span>
-            <span className={styles.cardPriceUnit}>/мин</span>
-          </div>
-          <div className={styles.cardPriceSecondary}>
-            {formatPrice(car.price_per_hour)}/ч
-          </div>
-        </div>
-
-        {isFree && (
-          <button
-            className={styles.cardButton}
-            onClick={(e) => {
-              e.stopPropagation();
-              /* TODO: start rental */
-            }}
-          >
-            Забронировать · {formatPrice(car.open_price)}
-          </button>
-        )}
+    <div className={styles.sheetBackdrop} onClick={onClose}>
+      <div className={styles.sheet} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.sheetHandle} />
+        <h2 className={styles.sheetTitle}>{title}</h2>
+        {subtitle && <p className={styles.sheetSubtitle}>{subtitle}</p>}
+        <div className={styles.sheetBody}>{children}</div>
       </div>
     </div>
   );
 }
 
-// ─── Main List Page ─────────────────────────────────────────────
+// ─── Слайдер фото ─────────────────────────────────────────────
+function CardPhotoSlider({
+  photos,
+  name,
+  rented,
+}: {
+  photos: string[];
+  name: string;
+  rented: boolean;
+}) {
+  const [index, setIndex] = useState(0);
+  const urls = useMemo(
+    () => photos.map((p) => getImageUrl(p)).filter(Boolean) as string[],
+    [photos]
+  );
+
+  if (urls.length === 0) {
+    return (
+      <div className={`${styles.cardPhoto} ${rented ? styles.cardPhotoRented : ""}`}>
+        <div className={styles.cardPhotoPlaceholder}>
+          <IoCarSportOutline size={40} />
+        </div>
+      </div>
+    );
+  }
+
+  const hasMultiple = urls.length > 1;
+  const prev = () =>
+    setIndex((i) => (i - 1 + urls.length) % urls.length);
+  const next = () =>
+    setIndex((i) => (i + 1) % urls.length);
+
+  return (
+    <div
+      className={`${styles.cardPhoto} ${rented ? styles.cardPhotoRented : ""}`}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <img
+        src={urls[index] ?? urls[0]}
+        alt={name}
+        className={styles.cardPhotoImg}
+      />
+
+      {hasMultiple && (
+        <>
+          <button
+            type="button"
+            className={`${styles.cardArrow} ${styles.cardArrowLeft}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              prev();
+            }}
+            aria-label="Предыдущее фото"
+          >
+            <MdChevronLeft size={22} />
+          </button>
+          <button
+            type="button"
+            className={`${styles.cardArrow} ${styles.cardArrowRight}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              next();
+            }}
+            aria-label="Следующее фото"
+          >
+            <MdChevronRight size={22} />
+          </button>
+          <div className={styles.cardPhotoDots}>
+            {urls.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`${styles.cardPhotoDot} ${i === index ? styles.cardPhotoDotActive : ""}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIndex(i);
+                }}
+                aria-label={`Фото ${i + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+// ─── Карточка авто ────────────────────────────────────────────
+function CarCard({ car }: { car: Car }) {
+  const isFree = car.status.toUpperCase() === "FREE";
+
+  return (
+    <div className={styles.card} onClick={() => {}}>
+      <CardPhotoSlider
+        photos={car.photos ?? []}
+        name={car.name}
+        rented={!isFree}
+      />
+      <div className={styles.cardBottom}>
+        <div className={styles.cardBottomLeft}>
+          <h3 className={styles.cardName}>{car.name}</h3>
+          <span
+            className={`${styles.cardStatus} ${isFree ? styles.cardStatusFree : styles.cardStatusRented}`}
+          >
+            {isFree ? "Свободна" : "В аренде"}
+          </span>
+        </div>
+        <span className={styles.cardPlate}>{car.plate_number}</span>
+      </div>
+
+      <div className={styles.cardPrices}>
+        <div className={styles.cardPriceItem}>
+          <span className={styles.cardPriceLabel}>мин</span>
+          <span className={styles.cardPriceValue}>
+            {formatPrice(car.price_per_minute)}
+          </span>
+        </div>
+        <div className={styles.cardPriceDivider} />
+        <div className={styles.cardPriceItem}>
+          <span className={styles.cardPriceLabel}>час</span>
+          <span className={styles.cardPriceValue}>
+            {formatPrice(car.price_per_hour)}
+          </span>
+        </div>
+        <div className={styles.cardPriceDivider} />
+        <div className={styles.cardPriceItem}>
+          <span className={styles.cardPriceLabel}>сутки</span>
+          <span className={styles.cardPriceValue}>
+            {formatPrice(car.price_per_day)}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Main List Page ───────────────────────────────────────────
 export function ClientListPage() {
   const [search, setSearch] = useState("");
+  const [bodyTypes, setBodyTypes] = useState<Set<string>>(new Set());
+  const [freeOnly, setFreeOnly] = useState(false);
+  const [activeSheet, setActiveSheet] = useState<"body" | null>(null);
 
   const filteredCars = useMemo(() => {
-    if (!search.trim()) return MOCK_CARS;
-    const q = search.toLowerCase();
-    return MOCK_CARS.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.plate_number.toLowerCase().includes(q)
-    );
-  }, [search]);
+    let list = MOCK_CARS;
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      list = list.filter((c) => c.name.toLowerCase().includes(q));
+    }
+    if (bodyTypes.size > 0) {
+      list = list.filter((c) =>
+        bodyTypes.has(String(c.body_type).toUpperCase())
+      );
+    }
+    if (freeOnly) {
+      list = list.filter((c) => c.status.toUpperCase() === "FREE");
+    }
+    return list;
+  }, [search, bodyTypes, freeOnly]);
 
-  const freeCars = filteredCars.filter(
-    (c) => c.status.toUpperCase() === "FREE"
-  );
-  const otherCars = filteredCars.filter(
-    (c) => c.status.toUpperCase() !== "FREE"
-  );
+  const toggle = (
+    set: Set<string>,
+    setter: React.Dispatch<React.SetStateAction<Set<string>>>,
+    val: string
+  ) => {
+    setter((prev) => {
+      const next = new Set(prev);
+      if (next.has(val)) next.delete(val);
+      else next.add(val);
+      return next;
+    });
+  };
 
   return (
     <div className={styles.container}>
-      {/* Header */}
+      {/* ── Header ── */}
       <div className={styles.header}>
-        <h1 className={styles.title}>Автомобили</h1>
-        <p className={styles.subtitle}>
-          {freeCars.length} доступно из {MOCK_CARS.length}
-        </p>
+        <h1 className={styles.title}>Список авто</h1>
       </div>
 
-      {/* Search */}
+      {/* ── Search ── */}
       <div className={styles.searchWrap}>
         <MdSearch className={styles.searchIcon} size={20} aria-hidden />
         <input
           className={styles.searchInput}
           type="search"
-          placeholder="Поиск по марке или номеру..."
+          placeholder="Поиск по названию..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           aria-label="Поиск автомобилей"
@@ -146,32 +257,65 @@ export function ClientListPage() {
         )}
       </div>
 
-      {/* List */}
+      {/* ── Filter pills ── */}
+      <div className={styles.filterBar}>
+        <button
+          type="button"
+          className={`${styles.filterPill} ${bodyTypes.size > 0 ? styles.filterPillActive : ""}`}
+          onClick={() => setActiveSheet("body")}
+        >
+          <span>Тип кузова</span>
+          {bodyTypes.size > 0 ? (
+            <span className={styles.filterBadge}>{bodyTypes.size}</span>
+          ) : (
+            <MdKeyboardArrowDown size={18} />
+          )}
+        </button>
+
+        <button
+          type="button"
+          className={`${styles.filterPill} ${freeOnly ? styles.filterPillActive : ""}`}
+          onClick={() => setFreeOnly((v) => !v)}
+        >
+          <span>Только свободные</span>
+        </button>
+      </div>
+
+      {/* ── Count ── */}
+      <p className={styles.carCount}>
+        Доступные машины: {filteredCars.length}
+      </p>
+
+      {/* ── Car list ── */}
       <div className={styles.list}>
-        {freeCars.length > 0 && (
-          <>
-            <div className={styles.sectionLabel}>Доступные</div>
-            {freeCars.map((car) => (
-              <CarCard key={car.id} car={car} />
-            ))}
-          </>
-        )}
-
-        {otherCars.length > 0 && (
-          <>
-            <div className={styles.sectionLabel}>Недоступные</div>
-            {otherCars.map((car) => (
-              <CarCard key={car.id} car={car} />
-            ))}
-          </>
-        )}
-
+        {filteredCars.map((car) => (
+          <CarCard key={car.id} car={car} />
+        ))}
         {filteredCars.length === 0 && (
           <div className={styles.empty}>
             <p>Ничего не найдено</p>
           </div>
         )}
       </div>
+
+      {/* ── Bottom sheet: тип кузова ── */}
+      <BottomSheet
+        open={activeSheet === "body"}
+        onClose={() => setActiveSheet(null)}
+        title="Тип кузова"
+        subtitle="Выберите несколько из типов"
+      >
+        {Object.values(CarBodyType).map((val) => (
+          <button
+            key={val}
+            type="button"
+            className={`${styles.sheetOption} ${bodyTypes.has(val) ? styles.sheetOptionActive : ""}`}
+            onClick={() => toggle(bodyTypes, setBodyTypes, val)}
+          >
+            {BODY_TYPE_LABELS[val] ?? val}
+          </button>
+        ))}
+      </BottomSheet>
     </div>
   );
 }

@@ -3,12 +3,9 @@
  */
 
 /**
- * Получить базовый URL API
+ * Получить базовый URL API (без завершающего слэша, чтобы избежать // при склейке)
  */
 const getApiBaseUrl = (): string => {
-  if (typeof window === "undefined") {
-    return process.env.NEXT_PUBLIC_MINIO_API || "https://msmain.azvmotors.kz";
-  }
   const url = process.env.NEXT_PUBLIC_MINIO_API || "https://msmain.azvmotors.kz";
   return url.endsWith("/") ? url.slice(0, -1) : url;
 };
