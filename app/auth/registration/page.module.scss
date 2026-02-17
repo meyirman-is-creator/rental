@@ -13,11 +13,14 @@ $radius-btn: 12px;
 
 /* ─── Container ─────────────────────────────────────────── */
 .container {
+  height: 100dvh;
   min-height: 100dvh;
   background: $bg-page;
   color: $text-primary;
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding-top: max(12px, env(safe-area-inset-top));
   padding-left: max(20px, env(safe-area-inset-left));
   padding-right: max(20px, env(safe-area-inset-right));
@@ -201,5 +204,68 @@ $radius-btn: 12px;
 
   .legalLink {
     display: inline;
+  }
+}
+
+/* ─── Tablet (планшет) ───────────────────────────────────── */
+@media (min-width: 600px) {
+  .container {
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-bottom: 40px;
+  }
+
+  .content {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .header {
+    margin-bottom: 32px;
+  }
+
+  .headline {
+    font-size: clamp(26px, 3vw, 32px);
+    margin-bottom: 16px;
+  }
+
+  .subheadline {
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .phoneWrap {
+    min-height: 58px;
+    padding: 0 20px;
+    margin-bottom: 20px;
+  }
+
+  .phoneInput,
+  .textInput {
+    font-size: 18px;
+  }
+
+  .countryCode {
+    font-size: 18px;
+  }
+
+  .textInput {
+    min-height: 58px;
+    padding: 0 20px;
+    margin-bottom: 20px;
+  }
+
+  .submitBtn {
+    min-height: 56px;
+    font-size: 17px;
+    margin-top: 12px;
+  }
+
+  .legal {
+    padding-top: 28px;
+    font-size: 14px;
   }
 }

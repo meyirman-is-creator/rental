@@ -50,17 +50,24 @@ export default function AuthRegistrationPage() {
     (e: React.FormEvent) => {
       e.preventDefault();
       if (!isValid) return;
-      // TODO: отправка данных регистрации
-      router.push("/auth");
+      const phone = "7" + digits;
+      const params = new URLSearchParams({
+        phone,
+        name: name.trim(),
+        surname: surname.trim(),
+        patronymic: patronymic.trim(),
+        email: email.trim(),
+      });
+      router.push(`/auth/registration/verify-sms?${params.toString()}`);
     },
-    [isValid, router]
+    [isValid, digits, name, surname, patronymic, email, router]
   );
 
   return (
     <div className={styles.container}>
       <header className={styles.header}>
         <Link
-          href="/auth/login"
+          href="/auth"
           className={styles.backLink}
           aria-label={tCommon("actions.back")}
         >

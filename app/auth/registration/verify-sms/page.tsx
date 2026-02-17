@@ -86,10 +86,10 @@ export default function RegistrationVerifySmsPage() {
     (e: React.FormEvent) => {
       e.preventDefault();
       if (!isValid) return;
-      // TODO: отправка кода на бэкенд (регистрация)
-      router.push("/auth");
+      const params = new URLSearchParams(searchParams.toString());
+      router.push(`/auth/registration/verify-email?${params.toString()}`);
     },
-    [isValid, router]
+    [isValid, router, searchParams]
   );
 
   const handleResend = useCallback(() => {

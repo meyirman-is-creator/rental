@@ -75,10 +75,18 @@ export default function RegistrationVerifyEmailPage() {
     (e: React.FormEvent) => {
       e.preventDefault();
       if (!isValid) return;
-      // TODO: отправка кода на бэкенд (верификация почты)
-      router.push("/auth");
+      const nameParam = searchParams.get("name") ?? "";
+      const surnameParam = searchParams.get("surname") ?? "";
+      const patronymicParam = searchParams.get("patronymic") ?? "";
+      const fullName = [nameParam, surnameParam, patronymicParam].filter(Boolean).join(" ");
+      const login = searchParams.get("phone") ?? "";
+      const params = new URLSearchParams({
+        name: fullName,
+        login,
+      });
+      router.push(`/auth/registration/finish?${params.toString()}`);
     },
-    [isValid, router]
+    [isValid, router, searchParams]
   );
 
   const handleResend = useCallback(() => {
@@ -91,7 +99,7 @@ export default function RegistrationVerifyEmailPage() {
     <div className={styles.container}>
       <header className={styles.header}>
         <Link
-          href="/auth/registration"
+          href={`/auth/registration/verify-sms?${searchParams.toString()}`}
           className={styles.backLink}
           aria-label={tCommon("actions.back")}
         >

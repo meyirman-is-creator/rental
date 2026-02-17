@@ -96,7 +96,7 @@ export default function AuthPage() {
         <h1 className={styles.headline}>{t("headline")}</h1>
         <p className={styles.subheadline}>{t("subheadline")}</p>
         <div className={styles.buttons}>
-          <Link href="/auth/register" className={`${styles.button} ${styles.register}`}>
+          <Link href="/auth/registration" className={`${styles.button} ${styles.register}`}>
             {t("register")}
           </Link>
           <Link href="/auth/login" className={`${styles.button} ${styles.login}`}>

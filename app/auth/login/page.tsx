@@ -45,10 +45,10 @@ export default function AuthLoginPage() {
     (e: React.FormEvent) => {
       e.preventDefault();
       if (!isValid) return;
-      // TODO: отправка номера, переход на ввод кода
-      router.push("/auth");
+      const phone = "7" + digits;
+      router.push(`/auth/login/verify-sms?phone=${encodeURIComponent(phone)}`);
     },
-    [isValid, router]
+    [isValid, digits, router]
   );
 
   return (
@@ -126,7 +126,7 @@ export default function AuthLoginPage() {
 
         <div className={styles.registerPrompt}>
           <span className={styles.registerPromptText}>{t("newUserPrompt")}</span>
-          <Link href="/auth/register" className={styles.registerLink}>
+          <Link href="/auth/registration" className={styles.registerLink}>
             {t("register")}
           </Link>
         </div>
