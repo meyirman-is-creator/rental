@@ -1,0 +1,15 @@
+{
+  "headline": "Негізгі келісімшарт",
+  "subheadline": "Осы қолданба үшін деректеріңіз",
+  "labelFullName": "Сіздің АТЖ:",
+  "labelLogin": "Сіздің логиніңіз:",
+  "labelId": "Сіздің ID:",
+  "labelSignature": "Электронды қолтаңба:",
+  "checkAgreement": "Мен <link>келісім шарттарын</link> қабылдаймын",
+  "checkContract": "Мен <link>негізгі келісімшарттың шарттарымен</link> таныстым",
+  "checkPersonalData": "Мен <link>жеке деректерді</link> өңдеуге келісемін",
+  "docTitleUserAgreement": "Пайдаланушы келісімі",
+  "docTitlePersonalData": "Жеке деректерді өңдеу",
+  "docTitleMainContract": "Қосылу келісімшарты",
+  "submit": "Келісімшартқа қол қою"
+}

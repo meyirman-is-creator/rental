@@ -2,6 +2,7 @@
 
 <head>
     <meta content="text/html; charset=UTF-8" http-equiv="content-type">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <style type="text/css">
 
 
@@ -96,8 +97,23 @@
 
         .c6 {
             background-color: #ffffff;
-            max-width: 467.7pt;
-            padding: 56.7pt 42.5pt 56.7pt 85pt
+            max-width: min(467.7pt, 100%);
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100%;
+            box-sizing: border-box
+        }
+
+        /* Читаемость в iframe и на мобильных */
+        html {
+            -webkit-text-size-adjust: 100%;
+        }
+        body.c6.doc-content {
+            font-size: clamp(14px, 2.5vw, 12pt);
+        }
+        .doc-content p,
+        .doc-content li {
+            line-height: 1.5;
         }
 
         .c2 {

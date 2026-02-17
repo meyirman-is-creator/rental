@@ -1,0 +1,15 @@
+{
+  "headline": "Основной договор",
+  "subheadline": "Ваши данные для этого приложения",
+  "labelFullName": "Ваше ФИО:",
+  "labelLogin": "Ваш логин:",
+  "labelId": "Ваш ID:",
+  "labelSignature": "Электронная подпись:",
+  "checkAgreement": "Я принимаю <link>условия соглашения</link>",
+  "checkContract": "Я ознакомился с <link>условиями договора присоединения</link>",
+  "checkPersonalData": "Я даю согласие на <link>обработку персональных данных</link>",
+  "docTitleUserAgreement": "Пользовательское соглашение",
+  "docTitlePersonalData": "Обработка персональных данных",
+  "docTitleMainContract": "Договор присоединения",
+  "submit": "Подписать договор"
+}

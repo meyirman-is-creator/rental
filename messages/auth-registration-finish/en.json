@@ -1,0 +1,15 @@
+{
+  "headline": "Main contract",
+  "subheadline": "Your data for this application",
+  "labelFullName": "Your full name:",
+  "labelLogin": "Your login:",
+  "labelId": "Your ID:",
+  "labelSignature": "Digital signature:",
+  "checkAgreement": "I accept the <link>terms of the agreement</link>",
+  "checkContract": "I have read the <link>terms of the main contract</link>",
+  "checkPersonalData": "I agree to the processing of my <link>personal data</link>",
+  "docTitleUserAgreement": "User Agreement",
+  "docTitlePersonalData": "Processing of Personal Data",
+  "docTitleMainContract": "Adhesion Contract",
+  "submit": "Sign the contract"
+}

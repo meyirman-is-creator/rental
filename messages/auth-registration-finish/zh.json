@@ -1,0 +1,15 @@
+{
+  "headline": "主合同",
+  "subheadline": "您在此应用中的数据",
+  "labelFullName": "您的姓名：",
+  "labelLogin": "您的登录名：",
+  "labelId": "您的ID：",
+  "labelSignature": "电子签名：",
+  "checkAgreement": "我接受<link>协议条款</link>",
+  "checkContract": "我已阅读<link>主合同条款</link>",
+  "checkPersonalData": "我同意处理我的<link>个人数据</link>",
+  "docTitleUserAgreement": "用户协议",
+  "docTitlePersonalData": "个人数据处理",
+  "docTitleMainContract": "附合合同",
+  "submit": "签署合同"
+}

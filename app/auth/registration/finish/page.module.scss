@@ -1,0 +1,215 @@
+/* ─── Dark theme (match registration) ───────────────────── */
+$bg-page: #121212;
+$bg-card: #1e1e1e;
+$border-card: rgba(255, 255, 255, 0.08);
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.65);
+$text-muted: rgba(255, 255, 255, 0.45);
+$btn-bg: rgba(255, 255, 255, 0.18);
+$btn-text: rgba(255, 255, 255, 0.9);
+$btn-bg-active: rgba(255, 255, 255, 0.28);
+$link-color: #ffffff;
+$radius-card: 16px;
+$radius-btn: 12px;
+
+/* ─── Container ─────────────────────────────────────────── */
+.container {
+  height: 100dvh;
+  background: $bg-page;
+  color: $text-primary;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+/* ─── Header / Back ─────────────────────────────────────── */
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 24px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px 0 0 -10px;
+  color: $text-primary;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+/* ─── Content ───────────────────────────────────────────── */
+.content {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+}
+
+.headline {
+  font-size: clamp(24px, 5.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: $text-primary;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.subheadline {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: $text-secondary;
+  margin: 0 0 28px;
+}
+
+/* ─── Card (user data) ──────────────────────────────────── */
+.card {
+  background: $bg-card;
+  border: 1px solid $border-card;
+  border-radius: $radius-card;
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.cardRow {
+  padding: 12px 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  & + & {
+    border-top: 1px solid $border-card;
+  }
+}
+
+.cardLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: $text-muted;
+  margin-bottom: 6px;
+}
+
+.cardValue {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: $text-primary;
+  word-break: break-word;
+}
+
+.cardValueSmall {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: $text-primary;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+/* ─── Checkboxes ────────────────────────────────────────── */
+.checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  color: $text-muted;
+  margin-top: 1px;
+  transition: color 0.2s;
+}
+
+.checkIconActive {
+  flex-shrink: 0;
+  color: $text-primary;
+  margin-top: 1px;
+  transition: color 0.2s;
+}
+
+.checkLabel {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $text-secondary;
+}
+
+.checkLink {
+  color: $link-color;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+/* ─── Submit button ─────────────────────────────────────── */
+.submitBtn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  margin-top: auto;
+  border: none;
+  border-radius: $radius-btn;
+  background: $btn-bg;
+  color: $btn-text;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, transform 0.15s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    background: $btn-bg-active;
+  }
+}
