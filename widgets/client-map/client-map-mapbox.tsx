@@ -1,0 +1,79 @@
+"use client";
+
+import { useCallback } from "react";
+import MapGL, { ViewStateChangeEvent, MapProvider } from "react-map-gl/mapbox";
+import "mapbox-gl/dist/mapbox-gl.css";
+import { Car } from "@/shared/types/car";
+import { ClientMapServiceZonePolygonMapbox } from "./client-map-service-zone-polygon-mapbox";
+import { ClientMapUserLocationMarkerMapbox } from "./client-map-user-location-marker-mapbox";
+import { ClientMapCarMarkerMapbox } from "./client-map-car-marker-mapbox";
+
+const MAPBOX_STYLE = "mapbox://styles/mapbox/streets-v12";
+
+const ZOOM = { MIN: 10, MAX: 18, DEFAULT: 13, CAR_FOCUS: 15 } as const;
+const BOUNDS: [[number, number], [number, number]] = [
+  [75, 42],
+  [79, 44],
+];
+
+export type ClientMapViewState = {
+  longitude: number;
+  latitude: number;
+  zoom: number;
+};
+
+interface ClientMapMapboxProps {
+  viewState: ClientMapViewState;
+  onMove: (evt: ViewStateChangeEvent) => void;
+  validCars: Car[];
+  selectedCar: Car | null;
+  userPosition: { lat: number; lng: number } | null;
+  onCarClick: (car: Car) => void;
+  mapboxAccessToken: string;
+}
+
+export function ClientMapMapbox({
+  viewState,
+  onMove,
+  validCars,
+  selectedCar,
+  userPosition,
+  onCarClick,
+  mapboxAccessToken,
+}: ClientMapMapboxProps) {
+  const handleMove = useCallback(
+    (evt: ViewStateChangeEvent) => {
+      onMove(evt);
+    },
+    [onMove]
+  );
+
+  return (
+    <MapProvider>
+      <MapGL
+        id="client-map"
+        mapboxAccessToken={mapboxAccessToken}
+        {...viewState}
+        onMove={handleMove}
+        minZoom={ZOOM.MIN}
+        maxZoom={ZOOM.MAX}
+        maxBounds={BOUNDS}
+        mapStyle={MAPBOX_STYLE}
+        attributionControl={false}
+        style={{ width: "100%", height: "100%" }}
+        dragRotate={false}
+      >
+        <ClientMapServiceZonePolygonMapbox />
+        <ClientMapUserLocationMarkerMapbox position={userPosition} />
+        {validCars.map((car) => (
+          <ClientMapCarMarkerMapbox
+            key={car.id}
+            car={car}
+            isSelected={selectedCar?.id === car.id}
+            onClick={onCarClick}
+          />
+        ))}
+      </MapGL>
+    </MapProvider>
+  );
+}

@@ -1,19 +1,13 @@
 "use client";
 
-/// <reference types="google.maps" />
-
 import React, {
   useState,
   useCallback,
   useEffect,
   useMemo,
 } from "react";
-import {
-  APIProvider,
-  Map,
-  MapCameraChangedEvent,
-  MapCameraProps,
-} from "@vis.gl/react-google-maps";
+import dynamic from "next/dynamic";
+import type { ViewStateChangeEvent } from "react-map-gl/mapbox";
 import { useTranslations } from "next-intl";
 import { MOCK_CARS } from "@/shared/constants/mock-cars";
 import { Car, CarStatus } from "@/shared/types/car";
@@ -23,21 +17,37 @@ import { selectSelectedCar } from "../model/selectors";
 import {
   MdAdd,
   MdRemove,
-  MdClose,
   MdMyLocation,
   MdHeadsetMic,
 } from "react-icons/md";
 import styles from "./client-map-page.module.scss";
 import {
   ClientMapCarBottomSheet,
-  ClientMapServiceZonePolygon,
-  ClientMapCarMarker,
-  ClientMapUserLocationMarker,
   ClientMapSupports,
 } from "@/widgets/client-map";
+import type { ClientMapViewState } from "@/widgets/client-map/client-map-mapbox";
 
 // ─── Zoom constraints ───────────────────────────────────────────
 const ZOOM = { MIN: 10, MAX: 18, DEFAULT: 13, CAR_FOCUS: 15 } as const;
+
+const INITIAL_VIEW: ClientMapViewState = {
+  longitude: 76.8512,
+  latitude: 43.222,
+  zoom: ZOOM.DEFAULT,
+};
+
+const ClientMapMapbox = dynamic(
+  () =>
+    import("@/widgets/client-map/client-map-mapbox").then((mod) => mod.ClientMapMapbox),
+  {
+    ssr: false,
+    loading: () => (
+      <div className={styles.loading}>
+        <div className={styles.spinner} />
+      </div>
+    ),
+  }
+);
 
 // ─── Main Map Page ──────────────────────────────────────────────
 export function ClientMapPage() {
@@ -50,32 +60,30 @@ export function ClientMapPage() {
     setIsMounted(true);
   }, []);
 
-  // Filter only free cars with valid coordinates
   const validCars = useMemo(
-    () => MOCK_CARS.filter((c) => c.latitude != null && c.longitude != null && c.status === CarStatus.FREE),
+    () =>
+      MOCK_CARS.filter(
+        (c) =>
+          c.latitude != null &&
+          c.longitude != null &&
+          c.status === CarStatus.FREE
+      ),
     []
   );
 
-  // Camera state
-  const [cameraProps, setCameraProps] = useState<MapCameraProps>({
-    center: { lat: 43.222, lng: 76.8512 },
-    zoom: ZOOM.DEFAULT,
-  });
+  const [viewState, setViewState] = useState<ClientMapViewState>(INITIAL_VIEW);
 
-  const handleCameraChanged = useCallback(
-    (e: MapCameraChangedEvent) => {
-      const { center, zoom, heading, tilt } = e.detail;
-      setCameraProps({ center, zoom, heading, tilt });
-    },
-    []
-  );
+  const handleMove = useCallback((evt: ViewStateChangeEvent) => {
+    setViewState(evt.viewState);
+  }, []);
 
   const handleCarClick = useCallback(
     (car: Car) => {
       dispatch(setSelectedCar(car));
       if (car.latitude != null && car.longitude != null) {
-        setCameraProps({
-          center: { lat: car.latitude, lng: car.longitude },
+        setViewState({
+          longitude: car.longitude,
+          latitude: car.latitude,
           zoom: ZOOM.CAR_FOCUS,
         });
       }
@@ -93,8 +101,9 @@ export function ClientMapPage() {
       (position) => {
         const { latitude, longitude } = position.coords;
         setUserPosition({ lat: latitude, lng: longitude });
-        setCameraProps({
-          center: { lat: latitude, lng: longitude },
+        setViewState({
+          longitude,
+          latitude,
           zoom: ZOOM.CAR_FOCUS,
         });
       },
@@ -103,7 +112,10 @@ export function ClientMapPage() {
     );
   }, []);
 
-  const [userPosition, setUserPosition] = useState<{ lat: number; lng: number } | null>(null);
+  const [userPosition, setUserPosition] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
 
   const [sheetExpanded, setSheetExpanded] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
@@ -116,19 +128,20 @@ export function ClientMapPage() {
   }, [selectedCar]);
 
   useEffect(() => {
-    if (
-      selectedCar?.latitude != null &&
-      selectedCar?.longitude != null
-    ) {
-      setCameraProps({
-        center: { lat: selectedCar.latitude, lng: selectedCar.longitude },
+    const lat = selectedCar?.latitude;
+    const lng = selectedCar?.longitude;
+    if (lat != null && lng != null) {
+      setViewState((prev) => ({
+        ...prev,
+        longitude: lng,
+        latitude: lat,
         zoom: ZOOM.CAR_FOCUS,
-      });
+      }));
     }
   }, [selectedCar?.id]);
 
-  const apiKey = isMounted
-    ? process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""
+  const accessToken = isMounted
+    ? process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ?? ""
     : "";
 
   if (!isMounted) {
@@ -139,7 +152,7 @@ export function ClientMapPage() {
     );
   }
 
-  if (!apiKey) {
+  if (!accessToken) {
     return (
       <div className={styles.loading}>
         <p>{t("apiKeyNotFound")}</p>
@@ -149,44 +162,25 @@ export function ClientMapPage() {
 
   return (
     <div className={styles.container}>
-      <APIProvider apiKey={apiKey} libraries={["marker", "places"]}>
-        <div className={styles.mapWrapper}>
-          <Map
-            {...cameraProps}
-            mapId={process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID || "DEMO_MAP_ID"}
-            onCameraChanged={handleCameraChanged}
-            gestureHandling="greedy"
-            disableDefaultUI
-            clickableIcons={false}
-            minZoom={ZOOM.MIN}
-            maxZoom={ZOOM.MAX}
-            restriction={{
-              latLngBounds: { north: 44, south: 42, east: 79, west: 75 },
-              strictBounds: true,
-            }}
-            style={{ width: "100%", height: "100%" }}
-          >
-            <ClientMapServiceZonePolygon />
-            <ClientMapUserLocationMarker position={userPosition} />
-            {validCars.map((car) => (
-              <ClientMapCarMarker
-                key={car.id}
-                car={car}
-                isSelected={selectedCar?.id === car.id}
-                onClick={handleCarClick}
-              />
-            ))}
-          </Map>
-          {selectedCar && (
-            <button
-              type="button"
-              className={styles.mapClickOverlay}
-              onClick={handleCloseSheet}
-              aria-label={t("closePanel")}
-            />
-          )}
-        </div>
-      </APIProvider>
+      <div className={styles.mapWrapper}>
+        <ClientMapMapbox
+          viewState={viewState}
+          onMove={handleMove}
+          validCars={validCars}
+          selectedCar={selectedCar}
+          userPosition={userPosition}
+          onCarClick={handleCarClick}
+          mapboxAccessToken={accessToken}
+        />
+        {selectedCar && (
+          <button
+            type="button"
+            className={styles.mapClickOverlay}
+            onClick={handleCloseSheet}
+            aria-label={t("closePanel")}
+          />
+        )}
+      </div>
 
       <button
         type="button"
@@ -198,14 +192,18 @@ export function ClientMapPage() {
         <MdHeadsetMic size={22} aria-hidden />
       </button>
 
-      <div className={styles.zoomControls} role="group" aria-label={t("zoomAndLocation")}>
+      <div
+        className={styles.zoomControls}
+        role="group"
+        aria-label={t("zoomAndLocation")}
+      >
         <button
           type="button"
           className={styles.zoomBtn}
           onClick={() =>
-            setCameraProps((p) => ({
+            setViewState((p) => ({
               ...p,
-              zoom: Math.min((p.zoom || ZOOM.DEFAULT) + 1, ZOOM.MAX),
+              zoom: Math.min((p.zoom ?? ZOOM.DEFAULT) + 1, ZOOM.MAX),
             }))
           }
           aria-label={t("zoomIn")}
@@ -216,9 +214,9 @@ export function ClientMapPage() {
           type="button"
           className={styles.zoomBtn}
           onClick={() =>
-            setCameraProps((p) => ({
+            setViewState((p) => ({
               ...p,
-              zoom: Math.max((p.zoom || ZOOM.DEFAULT) - 1, ZOOM.MIN),
+              zoom: Math.max((p.zoom ?? ZOOM.DEFAULT) - 1, ZOOM.MIN),
             }))
           }
           aria-label={t("zoomOut")}

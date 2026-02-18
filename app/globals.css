@@ -1,5 +1,7 @@
 @import "tailwindcss";
-
+.mapboxgl-ctrl{
+  display: none !important;
+}
 /* Gotham (файлы в public/fonts/gotham/: .woff2 и .woff) */
 @font-face {
   font-family: "Gotham";

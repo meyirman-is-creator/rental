@@ -44,5 +44,5 @@ export function getStatusLabel(status: string): string {
 }
 
 export function formatPrice(price: number): string {
-  return price.toLocaleString("ru-KZ") + " ₸";
+  return String(price) + " ₸";
 }
