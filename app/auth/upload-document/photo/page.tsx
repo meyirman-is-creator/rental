@@ -121,11 +121,10 @@ export default function UploadDocumentPhotoPage() {
       if (currentStep < steps.length - 1) {
         setCurrentStep((prev) => prev + 1);
       } else {
-        // TODO: все фото собраны — отправить или перейти к заполнению данных
-        // Файлы доступны в `files` + последний файл
+        router.push(`/auth/upload-document/informations?citizen=${isCitizen}`);
       }
     },
-    [currentStep, steps]
+    [currentStep, steps, isCitizen, router]
   );
 
   const handleBack = useCallback(() => {
