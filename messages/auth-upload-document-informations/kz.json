@@ -40,5 +40,8 @@
   "monthDec": "Желтоқсан",
   "placeholderYear": "Жыл",
   "placeholderMonth": "Ай",
-  "placeholderDay": "Күн"
+  "placeholderDay": "Күн",
+  "consentBeforeLink": "Құжаттарды жүктеу арқылы сіз келесіге келісесіз: ",
+  "consentLink": "жеке деректерді өңдеу",
+  "consentDocTitle": "Жеке деректерді өңдеуге келісім"
 }

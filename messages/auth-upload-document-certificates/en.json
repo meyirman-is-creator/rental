@@ -1,0 +1,18 @@
+{
+  "title": "Upload Certificates",
+  "back": "Back",
+  "importantNote": "Important: Citizens of Kazakhstan must upload both certificates.",
+  "certificate1Label": "Certificate from psychoneurological dispensary",
+  "certificate2Label": "Certificate of pension contributions or bank statement",
+  "selectFile": "Select file",
+  "sendButton": "Send",
+  "note": "Note",
+  "saveToFiles": "After obtaining the certificate, save it to files on your device, then attach it in our application.",
+  "psychNeurologyGuide": "open the \"Kaspi\" app⇒services⇒government services⇒certificates⇒\"from psychoneurological dispensary\"⇒send document⇒save to files",
+  "pensionGuide": "open the \"Kaspi\" app⇒services⇒government services⇒certificates⇒\"pension contributions\"⇒for all time⇒get certificate⇒send document⇒save to files",
+  "guideTitlePsychNeurology": "Certificate from psychoneurological dispensary",
+  "guideTitlePension": "Certificate of pension contributions or bank statement",
+  "consentBeforeLink": "By uploading documents, you consent to ",
+  "consentLink": "the processing of personal data",
+  "consentDocTitle": "Consent to the processing of personal data"
+}

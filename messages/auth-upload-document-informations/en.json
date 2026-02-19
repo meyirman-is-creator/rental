@@ -40,5 +40,8 @@
   "monthDec": "December",
   "placeholderYear": "Year",
   "placeholderMonth": "Month",
-  "placeholderDay": "Day"
+  "placeholderDay": "Day",
+  "consentBeforeLink": "By uploading documents, you consent to ",
+  "consentLink": "the processing of personal data",
+  "consentDocTitle": "Consent to the processing of personal data"
 }

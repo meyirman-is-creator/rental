@@ -40,5 +40,8 @@
   "monthDec": "十二月",
   "placeholderYear": "年",
   "placeholderMonth": "月",
-  "placeholderDay": "日"
+  "placeholderDay": "日",
+  "consentBeforeLink": "上传文档即表示您同意",
+  "consentLink": "个人数据处理",
+  "consentDocTitle": "个人数据处理同意书"
 }

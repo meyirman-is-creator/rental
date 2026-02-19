@@ -11,6 +11,7 @@ import {
   CustomDatePicker,
   type InformationsFieldName,
 } from "@/features/auth/upload-document-informations";
+import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import styles from "./page.module.scss";
 
 type FormErrors = Record<string, string>;
@@ -31,6 +32,7 @@ export default function UploadDocumentInformationsPage() {
   const [idCardExpiry, setIdCardExpiry] = useState("");
   const [driverLicenseExpiry, setDriverLicenseExpiry] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
+  const [showConsentViewer, setShowConsentViewer] = useState(false);
 
   const monthNames = useMemo(
     () => [
@@ -369,6 +371,17 @@ export default function UploadDocumentInformationsPage() {
             )}
           </div>
 
+          <p className={styles.consentBlock}>
+            {t("consentBeforeLink")}
+            <button
+              type="button"
+              className={styles.consentLink}
+              onClick={() => setShowConsentViewer(true)}
+            >
+              {t("consentLink")}
+            </button>
+          </p>
+
           <button
             type="submit"
             className={styles.continueBtn}
@@ -378,6 +391,13 @@ export default function UploadDocumentInformationsPage() {
           </button>
         </form>
       </div>
+
+      {showConsentViewer && (
+        <UploadDocumentConsentDocViewer
+          title={t("consentDocTitle")}
+          onClose={() => setShowConsentViewer(false)}
+        />
+      )}
     </div>
   );
 }
