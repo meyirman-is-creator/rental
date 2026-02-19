@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { CarListSearch, CarListFilters } from "@/features/client-list-page";
+import { CarListSearch, CarListFilters } from "@/features/client/client-list-page";
 import styles from "@/page-layers/client-list/ui/client-list-page.module.scss";
 
 export function CarListHeader({

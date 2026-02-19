@@ -25,7 +25,7 @@ import {
   ClientMapCalcTrip,
   ClientMapOpenUserAgreement,
   type TariffType,
-} from "@/features/client-map-page";
+} from "@/features/client/client-map-page";
 import { ClientMapPhotoSlider } from "./client-map-photo-slider";
 import styles from "@/page-layers/client-map/ui/client-map-page.module.scss";
 

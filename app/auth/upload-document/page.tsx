@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -9,26 +9,17 @@ import styles from "./page.module.scss";
 
 const SITE_URL = "https://azvmotors.kz/";
 
-type CitizenChoice = boolean | null;
-
 export default function UploadDocumentCitizenshipPage() {
   const t = useTranslations("authUploadDocument");
   const router = useRouter();
-  const [citizenRK, setCitizenRK] = useState<CitizenChoice>(null);
 
   const handleSelectYes = useCallback(() => {
-    setCitizenRK((prev) => (prev === true ? null : true));
-  }, []);
+    router.push("/auth/upload-document/photo?citizen=true");
+  }, [router]);
 
   const handleSelectNo = useCallback(() => {
-    setCitizenRK((prev) => (prev === false ? null : false));
-  }, []);
-
-  const handleContinue = useCallback(() => {
-    if (citizenRK === null) return;
-    // Дальнейший шаг: загрузка документа и т.д.
-    // router.push(citizenRK ? "/auth/upload-document/..." : "/auth/...");
-  }, [citizenRK]);
+    router.push("/auth/upload-document/photo?citizen=false");
+  }, [router]);
 
   return (
     <div className={styles.container}>
@@ -49,29 +40,19 @@ export default function UploadDocumentCitizenshipPage() {
         <div className={styles.buttons}>
           <button
             type="button"
-            className={`${styles.button} ${citizenRK === true ? styles.buttonPrimary : styles.buttonOutline}`}
+            className={`${styles.button} ${styles.buttonPrimary}`}
             onClick={handleSelectYes}
           >
             {t("yesButton")}
           </button>
           <button
             type="button"
-            className={`${styles.button} ${citizenRK === false ? styles.buttonPrimary : styles.buttonOutline}`}
+            className={`${styles.button} ${styles.buttonOutline}`}
             onClick={handleSelectNo}
           >
             {t("noButton")}
           </button>
         </div>
-
-        {citizenRK !== null && (
-          <button
-            type="button"
-            className={styles.continueBtn}
-            onClick={handleContinue}
-          >
-            {t("continueButton")}
-          </button>
-        )}
 
         <a
           href={SITE_URL}

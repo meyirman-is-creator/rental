@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
-import { AuthLoginDocViewer } from "@/features/auth-login-page";
+import { AuthLoginDocViewer } from "@/features/auth/auth-login-page";
 import styles from "./page.module.scss";
 
 const COUNTRY_CODE = "+7";

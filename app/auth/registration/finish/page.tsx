@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack, MdCheckCircle, MdRadioButtonUnchecked } from "react-icons/md";
-import { AuthRegistrationFinishDocViewer } from "@/features/auth-registration-finish-page";
+import { AuthRegistrationFinishDocViewer } from "@/features/auth/auth-registration-finish-page";
 import styles from "./page.module.scss";
 
 export default function RegistrationFinishPage() {
