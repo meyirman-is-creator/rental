@@ -2,12 +2,14 @@ $bg-page: #1a1a1a;
 $text-primary: #ffffff;
 
 .container {
+  height: 100dvh;
   min-height: 100dvh;
   background: $bg-page;
   color: $text-primary;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
 }
 

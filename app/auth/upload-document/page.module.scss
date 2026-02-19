@@ -12,12 +12,14 @@ $icon-color: #0a0a0a;
 
 /* ─── Container ─────────────────────────────────────────── */
 .container {
+  height: 100dvh;
   min-height: 100dvh;
   background: $bg-page;
   color: $text-primary;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   padding-top: max(12px, env(safe-area-inset-top));
   padding-left: max(20px, env(safe-area-inset-left));
