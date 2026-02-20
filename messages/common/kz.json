@@ -5,7 +5,8 @@
   },
   "actions": {
     "close": "Жабу",
-    "back": "Артқа"
+    "back": "Артқа",
+    "copy": "Көшіру"
   },
   "bodyTypes": {
     "SEDAN": "Седан",

@@ -5,7 +5,8 @@
   },
   "actions": {
     "close": "关闭",
-    "back": "返回"
+    "back": "返回",
+    "copy": "复制"
   },
   "bodyTypes": {
     "SEDAN": "轿车",

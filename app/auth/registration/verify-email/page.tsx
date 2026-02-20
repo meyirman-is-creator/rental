@@ -123,15 +123,8 @@ export default function RegistrationVerifyEmailPage() {
           router.push("/client/list");
           return;
         }
-        const nameParam = searchParams.get("name") ?? "";
-        const surnameParam = searchParams.get("surname") ?? "";
-        const patronymicParam = searchParams.get("patronymic") ?? "";
-        const fullName = [nameParam, surnameParam, patronymicParam].filter(Boolean).join(" ");
         const login = searchParams.get("phone") ?? "";
-        const params = new URLSearchParams({
-          name: fullName,
-          login,
-        });
+        const params = new URLSearchParams({ login });
         router.push(`/auth/registration/finish?${params.toString()}`);
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));

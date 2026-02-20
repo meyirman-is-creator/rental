@@ -11,5 +11,6 @@
   "docTitleUserAgreement": "用户协议",
   "docTitlePersonalData": "个人数据处理",
   "docTitleMainContract": "附合合同",
-  "submit": "签署合同"
+  "submit": "签署合同",
+  "signing": "签署中…"
 }

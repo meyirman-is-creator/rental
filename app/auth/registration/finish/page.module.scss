@@ -102,12 +102,44 @@ $radius-btn: 12px;
   }
 }
 
+.cardLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
 .cardLabel {
-  display: block;
   font-size: 13px;
   font-weight: 400;
   color: $text-muted;
-  margin-bottom: 6px;
+}
+
+.cardCopyBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: $text-muted;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s, background 0.2s;
+
+  &:hover:not(:disabled) {
+    color: $text-primary;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
 }
 
 .cardValue {
@@ -125,6 +157,12 @@ $radius-btn: 12px;
   color: $text-primary;
   word-break: break-all;
   line-height: 1.5;
+}
+
+.signError {
+  font-size: 13px;
+  color: #e57373;
+  margin: 0 0 12px;
 }
 
 /* ─── Checkboxes ────────────────────────────────────────── */
@@ -149,6 +187,29 @@ $radius-btn: 12px;
   &:active {
     opacity: 0.85;
   }
+}
+
+.checkSpinner {
+  flex-shrink: 0;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border: 2px solid $border-card;
+  border-top-color: $text-primary;
+  border-radius: 50%;
+  animation: checkSpinner 0.7s linear infinite;
+}
+
+@keyframes checkSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.checkSigning {
+  color: $text-muted;
+  font-size: 13px;
 }
 
 .checkIcon {

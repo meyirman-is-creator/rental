@@ -11,5 +11,6 @@
   "docTitleUserAgreement": "Пайдаланушы келісімі",
   "docTitlePersonalData": "Жеке деректерді өңдеу",
   "docTitleMainContract": "Қосылу келісімшарты",
-  "submit": "Келісімшартқа қол қою"
+  "submit": "Келісімшартқа қол қою",
+  "signing": "Қол қойылуда…"
 }
