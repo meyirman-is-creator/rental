@@ -204,6 +204,15 @@ export default function RegistrationVerifyEmailPage() {
           {t("descriptionLine2")}
         </p>
 
+        <p className={styles.changeEmailWrap}>
+          <Link
+            href={fromClient ? "/auth/registration/verify-email/change-email?from=client" : `/auth/registration/verify-email/change-email?${searchParams.toString()}`}
+            className={styles.changeEmailLink}
+          >
+            {t("changeEmailLink")}
+          </Link>
+        </p>
+
         <div className={styles.codeRow} onPaste={handlePaste}>
           {code.map((digit, index) => (
             <input

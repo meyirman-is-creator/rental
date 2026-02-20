@@ -2,6 +2,7 @@
   "headline": "邮箱验证码",
   "changeEmailHeadline": "请输入邮箱",
   "changeEmailDescription": "我们将向该地址发送验证码。",
+  "changeEmailLink": "更换邮箱",
   "descriptionLine1": "我们已向 {email} 发送验证码",
   "descriptionLine2": "请勿将验证码告知他人。",
   "emailPlaceholder": "您的邮箱",

@@ -2,6 +2,7 @@
   "headline": "Код из письма",
   "changeEmailHeadline": "Укажите почту",
   "changeEmailDescription": "Мы отправим на неё код подтверждения.",
+  "changeEmailLink": "Поменять почту",
   "descriptionLine1": "Мы отправили код на почту {email}",
   "descriptionLine2": "Никому не сообщайте код.",
   "emailPlaceholder": "Ваша почта",
