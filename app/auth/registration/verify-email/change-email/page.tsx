@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
+import { AuthRegistrationChangeEmailDocViewer } from "@/features/auth/auth-registration-change-email";
 import { changeEmail } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 export default function ChangeEmailPage() {
-  const t = useTranslations("authRegistrationVerifyEmail");
+  const t = useTranslations("authRegistrationChangeEmail");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -18,6 +19,7 @@ export default function ChangeEmailPage() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
@@ -81,7 +83,48 @@ export default function ChangeEmailPage() {
         >
           {loading ? "..." : t("submitButton")}
         </button>
+
+        <p className={styles.legal}>
+          {t.rich("legal", {
+            userAgreement: (chunks) => (
+              <button
+                type="button"
+                className={styles.legalLink}
+                onClick={() =>
+                  setDocView({
+                    url: "/docs/html/user_agreement.html",
+                    title: t("docTitleUserAgreement"),
+                  })
+                }
+              >
+                {chunks}
+              </button>
+            ),
+            privacyPolicy: (chunks) => (
+              <button
+                type="button"
+                className={styles.legalLink}
+                onClick={() =>
+                  setDocView({
+                    url: "/docs/html/privacy_policy.html",
+                    title: t("docTitlePrivacyPolicy"),
+                  })
+                }
+              >
+                {chunks}
+              </button>
+            ),
+          })}
+        </p>
       </form>
+
+      {docView && (
+        <AuthRegistrationChangeEmailDocViewer
+          url={docView.url}
+          title={docView.title}
+          onClose={() => setDocView(null)}
+        />
+      )}
     </div>
   );
 }
