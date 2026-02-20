@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { AuthRegistrationDocViewer } from "@/features/auth/auth-registration-page";
+import { sendCode } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 const COUNTRY_CODE = "+7";
@@ -30,15 +31,13 @@ export default function AuthRegistrationPage() {
   const tCommon = useTranslations("common");
   const router = useRouter();
   const [digits, setDigits] = useState("");
-  const [name, setName] = useState("");
-  const [surname, setSurname] = useState("");
-  const [patronymic, setPatronymic] = useState("");
-  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
 
   const displayPhone = formatPhone(digits);
   const isPhoneValid = digits.length === 10;
-  const isValid = isPhoneValid && name.trim().length > 0 && surname.trim().length > 0;
+  const isValid = isPhoneValid;
 
   const handlePhoneChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -47,20 +46,24 @@ export default function AuthRegistrationPage() {
   }, []);
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!isValid) return;
+      if (!isValid || loading) return;
+
       const phone = "7" + digits;
-      const params = new URLSearchParams({
-        phone,
-        name: name.trim(),
-        surname: surname.trim(),
-        patronymic: patronymic.trim(),
-        email: email.trim(),
-      });
-      router.push(`/auth/registration/verify-sms?${params.toString()}`);
+      setLoading(true);
+      setError(null);
+
+      try {
+        await sendCode(phone);
+        router.push(`/auth/registration/verify-sms?phone=${encodeURIComponent(phone)}`);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setLoading(false);
+      }
     },
-    [isValid, digits, name, surname, patronymic, email, router]
+    [isValid, loading, digits, router]
   );
 
   return (
@@ -95,49 +98,14 @@ export default function AuthRegistrationPage() {
           />
         </div>
 
-        <input
-          type="text"
-          autoComplete="given-name"
-          className={styles.textInput}
-          placeholder={t("namePlaceholder")}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          aria-label={t("namePlaceholder")}
-        />
-        <input
-          type="text"
-          autoComplete="family-name"
-          className={styles.textInput}
-          placeholder={t("surnamePlaceholder")}
-          value={surname}
-          onChange={(e) => setSurname(e.target.value)}
-          aria-label={t("surnamePlaceholder")}
-        />
-        <input
-          type="text"
-          autoComplete="off"
-          className={styles.textInput}
-          placeholder={t("patronymicPlaceholder")}
-          value={patronymic}
-          onChange={(e) => setPatronymic(e.target.value)}
-          aria-label={t("patronymicPlaceholder")}
-        />
-        <input
-          type="email"
-          autoComplete="email"
-          className={styles.textInput}
-          placeholder={t("emailPlaceholder")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          aria-label={t("emailPlaceholder")}
-        />
+        {error && <p className={styles.error}>{error}</p>}
 
         <button
           type="submit"
           className={styles.submitBtn}
-          disabled={!isValid}
+          disabled={!isValid || loading}
         >
-          {t("submit")}
+          {loading ? "..." : t("submit")}
         </button>
 
         <p className={styles.legal}>

@@ -1,7 +1,10 @@
 {
   "headline": "Email code",
   "descriptionLine1": "We sent a code to {email}",
+  "changeEmailHeadline": "Enter your email",
+  "changeEmailDescription": "We will send a verification code to this address.",
   "descriptionLine2": "Do not share the code with anyone.",
+  "emailPlaceholder": "Your email",
   "resendPrompt": "You can resend the code in <seconds>{count}</seconds> seconds",
   "resendReady": "Resend code",
   "submitButton": "Send code"

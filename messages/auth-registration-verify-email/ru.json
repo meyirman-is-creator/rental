@@ -1,7 +1,10 @@
 {
   "headline": "Код из письма",
+  "changeEmailHeadline": "Укажите почту",
+  "changeEmailDescription": "Мы отправим на неё код подтверждения.",
   "descriptionLine1": "Мы отправили код на почту {email}",
   "descriptionLine2": "Никому не сообщайте код.",
+  "emailPlaceholder": "Ваша почта",
   "resendPrompt": "Можете отправить код занова через <seconds>{count}</seconds> секунд",
   "resendReady": "Отправить код заново",
   "submitButton": "Отправить код"

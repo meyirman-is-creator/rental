@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { AuthLoginDocViewer } from "@/features/auth/auth-login-page";
+import { sendCode } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 const COUNTRY_CODE = "+7";
@@ -30,6 +31,8 @@ export default function AuthLoginPage() {
   const tCommon = useTranslations("common");
   const router = useRouter();
   const [digits, setDigits] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
 
   const displayValue = formatPhone(digits);
@@ -42,13 +45,24 @@ export default function AuthLoginPage() {
   }, []);
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!isValid) return;
+      if (!isValid || loading) return;
+
       const phone = "7" + digits;
-      router.push(`/auth/login/verify-sms?phone=${encodeURIComponent(phone)}`);
+      setLoading(true);
+      setError(null);
+
+      try {
+        await sendCode(phone);
+        router.push(`/auth/login/verify-sms?phone=${encodeURIComponent(phone)}`);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setLoading(false);
+      }
     },
-    [isValid, digits, router]
+    [isValid, loading, digits, router]
   );
 
   return (
@@ -83,12 +97,14 @@ export default function AuthLoginPage() {
           />
         </div>
 
+        {error && <p className={styles.error}>{error}</p>}
+
         <button
           type="submit"
           className={styles.submitBtn}
-          disabled={!isValid}
+          disabled={!isValid || loading}
         >
-          {t("submit")}
+          {loading ? "..." : t("submit")}
         </button>
 
         <p className={styles.legal}>

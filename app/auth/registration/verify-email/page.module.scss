@@ -75,6 +75,31 @@ $radius-btn: 12px;
   margin: 0 0 28px;
 }
 
+/* ─── Text input (email) ───────────────────────────────── */
+.textInput {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  background: $bg-input;
+  border: 1px solid $border-input;
+  border-radius: $radius-input;
+  color: $text-primary;
+  font-size: 17px;
+  font-weight: 400;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+}
+
 /* ─── Code inputs (6 boxes) ────────────────────────────── */
 .codeRow {
   display: flex;
@@ -137,6 +162,14 @@ $radius-btn: 12px;
   &:hover {
     opacity: 0.9;
   }
+}
+
+/* ─── Error message ────────────────────────────────────── */
+.error {
+  font-size: 14px;
+  color: #ef4444;
+  margin: 0 0 12px;
+  line-height: 1.4;
 }
 
 /* ─── Submit button ─────────────────────────────────────── */

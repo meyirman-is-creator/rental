@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
+import { verifyCode, sendCode } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 const CODE_LENGTH = 4;
@@ -35,6 +36,8 @@ export default function VerifySmsPage() {
 
   const [code, setCode] = useState<string[]>(() => Array(CODE_LENGTH).fill(""));
   const [resendSeconds, setResendSeconds] = useState(RESEND_COOLDOWN_SEC);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   const codeString = code.join("");
@@ -83,20 +86,36 @@ export default function VerifySmsPage() {
   }, []);
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!isValid) return;
-      // TODO: отправка кода на бэкенд
-      router.push("/auth");
+      if (!isValid || loading) return;
+
+      const phone = searchParams.get("phone") ?? "7" + phoneDigits;
+      setLoading(true);
+      setError(null);
+
+      try {
+        await verifyCode(phone, codeString);
+        router.push("/client/list");
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setLoading(false);
+      }
     },
-    [isValid, router]
+    [isValid, loading, codeString, searchParams, phoneDigits, router]
   );
 
-  const handleResend = useCallback(() => {
+  const handleResend = useCallback(async () => {
     if (!canResend) return;
-    setResendSeconds(RESEND_COOLDOWN_SEC);
-    // TODO: запрос повторной отправки СМС
-  }, [canResend]);
+    const phone = searchParams.get("phone") ?? "7" + phoneDigits;
+    try {
+      await sendCode(phone);
+      setResendSeconds(RESEND_COOLDOWN_SEC);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
+  }, [canResend, searchParams, phoneDigits]);
 
   return (
     <div className={styles.container}>
@@ -138,12 +157,14 @@ export default function VerifySmsPage() {
           ))}
         </div>
 
+        {error && <p className={styles.error}>{error}</p>}
+
         <button
           type="submit"
           className={styles.submitBtn}
-          disabled={!isValid}
+          disabled={!isValid || loading}
         >
-          {t("submitButton")}
+          {loading ? "..." : t("submitButton")}
         </button>
 
         <p className={styles.resend}>

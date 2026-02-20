@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
+import { verifyEmailChange, resendEmailCode, getMe } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 const CODE_LENGTH = 6;
@@ -20,11 +21,45 @@ export default function RegistrationVerifyEmailPage() {
   const tCommon = useTranslations("common");
   const router = useRouter();
   const searchParams = useSearchParams();
-  const displayEmail = getDisplayEmail(searchParams.get("email"));
+  const fromClient = searchParams.get("from") === "client";
+  const emailFromParams = getDisplayEmail(searchParams.get("email")) || null;
 
+  const [emailToVerify, setEmailToVerify] = useState<string | null>(emailFromParams);
+  const [emailStep, setEmailStep] = useState<"email" | "code">(emailFromParams ? "code" : "email");
   const [code, setCode] = useState<string[]>(() => Array(CODE_LENGTH).fill(""));
   const [resendSeconds, setResendSeconds] = useState(RESEND_COOLDOWN_SEC);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [loadingMe, setLoadingMe] = useState(!emailFromParams && fromClient);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const hasFetchedMe = useRef(false);
+
+  const displayEmail = getDisplayEmail(emailToVerify) || emailFromParams || "";
+
+  useEffect(() => {
+    if (!emailFromParams && fromClient && !hasFetchedMe.current) {
+      hasFetchedMe.current = true;
+      getMe()
+        .then((me) => {
+          const e = me.email ? getDisplayEmail(me.email) || null : null;
+          setEmailToVerify(e);
+          setEmailStep(e ? "code" : "email");
+        })
+        .catch(() => setEmailStep("email"))
+        .finally(() => setLoadingMe(false));
+    } else if (emailFromParams || !fromClient) {
+      setLoadingMe(false);
+    }
+  }, [emailFromParams, fromClient]);
+
+  useEffect(() => {
+    if (emailStep === "email" && !loadingMe) {
+      const url = fromClient
+        ? "/auth/registration/verify-email/change-email?from=client"
+        : `/auth/registration/verify-email/change-email?${searchParams.toString()}`;
+      router.replace(url);
+    }
+  }, [emailStep, loadingMe, fromClient, searchParams, router]);
 
   const codeString = code.join("");
   const isValid = codeString.length === CODE_LENGTH;
@@ -72,34 +107,88 @@ export default function RegistrationVerifyEmailPage() {
   }, []);
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
-      if (!isValid) return;
-      const nameParam = searchParams.get("name") ?? "";
-      const surnameParam = searchParams.get("surname") ?? "";
-      const patronymicParam = searchParams.get("patronymic") ?? "";
-      const fullName = [nameParam, surnameParam, patronymicParam].filter(Boolean).join(" ");
-      const login = searchParams.get("phone") ?? "";
-      const params = new URLSearchParams({
-        name: fullName,
-        login,
-      });
-      router.push(`/auth/registration/finish?${params.toString()}`);
+      if (!isValid || loading) return;
+
+      const email = emailToVerify ?? searchParams.get("email") ?? "";
+      if (!email) return;
+      setLoading(true);
+      setError(null);
+
+      try {
+        await verifyEmailChange(codeString, email);
+
+        if (fromClient) {
+          router.push("/client/list");
+          return;
+        }
+        const nameParam = searchParams.get("name") ?? "";
+        const surnameParam = searchParams.get("surname") ?? "";
+        const patronymicParam = searchParams.get("patronymic") ?? "";
+        const fullName = [nameParam, surnameParam, patronymicParam].filter(Boolean).join(" ");
+        const login = searchParams.get("phone") ?? "";
+        const params = new URLSearchParams({
+          name: fullName,
+          login,
+        });
+        router.push(`/auth/registration/finish?${params.toString()}`);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : String(err));
+      } finally {
+        setLoading(false);
+      }
     },
-    [isValid, router, searchParams]
+    [isValid, loading, codeString, emailToVerify, fromClient, router, searchParams]
   );
 
-  const handleResend = useCallback(() => {
+  const handleResend = useCallback(async () => {
     if (!canResend) return;
-    setResendSeconds(RESEND_COOLDOWN_SEC);
-    // TODO: запрос повторной отправки кода на почту
+    try {
+      await resendEmailCode();
+      setResendSeconds(RESEND_COOLDOWN_SEC);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    }
   }, [canResend]);
+
+  const backHref = fromClient ? "/client/list" : `/auth/registration/verify-sms?${searchParams.toString()}`;
+
+  if (loadingMe) {
+    return (
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <Link href={backHref} className={styles.backLink} aria-label={tCommon("actions.back")}>
+            <MdArrowBack size={26} />
+          </Link>
+        </header>
+        <div className={styles.content}>
+          <p className={styles.description}>...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (emailStep === "email") {
+    return (
+      <div className={styles.container}>
+        <header className={styles.header}>
+          <Link href={backHref} className={styles.backLink} aria-label={tCommon("actions.back")}>
+            <MdArrowBack size={26} />
+          </Link>
+        </header>
+        <div className={styles.content}>
+          <p className={styles.description}>...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.container}>
       <header className={styles.header}>
         <Link
-          href={`/auth/registration/verify-sms?${searchParams.toString()}`}
+          href={backHref}
           className={styles.backLink}
           aria-label={tCommon("actions.back")}
         >
@@ -135,12 +224,14 @@ export default function RegistrationVerifyEmailPage() {
           ))}
         </div>
 
+        {error && <p className={styles.error}>{error}</p>}
+
         <button
           type="submit"
           className={styles.submitBtn}
-          disabled={!isValid}
+          disabled={!isValid || loading}
         >
-          {t("submitButton")}
+          {loading ? "..." : t("submitButton")}
         </button>
 
         <p className={styles.resend}>

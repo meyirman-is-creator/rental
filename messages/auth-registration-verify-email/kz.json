@@ -1,7 +1,10 @@
 {
   "headline": "Пошта коды",
+  "changeEmailHeadline": "Поштаны көрсетіңіз",
+  "changeEmailDescription": "Біз оған растау кодын жібереміз.",
   "descriptionLine1": "Біз {email} поштасына код жібердік",
   "descriptionLine2": "Кодты ешкімге бермеңіз.",
+  "emailPlaceholder": "Сіздің поштаңыз",
   "resendPrompt": "Кодты <seconds>{count}</seconds> секундтан кейін қайта жібере аласыз",
   "resendReady": "Кодты қайта жіберу",
   "submitButton": "Кодты жіберу"

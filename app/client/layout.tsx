@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   MdMap,
@@ -23,6 +23,8 @@ import {
 import { useTranslations, useLocale } from "next-intl";
 import { locales, type Locale } from "@/i18n/config";
 import { setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
+import { getMe, clearTokens } from "@/entities/auth";
+import type { User } from "@/entities/auth";
 import styles from "./layout.module.scss";
 
 const LOCALE_FLAGS: Record<Locale, string> = {
@@ -32,16 +34,27 @@ const LOCALE_FLAGS: Record<Locale, string> = {
   zh: "ZH",
 };
 
+function displayUserName(user: User | null): string {
+  if (!user) return "---";
+  const parts = [user.firstName, user.lastName].filter(Boolean);
+  if (parts.length) return parts.join(" ");
+  if (user.phone) return user.phone;
+  if (user.email) return user.email;
+  return "---";
+}
+
 export default function ClientLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const t = useTranslations("common");
   const currentLocale = useLocale() as Locale;
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
 
   const isRentalFlow =
     pathname.includes("/before-rental") ||
@@ -75,6 +88,19 @@ export default function ClientLayout({
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [closeSidebar]);
+
+  useEffect(() => {
+    getMe()
+      .then((me) => {
+        setUser(me);
+        if (!me.isEmailVerified) {
+          const params = new URLSearchParams({ from: "client" });
+          if (me.email) params.set("email", me.email);
+          router.replace(`/auth/registration/verify-email?${params.toString()}`);
+        }
+      })
+      .catch(() => setUser(null));
+  }, [router]);
 
   const handleLocaleChange = (locale: Locale) => {
     if (locale !== currentLocale) {
@@ -158,7 +184,7 @@ export default function ClientLayout({
         <div className={styles.sidebarProfile}>
           <span className={styles.sidebarProfileLabel}>{t("sidebar.myProfile")}</span>
           <button type="button" className={styles.sidebarProfileRow}>
-            <span className={styles.sidebarProfileName}>---</span>
+            <span className={styles.sidebarProfileName}>{displayUserName(user)}</span>
             <MdChevronRight size={22} />
           </button>
         </div>
@@ -189,7 +215,9 @@ export default function ClientLayout({
             className={styles.sidebarLogout}
             onClick={() => {
               closeSidebar();
-              // TODO: вызов API выхода, редирект на логин
+              clearTokens();
+              setUser(null);
+              router.push("/auth");
             }}
           >
             <MdLogout size={22} />

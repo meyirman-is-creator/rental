@@ -1,0 +1,46 @@
+const ACCESS_TOKEN_KEY = "azv_access_token";
+const REFRESH_TOKEN_KEY = "azv_refresh_token";
+
+const TOKEN_MAX_AGE_DAYS = 30;
+
+function setCookie(name: string, value: string, days: number): void {
+  const expires = new Date(Date.now() + days * 864e5).toUTCString();
+  document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+}
+
+function getCookie(name: string): string | null {
+  const match = document.cookie.match(
+    new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)")
+  );
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+function deleteCookie(name: string): void {
+  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+}
+
+export function saveTokens(accessToken: string, refreshToken: string): void {
+  setCookie(ACCESS_TOKEN_KEY, accessToken, TOKEN_MAX_AGE_DAYS);
+  setCookie(REFRESH_TOKEN_KEY, refreshToken, TOKEN_MAX_AGE_DAYS);
+}
+
+export function getAccessToken(): string | null {
+  if (typeof document === "undefined") return null;
+  return getCookie(ACCESS_TOKEN_KEY);
+}
+
+export function getRefreshToken(): string | null {
+  if (typeof document === "undefined") return null;
+  return getCookie(REFRESH_TOKEN_KEY);
+}
+
+export function clearTokens(): void {
+  deleteCookie(ACCESS_TOKEN_KEY);
+  deleteCookie(REFRESH_TOKEN_KEY);
+}
+
+export function isAuthenticated(): boolean {
+  return !!getAccessToken();
+}
+
+export { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY };
