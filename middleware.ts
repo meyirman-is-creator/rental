@@ -23,7 +23,8 @@ export function middleware(request: NextRequest) {
 
   const isVerifyEmailOrChangeEmail =
     pathname.includes("/auth/registration/verify-email");
-  if (pathname.startsWith("/auth") && token && !pathname.includes("upload-document") && !isVerifyEmailOrChangeEmail) {
+  const isRegistrationFinish = pathname === "/auth/registration/finish";
+  if (pathname.startsWith("/auth") && token && !pathname.includes("upload-document") && !isVerifyEmailOrChangeEmail && !isRegistrationFinish) {
     const clientUrl = new URL("/client/list", request.url);
     return NextResponse.redirect(clientUrl);
   }

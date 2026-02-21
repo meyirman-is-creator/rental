@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack, MdOutlinedFlag } from "react-icons/md";
+import { setCitizenKz } from "@/entities/client";
 import styles from "./page.module.scss";
 
 const SITE_URL = "https://azvmotors.kz/";
@@ -12,14 +13,27 @@ const SITE_URL = "https://azvmotors.kz/";
 export default function UploadDocumentCitizenshipPage() {
   const t = useTranslations("authUploadDocument");
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSelectYes = useCallback(() => {
-    router.push("/auth/upload-document/photo?citizen=true");
-  }, [router]);
+  const handleSelect = useCallback(
+    async (isCitizen: boolean) => {
+      setError(null);
+      setLoading(true);
+      try {
+        await setCitizenKz(isCitizen);
+        router.push(`/auth/upload-document/informations?citizen=${isCitizen}`);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setLoading(false);
+      }
+    },
+    [router]
+  );
 
-  const handleSelectNo = useCallback(() => {
-    router.push("/auth/upload-document/photo?citizen=false");
-  }, [router]);
+  const handleSelectYes = useCallback(() => handleSelect(true), [handleSelect]);
+  const handleSelectNo = useCallback(() => handleSelect(false), [handleSelect]);
 
   return (
     <div className={styles.container}>
@@ -37,18 +51,25 @@ export default function UploadDocumentCitizenshipPage() {
         <h1 className={styles.headline}>{t("headline")}</h1>
         <p className={styles.subheadline}>{t("subheadline")}</p>
 
+        {error && (
+          <p className={styles.error} role="alert">
+            {error}
+          </p>
+        )}
         <div className={styles.buttons}>
           <button
             type="button"
             className={`${styles.button} ${styles.buttonPrimary}`}
             onClick={handleSelectYes}
+            disabled={loading}
           >
-            {t("yesButton")}
+            {loading ? "…" : t("yesButton")}
           </button>
           <button
             type="button"
             className={`${styles.button} ${styles.buttonOutline}`}
             onClick={handleSelectNo}
+            disabled={loading}
           >
             {t("noButton")}
           </button>

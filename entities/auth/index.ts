@@ -18,6 +18,8 @@ export {
   isAuthenticated,
 } from "./lib/token";
 
+export { doRefresh } from "./lib/refresh";
+
 export type {
   AuthTokens,
   OperationResult,

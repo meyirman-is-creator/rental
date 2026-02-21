@@ -33,7 +33,7 @@ export default function RegistrationFinishPage() {
       .then((me) => {
         if (cancelled) return;
         setLogin((prev) => me.phone ?? prev);
-        setVisitorId((prev) => me.shortId ?? me.id ?? prev);
+        setVisitorId((prev) => me.id ?? prev);
         setSignature((prev) => me.digitalSignature ?? prev);
       })
       .catch(() => {});
@@ -84,8 +84,7 @@ export default function RegistrationFinishPage() {
     (e: React.FormEvent) => {
       e.preventDefault();
       if (!allChecked) return;
-      // TODO: подписание договора на бэкенде
-      router.push("/");
+      router.push("/auth/upload-document");
     },
     [allChecked, router]
   );

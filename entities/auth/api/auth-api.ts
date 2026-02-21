@@ -1,4 +1,4 @@
-import { createGraphQLClient, gqlClient } from "@/shared/api/graphql-client";
+import { gqlClient } from "@/shared/api/graphql-client";
 import {
   SEND_CODE,
   VERIFY_CODE,
@@ -10,7 +10,9 @@ import {
   GET_MY_APPLICATION,
   GET_REGISTRATION_INFO,
 } from "./auth.graphql";
-import { saveTokens, getRefreshToken } from "../lib/token";
+import { saveTokens } from "../lib/token";
+import { doRefresh } from "../lib/refresh";
+import { requestWithAuth, authGqlClient } from "../lib/requestWithAuth";
 import type {
   AuthTokens,
   OperationResult,
@@ -40,26 +42,14 @@ export async function verifyCode(
   return tokens;
 }
 
+/** Refresh tokens using refresh token from cookies. Use when access token is expired. */
 export async function refreshToken(): Promise<AuthTokens> {
-  const currentRefreshToken = getRefreshToken();
-  if (!currentRefreshToken) {
-    throw new Error("No refresh token available");
-  }
-
-  const data = await gqlClient.request<{ refreshToken: AuthTokens }>(
-    REFRESH_TOKEN,
-    { refreshToken: currentRefreshToken }
-  );
-  const tokens = data.refreshToken;
-  saveTokens(tokens.accessToken, tokens.refreshToken);
-  return tokens;
+  return doRefresh();
 }
 
 export async function changeEmail(email: string): Promise<OperationResult> {
-  const client = createGraphQLClient();
-  const data = await client.request<{ changeEmail: OperationResult }>(
-    CHANGE_EMAIL,
-    { email }
+  const data = await requestWithAuth(() =>
+    authGqlClient.request<{ changeEmail: OperationResult }>(CHANGE_EMAIL, { email })
   );
   return data.changeEmail;
 }
@@ -68,40 +58,41 @@ export async function verifyEmailChange(
   code: string,
   email: string
 ): Promise<OperationResult> {
-  const client = createGraphQLClient();
-  const data = await client.request<{ verifyEmailChange: OperationResult }>(
-    VERIFY_EMAIL_CHANGE,
-    { code, email }
+  const data = await requestWithAuth(() =>
+    authGqlClient.request<{ verifyEmailChange: OperationResult }>(
+      VERIFY_EMAIL_CHANGE,
+      { code, email }
+    )
   );
   return data.verifyEmailChange;
 }
 
 export async function resendEmailCode(): Promise<OperationResult> {
-  const client = createGraphQLClient();
-  const data = await client.request<{ resendEmailCode: OperationResult }>(
-    RESEND_EMAIL_CODE
+  const data = await requestWithAuth(() =>
+    authGqlClient.request<{ resendEmailCode: OperationResult }>(RESEND_EMAIL_CODE)
   );
   return data.resendEmailCode;
 }
 
 export async function getMe(): Promise<User> {
-  const client = createGraphQLClient();
-  const data = await client.request<{ me: User }>(GET_ME);
+  const data = await requestWithAuth(() =>
+    authGqlClient.request<{ me: User }>(GET_ME)
+  );
   return data.me;
 }
 
 export async function getMyApplication(): Promise<Application | null> {
-  const client = createGraphQLClient();
-  const data = await client.request<{ myApplication: Application | null }>(
-    GET_MY_APPLICATION
+  const data = await requestWithAuth(() =>
+    authGqlClient.request<{ myApplication: Application | null }>(GET_MY_APPLICATION)
   );
   return data.myApplication;
 }
 
 export async function getRegistrationInfo(): Promise<RegistrationInfo> {
-  const client = createGraphQLClient();
-  const data = await client.request<{ registrationInfo: RegistrationInfo }>(
-    GET_REGISTRATION_INFO
+  const data = await requestWithAuth(() =>
+    authGqlClient.request<{ registrationInfo: RegistrationInfo }>(
+      GET_REGISTRATION_INFO
+    )
   );
   return data.registrationInfo;
 }
