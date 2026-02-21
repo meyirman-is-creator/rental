@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useState, useCallback, useMemo, useEffect } from "react";
+import React, { useState, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack, MdCheckCircle, MdRadioButtonUnchecked, MdContentCopy } from "react-icons/md";
 import { AuthRegistrationFinishDocViewer } from "@/features/auth/auth-registration-finish-page";
-import { getMe } from "@/entities/auth";
 import { signContract } from "@/entities/contracts";
 import styles from "./page.module.scss";
 
@@ -26,21 +25,6 @@ export default function RegistrationFinishPage() {
   const [signingIndex, setSigningIndex] = useState<number | null>(null);
   const [signError, setSignError] = useState<string | null>(null);
   const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    getMe()
-      .then((me) => {
-        if (cancelled) return;
-        setLogin((prev) => me.phone ?? prev);
-        setVisitorId((prev) => me.id ?? prev);
-        setSignature((prev) => me.digitalSignature ?? prev);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   const allChecked = checks.every(Boolean);
 

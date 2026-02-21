@@ -23,7 +23,7 @@ import {
 import { useTranslations, useLocale } from "next-intl";
 import { locales, type Locale } from "@/i18n/config";
 import { setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
-import { getMe, clearTokens } from "@/entities/auth";
+import { clearTokens } from "@/entities/auth";
 import type { User } from "@/entities/auth";
 import styles from "./layout.module.scss";
 
@@ -88,19 +88,6 @@ export default function ClientLayout({
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [closeSidebar]);
-
-  useEffect(() => {
-    getMe()
-      .then((me) => {
-        setUser(me);
-        if (!me.isEmailVerified) {
-          const params = new URLSearchParams({ from: "client" });
-          if (me.email) params.set("email", me.email);
-          router.replace(`/auth/registration/verify-email?${params.toString()}`);
-        }
-      })
-      .catch(() => setUser(null));
-  }, [router]);
 
   const handleLocaleChange = (locale: Locale) => {
     if (locale !== currentLocale) {

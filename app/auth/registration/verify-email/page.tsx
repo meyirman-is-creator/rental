@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
-import { verifyEmailChange, resendEmailCode, getMe } from "@/entities/auth";
+import { verifyEmailChange, resendEmailCode } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 const CODE_LENGTH = 6;
@@ -39,14 +39,8 @@ export default function RegistrationVerifyEmailPage() {
   useEffect(() => {
     if (!emailFromParams && fromClient && !hasFetchedMe.current) {
       hasFetchedMe.current = true;
-      getMe()
-        .then((me) => {
-          const e = me.email ? getDisplayEmail(me.email) || null : null;
-          setEmailToVerify(e);
-          setEmailStep(e ? "code" : "email");
-        })
-        .catch(() => setEmailStep("email"))
-        .finally(() => setLoadingMe(false));
+      setEmailStep("email");
+      setLoadingMe(false);
     } else if (emailFromParams || !fromClient) {
       setLoadingMe(false);
     }
