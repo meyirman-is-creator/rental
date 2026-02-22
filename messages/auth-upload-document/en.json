@@ -1,9 +1,11 @@
 {
   "headline": "Are you a citizen of Kazakhstan?",
   "subheadline": "Select your citizenship to continue",
+  "bonusText": "Upload documents within 6 hours and get 5000 tenge bonus",
   "yesButton": "Yes, I am a citizen of Kazakhstan",
   "noButton": "No, I am not a citizen of Kazakhstan",
   "continueButton": "Continue",
   "back": "Back",
+  "support": "Support",
   "siteLink": "Go to website"
 }

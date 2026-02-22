@@ -31,6 +31,7 @@ $icon-color: #0a0a0a;
 .header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   min-height: 44px;
   margin-bottom: 32px;
 }
@@ -48,6 +49,27 @@ $icon-color: #0a0a0a;
 
   &:active {
     opacity: 0.7;
+  }
+}
+
+.supportBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px 0 0;
+  background: $icon-circle-bg;
+  color: $icon-color;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s, transform 0.15s;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.94);
   }
 }
 
@@ -95,8 +117,64 @@ $icon-color: #0a0a0a;
   font-weight: 400;
   line-height: 1.45;
   color: $text-secondary;
-  margin: 0 0 36px;
+  margin: 0 0 24px;
   max-width: 280px;
+}
+
+/* ─── Бонус и таймер (ниже кнопок) ───────────────────────── */
+.bonusBlock {
+  width: 100%;
+  max-width: 360px;
+  padding: 20px 16px;
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.bonusText {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.bonusTimerWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.bonusCircleSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bonusCircleTrack {
+  stroke: rgba(74, 222, 128, 0.25);
+  stroke-width: 5;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.bonusCircleProgress {
+  stroke: #4ade80;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.bonusTimer {
+  position: relative;
+  z-index: 1;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.04em;
 }
 
 .error {

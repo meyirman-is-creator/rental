@@ -144,7 +144,7 @@ export default function UploadDocumentInformationsPage() {
     [isValid, router]
   );
 
-  const backHref = `/auth/upload-document/photo?citizen=${isCitizen}`;
+  const backHref = "/auth/upload-document";
 
   return (
     <div className={styles.container}>
