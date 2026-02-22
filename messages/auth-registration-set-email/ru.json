@@ -1,0 +1,9 @@
+{
+  "headline": "Укажите почту",
+  "description": "Мы отправим на неё код подтверждения.",
+  "emailPlaceholder": "Ваша почта",
+  "submitButton": "Отправить код",
+  "legal": "Используя приложение, вы соглашаетесь с <userAgreement>Пользовательским соглашением</userAgreement> и <privacyPolicy>Политикой конфиденциальности</privacyPolicy>",
+  "docTitleUserAgreement": "Пользовательское соглашение",
+  "docTitlePrivacyPolicy": "Политика конфиденциальности"
+}

@@ -1,0 +1,9 @@
+{
+  "headline": "Поштаны көрсетіңіз",
+  "description": "Біз оған растау кодын жібереміз.",
+  "emailPlaceholder": "Сіздің поштаңыз",
+  "submitButton": "Кодты жіберу",
+  "legal": "Қолданбаны пайдалана отырып, сіз <userAgreement>Пайдаланушы келісімі</userAgreement> мен <privacyPolicy>Құпиялылық саясаты</privacyPolicy>мен келісесіз",
+  "docTitleUserAgreement": "Пайдаланушы келісімі",
+  "docTitlePrivacyPolicy": "Құпиялылық саясаты"
+}

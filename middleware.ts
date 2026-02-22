@@ -81,6 +81,7 @@ function setTokenCookies(
 
 const AUTH_ALLOWED_WITH_TOKEN = [
   "/auth/registration/verify-email",
+  "/auth/registration/set-email",
   "/auth/registration/finish",
   "/auth/upload-document",
 ];
@@ -144,8 +145,13 @@ export async function middleware(request: NextRequest) {
     // /client/* paths: check email, documents, citizen flow
     if (pathname.startsWith("/client")) {
       if (!me.isEmailVerified) {
-        const params = new URLSearchParams({ from: "client" });
-        if (me.email) params.set("email", me.email);
+        if (!me.email || me.email.trim() === "") {
+          const url = new URL("/auth/registration/set-email?from=client", request.url);
+          const res = NextResponse.redirect(url);
+          if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
+          return res;
+        }
+        const params = new URLSearchParams({ from: "client", email: me.email });
         const url = new URL(
           `/auth/registration/verify-email?${params.toString()}`,
           request.url

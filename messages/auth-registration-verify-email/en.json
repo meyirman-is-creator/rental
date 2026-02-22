@@ -5,6 +5,7 @@
   "changeEmailDescription": "We will send a verification code to this address.",
   "changeEmailLink": "Change email",
   "descriptionLine2": "Do not share the code with anyone.",
+  "checkSpam": "Be sure to check your spam folder.",
   "emailPlaceholder": "Your email",
   "resendPrompt": "You can resend the code in <seconds>{count}</seconds> seconds",
   "resendReady": "Resend code",

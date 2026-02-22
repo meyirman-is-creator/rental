@@ -49,8 +49,8 @@ export default function RegistrationVerifyEmailPage() {
   useEffect(() => {
     if (emailStep === "email" && !loadingMe) {
       const url = fromClient
-        ? "/auth/registration/verify-email/change-email?from=client"
-        : `/auth/registration/verify-email/change-email?${searchParams.toString()}`;
+        ? "/auth/registration/set-email?from=client"
+        : `/auth/registration/set-email?${searchParams.toString()}`;
       router.replace(url);
     }
   }, [emailStep, loadingMe, fromClient, searchParams, router]);
@@ -141,6 +141,12 @@ export default function RegistrationVerifyEmailPage() {
 
   const backHref = fromClient ? "/client/list" : `/auth/registration/verify-sms?${searchParams.toString()}`;
 
+  const changeEmailParams = fromClient
+    ? new URLSearchParams({ from: "client" })
+    : new URLSearchParams(searchParams.toString());
+  if (displayEmail) changeEmailParams.set("email", displayEmail);
+  const changeEmailHref = `/auth/registration/verify-email/change-email?${changeEmailParams.toString()}`;
+
   if (loadingMe) {
     return (
       <div className={styles.container}>
@@ -189,13 +195,12 @@ export default function RegistrationVerifyEmailPage() {
           {t("descriptionLine1", { email: displayEmail || "example@mail.com" })}
           <br />
           {t("descriptionLine2")}
+          <br />
+          {t("checkSpam")}
         </p>
 
         <p className={styles.changeEmailWrap}>
-          <Link
-            href={fromClient ? "/auth/registration/verify-email/change-email?from=client" : `/auth/registration/verify-email/change-email?${searchParams.toString()}`}
-            className={styles.changeEmailLink}
-          >
+          <Link href={changeEmailHref} className={styles.changeEmailLink}>
             {t("changeEmailLink")}
           </Link>
         </p>

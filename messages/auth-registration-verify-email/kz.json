@@ -5,6 +5,7 @@
   "changeEmailLink": "Поштаны өзгерту",
   "descriptionLine1": "Біз {email} поштасына код жібердік",
   "descriptionLine2": "Кодты ешкімге бермеңіз.",
+  "checkSpam": "Спам қалтасын міндетті түрде тексеріңіз.",
   "emailPlaceholder": "Сіздің поштаңыз",
   "resendPrompt": "Кодты <seconds>{count}</seconds> секундтан кейін қайта жібере аласыз",
   "resendReady": "Кодты қайта жіберу",

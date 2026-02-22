@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -15,9 +15,23 @@ export default function ChangeEmailPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const fromClient = searchParams.get("from") === "client";
+  const emailFromUrl = searchParams.get("email")?.trim() ?? "";
 
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(emailFromUrl);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setEmail(emailFromUrl);
+  }, [emailFromUrl]);
+
+  // Страница только для смены почты; без email в URL — на set-email
+  useEffect(() => {
+    if (emailFromUrl) return;
+    const setEmailUrl = fromClient
+      ? "/auth/registration/set-email?from=client"
+      : `/auth/registration/set-email?${searchParams.toString()}`;
+    router.replace(setEmailUrl);
+  }, [emailFromUrl, fromClient, searchParams, router]);
   const [error, setError] = useState<string | null>(null);
   const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
 
@@ -48,6 +62,10 @@ export default function ChangeEmailPage() {
     ? "/client/list"
     : `/auth/registration/verify-sms?${searchParams.toString()}`;
 
+  if (!emailFromUrl) {
+    return null;
+  }
+
   return (
     <div className={styles.container}>
       <header className={styles.header}>
@@ -61,8 +79,8 @@ export default function ChangeEmailPage() {
       </header>
 
       <form className={styles.content} onSubmit={handleSubmit}>
-        <h1 className={styles.headline}>{t("changeEmailHeadline")}</h1>
-        <p className={styles.description}>{t("changeEmailDescription")}</p>
+        <h1 className={styles.headline}>{t("changeEmailHeadlineChange")}</h1>
+        <p className={styles.description}>{t("changeEmailDescriptionChange")}</p>
 
         <input
           type="email"

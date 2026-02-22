@@ -1,6 +1,8 @@
 {
   "changeEmailHeadline": "Укажите почту",
   "changeEmailDescription": "Мы отправим на неё код подтверждения.",
+  "changeEmailHeadlineChange": "Поменяйте почту",
+  "changeEmailDescriptionChange": "Укажите другую почту — мы отправим на неё код подтверждения.",
   "emailPlaceholder": "Ваша почта",
   "submitButton": "Отправить код",
   "legal": "Используя приложение, вы соглашаетесь с <userAgreement>Пользовательским соглашением</userAgreement> и <privacyPolicy>Политикой конфиденциальности</privacyPolicy>",
