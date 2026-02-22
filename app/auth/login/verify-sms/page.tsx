@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { verifyCode, sendCode } from "@/entities/auth";
+import { useAppDispatch } from "@/shared/lib/hooks";
+import { fetchMe } from "@/entities/auth/model/authSlice";
 import styles from "./page.module.scss";
 
 const CODE_LENGTH = 4;
@@ -30,6 +32,7 @@ export default function VerifySmsPage() {
   const t = useTranslations("authLoginVerify");
   const tCommon = useTranslations("common");
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
   const phoneDigits = parsePhoneFromSearch(searchParams.get("phone"));
   const displayPhone = formatPhoneForDisplay(phoneDigits);
@@ -96,6 +99,7 @@ export default function VerifySmsPage() {
 
       try {
         await verifyCode(phone, codeString);
+        await dispatch(fetchMe()).unwrap();
         router.push("/client/list");
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));

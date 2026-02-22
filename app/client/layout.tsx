@@ -24,6 +24,9 @@ import { useTranslations, useLocale } from "next-intl";
 import { locales, type Locale } from "@/i18n/config";
 import { setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
 import { clearTokens } from "@/entities/auth";
+import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import { clearUser } from "@/entities/auth/model/authSlice";
+import { selectUser } from "@/entities/auth/model/selectors";
 import type { User } from "@/entities/auth";
 import styles from "./layout.module.scss";
 
@@ -52,9 +55,10 @@ export default function ClientLayout({
   const router = useRouter();
   const t = useTranslations("common");
   const currentLocale = useLocale() as Locale;
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectUser);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
-  const [user, setUser] = useState<User | null>(null);
 
   const isRentalFlow =
     pathname.includes("/before-rental") ||
@@ -203,7 +207,7 @@ export default function ClientLayout({
             onClick={() => {
               closeSidebar();
               clearTokens();
-              setUser(null);
+              dispatch(clearUser());
               router.push("/auth");
             }}
           >

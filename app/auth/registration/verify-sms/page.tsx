@@ -6,6 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { verifyCode, sendCode, changeEmail } from "@/entities/auth";
+import { useAppDispatch } from "@/shared/lib/hooks";
+import { fetchMe } from "@/entities/auth/model/authSlice";
 import styles from "./page.module.scss";
 
 const CODE_LENGTH = 4;
@@ -30,6 +32,7 @@ export default function RegistrationVerifySmsPage() {
   const t = useTranslations("authRegistrationVerify");
   const tCommon = useTranslations("common");
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
   const phoneDigits = parsePhoneFromSearch(searchParams.get("phone"));
   const displayPhone = formatPhoneForDisplay(phoneDigits);
@@ -96,6 +99,7 @@ export default function RegistrationVerifySmsPage() {
 
       try {
         await verifyCode(phone, codeString);
+        dispatch(fetchMe());
 
         const email = searchParams.get("email");
         if (email) {

@@ -20,6 +20,10 @@ export {
 
 export { doRefresh } from "./lib/refresh";
 
+export { default as authReducer } from "./model/authSlice";
+export { fetchMe, setUser, clearUser } from "./model/authSlice";
+export { selectUser, selectAuthStatus, selectIsAuthenticated } from "./model/selectors";
+
 export type {
   AuthTokens,
   OperationResult,
