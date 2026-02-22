@@ -7,5 +7,6 @@
   "continueButton": "Continue",
   "back": "Back",
   "support": "Support",
-  "siteLink": "Go to website"
+  "siteLink": "Go to website",
+  "mapCarsAvailable": "{count} cars available"
 }

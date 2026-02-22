@@ -7,5 +7,6 @@
   "continueButton": "Жалғастыру",
   "back": "Артқа",
   "support": "Қолдау",
-  "siteLink": "Сайтқа өту"
+  "siteLink": "Сайтқа өту",
+  "mapCarsAvailable": "{count} авто қолжетімді"
 }

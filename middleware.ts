@@ -189,6 +189,14 @@ export async function middleware(request: NextRequest) {
 
     // /auth/* paths: if user is fully set up, redirect to /client/list
     if (pathname.startsWith("/auth")) {
+      // /auth/upload-document/certificates — только для граждан РК (isCitizenKz === true)
+      if (pathname.startsWith("/auth/upload-document/certificates") && me.isCitizenKz !== true) {
+        const url = new URL("/auth/upload-document", request.url);
+        const res = NextResponse.redirect(url);
+        if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
+        return res;
+      }
+
       if (isAuthAllowedWithToken(pathname)) {
         const res = NextResponse.next();
         if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);

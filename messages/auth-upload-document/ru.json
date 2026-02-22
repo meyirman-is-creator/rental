@@ -7,5 +7,6 @@
   "continueButton": "Продолжить",
   "back": "Назад",
   "support": "Поддержка",
-  "siteLink": "Перейти на сайт"
+  "siteLink": "Перейти на сайт",
+  "mapCarsAvailable": "{count} авто доступно"
 }

@@ -12,6 +12,7 @@ import { selectUser, selectServerTimeOffsetMs } from "@/entities/auth/model/sele
 import { locales, type Locale } from "@/i18n/config";
 import { setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
 import { UploadDocumentSupports } from "@/widgets/auth/upload-document";
+import { UploadDocumentMap } from "@/features/auth/auth-upload-document/map";
 import styles from "./page.module.scss";
 
 const LOCALE_FLAGS: Record<Locale, string> = {
@@ -187,9 +188,7 @@ export default function UploadDocumentCitizenshipPage() {
       </header>
 
       <div className={styles.content}>
-        <div className={styles.iconWrap} aria-hidden>
-          <MdOutlinedFlag size={48} className={styles.icon} />
-        </div>
+        <UploadDocumentMap />
 
         <h1 className={styles.headline}>{t("headline")}</h1>
         <p className={styles.subheadline}>{t("subheadline")}</p>

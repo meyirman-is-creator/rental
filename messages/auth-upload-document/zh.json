@@ -7,5 +7,6 @@
   "continueButton": "继续",
   "back": "返回",
   "support": "客服",
-  "siteLink": "访问网站"
+  "siteLink": "访问网站",
+  "mapCarsAvailable": "{count} 辆车可用"
 }
