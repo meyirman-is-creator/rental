@@ -1,13 +1,25 @@
 "use client";
 
 import React, { useCallback, useState, useEffect, useMemo } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { MdArrowBack, MdOutlinedFlag, MdHeadsetMic } from "react-icons/md";
+import { useTranslations, useLocale } from "next-intl";
+import { MdOutlinedFlag, MdHeadsetMic, MdLanguage, MdChevronRight, MdCheck } from "react-icons/md";
 import { setCitizenKz } from "@/entities/client";
+import { clearTokens } from "@/entities/auth";
+import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import { clearUser } from "@/entities/auth/model/authSlice";
+import { selectUser, selectServerTimeOffsetMs } from "@/entities/auth/model/selectors";
+import { locales, type Locale } from "@/i18n/config";
+import { setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
 import { UploadDocumentSupports } from "@/widgets/auth/upload-document";
 import styles from "./page.module.scss";
+
+const LOCALE_FLAGS: Record<Locale, string> = {
+  ru: "RU",
+  kz: "KZ",
+  en: "EN",
+  zh: "ZH",
+};
 
 const SITE_URL = "https://azvmotors.kz/";
 const BONUS_DURATION_MS = 6 * 60 * 60 * 1000;
@@ -23,27 +35,66 @@ function formatTimeLeft(ms: number): string {
 
 export default function UploadDocumentCitizenshipPage() {
   const t = useTranslations("authUploadDocument");
+  const tCommon = useTranslations("common");
   const router = useRouter();
+  const dispatch = useAppDispatch();
+  const currentLocale = useLocale() as Locale;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [supportOpen, setSupportOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
 
-  const endTime = useMemo(() => Date.now() + BONUS_DURATION_MS, []);
-  const [remainingMs, setRemainingMs] = useState(() =>
-    Math.max(0, endTime - Date.now())
-  );
+  const closeLang = useCallback(() => setLangOpen(false), []);
 
   useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLang();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [closeLang]);
+
+  const handleLocaleChange = useCallback((locale: Locale) => {
+    if (locale !== currentLocale) setLocale(locale);
+  }, [currentLocale]);
+
+  const handleLogout = useCallback(() => {
+    clearTokens();
+    dispatch(clearUser());
+    router.push("/auth");
+  }, [dispatch, router]);
+
+  const user = useAppSelector(selectUser);
+  const serverTimeOffsetMs = useAppSelector(selectServerTimeOffsetMs);
+
+  const serverNow = useCallback(
+    () => Date.now() - serverTimeOffsetMs,
+    [serverTimeOffsetMs]
+  );
+
+  const endTimeMs = useMemo(() => {
+    if (!user?.createdAt) return null;
+    return new Date(user.createdAt).getTime() + BONUS_DURATION_MS;
+  }, [user?.createdAt]);
+
+  const [remainingMs, setRemainingMs] = useState(() => {
+    if (!endTimeMs) return 0;
+    return Math.max(0, endTimeMs - serverNow());
+  });
+
+  useEffect(() => {
+    if (!endTimeMs) return;
     const tick = () => {
-      setRemainingMs((prev) => Math.max(0, endTime - Date.now()));
+      setRemainingMs(Math.max(0, endTimeMs - serverNow()));
     };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [endTime]);
+  }, [endTimeMs, serverNow]);
 
+  const showBonus = endTimeMs !== null && remainingMs > 0;
   const timeLeft = formatTimeLeft(remainingMs);
-  const progress = Math.min(1, remainingMs / BONUS_DURATION_MS);
+  const progress = endTimeMs ? Math.min(1, remainingMs / BONUS_DURATION_MS) : 0;
   const CIRCLE_R = 72;
   const CIRCLE_C = 2 * Math.PI * CIRCLE_R;
   const circleOffset = CIRCLE_C * (1 - progress);
@@ -71,18 +122,68 @@ export default function UploadDocumentCitizenshipPage() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
-        <Link href="/auth" className={styles.backLink} aria-label={t("back")}>
-          <MdArrowBack size={26} />
-        </Link>
         <button
           type="button"
-          className={styles.supportBtn}
-          onClick={() => setSupportOpen(true)}
-          aria-label={t("support")}
-          title={t("support")}
+          className={styles.logoutBtn}
+          onClick={handleLogout}
+          aria-label={tCommon("sidebar.logout")}
+          title={tCommon("sidebar.logout")}
         >
-          <MdHeadsetMic size={22} aria-hidden />
+          {tCommon("sidebar.logout")}
         </button>
+
+        <div className={styles.headerRight}>
+          <div className={styles.langWrap}>
+            <button
+              type="button"
+              className={styles.langToggle}
+              onClick={() => setLangOpen((o) => !o)}
+              aria-expanded={langOpen}
+              aria-haspopup="listbox"
+              aria-label={tCommon("sidebar.language")}
+            >
+              <MdLanguage size={20} aria-hidden />
+              <span>{LOCALE_FLAGS[currentLocale]}</span>
+              <MdChevronRight
+                size={18}
+                className={`${styles.langChevron} ${langOpen ? styles.langChevronOpen : ""}`}
+                aria-hidden
+              />
+            </button>
+            {langOpen && (
+              <>
+                <div className={styles.langBackdrop} onClick={closeLang} aria-hidden />
+                <div className={styles.langDropdown} role="listbox">
+                  {locales.map((loc) => (
+                    <button
+                      key={loc}
+                      type="button"
+                      role="option"
+                      aria-selected={loc === currentLocale}
+                      className={`${styles.langOption} ${loc === currentLocale ? styles.langOptionActive : ""}`}
+                      onClick={() => handleLocaleChange(loc)}
+                    >
+                      <span className={styles.langFlag}>{LOCALE_FLAGS[loc]}</span>
+                      <span className={styles.langLabel}>{LOCALE_LABELS[loc]}</span>
+                      {loc === currentLocale && (
+                        <MdCheck size={18} className={styles.langCheck} aria-hidden />
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+          <button
+            type="button"
+            className={styles.supportBtn}
+            onClick={() => setSupportOpen(true)}
+            aria-label={t("support")}
+            title={t("support")}
+          >
+            <MdHeadsetMic size={22} aria-hidden />
+          </button>
+        </div>
       </header>
 
       <div className={styles.content}>
@@ -117,40 +218,42 @@ export default function UploadDocumentCitizenshipPage() {
           </button>
         </div>
 
-        <div className={styles.bonusBlock}>
-          <p className={styles.bonusText}>{t("bonusText")}</p>
-          <div
-            className={styles.bonusTimerWrap}
-            style={{ width: CIRCLE_SIZE, height: CIRCLE_SIZE }}
-          >
-            <svg
-              className={styles.bonusCircleSvg}
-              viewBox={`0 0 ${CIRCLE_SIZE} ${CIRCLE_SIZE}`}
-              aria-hidden
+        {showBonus && (
+          <div className={styles.bonusBlock}>
+            <p className={styles.bonusText}>{t("bonusText")}</p>
+            <div
+              className={styles.bonusTimerWrap}
+              style={{ width: CIRCLE_SIZE, height: CIRCLE_SIZE }}
             >
-              <circle
-                className={styles.bonusCircleTrack}
-                cx={CIRCLE_SIZE / 2}
-                cy={CIRCLE_SIZE / 2}
-                r={CIRCLE_R}
-                fill="none"
-              />
-              <circle
-                className={styles.bonusCircleProgress}
-                cx={CIRCLE_SIZE / 2}
-                cy={CIRCLE_SIZE / 2}
-                r={CIRCLE_R}
-                fill="none"
-                strokeDasharray={CIRCLE_C}
-                strokeDashoffset={circleOffset}
-                transform={`rotate(-90 ${CIRCLE_SIZE / 2} ${CIRCLE_SIZE / 2})`}
-              />
-            </svg>
-            <span className={styles.bonusTimer} aria-live="polite">
-              {timeLeft}
-            </span>
+              <svg
+                className={styles.bonusCircleSvg}
+                viewBox={`0 0 ${CIRCLE_SIZE} ${CIRCLE_SIZE}`}
+                aria-hidden
+              >
+                <circle
+                  className={styles.bonusCircleTrack}
+                  cx={CIRCLE_SIZE / 2}
+                  cy={CIRCLE_SIZE / 2}
+                  r={CIRCLE_R}
+                  fill="none"
+                />
+                <circle
+                  className={styles.bonusCircleProgress}
+                  cx={CIRCLE_SIZE / 2}
+                  cy={CIRCLE_SIZE / 2}
+                  r={CIRCLE_R}
+                  fill="none"
+                  strokeDasharray={CIRCLE_C}
+                  strokeDashoffset={circleOffset}
+                  transform={`rotate(-90 ${CIRCLE_SIZE / 2} ${CIRCLE_SIZE / 2})`}
+                />
+              </svg>
+              <span className={styles.bonusTimer} aria-live="polite">
+                {timeLeft}
+              </span>
+            </div>
           </div>
-        </div>
+        )}
 
         <a
           href={SITE_URL}

@@ -6,19 +6,47 @@ type AuthStatus = "idle" | "loading" | "success" | "error";
 interface AuthState {
   user: User | null;
   status: AuthStatus;
+  serverTimeOffsetMs: number;
 }
 
 const initialState: AuthState = {
   user: null,
   status: "idle",
+  serverTimeOffsetMs: 0,
 };
 
-export const fetchMe = createAsyncThunk<User, void, { rejectValue: string }>(
+interface FetchMeResult {
+  user: User;
+  serverTimeOffsetMs: number;
+}
+
+async function getServerTimeOffset(): Promise<number> {
+  try {
+    const GRAPHQL_URL =
+      process.env.NEXT_PUBLIC_GRAPHQL_URL ?? "https://graphql.azvmotors.kz/graphql";
+    const beforeMs = Date.now();
+    const res = await fetch(GRAPHQL_URL, { method: "HEAD" });
+    const afterMs = Date.now();
+    const dateHeader = res.headers.get("Date");
+    if (!dateHeader) return 0;
+    const serverMs = new Date(dateHeader).getTime();
+    const clientMs = (beforeMs + afterMs) / 2;
+    return clientMs - serverMs;
+  } catch {
+    return 0;
+  }
+}
+
+export const fetchMe = createAsyncThunk<FetchMeResult, void, { rejectValue: string }>(
   "auth/fetchMe",
   async (_, { rejectWithValue }) => {
     const { getMe } = await import("../api/auth-api");
     try {
-      return await getMe();
+      const [user, serverTimeOffsetMs] = await Promise.all([
+        getMe(),
+        getServerTimeOffset(),
+      ]);
+      return { user, serverTimeOffsetMs };
     } catch (err) {
       return rejectWithValue(
         err instanceof Error ? err.message : "Failed to fetch user"
@@ -38,6 +66,7 @@ const authSlice = createSlice({
     clearUser(state) {
       state.user = null;
       state.status = "idle";
+      state.serverTimeOffsetMs = 0;
     },
   },
   extraReducers: (builder) => {
@@ -46,7 +75,8 @@ const authSlice = createSlice({
         state.status = "loading";
       })
       .addCase(fetchMe.fulfilled, (state, action) => {
-        state.user = action.payload;
+        state.user = action.payload.user;
+        state.serverTimeOffsetMs = action.payload.serverTimeOffsetMs;
         state.status = "success";
       })
       .addCase(fetchMe.rejected, (state) => {
