@@ -20,33 +20,12 @@ interface FetchMeResult {
   serverTimeOffsetMs: number;
 }
 
-async function getServerTimeOffset(): Promise<number> {
-  try {
-    const GRAPHQL_URL =
-      process.env.NEXT_PUBLIC_GRAPHQL_URL ?? "https://graphql.azvmotors.kz/graphql";
-    const beforeMs = Date.now();
-    const res = await fetch(GRAPHQL_URL, { method: "HEAD" });
-    const afterMs = Date.now();
-    const dateHeader = res.headers.get("Date");
-    if (!dateHeader) return 0;
-    const serverMs = new Date(dateHeader).getTime();
-    const clientMs = (beforeMs + afterMs) / 2;
-    return clientMs - serverMs;
-  } catch {
-    return 0;
-  }
-}
-
 export const fetchMe = createAsyncThunk<FetchMeResult, void, { rejectValue: string }>(
   "auth/fetchMe",
   async (_, { rejectWithValue }) => {
-    const { getMe } = await import("../api/auth-api");
+    const { getMeWithServerTime } = await import("../api/auth-api");
     try {
-      const [user, serverTimeOffsetMs] = await Promise.all([
-        getMe(),
-        getServerTimeOffset(),
-      ]);
-      return { user, serverTimeOffsetMs };
+      return await getMeWithServerTime();
     } catch (err) {
       return rejectWithValue(
         err instanceof Error ? err.message : "Failed to fetch user"

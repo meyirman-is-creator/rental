@@ -1,3 +1,4 @@
+import { print } from "graphql";
 import { gqlClient } from "@/shared/api/graphql-client";
 import {
   SEND_CODE,
@@ -79,6 +80,37 @@ export async function getMe(): Promise<User> {
     authGqlClient.request<{ me: User }>(GET_ME)
   );
   return data.me;
+}
+
+export interface GetMeWithServerTimeResult {
+  user: User;
+  serverTimeOffsetMs: number;
+}
+
+export async function getMeWithServerTime(): Promise<GetMeWithServerTimeResult> {
+  const result = await requestWithAuth(async () => {
+    const res = await authGqlClient.rawRequest<{ me: User }>(
+      typeof GET_ME === "string" ? GET_ME : print(GET_ME),
+      {}
+    );
+    if (res.errors?.length) {
+      const err = new Error(res.errors[0]?.message ?? "GraphQL error");
+      (err as Error & { response?: { status: number } }).response = {
+        status: res.status,
+      };
+      throw err;
+    }
+    const user = res.data.me;
+    const dateHeader = res.headers.get("Date");
+    let serverTimeOffsetMs = 0;
+    if (dateHeader) {
+      const serverMs = new Date(dateHeader).getTime();
+      const clientMs = Date.now();
+      serverTimeOffsetMs = clientMs - serverMs;
+    }
+    return { user, serverTimeOffsetMs };
+  });
+  return result;
 }
 
 export async function getMyApplication(): Promise<Application | null> {

@@ -99,6 +99,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/auth", request.url));
   }
 
+  // --- /auth/upload-document/* without any token → redirect to /auth ---
+  if (pathname.startsWith("/auth/upload-document") && !accessToken && !refreshTokenValue) {
+    return NextResponse.redirect(new URL("/auth", request.url));
+  }
+
   // --- No access token but have refresh → try refresh ---
   let newTokens: { accessToken: string; refreshToken: string } | null = null;
 
