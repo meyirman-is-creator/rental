@@ -8,5 +8,6 @@
   "back": "Back",
   "support": "Support",
   "siteLink": "Go to website",
-  "mapCarsAvailable": "{count} cars available"
+  "mapCarsAvailable": "{count} cars available",
+  "viewAllCars": "View all cars"
 }

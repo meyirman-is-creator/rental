@@ -55,7 +55,13 @@
   color: #fff;
   font-size: 13px;
   font-weight: 600;
-  pointer-events: none;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
 }
 
 .mapBadgeDot {

@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import carsData from "@/shared/constants/carsForMap.json";
 import styles from "./upload-document-map.module.scss";
@@ -29,17 +30,19 @@ export function UploadDocumentMap() {
 
   const vehicles = useMemo(() => {
     const seen = new Set<string>();
-    return carsData.vehicles.filter((v) => {
-      if (
-        v.latitude == null ||
-        v.longitude == null ||
-        v.status !== "FREE" ||
-        seen.has(v.id)
-      )
-        return false;
-      seen.add(v.id);
-      return true;
-    });
+    return carsData.vehicles.filter(
+      (v): v is typeof v & { latitude: number; longitude: number } => {
+        if (
+          v.latitude == null ||
+          v.longitude == null ||
+          v.status !== "FREE" ||
+          seen.has(v.id)
+        )
+          return false;
+        seen.add(v.id);
+        return true;
+      }
+    );
   }, []);
 
   const accessToken = isMounted
@@ -65,10 +68,13 @@ export function UploadDocumentMap() {
         />
       </div>
       <div className={styles.mapGradient} />
-      <div className={styles.mapBadge}>
+      <Link
+        href="/auth/upload-document/map"
+        className={styles.mapBadge}
+      >
         <span className={styles.mapBadgeDot} />
-        {t("mapCarsAvailable", { count: vehicles.length })}
-      </div>
+        {t("viewAllCars")}
+      </Link>
     </div>
   );
 }

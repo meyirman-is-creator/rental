@@ -8,5 +8,6 @@
   "back": "Артқа",
   "support": "Қолдау",
   "siteLink": "Сайтқа өту",
-  "mapCarsAvailable": "{count} авто қолжетімді"
+  "mapCarsAvailable": "{count} авто қолжетімді",
+  "viewAllCars": "Барлық көліктерді көру"
 }

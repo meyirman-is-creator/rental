@@ -8,5 +8,6 @@
   "back": "Назад",
   "support": "Поддержка",
   "siteLink": "Перейти на сайт",
-  "mapCarsAvailable": "{count} авто доступно"
+  "mapCarsAvailable": "{count} авто доступно",
+  "viewAllCars": "Посмотреть все машины"
 }

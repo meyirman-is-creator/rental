@@ -8,5 +8,6 @@
   "back": "返回",
   "support": "客服",
   "siteLink": "访问网站",
-  "mapCarsAvailable": "{count} 辆车可用"
+  "mapCarsAvailable": "{count} 辆车可用",
+  "viewAllCars": "查看所有车辆"
 }
