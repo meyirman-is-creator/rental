@@ -10,6 +10,7 @@ import {
   GET_ME,
   GET_MY_APPLICATION,
   GET_REGISTRATION_INFO,
+  UPLOAD_DOCUMENTS,
 } from "./auth.graphql";
 import { saveTokens } from "../lib/token";
 import { doRefresh } from "../lib/refresh";
@@ -20,6 +21,7 @@ import type {
   User,
   Application,
   RegistrationInfo,
+  DocumentUploadInput,
 } from "../model/types";
 
 export async function sendCode(phone: string): Promise<OperationResult> {
@@ -127,4 +129,60 @@ export async function getRegistrationInfo(): Promise<RegistrationInfo> {
     )
   );
   return data.registrationInfo;
+}
+
+/** Strip time/tz from ISO datetime → YYYY-MM-DD (identity-service expects date only). */
+function toDateOnly(v: string | null | undefined): string | null {
+  if (v == null) return null;
+  const s = v.trim();
+  if (!s) return null;
+  return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : s;
+}
+
+const DATE_FIELDS = new Set(["birthDate", "idCardExpiry", "driversLicenseExpiry"]);
+
+/** Build variables-safe object for GraphQL (no undefined; dates normalized to YYYY-MM-DD). */
+function cleanDocumentInput(
+  input: DocumentUploadInput
+): Record<string, string | boolean | null> {
+  const keys: (keyof DocumentUploadInput)[] = [
+    "firstName",
+    "lastName",
+    "middleName",
+    "birthDate",
+    "iin",
+    "passportNumber",
+    "idCardExpiry",
+    "driversLicenseExpiry",
+    "email",
+    "isCitizenKz",
+    "documentFrontUrl",
+    "documentBackUrl",
+    "driversLicenseUrl",
+    "selfieWithLicenseUrl",
+    "selfieUrl",
+    "psychNeurologyCertificateUrl",
+    "pensionContributionsCertificateUrl",
+  ];
+  const out: Record<string, string | boolean | null> = {};
+  for (const k of keys) {
+    const v = input[k];
+    if (v !== undefined) {
+      out[k] = DATE_FIELDS.has(k) ? toDateOnly(v as string) : (v as string | boolean | null);
+    }
+  }
+  return out;
+}
+
+export async function uploadDocuments(
+  input: DocumentUploadInput
+): Promise<Application> {
+  const variables = { input: cleanDocumentInput(input) };
+  const data = await requestWithAuth(() =>
+    authGqlClient.request<{ uploadDocuments: Application }>(
+      UPLOAD_DOCUMENTS,
+      variables
+    )
+  );
+  return data.uploadDocuments;
 }

@@ -8,6 +8,7 @@ export {
   getMe,
   getMyApplication,
   getRegistrationInfo,
+  uploadDocuments,
 } from "./api/auth-api";
 
 export {
@@ -30,4 +31,5 @@ export type {
   User,
   Application,
   RegistrationInfo,
+  DocumentUploadInput,
 } from "./model/types";

@@ -57,6 +57,21 @@ export const RESEND_EMAIL_CODE = gql`
 `;
 
 /**
+ * DocumentUploadInput — bff identity.py DocumentUploadInput (camelCase in GraphQL).
+ * All fields optional. Used for uploadDocuments mutation.
+ */
+export const UPLOAD_DOCUMENTS = gql`
+  mutation UploadDocuments($input: DocumentUploadInput!) {
+    uploadDocuments(input: $input) {
+      id
+      status
+      financierStatus
+      mvdStatus
+    }
+  }
+`;
+
+/**
  * User fields from bff_service/core/app/graphql/types/identity.py (User)
  * GraphQL schema exposes camelCase.
  */
@@ -96,6 +111,7 @@ export const GET_ME = gql`
       adminComment
       createdAt
       updatedAt
+      isInformationsFilled
     }
   }
 `;
@@ -115,6 +131,7 @@ export const GET_MY_APPLICATION = gql`
       selfieWithLicenseUrl
       driversLicenseUrl
       idCardExpiry
+      iin
       psychNeurologyCertificateUrl
       narcologyCertificateUrl
       pensionContributionsCertificateUrl

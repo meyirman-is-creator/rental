@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -12,6 +12,7 @@ import {
   type InformationsFieldName,
 } from "@/features/auth/upload-document-informations";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
+import { getMe, getMyApplication, uploadDocuments } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 type FormErrors = Record<string, string>;
@@ -33,6 +34,11 @@ export default function UploadDocumentInformationsPage() {
   const [driverLicenseExpiry, setDriverLicenseExpiry] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [showConsentViewer, setShowConsentViewer] = useState(false);
+  const [initialLoadDone, setInitialLoadDone] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const hasUserChangedRef = useRef(false);
 
   const monthNames = useMemo(
     () => [
@@ -69,6 +75,219 @@ export default function UploadDocumentInformationsPage() {
   };
   const isValid = isInformationsFormValid(formData, errors, isCitizen);
 
+  // Normalize API date (ISO datetime) to YYYY-MM-DD for form/date picker
+  const toDateOnly = (v: string | null | undefined) =>
+    v && typeof v === "string" && v.length >= 10 ? v.slice(0, 10) : v ?? "";
+
+  // Initial load: pre-fill from me() and myApplication()
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const [user, application] = await Promise.all([
+          getMe(),
+          getMyApplication(),
+        ]);
+        if (cancelled) return;
+        if (user.firstName != null) setFirstName(user.firstName);
+        if (user.lastName != null) setLastName(user.lastName);
+        if (user.middleName != null) setPatronymic(user.middleName);
+        if (user.birthDate != null) setDateOfBirth(toDateOnly(user.birthDate));
+        setIin(application?.iin ?? user.iin ?? "");
+        if (user.passportNumber != null) setPassportNumber(user.passportNumber);
+        if (user.driversLicenseExpiry != null)
+          setDriverLicenseExpiry(toDateOnly(user.driversLicenseExpiry));
+        if (application?.idCardExpiry != null) {
+          const expiry = toDateOnly(application.idCardExpiry);
+          setIdCardExpiry(expiry);
+          setPassportExpiry(expiry); // тот же idCardExpiry для не-граждан (срок паспорта)
+        }
+        setInitialLoadDone(true);
+      } catch {
+        setInitialLoadDone(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  type InputOverrides = Partial<{
+    dateOfBirth: string;
+    passportExpiry: string;
+    idCardExpiry: string;
+    driverLicenseExpiry: string;
+  }>;
+
+  type SaveableField =
+    | "firstName"
+    | "lastName"
+    | "patronymic"
+    | "dateOfBirth"
+    | "passportExpiry"
+    | "idCardExpiry"
+    | "driverLicenseExpiry"
+    | "passportNumber"
+    | "iin";
+
+  /** Build payload with only one field (for blur → send only changed field). */
+  const buildPartialInput = useCallback(
+    (field: SaveableField): Record<string, string | boolean | null> => {
+      const empty = (s: string) => (s.trim() || null) as string | null;
+      switch (field) {
+        case "firstName":
+          return { firstName: empty(firstName) };
+        case "lastName":
+          return { lastName: empty(lastName) };
+        case "patronymic":
+          return { middleName: empty(patronymic) };
+        case "dateOfBirth":
+          return { birthDate: dateOfBirth || null };
+        case "driverLicenseExpiry":
+          return { driversLicenseExpiry: driverLicenseExpiry || null };
+        case "passportExpiry":
+          return { idCardExpiry: passportExpiry || null };
+        case "idCardExpiry":
+          return { idCardExpiry: idCardExpiry || null };
+        case "passportNumber":
+          return { passportNumber: empty(passportNumber) };
+        case "iin":
+          return { iin: iin.replace(/\D/g, "") || null };
+        default:
+          return {};
+      }
+    },
+    [
+      firstName,
+      lastName,
+      patronymic,
+      dateOfBirth,
+      driverLicenseExpiry,
+      passportExpiry,
+      idCardExpiry,
+      passportNumber,
+      iin,
+    ]
+  );
+
+  /** Build payload from date-picker overrides only (API key names). */
+  const buildPartialInputFromOverrides = useCallback(
+    (overrides: InputOverrides): Record<string, string | boolean | null> => {
+      const out: Record<string, string | null> = {};
+      if (overrides.dateOfBirth !== undefined)
+        out.birthDate = overrides.dateOfBirth || null;
+      if (overrides.driverLicenseExpiry !== undefined)
+        out.driversLicenseExpiry = overrides.driverLicenseExpiry || null;
+      if (overrides.idCardExpiry !== undefined)
+        out.idCardExpiry = overrides.idCardExpiry || null;
+      if (overrides.passportExpiry !== undefined)
+        out.idCardExpiry = overrides.passportExpiry || null;
+      return out;
+    },
+    []
+  );
+
+  /** Full form payload (for submit only). */
+  const buildInput = useCallback(() => {
+    const input: Record<string, string | boolean | null | undefined> = {
+      firstName: firstName.trim() || null,
+      lastName: lastName.trim() || null,
+      middleName: patronymic.trim() || null,
+      birthDate: dateOfBirth || null,
+      driversLicenseExpiry: driverLicenseExpiry || null,
+      isCitizenKz: isCitizen,
+    };
+    if (isCitizen) {
+      input.iin = iin.replace(/\D/g, "") || null;
+      input.idCardExpiry = idCardExpiry || null;
+    } else {
+      input.passportNumber = passportNumber.trim() || null;
+      input.idCardExpiry = passportExpiry || null;
+    }
+    return input;
+  }, [
+    firstName,
+    lastName,
+    patronymic,
+    dateOfBirth,
+    driverLicenseExpiry,
+    isCitizen,
+    iin,
+    idCardExpiry,
+    passportNumber,
+    passportExpiry,
+  ]);
+
+  /** Проверяет, что все поля в payload проходят валидацию; при ошибке возвращает false. */
+  const isPartialPayloadValid = useCallback(
+    (payload: Record<string, string | boolean | null>): boolean => {
+      const v = (name: InformationsFieldName, value: string) =>
+        !validateInformationsField(name, value, {
+          isCitizen,
+          birthDate: dateOfBirth,
+        });
+      const str = (x: unknown) => (x != null && typeof x === "string" ? x : "");
+      if ("firstName" in payload && !v("firstName", str(payload.firstName)))
+        return false;
+      if ("lastName" in payload && !v("lastName", str(payload.lastName)))
+        return false;
+      if ("middleName" in payload) {
+        // отчество необязательное, не валидируем
+      }
+      if ("birthDate" in payload && !v("dateOfBirth", str(payload.birthDate)))
+        return false;
+      if ("driversLicenseExpiry" in payload && !v("driverLicenseExpiry", str(payload.driversLicenseExpiry)))
+        return false;
+      if ("idCardExpiry" in payload) {
+        const val = str(payload.idCardExpiry);
+        if (!v(isCitizen ? "idCardExpiry" : "passportExpiry", val))
+          return false;
+      }
+      if ("passportNumber" in payload && !v("passportNumber", str(payload.passportNumber)))
+        return false;
+      if ("iin" in payload && !v("iin", str(payload.iin)))
+        return false;
+      return true;
+    },
+    [isCitizen, dateOfBirth]
+  );
+
+  const saveOnBlur = useCallback(
+    (fieldOrOverrides?: SaveableField | InputOverrides) => {
+      if (!initialLoadDone || !hasUserChangedRef.current) return;
+      setSaveError(null);
+      let payload: Record<string, string | boolean | null>;
+      if (typeof fieldOrOverrides === "string") {
+        payload = buildPartialInput(fieldOrOverrides);
+      } else if (fieldOrOverrides && typeof fieldOrOverrides === "object") {
+        const overrides = fieldOrOverrides as InputOverrides;
+        if (
+          overrides.dateOfBirth === undefined &&
+          overrides.passportExpiry === undefined &&
+          overrides.idCardExpiry === undefined &&
+          overrides.driverLicenseExpiry === undefined
+        ) {
+          return;
+        }
+        payload = buildPartialInputFromOverrides(overrides);
+      } else {
+        return;
+      }
+      if (Object.keys(payload).length === 0) return;
+      if (!isPartialPayloadValid(payload)) return;
+      uploadDocuments(payload).catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        setSaveError(msg || "Ошибка сохранения");
+      });
+    },
+    [
+      initialLoadDone,
+      buildPartialInput,
+      buildPartialInputFromOverrides,
+      isPartialPayloadValid,
+    ]
+  );
+
   const updateField = useCallback(
     (name: InformationsFieldName, value: string) => {
       const errorKey = validateInformationsField(name, value, {
@@ -90,6 +309,7 @@ export default function UploadDocumentInformationsPage() {
 
   const handleChange = useCallback(
     (name: InformationsFieldName, value: string) => {
+      hasUserChangedRef.current = true;
       switch (name) {
         case "firstName":
           setFirstName(value);
@@ -135,13 +355,22 @@ export default function UploadDocumentInformationsPage() {
   );
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
+      setSubmitError(null);
       if (!isValid) return;
-      // TODO: отправить данные и перейти дальше
-      router.push("/auth");
+      setSubmitting(true);
+      try {
+        await uploadDocuments(buildInput());
+        router.push("/auth");
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        setSubmitError(msg || "Не удалось отправить данные");
+      } finally {
+        setSubmitting(false);
+      }
     },
-    [isValid, router]
+    [isValid, router, buildInput]
   );
 
   const backHref = "/auth/upload-document";
@@ -175,6 +404,7 @@ export default function UploadDocumentInformationsPage() {
               placeholder={t("firstName")}
               value={firstName}
               onChange={(e) => handleChange("firstName", e.target.value)}
+              onBlur={() => saveOnBlur("firstName")}
               aria-label={t("firstName")}
               aria-invalid={!!errors.firstName}
             />
@@ -196,6 +426,7 @@ export default function UploadDocumentInformationsPage() {
               placeholder={t("lastName")}
               value={lastName}
               onChange={(e) => handleChange("lastName", e.target.value)}
+              onBlur={() => saveOnBlur("lastName")}
               aria-label={t("lastName")}
               aria-invalid={!!errors.lastName}
             />
@@ -216,7 +447,11 @@ export default function UploadDocumentInformationsPage() {
               className={styles.textInput}
               placeholder={t("patronymic")}
               value={patronymic}
-              onChange={(e) => setPatronymic(e.target.value)}
+              onChange={(e) => {
+                hasUserChangedRef.current = true;
+                setPatronymic(e.target.value);
+              }}
+              onBlur={() => saveOnBlur("patronymic")}
               aria-label={t("patronymic")}
             />
           </div>
@@ -236,6 +471,7 @@ export default function UploadDocumentInformationsPage() {
                   placeholder={t("placeholderIin")}
                   value={iin}
                   onChange={(e) => handleChange("iin", e.target.value)}
+                  onBlur={() => saveOnBlur("iin")}
                   aria-label={t("iin")}
                   aria-invalid={!!errors.iin}
                   maxLength={12}
@@ -261,6 +497,7 @@ export default function UploadDocumentInformationsPage() {
                   placeholder={t("placeholderPassportNumber")}
                   value={passportNumber}
                   onChange={(e) => handleChange("passportNumber", e.target.value)}
+                  onBlur={() => saveOnBlur("passportNumber")}
                   aria-label={t("passportNumber")}
                   aria-invalid={!!errors.passportNumber}
                 />
@@ -280,7 +517,7 @@ export default function UploadDocumentInformationsPage() {
             <CustomDatePicker
               id="dateOfBirth"
               value={dateOfBirth}
-              onChange={(v) => handleChange("dateOfBirth", v)}
+              onChange={(v) => { handleChange("dateOfBirth", v); saveOnBlur({ dateOfBirth: v }); }}
               minYear={1940}
               maxYear={currentYear}
               maxDate={todayStr}
@@ -305,7 +542,7 @@ export default function UploadDocumentInformationsPage() {
               <CustomDatePicker
                 id="idCardExpiry"
                 value={idCardExpiry}
-                onChange={(v) => handleChange("idCardExpiry", v)}
+                onChange={(v) => { handleChange("idCardExpiry", v); saveOnBlur({ idCardExpiry: v }); }}
                 minYear={expiryMinYear}
                 maxYear={expiryMaxYear}
                 minDate={tomorrowStr}
@@ -329,7 +566,7 @@ export default function UploadDocumentInformationsPage() {
               <CustomDatePicker
                 id="passportExpiry"
                 value={passportExpiry}
-                onChange={(v) => handleChange("passportExpiry", v)}
+                onChange={(v) => { handleChange("passportExpiry", v); saveOnBlur({ passportExpiry: v }); }}
                 minYear={expiryMinYear}
                 maxYear={expiryMaxYear}
                 minDate={tomorrowStr}
@@ -354,7 +591,7 @@ export default function UploadDocumentInformationsPage() {
             <CustomDatePicker
               id="driverLicenseExpiry"
               value={driverLicenseExpiry}
-              onChange={(v) => handleChange("driverLicenseExpiry", v)}
+              onChange={(v) => { handleChange("driverLicenseExpiry", v); saveOnBlur({ driverLicenseExpiry: v }); }}
               minYear={expiryMinYear}
               maxYear={expiryMaxYear}
               minDate={tomorrowStr}
@@ -382,12 +619,23 @@ export default function UploadDocumentInformationsPage() {
             </button>
           </p>
 
+          {saveError && (
+            <p className={styles.errorMessage} role="alert">
+              {saveError}
+            </p>
+          )}
+          {submitError && (
+            <p className={styles.errorMessage} role="alert">
+              {submitError}
+            </p>
+          )}
+
           <button
             type="submit"
             className={styles.continueBtn}
-            disabled={!isValid}
+            disabled={!isValid || submitting}
           >
-            {t("continueButton")}
+            {submitting ? "..." : t("continueButton")}
           </button>
         </form>
       </div>
