@@ -102,7 +102,13 @@ export async function middleware(request: NextRequest) {
 
   // --- Protected pages without any token → redirect to /auth ---
   if (!accessToken && !refreshTokenValue) {
-    if (pathname.startsWith("/client") || pathname.startsWith("/auth/upload-document") || pathname.startsWith("/auth/registration/finish")) {
+    if (
+      pathname.startsWith("/client") ||
+      pathname.startsWith("/auth/upload-document") ||
+      pathname.startsWith("/auth/registration/finish") ||
+      pathname.startsWith("/auth/registration/set-email") ||
+      pathname.startsWith("/auth/registration/verify-email")
+    ) {
       return NextResponse.redirect(new URL("/auth", request.url));
     }
     return NextResponse.next();
@@ -141,7 +147,26 @@ export async function middleware(request: NextRequest) {
 
     // ====== Registration funnel (strict priority) ======
 
-    // 1) Contracts not signed → /auth/registration/finish
+    // 1) No email → /auth/registration/set-email (allow verify-email if email in URL — e.g. just after set-email submit)
+    if (me.email == null || me.email.trim() === "") {
+      if (pathname.startsWith("/auth/registration/set-email")) {
+        return makeResponse(request, null, newTokens);
+      }
+      if (pathname.startsWith("/auth/registration/verify-email") && request.nextUrl.searchParams.get("email")?.trim()) {
+        return makeResponse(request, null, newTokens);
+      }
+      return makeResponse(request, "/auth/registration/set-email", newTokens);
+    }
+
+    // 2) Email not verified → /auth/registration/verify-email
+    if (!me.isEmailVerified) {
+      if (pathname.startsWith("/auth/registration/verify-email")) {
+        return makeResponse(request, null, newTokens);
+      }
+      return makeResponse(request, "/auth/registration/verify-email", newTokens);
+    }
+
+    // 3) Contracts not signed → /auth/registration/finish
     if (me.isContractsSigned !== true) {
       if (pathname.startsWith("/auth/registration/finish")) {
         return makeResponse(request, null, newTokens);
@@ -149,7 +174,7 @@ export async function middleware(request: NextRequest) {
       return makeResponse(request, "/auth/registration/finish", newTokens);
     }
 
-    // 2) Citizenship not chosen → /auth/upload-document
+    // 5) Citizenship not chosen → /auth/upload-document
     if (me.isCitizenKz == null) {
       if (pathname === "/auth/upload-document") {
         return makeResponse(request, null, newTokens);
@@ -158,29 +183,30 @@ export async function middleware(request: NextRequest) {
     }
 
     const citizen = String(me.isCitizenKz);
+    const certificatesRequired = me.isCitizenKz === true && !me.isCertificatesUploaded;
+    const uploadDocumentComplete =
+      me.isInformationsFilled && me.isPhotosUploaded && !certificatesRequired;
 
-    // 3) Informations not filled → /auth/upload-document/informations?citizen=...
-    if (!me.isInformationsFilled) {
-      if (pathname.startsWith("/auth/upload-document/informations")) {
+    // 6–8) Upload-document flow not complete — allow free navigation between these four pages
+    if (!uploadDocumentComplete) {
+      const onUploadDocument =
+        pathname === "/auth/upload-document" ||
+        pathname.startsWith("/auth/upload-document/informations") ||
+        pathname.startsWith("/auth/upload-document/photos") ||
+        pathname.startsWith("/auth/upload-document/certificates");
+      if (onUploadDocument) {
         return makeResponse(request, null, newTokens);
       }
-      return makeResponse(request, `/auth/upload-document/informations?citizen=${citizen}`, newTokens);
-    }
-
-    // 4) Photos not uploaded → /auth/upload-document/photos?citizen=...
-    if (!me.isPhotosUploaded) {
-      if (pathname.startsWith("/auth/upload-document/photos")) {
-        return makeResponse(request, null, newTokens);
+      // Redirect to first incomplete step when coming from outside
+      if (!me.isInformationsFilled) {
+        return makeResponse(request, `/auth/upload-document/informations?citizen=${citizen}`, newTokens);
       }
-      return makeResponse(request, `/auth/upload-document/photos?citizen=${citizen}`, newTokens);
-    }
-
-    // 5) Certificates not uploaded (KZ citizens only) → /auth/upload-document/certificates?citizen=true
-    if (me.isCitizenKz === true && !me.isCertificatesUploaded) {
-      if (pathname.startsWith("/auth/upload-document/certificates")) {
-        return makeResponse(request, null, newTokens);
+      if (!me.isPhotosUploaded) {
+        return makeResponse(request, `/auth/upload-document/photos?citizen=${citizen}`, newTokens);
       }
-      return makeResponse(request, "/auth/upload-document/certificates?citizen=true", newTokens);
+      if (certificatesRequired) {
+        return makeResponse(request, "/auth/upload-document/certificates?citizen=true", newTokens);
+      }
     }
 
     // ====== All funnel steps passed — user is fully set up ======
