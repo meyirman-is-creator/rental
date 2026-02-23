@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack, MdCheckCircle, MdRadioButtonUnchecked, MdContentCopy } from "react-icons/md";
 import { AuthRegistrationFinishDocViewer } from "@/features/auth/auth-registration-finish-page";
 import { signContract } from "@/entities/contracts";
+import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import { fetchMe, selectUser } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 const CONTRACT_TYPES = ["USER_AGREEMENT", "CONSENT_TO_DATA_PROCESSING", "MAIN_CONTRACT"] as const;
@@ -15,11 +17,22 @@ export default function RegistrationFinishPage() {
   const t = useTranslations("authRegistrationFinish");
   const tCommon = useTranslations("common");
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector(selectUser);
 
-  const [login, setLogin] = useState(searchParams.get("login") || "");
-  const [visitorId, setVisitorId] = useState(searchParams.get("id") || "");
-  const [signature, setSignature] = useState(searchParams.get("signature") || "");
+  useEffect(() => {
+    dispatch(fetchMe());
+  }, [dispatch]);
+
+  const fullName = [user?.lastName, user?.firstName, user?.middleName].filter(Boolean).join(" ");
+  const login = user?.phone ?? "";
+  const visitorId = user?.id ?? "";
+
+  const [signature, setSignature] = useState("");
+
+  useEffect(() => {
+    if (user?.digitalSignature) setSignature(user.digitalSignature);
+  }, [user?.digitalSignature]);
 
   const [checks, setChecks] = useState([false, false, false]);
   const [signingIndex, setSigningIndex] = useState<number | null>(null);
@@ -92,6 +105,21 @@ export default function RegistrationFinishPage() {
         <p className={styles.subheadline}>{t("subheadline")}</p>
 
         <div className={styles.card}>
+          <div className={styles.cardRow}>
+            <div className={styles.cardLabelRow}>
+              <span className={styles.cardLabel}>{t("labelFullName")}</span>
+              <button
+                type="button"
+                className={styles.cardCopyBtn}
+                onClick={() => copyToClipboard(fullName)}
+                aria-label={tCommon("actions.copy")}
+                disabled={!fullName}
+              >
+                <MdContentCopy size={18} />
+              </button>
+            </div>
+            <span className={styles.cardValue}>{fullName || "—"}</span>
+          </div>
           <div className={styles.cardRow}>
             <div className={styles.cardLabelRow}>
               <span className={styles.cardLabel}>{t("labelLogin")}</span>
@@ -208,7 +236,7 @@ export default function RegistrationFinishPage() {
           injectData={
             docView.url.includes("main_contract")
               ? {
-                  full_name: "",
+                  full_name: fullName,
                   login,
                   client_id: visitorId,
                   digital_signature: signature,

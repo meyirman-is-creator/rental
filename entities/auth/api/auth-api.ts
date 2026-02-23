@@ -24,10 +24,23 @@ import type {
   DocumentUploadInput,
 } from "../model/types";
 
-export async function sendCode(phone: string): Promise<OperationResult> {
+export interface SendCodeOptions {
+  firstName?: string | null;
+  lastName?: string | null;
+  middleName?: string | null;
+}
+
+export async function sendCode(
+  phone: string,
+  options?: SendCodeOptions
+): Promise<OperationResult> {
+  const variables: Record<string, unknown> = { phone };
+  if (options?.firstName != null) variables.firstName = options.firstName;
+  if (options?.lastName != null) variables.lastName = options.lastName;
+  if (options?.middleName != null) variables.middleName = options.middleName;
   const data = await gqlClient.request<{ sendCode: OperationResult }>(
     SEND_CODE,
-    { phone }
+    variables
   );
   return data.sendCode;
 }

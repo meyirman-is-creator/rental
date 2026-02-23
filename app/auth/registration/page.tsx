@@ -31,13 +31,17 @@ export default function AuthRegistrationPage() {
   const tCommon = useTranslations("common");
   const router = useRouter();
   const [digits, setDigits] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [middleName, setMiddleName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
 
   const displayPhone = formatPhone(digits);
   const isPhoneValid = digits.length === 10;
-  const isValid = isPhoneValid;
+  const isNameValid = firstName.trim().length > 0 && lastName.trim().length > 0;
+  const isValid = isPhoneValid && isNameValid;
 
   const handlePhoneChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const raw = e.target.value;
@@ -55,7 +59,11 @@ export default function AuthRegistrationPage() {
       setError(null);
 
       try {
-        await sendCode(phone);
+        await sendCode(phone, {
+          firstName: firstName.trim() || undefined,
+          lastName: lastName.trim() || undefined,
+          middleName: middleName.trim() || undefined,
+        });
         router.push(`/auth/registration/verify-sms?phone=${encodeURIComponent(phone)}`);
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
@@ -63,7 +71,7 @@ export default function AuthRegistrationPage() {
         setLoading(false);
       }
     },
-    [isValid, loading, digits, router]
+    [isValid, loading, digits, firstName, lastName, middleName, router]
   );
 
   return (
@@ -81,6 +89,34 @@ export default function AuthRegistrationPage() {
       <form className={styles.content} onSubmit={handleSubmit}>
         <h1 className={styles.headline}>{t("headline")}</h1>
         <p className={styles.subheadline}>{t("subheadline")}</p>
+
+        <input
+          type="text"
+          autoComplete="given-name"
+          className={styles.textInput}
+          placeholder={t("namePlaceholder")}
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+          aria-label={t("namePlaceholder")}
+        />
+        <input
+          type="text"
+          autoComplete="family-name"
+          className={styles.textInput}
+          placeholder={t("surnamePlaceholder")}
+          value={lastName}
+          onChange={(e) => setLastName(e.target.value)}
+          aria-label={t("surnamePlaceholder")}
+        />
+        <input
+          type="text"
+          autoComplete="additional-name"
+          className={styles.textInput}
+          placeholder={t("patronymicPlaceholder")}
+          value={middleName}
+          onChange={(e) => setMiddleName(e.target.value)}
+          aria-label={t("patronymicPlaceholder")}
+        />
 
         <div className={styles.phoneWrap}>
           <span className={styles.countryCode} aria-hidden>

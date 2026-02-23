@@ -1,8 +1,8 @@
 import { gql } from "graphql-request";
 
 export const SEND_CODE = gql`
-  mutation SendCode($phone: String!) {
-    sendCode(phone: $phone) {
+  mutation SendCode($phone: String!, $firstName: String, $lastName: String, $middleName: String) {
+    sendCode(phone: $phone, firstName: $firstName, lastName: $lastName, middleName: $middleName) {
       success
       message
     }

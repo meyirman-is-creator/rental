@@ -6,7 +6,7 @@ const REFRESH_TOKEN_KEY = "azv_refresh_token";
 const GRAPHQL_URL =
   process.env.NEXT_PUBLIC_GRAPHQL_URL ?? "https://graphql.azvmotors.kz/graphql";
 
-const ME_QUERY = `query Me { me { id isEmailVerified isDocumentsUploaded isInformationsFilled isCitizenKz email role } }`;
+const ME_QUERY = `query Me { me { id isEmailVerified isDocumentsUploaded isInformationsFilled isCitizenKz isContractsSigned isPhotosUploaded isCertificatesUploaded email role } }`;
 const REFRESH_MUTATION = `mutation RefreshToken($refreshToken: String!) { refreshToken(refreshToken: $refreshToken) { accessToken refreshToken tokenType } }`;
 
 interface MeData {
@@ -14,7 +14,10 @@ interface MeData {
   isEmailVerified: boolean;
   isDocumentsUploaded: boolean;
   isInformationsFilled: boolean;
-  isCitizenKz: boolean;
+  isCitizenKz: boolean | null;
+  isContractsSigned: boolean | null;
+  isPhotosUploaded: boolean | null;
+  isCertificatesUploaded: boolean;
   email: string | null;
   role: string | null;
 }
@@ -80,15 +83,16 @@ function setTokenCookies(
   return response;
 }
 
-const AUTH_ALLOWED_WITH_TOKEN = [
-  "/auth/registration/verify-email",
-  "/auth/registration/set-email",
-  "/auth/registration/finish",
-  "/auth/upload-document",
-];
-
-function isAuthAllowedWithToken(pathname: string): boolean {
-  return AUTH_ALLOWED_WITH_TOKEN.some((p) => pathname.startsWith(p));
+function makeResponse(
+  request: NextRequest,
+  redirectTo: string | null,
+  tokens: { accessToken: string; refreshToken: string } | null,
+): NextResponse {
+  const res = redirectTo
+    ? NextResponse.redirect(new URL(redirectTo, request.url))
+    : NextResponse.next();
+  if (tokens) setTokenCookies(res, tokens.accessToken, tokens.refreshToken);
+  return res;
 }
 
 export async function middleware(request: NextRequest) {
@@ -96,14 +100,12 @@ export async function middleware(request: NextRequest) {
   let accessToken = request.cookies.get(ACCESS_TOKEN_KEY)?.value;
   const refreshTokenValue = request.cookies.get(REFRESH_TOKEN_KEY)?.value;
 
-  // --- /client/* without any token → redirect to /auth ---
-  if (pathname.startsWith("/client") && !accessToken && !refreshTokenValue) {
-    return NextResponse.redirect(new URL("/auth", request.url));
-  }
-
-  // --- /auth/upload-document/* without any token → redirect to /auth ---
-  if (pathname.startsWith("/auth/upload-document") && !accessToken && !refreshTokenValue) {
-    return NextResponse.redirect(new URL("/auth", request.url));
+  // --- Protected pages without any token → redirect to /auth ---
+  if (!accessToken && !refreshTokenValue) {
+    if (pathname.startsWith("/client") || pathname.startsWith("/auth/upload-document") || pathname.startsWith("/auth/registration/finish")) {
+      return NextResponse.redirect(new URL("/auth", request.url));
+    }
+    return NextResponse.next();
   }
 
   // --- No access token but have refresh → try refresh ---
@@ -122,7 +124,6 @@ export async function middleware(request: NextRequest) {
   if (accessToken) {
     let me = await fetchMe(accessToken);
 
-    // Token expired → try refresh once
     if (!me && refreshTokenValue && !newTokens) {
       newTokens = await tryRefresh(refreshTokenValue);
       if (newTokens) {
@@ -131,104 +132,65 @@ export async function middleware(request: NextRequest) {
       }
     }
 
-    // Still no user → token is invalid, clear and redirect to /auth
     if (!me) {
       if (pathname.startsWith("/auth")) {
-        const res = NextResponse.next();
-        return clearTokenCookies(res);
+        return clearTokenCookies(NextResponse.next());
       }
-      const res = NextResponse.redirect(new URL("/auth", request.url));
-      return clearTokenCookies(res);
+      return clearTokenCookies(NextResponse.redirect(new URL("/auth", request.url)));
     }
 
-    // --- User is valid, apply routing rules ---
+    // ====== Registration funnel (strict priority) ======
 
-    // Informations not filled → redirect to informations (with citizen param)
-    const needsInformations =
-      pathname.startsWith("/client") ||
-      (pathname.startsWith("/auth/upload-document/") && !pathname.startsWith("/auth/upload-document/informations"));
-    if (!me.isInformationsFilled && needsInformations) {
-      const params = new URLSearchParams({ citizen: String(me.isCitizenKz) });
-      const url = new URL(
-        `/auth/upload-document/informations?${params.toString()}`,
-        request.url
-      );
-      const res = NextResponse.redirect(url);
-      if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-      return res;
+    // 1) Contracts not signed → /auth/registration/finish
+    if (me.isContractsSigned !== true) {
+      if (pathname.startsWith("/auth/registration/finish")) {
+        return makeResponse(request, null, newTokens);
+      }
+      return makeResponse(request, "/auth/registration/finish", newTokens);
     }
 
-    // /client/* paths: check email, documents, citizen flow
-    if (pathname.startsWith("/client")) {
-      if (!me.isEmailVerified) {
-        if (!me.email || me.email.trim() === "") {
-          const url = new URL("/auth/registration/set-email?from=client", request.url);
-          const res = NextResponse.redirect(url);
-          if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-          return res;
-        }
-        const params = new URLSearchParams({ from: "client", email: me.email });
-        const url = new URL(
-          `/auth/registration/verify-email?${params.toString()}`,
-          request.url
-        );
-        const res = NextResponse.redirect(url);
-        if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-        return res;
+    // 2) Citizenship not chosen → /auth/upload-document
+    if (me.isCitizenKz == null) {
+      if (pathname === "/auth/upload-document") {
+        return makeResponse(request, null, newTokens);
       }
-
-      if (!me.isDocumentsUploaded) {
-        if (me.isCitizenKz === true || me.isCitizenKz === false) {
-          const params = new URLSearchParams({ citizen: String(me.isCitizenKz) });
-          const url = new URL(
-            `/auth/upload-document/informations?${params.toString()}`,
-            request.url
-          );
-          const res = NextResponse.redirect(url);
-          if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-          return res;
-        } else {
-          const url = new URL("/auth/upload-document", request.url);
-          const res = NextResponse.redirect(url);
-          if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-          return res;
-        }
-
-      }
-
-
-
-      const res = NextResponse.next();
-      if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-      return res;
+      return makeResponse(request, "/auth/upload-document", newTokens);
     }
 
-    // /auth/* paths: if user is fully set up, redirect to /client/list
+    const citizen = String(me.isCitizenKz);
+
+    // 3) Informations not filled → /auth/upload-document/informations?citizen=...
+    if (!me.isInformationsFilled) {
+      if (pathname.startsWith("/auth/upload-document/informations")) {
+        return makeResponse(request, null, newTokens);
+      }
+      return makeResponse(request, `/auth/upload-document/informations?citizen=${citizen}`, newTokens);
+    }
+
+    // 4) Photos not uploaded → /auth/upload-document/photos?citizen=...
+    if (!me.isPhotosUploaded) {
+      if (pathname.startsWith("/auth/upload-document/photos")) {
+        return makeResponse(request, null, newTokens);
+      }
+      return makeResponse(request, `/auth/upload-document/photos?citizen=${citizen}`, newTokens);
+    }
+
+    // 5) Certificates not uploaded (KZ citizens only) → /auth/upload-document/certificates?citizen=true
+    if (me.isCitizenKz === true && !me.isCertificatesUploaded) {
+      if (pathname.startsWith("/auth/upload-document/certificates")) {
+        return makeResponse(request, null, newTokens);
+      }
+      return makeResponse(request, "/auth/upload-document/certificates?citizen=true", newTokens);
+    }
+
+    // ====== All funnel steps passed — user is fully set up ======
+
+    // If still on /auth/*, redirect to /client/list
     if (pathname.startsWith("/auth")) {
-      // /auth/upload-document/certificates — только для граждан РК (isCitizenKz === true)
-      if (pathname.startsWith("/auth/upload-document/certificates") && me.isCitizenKz !== true) {
-        const url = new URL("/auth/upload-document", request.url);
-        const res = NextResponse.redirect(url);
-        if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-        return res;
-      }
-
-      if (isAuthAllowedWithToken(pathname)) {
-        const res = NextResponse.next();
-        if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-        return res;
-      }
-
-      if (me.isEmailVerified) {
-        const res = NextResponse.redirect(new URL("/client/list", request.url));
-        if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-        return res;
-      }
-
-      const res = NextResponse.next();
-      if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
-      return res;
+      return makeResponse(request, "/client/list", newTokens);
     }
+
+    return makeResponse(request, null, newTokens);
   }
 
   return NextResponse.next();
