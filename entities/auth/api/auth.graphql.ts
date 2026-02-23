@@ -14,7 +14,6 @@ export const VERIFY_CODE = gql`
     verifyCode(phone: $phone, code: $code) {
       accessToken
       refreshToken
-      tokenType
     }
   }
 `;
@@ -98,6 +97,7 @@ export const GET_ME = gql`
       isPhoneVerified
       isEmailVerified
       isDocumentsUploaded
+      isCertificatesUploaded
       isActive
       isBlocked
       emailStatus
@@ -112,6 +112,8 @@ export const GET_ME = gql`
       createdAt
       updatedAt
       isInformationsFilled
+      isContractsSigned
+      isPhotosUploaded
     }
   }
 `;

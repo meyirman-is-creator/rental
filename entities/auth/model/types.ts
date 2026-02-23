@@ -31,6 +31,7 @@ export interface User {
   isPhoneVerified: boolean;
   isEmailVerified: boolean;
   isDocumentsUploaded: boolean;
+  isCertificatesUploaded: boolean;
   isActive: boolean;
   isBlocked: boolean;
   emailStatus: string | null;
@@ -45,6 +46,8 @@ export interface User {
   createdAt: string | null;
   updatedAt: string | null;
   isInformationsFilled: boolean | null;
+  isContractsSigned: boolean | null;
+  isPhotosUploaded: boolean | null;
 }
 
 /** Matches bff identity.py Application */
