@@ -2,9 +2,8 @@
 
 import { useMemo, useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdArrowBack } from "react-icons/md";
 import carsData from "@/shared/constants/carsForMap.json";
 import styles from "./page.module.scss";
 
@@ -23,8 +22,11 @@ const UploadDocumentMapbox = dynamic(
   }
 );
 
+const backHref = "/auth/upload-document";
+
 export default function UploadDocumentMapPage() {
   const tCommon = useTranslations("common");
+  const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -47,23 +49,28 @@ export default function UploadDocumentMapPage() {
     ? process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ?? ""
     : "";
 
+  const backButton = (
+    <div className={styles.buttonArea}>
+      <button
+        type="button"
+        className={styles.backButton}
+        onClick={() => router.push(backHref)}
+        aria-label={tCommon("actions.back")}
+      >
+        {tCommon("actions.back")}
+      </button>
+    </div>
+  );
+
   if (!isMounted) {
     return (
       <div className={styles.container}>
-        <header className={styles.header}>
-          <Link
-            href="/auth/upload-document"
-            className={styles.backLink}
-            aria-label={tCommon("actions.back")}
-          >
-            <MdArrowBack size={26} />
-          </Link>
-        </header>
         <div className={styles.mapWrap}>
           <div className={styles.loading}>
             <div className={styles.spinner} />
           </div>
         </div>
+        {backButton}
       </div>
     );
   }
@@ -71,41 +78,25 @@ export default function UploadDocumentMapPage() {
   if (!accessToken) {
     return (
       <div className={styles.container}>
-        <header className={styles.header}>
-          <Link
-            href="/auth/upload-document"
-            className={styles.backLink}
-            aria-label={tCommon("actions.back")}
-          >
-            <MdArrowBack size={26} />
-          </Link>
-        </header>
         <div className={styles.mapWrap}>
           <div className={styles.loading}>
             <p>Map unavailable</p>
           </div>
         </div>
+        {backButton}
       </div>
     );
   }
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
-        <Link
-          href="/auth/upload-document"
-          className={styles.backLink}
-          aria-label={tCommon("actions.back")}
-        >
-          <MdArrowBack size={26} />
-        </Link>
-      </header>
       <div className={styles.mapWrap}>
         <UploadDocumentMapbox
           vehicles={vehicles}
           mapboxAccessToken={accessToken}
         />
       </div>
+      {backButton}
     </div>
   );
 }

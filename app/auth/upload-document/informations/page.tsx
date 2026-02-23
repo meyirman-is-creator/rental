@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState, useCallback, useMemo, useEffect, useRef } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdArrowBack } from "react-icons/md";
 import {
   validateInformationsField,
   isInformationsFormValid,
@@ -35,9 +33,7 @@ export default function UploadDocumentInformationsPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [showConsentViewer, setShowConsentViewer] = useState(false);
   const [initialLoadDone, setInitialLoadDone] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
   const hasUserChangedRef = useRef(false);
 
   const monthNames = useMemo(
@@ -354,39 +350,20 @@ export default function UploadDocumentInformationsPage() {
     [updateField, isCitizen, iin]
   );
 
-  const handleSubmit = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
-      setSubmitError(null);
-      if (!isValid) return;
-      setSubmitting(true);
-      try {
-        await uploadDocuments(buildInput());
-        router.push("/auth");
-      } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : String(err);
-        setSubmitError(msg || "Не удалось отправить данные");
-      } finally {
-        setSubmitting(false);
-      }
-    },
-    [isValid, router, buildInput]
-  );
+  const citizenQuery = isCitizen ? "?citizen=true" : "?citizen=false";
+  const nextPageHref = `/auth/upload-document/photo${citizenQuery}`;
+  const backHref = `/auth/upload-document${citizenQuery}`;
 
-  const backHref = "/auth/upload-document";
+  const handleSubmit = useCallback(
+    (e: React.FormEvent) => {
+      e.preventDefault();
+      if (isValid) router.push(nextPageHref);
+    },
+    [isValid, router, nextPageHref]
+  );
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
-        <Link
-          href={backHref}
-          className={styles.backLink}
-          aria-label={t("back")}
-        >
-          <MdArrowBack size={26} />
-        </Link>
-      </header>
-
       <div className={styles.content}>
         <h1 className={styles.headline}>{t("title")}</h1>
         <p className={styles.subheadline}>{t("description")}</p>
@@ -624,19 +601,25 @@ export default function UploadDocumentInformationsPage() {
               {saveError}
             </p>
           )}
-          {submitError && (
-            <p className={styles.errorMessage} role="alert">
-              {submitError}
-            </p>
-          )}
 
-          <button
-            type="submit"
-            className={styles.continueBtn}
-            disabled={!isValid || submitting}
-          >
-            {submitting ? "..." : t("continueButton")}
-          </button>
+          <div className={styles.buttonArea}>
+            <button
+              type="button"
+              className={styles.backButton}
+              onClick={() => router.push(backHref)}
+              aria-label={t("back")}
+            >
+              {t("back")}
+            </button>
+            <button
+              type="button"
+              className={styles.continueBtn}
+              disabled={!isValid}
+              onClick={() => isValid && router.push(nextPageHref)}
+            >
+              {t("continueButton")}
+            </button>
+          </div>
         </form>
       </div>
 

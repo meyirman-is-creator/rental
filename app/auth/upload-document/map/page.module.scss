@@ -8,36 +8,41 @@
   color: #fff;
 }
 
-.header {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: max(12px, env(safe-area-inset-top)) 20px 12px;
-  padding-left: max(20px, env(safe-area-inset-left));
-  padding-right: max(20px, env(safe-area-inset-right));
-}
-
-.backLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: -10px 0 0 -10px;
-  color: #fff;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s;
-
-  &:active {
-    opacity: 0.7;
-  }
-}
-
 .mapWrap {
   flex: 1;
   min-height: 0;
   position: relative;
+}
+
+.buttonArea {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background: transparent;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 200px;
+  height: 52px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.2);
+  }
 }
 
 .loading {
