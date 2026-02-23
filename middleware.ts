@@ -6,13 +6,14 @@ const REFRESH_TOKEN_KEY = "azv_refresh_token";
 const GRAPHQL_URL =
   process.env.NEXT_PUBLIC_GRAPHQL_URL ?? "https://graphql.azvmotors.kz/graphql";
 
-const ME_QUERY = `query Me { me { id isEmailVerified isDocumentsUploaded isCitizenKz email role } }`;
+const ME_QUERY = `query Me { me { id isEmailVerified isDocumentsUploaded isInformationsFilled isCitizenKz email role } }`;
 const REFRESH_MUTATION = `mutation RefreshToken($refreshToken: String!) { refreshToken(refreshToken: $refreshToken) { accessToken refreshToken tokenType } }`;
 
 interface MeData {
   id: string;
   isEmailVerified: boolean;
   isDocumentsUploaded: boolean;
+  isInformationsFilled: boolean;
   isCitizenKz: boolean;
   email: string | null;
   role: string | null;
@@ -141,6 +142,21 @@ export async function middleware(request: NextRequest) {
     }
 
     // --- User is valid, apply routing rules ---
+
+    // Informations not filled → redirect to informations (with citizen param)
+    const needsInformations =
+      pathname.startsWith("/client") ||
+      (pathname.startsWith("/auth/upload-document/") && !pathname.startsWith("/auth/upload-document/informations"));
+    if (!me.isInformationsFilled && needsInformations) {
+      const params = new URLSearchParams({ citizen: String(me.isCitizenKz) });
+      const url = new URL(
+        `/auth/upload-document/informations?${params.toString()}`,
+        request.url
+      );
+      const res = NextResponse.redirect(url);
+      if (newTokens) setTokenCookies(res, newTokens.accessToken, newTokens.refreshToken);
+      return res;
+    }
 
     // /client/* paths: check email, documents, citizen flow
     if (pathname.startsWith("/client")) {
