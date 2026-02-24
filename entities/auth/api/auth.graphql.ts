@@ -112,6 +112,9 @@ export const GET_ME = gql`
       createdAt
       updatedAt
       isInformationsFilled
+      userAgreementSigned
+      consentSigned
+      mainContractSigned
       isContractsSigned
       isPhotosUploaded
     }

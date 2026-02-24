@@ -45,6 +45,9 @@ export interface User {
   adminComment: string | null;
   createdAt: string | null;
   updatedAt: string | null;
+  userAgreementSigned: boolean;
+  consentSigned: boolean;
+  mainContractSigned: boolean;
   isInformationsFilled: boolean | null;
   isContractsSigned: boolean | null;
   isPhotosUploaded: boolean | null;

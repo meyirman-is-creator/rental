@@ -34,10 +34,19 @@ export default function RegistrationFinishPage() {
     if (user?.digitalSignature) setSignature(user.digitalSignature);
   }, [user?.digitalSignature]);
 
-  const [checks, setChecks] = useState([false, false, false]);
+  const [checks, setChecks] = useState<[boolean, boolean, boolean]>([false, false, false]);
   const [signingIndex, setSigningIndex] = useState<number | null>(null);
   const [signError, setSignError] = useState<string | null>(null);
   const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    setChecks([
+      !!user.userAgreementSigned,
+      !!user.consentSigned,
+      !!user.mainContractSigned,
+    ]);
+  }, [user?.userAgreementSigned, user?.consentSigned, user?.mainContractSigned, user]);
 
   const allChecked = checks.every(Boolean);
 
@@ -54,7 +63,7 @@ export default function RegistrationFinishPage() {
       try {
         const result = await signContract(CONTRACT_TYPES[index], null, null);
         setChecks((prev) => {
-          const next = [...prev];
+          const next: [boolean, boolean, boolean] = [...prev];
           next[index] = true;
           return next;
         });
