@@ -24,5 +24,14 @@
   "foreignStep4Title": "手持驾驶证自拍",
   "foreignStep4Desc": "将驾驶证放在脸旁，确保两者都清晰可见",
   "foreignStep5Title": "自拍",
-  "foreignStep5Desc": "在光线充足的地方自拍，确保面部清晰可见"
+  "foreignStep5Desc": "在光线充足的地方自拍，确保面部清晰可见",
+  "uploading": "上传中…",
+  "photoUploaded": "照片已上传 ✓",
+  "next": "下一步",
+  "finish": "继续",
+  "deletePhoto": "删除照片",
+  "deleteConfirmTitle": "删除照片？",
+  "deleteConfirmMessage": "照片将被删除，您需要重新拍摄。",
+  "deleteConfirmYes": "删除",
+  "deleteConfirmNo": "取消"
 }

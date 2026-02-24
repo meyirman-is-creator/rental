@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { createPortal } from "react-dom";
 import { MdArrowBack } from "react-icons/md";
 import { IoCloudUploadOutline } from "react-icons/io5";
-import { IoMdInformationCircleOutline } from "react-icons/io";
+import { IoIosArrowForward } from "react-icons/io";
 import { MdClose } from "react-icons/md";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import styles from "./page.module.scss";
@@ -138,15 +138,15 @@ export default function UploadDocumentCertificatesPage() {
               <span className={styles.certificateLabel}>
                 {t("certificate1Label")} <span className={styles.required}>*</span>
               </span>
-              <button
-                type="button"
-                className={styles.infoBtn}
-                onClick={() => setGuideOpen("psychNeurology")}
-                aria-label={t("guideTitlePsychNeurology")}
-              >
-                <IoMdInformationCircleOutline size={18} />
-              </button>
             </div>
+            <button
+              type="button"
+              className={styles.guideLink}
+              onClick={() => setGuideOpen("psychNeurology")}
+            >
+              {t("howToGetCertificate")}
+              <IoIosArrowForward size={14} />
+            </button>
             <input
               ref={input1Ref}
               type="file"
@@ -185,15 +185,15 @@ export default function UploadDocumentCertificatesPage() {
               <span className={styles.certificateLabel}>
                 {t("certificate2Label")} <span className={styles.required}>*</span>
               </span>
-              <button
-                type="button"
-                className={styles.infoBtn}
-                onClick={() => setGuideOpen("pension")}
-                aria-label={t("guideTitlePension")}
-              >
-                <IoMdInformationCircleOutline size={18} />
-              </button>
             </div>
+            <button
+              type="button"
+              className={styles.guideLink}
+              onClick={() => setGuideOpen("pension")}
+            >
+              {t("howToGetCertificate")}
+              <IoIosArrowForward size={14} />
+            </button>
             <input
               ref={input2Ref}
               type="file"

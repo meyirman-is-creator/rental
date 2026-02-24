@@ -123,29 +123,27 @@ $num-bg: #3a3a3a;
   font-weight: 600;
 }
 
-.infoBtn {
-  flex-shrink: 0;
-  width: 28px;
-  height: 28px;
-  background: $num-bg;
-  border: none;
-  border-radius: 6px;
-  color: $text-primary;
-  font-size: 14px;
-  font-weight: 600;
-  display: flex;
+.guideLink {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 4px;
+  margin: 4px 0 10px 36px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #4ade80;
+  font-size: 13px;
+  font-weight: 500;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s, background 0.2s;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #86efac;
+  }
 
   &:active {
     opacity: 0.8;
-  }
-
-  &:hover {
-    background: #444;
   }
 }
 

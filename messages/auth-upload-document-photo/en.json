@@ -24,5 +24,14 @@
   "foreignStep4Title": "Take a selfie with your driver's license",
   "foreignStep4Desc": "Hold your driver's license next to your face so both are clearly visible",
   "foreignStep5Title": "Take a selfie",
-  "foreignStep5Desc": "Take a selfie in good lighting where your face is clearly visible"
+  "foreignStep5Desc": "Take a selfie in good lighting where your face is clearly visible",
+  "uploading": "Uploading…",
+  "photoUploaded": "Photo uploaded ✓",
+  "next": "Next",
+  "finish": "Continue",
+  "deletePhoto": "Delete photo",
+  "deleteConfirmTitle": "Delete photo?",
+  "deleteConfirmMessage": "The photo will be deleted. You will need to take it again.",
+  "deleteConfirmYes": "Delete",
+  "deleteConfirmNo": "Cancel"
 }
