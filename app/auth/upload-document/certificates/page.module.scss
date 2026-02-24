@@ -180,6 +180,33 @@ $num-bg: #3a3a3a;
   }
 }
 
+.clearBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 50%;
+  color: $text-primary;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+  z-index: 1;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
 .cloudIcon {
   width: 40px;
   height: 40px;
@@ -200,6 +227,14 @@ $num-bg: #3a3a3a;
   margin-top: 4px;
   word-break: break-all;
   text-align: center;
+}
+
+.errorText {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #f87171;
+  margin: 0 0 8px;
+  padding: 0;
 }
 
 .sendBtn {

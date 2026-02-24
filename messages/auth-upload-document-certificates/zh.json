@@ -6,6 +6,8 @@
   "certificate2Label": "养老金缴款证书或银行对账单",
   "selectFile": "选择文件",
   "sendButton": "发送",
+  "uploading": "上传中...",
+  "uploadError": "上传失败，请重试。",
   "note": "注意",
   "saveToFiles": "获得证书后，将其保存到设备上的文件中，然后在我们应用程序中附加。",
   "psychNeurologyGuide": "打开\"Kaspi\"应用⇒服务⇒政府服务⇒证书⇒\"精神神经病学诊所\"⇒发送文件⇒保存到文件",

@@ -6,6 +6,8 @@
   "certificate2Label": "Certificate of pension contributions or bank statement",
   "selectFile": "Select file",
   "sendButton": "Send",
+  "uploading": "Uploading...",
+  "uploadError": "Upload failed. Please try again.",
   "note": "Note",
   "saveToFiles": "After obtaining the certificate, save it to files on your device, then attach it in our application.",
   "psychNeurologyGuide": "open the \"Kaspi\" app⇒services⇒government services⇒certificates⇒\"from psychoneurological dispensary\"⇒send document⇒save to files",
