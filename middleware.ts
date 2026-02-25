@@ -176,7 +176,7 @@ export async function middleware(request: NextRequest) {
 
     // 5) Citizenship not chosen → /auth/upload-document
     if (me.isCitizenKz == null) {
-      if (pathname === "/auth/upload-document") {
+      if (pathname === "/auth/upload-document" || pathname.startsWith("/auth/upload-document/map")) {
         return makeResponse(request, null, newTokens);
       }
       return makeResponse(request, "/auth/upload-document", newTokens);
@@ -187,13 +187,14 @@ export async function middleware(request: NextRequest) {
     const uploadDocumentComplete =
       me.isInformationsFilled && me.isPhotosUploaded && !certificatesRequired;
 
-    // 6–8) Upload-document flow not complete — allow free navigation between these four pages
+    // 6–8) Upload-document flow not complete — allow free navigation between upload pages (incl. map)
     if (!uploadDocumentComplete) {
       const onUploadDocument =
         pathname === "/auth/upload-document" ||
         pathname.startsWith("/auth/upload-document/informations") ||
         pathname.startsWith("/auth/upload-document/photos") ||
-        pathname.startsWith("/auth/upload-document/certificates");
+        pathname.startsWith("/auth/upload-document/certificates") ||
+        pathname.startsWith("/auth/upload-document/map");
       if (onUploadDocument) {
         return makeResponse(request, null, newTokens);
       }

@@ -1,11 +1,9 @@
 "use client";
 
 import React, { useState, useCallback, useRef, useEffect } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createPortal } from "react-dom";
-import { MdArrowBack } from "react-icons/md";
 import { IoCloudUploadOutline } from "react-icons/io5";
 import { IoIosArrowForward } from "react-icons/io";
 import { MdClose } from "react-icons/md";
@@ -43,7 +41,10 @@ export default function UploadDocumentCertificatesPage() {
     url2Ref.current = url2;
   }, [url1, url2]);
 
-  const backHref = `/auth/upload-document/informations?citizen=${isCitizen}`;
+  const backHref = `/auth/upload-document/photos?citizen=${isCitizen}`;
+  const handleBack = useCallback(() => {
+    router.push(backHref);
+  }, [router, backHref]);
 
   useEffect(() => {
     let cancelled = false;
@@ -202,16 +203,6 @@ export default function UploadDocumentCertificatesPage() {
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
-        <Link
-          href={backHref}
-          className={styles.backLink}
-          aria-label={t("back")}
-        >
-          <MdArrowBack size={26} />
-        </Link>
-      </header>
-
       <div className={styles.content}>
         <h1 className={styles.headline}>{t("title")}</h1>
         <p className={styles.noticeCard}>{t("importantNote")}</p>
@@ -358,13 +349,22 @@ export default function UploadDocumentCertificatesPage() {
             <p className={styles.errorText} role="alert">{error}</p>
           )}
 
-          <button
-            type="submit"
-            className={styles.sendBtn}
-            disabled={!canSubmit || anyUploading}
-          >
-            {anyUploading ? t("uploading") : t("sendButton")}
-          </button>
+          <div className={styles.formActions}>
+            <button
+              type="button"
+              className={styles.backButton}
+              onClick={handleBack}
+            >
+              {t("back")}
+            </button>
+            <button
+              type="submit"
+              className={styles.sendBtn}
+              disabled={!canSubmit || anyUploading}
+            >
+              {anyUploading ? t("uploading") : t("sendButton")}
+            </button>
+          </div>
         </form>
       </div>
 

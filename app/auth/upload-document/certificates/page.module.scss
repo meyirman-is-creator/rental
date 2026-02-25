@@ -28,29 +28,6 @@ $num-bg: #3a3a3a;
   padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 28px;
-}
-
-.backLink {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin: -10px 0 0 -10px;
-  color: $text-primary;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s;
-
-  &:active {
-    opacity: 0.7;
-  }
-}
-
 .content {
   flex: 1;
   display: flex;
@@ -237,10 +214,34 @@ $num-bg: #3a3a3a;
   padding: 0;
 }
 
-.sendBtn {
+.formActions {
+  display: flex;
+  gap: 12px;
   margin-top: 28px;
-  width: 100%;
-  min-height: 52px;
+}
+
+.backButton {
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 0 24px;
+  border: none;
+  border-radius: $radius-btn;
+  background: rgba(255, 255, 255, 0.12);
+  color: $text-primary;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:active {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.sendBtn {
+  flex: 1;
+  min-height: 50px;
   padding: 0 20px;
   border: none;
   border-radius: $radius-btn;

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { MdClose } from "react-icons/md";
 import { DocumentPhotoStep, SelfieStep } from "@/widgets/auth/upload-document-photo/upload-document-steps";
 import { ConfirmModal } from "@/features/auth/auth-upload-document-photo/confirm-modal";
+import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import { uploadFile, deleteFile } from "@/shared/api/storage-api";
 import { uploadDocuments, getMe, getMyApplication } from "@/entities/auth";
 import { FILE_KEY_TO_FIELD, FIELD_TO_FILE_KEY } from "@/entities/auth";
@@ -33,6 +34,7 @@ export default function UploadDocumentPhotoPage() {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<{ fileKey: string; url: string } | null>(null);
+  const [showPreviewConsentViewer, setShowPreviewConsentViewer] = useState(false);
 
   const steps: StepConfig[] = useMemo(() => {
     if (isCitizen) {
@@ -135,7 +137,7 @@ export default function UploadDocumentPhotoPage() {
       setCurrentStep((prev) => prev + 1);
       setError(null);
     } else {
-      router.push(`/auth/upload-document/informations?citizen=${isCitizen}`);
+      router.push(`/auth/upload-document/certificates?citizen=${isCitizen}`);
     }
   }, [currentStep, steps.length, isCitizen, router]);
 
@@ -193,6 +195,16 @@ export default function UploadDocumentPhotoPage() {
                 {currentStep + 1}. {step.title}
               </h2>
               <p className={styles.previewCheck}>{t("photoUploaded")}</p>
+              <p className={styles.previewConsentBlock}>
+                {t("previewConsentBeforeLink")}
+                <button
+                  type="button"
+                  className={styles.previewConsentLink}
+                  onClick={() => setShowPreviewConsentViewer(true)}
+                >
+                  {t("consentLink")}
+                </button>
+              </p>
             </div>
             <div className={styles.previewActions}>
               <button type="button" className={styles.backButton} onClick={handleBack}>
@@ -216,6 +228,7 @@ export default function UploadDocumentPhotoPage() {
             consentBeforeLink={t("consentBeforeLink")}
             consentLink={t("consentLink")}
             consentDocTitle={t("consentDocTitle")}
+            documentNote={t("documentNote")}
           />
         ) : (
           <SelfieStep
@@ -238,13 +251,19 @@ export default function UploadDocumentPhotoPage() {
           <button
             type="button"
             className={styles.finishButton}
-            onClick={() => router.push(`/auth/upload-document/informations?citizen=${isCitizen}`)}
+            onClick={() => router.push(`/auth/upload-document/certificatesRequired?citizen=${isCitizen}`)}
           >
             {t("finish")}
           </button>
         </div>
       )}
 
+      {showPreviewConsentViewer && (
+        <UploadDocumentConsentDocViewer
+          title={t("consentDocTitle")}
+          onClose={() => setShowPreviewConsentViewer(false)}
+        />
+      )}
       {deleteConfirm && (
         <ConfirmModal
           title={t("deleteConfirmTitle")}

@@ -19,6 +19,7 @@ interface DocumentPhotoStepProps {
   consentBeforeLink: string;
   consentLink: string;
   consentDocTitle: string;
+  documentNote?: string;
 }
 
 export function DocumentPhotoStep({
@@ -33,6 +34,7 @@ export function DocumentPhotoStep({
   consentBeforeLink,
   consentLink,
   consentDocTitle,
+  documentNote,
 }: DocumentPhotoStepProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [showConsentViewer, setShowConsentViewer] = useState(false);
@@ -70,6 +72,9 @@ export function DocumentPhotoStep({
           {stepNumber}. {title}
         </h2>
         <p className={styles.description}>{description}</p>
+        {documentNote && (
+          <p className={styles.documentNote}>{documentNote}</p>
+        )}
       </div>
 
       <p className={styles.consentBlock}>
