@@ -68,11 +68,38 @@ $radius-btn: 12px;
 }
 
 .description {
+  margin: 0 0 28px;
+}
+
+.descriptionMain {
   font-size: 15px;
   font-weight: 400;
   line-height: 1.45;
   color: $text-secondary;
-  margin: 0 0 28px;
+  margin: 0 0 4px;
+}
+
+.descriptionChange {
+  margin: 0 0 8px;
+}
+
+.descriptionWarning {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.changePhoneLink {
+  color: #6eb3ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    color: #8ac4ff;
+  }
 }
 
 /* ─── Code inputs (4 boxes) ─────────────────────────────── */
@@ -202,8 +229,12 @@ $radius-btn: 12px;
   }
 
   .description {
-    font-size: 16px;
     margin-bottom: 32px;
+  }
+
+  .descriptionMain,
+  .descriptionWarning {
+    font-size: 16px;
   }
 
   .codeRow {

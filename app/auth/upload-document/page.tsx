@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { MdOutlinedFlag, MdHeadsetMic, MdLanguage, MdChevronRight, MdCheck } from "react-icons/md";
 import { setCitizenKz } from "@/entities/client";
-import { clearTokens } from "@/entities/auth";
+import { clearTokens, getMe, getMyApplication, saveMeCache } from "@/entities/auth";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
 import { clearUser } from "@/entities/auth/model/authSlice";
 import { selectUser, selectServerTimeOffsetMs } from "@/entities/auth/model/selectors";
@@ -101,20 +101,50 @@ export default function UploadDocumentCitizenshipPage() {
   const circleOffset = CIRCLE_C * (1 - progress);
   const CIRCLE_SIZE = 160;
 
+  const toDateOnly = useCallback((v: string | null | undefined) =>
+    v && typeof v === "string" && v.length >= 10 ? v.slice(0, 10) : "", []);
+
   const handleSelect = useCallback(
     async (isCitizen: boolean) => {
       setError(null);
       setLoading(true);
       try {
         await setCitizenKz(isCitizen);
-        router.push(`/auth/upload-document/informations?citizen=${isCitizen}`);
+        const [me, application] = await Promise.all([getMe(), getMyApplication()]);
+        saveMeCache({
+          id: me.id,
+          isEmailVerified: me.isEmailVerified,
+          isDocumentsUploaded: me.isDocumentsUploaded,
+          isInformationsFilled: me.isInformationsFilled,
+          isCitizenKz: me.isCitizenKz,
+          isContractsSigned: me.isContractsSigned,
+          isPhotosUploaded: me.isPhotosUploaded,
+          isCertificatesUploaded: me.isCertificatesUploaded,
+          email: me.email,
+          role: me.role,
+        });
+        const params = new URLSearchParams();
+        params.set("citizen", String(isCitizen));
+        if (me.firstName) params.set("firstName", me.firstName);
+        if (me.lastName) params.set("lastName", me.lastName);
+        if (me.middleName) params.set("patronymic", me.middleName);
+        if (application?.iin ?? me.iin) params.set("iin", (application?.iin ?? me.iin ?? ""));
+        if (me.passportNumber) params.set("passportNumber", me.passportNumber);
+        if (me.birthDate) params.set("birthDate", toDateOnly(me.birthDate));
+        if (me.driversLicenseExpiry) params.set("driverLicenseExpiry", toDateOnly(me.driversLicenseExpiry));
+        const expiry = toDateOnly(application?.idCardExpiry);
+        if (expiry) {
+          params.set("idCardExpiry", expiry);
+          params.set("passportExpiry", expiry);
+        }
+        router.push(`/auth/upload-document/informations?${params.toString()}`);
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       } finally {
         setLoading(false);
       }
     },
-    [router]
+    [router, toDateOnly]
   );
 
   const handleSelectYes = useCallback(() => handleSelect(true), [handleSelect]);

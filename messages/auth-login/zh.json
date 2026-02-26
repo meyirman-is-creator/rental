@@ -2,7 +2,7 @@
   "headline": "请输入您的电话号码",
   "subheadline": "我们将发送验证码。请勿将验证码告知他人。",
   "phonePlaceholder": "(747) 206 - 10 - 55",
-  "submit": "注册",
+  "submit": "登录",
   "legal": "使用应用即表示您同意<userAgreement>用户协议</userAgreement>和<privacyPolicy>隐私政策</privacyPolicy>",
   "docTitleUserAgreement": "用户协议",
   "docTitlePrivacyPolicy": "隐私政策",

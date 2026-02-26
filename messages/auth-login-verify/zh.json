@@ -4,5 +4,6 @@
   "descriptionLine2": "请勿将验证码告知他人。",
   "resendPrompt": "您可以在 <seconds>{count}</seconds> 秒后重新发送验证码",
   "resendReady": "重新发送验证码",
-  "submitButton": "发送验证码"
+  "submitButton": "确认",
+  "changePhone": "更换号码"
 }

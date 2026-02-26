@@ -45,7 +45,7 @@ export default function SetEmailPage() {
   );
 
   const backHref = fromClient
-    ? "/client/list"
+    ? "/client/map"
     : `/auth/registration/verify-sms?${searchParams.toString()}`;
 
   return (

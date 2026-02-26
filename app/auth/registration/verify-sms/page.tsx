@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
-import { verifyCode, sendCode, changeEmail } from "@/entities/auth";
+import { verifyCode, sendCode, changeEmail, getMe, saveMeCache } from "@/entities/auth";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/model/authSlice";
 import styles from "./page.module.scss";
@@ -105,6 +105,20 @@ export default function RegistrationVerifySmsPage() {
         if (email) {
           await changeEmail(email);
         }
+
+        const me = await getMe();
+        saveMeCache({
+          id: me.id,
+          isEmailVerified: me.isEmailVerified,
+          isDocumentsUploaded: me.isDocumentsUploaded,
+          isInformationsFilled: me.isInformationsFilled,
+          isCitizenKz: me.isCitizenKz,
+          isContractsSigned: me.isContractsSigned,
+          isPhotosUploaded: me.isPhotosUploaded,
+          isCertificatesUploaded: me.isCertificatesUploaded,
+          email: me.email,
+          role: me.role,
+        });
 
         const params = new URLSearchParams(searchParams.toString());
         router.push(`/auth/registration/verify-email?${params.toString()}`);

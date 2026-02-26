@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
-import { verifyCode, sendCode } from "@/entities/auth";
+import { verifyCode, sendCode, getMe, getMyApplication } from "@/entities/auth";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/model/authSlice";
 import styles from "./page.module.scss";
@@ -26,6 +26,47 @@ function parsePhoneFromSearch(phone: string | null): string {
   const d = phone.replace(/\D/g, "");
   if (d.length === 11 && (d[0] === "8" || d[0] === "7")) return d.slice(1);
   return d.slice(0, 10);
+}
+
+/** Определяет URL для редиректа после входа (логика как в middleware). */
+function getRedirectAfterLogin(me: {
+  email: string | null;
+  isEmailVerified: boolean;
+  isContractsSigned: boolean | null;
+  isCitizenKz: boolean | null;
+  isInformationsFilled: boolean | null;
+  isPhotosUploaded: boolean | null;
+  isCertificatesUploaded: boolean;
+}): string {
+  if (me.email == null || me.email.trim() === "") {
+    return "/auth/registration/set-email";
+  }
+  if (!me.isEmailVerified) {
+    return "/auth/registration/verify-email";
+  }
+  if (me.isContractsSigned !== true) {
+    return "/auth/registration/finish";
+  }
+  if (me.isCitizenKz == null) {
+    return "/auth/upload-document";
+  }
+  const citizen = String(me.isCitizenKz);
+  const certificatesRequired = me.isCitizenKz === true && !me.isCertificatesUploaded;
+  const uploadDocumentComplete =
+    me.isInformationsFilled && me.isPhotosUploaded && !certificatesRequired;
+
+  if (!uploadDocumentComplete) {
+    if (!me.isInformationsFilled) {
+      return `/auth/upload-document/informations?citizen=${citizen}`;
+    }
+    if (!me.isPhotosUploaded) {
+      return `/auth/upload-document/photos?citizen=${citizen}`;
+    }
+    if (certificatesRequired) {
+      return "/auth/upload-document/certificates?citizen=true";
+    }
+  }
+  return "/client/map";
 }
 
 export default function VerifySmsPage() {
@@ -99,8 +140,13 @@ export default function VerifySmsPage() {
 
       try {
         await verifyCode(phone, codeString);
-        await dispatch(fetchMe()).unwrap();
-        router.push("/client/list");
+        const [me] = await Promise.all([
+          getMe(),
+          dispatch(fetchMe()).unwrap(),
+          getMyApplication().catch(() => null),
+        ]);
+        const redirectUrl = getRedirectAfterLogin(me);
+        router.push(redirectUrl);
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
       } finally {
@@ -135,11 +181,21 @@ export default function VerifySmsPage() {
 
       <form className={styles.content} onSubmit={handleSubmit}>
         <h1 className={styles.headline}>{t("headline")}</h1>
-        <p className={styles.description}>
-          {t("descriptionLine1", { phoneNumber: displayPhone || "+7 (771) 465 25 16" })}
-          <br />
-          {t("descriptionLine2")}
-        </p>
+        <div className={styles.description}>
+          <p className={styles.descriptionMain}>
+            {t("descriptionLine1", { phoneNumber: displayPhone || "+7 (771) 465 25 16" })}
+          </p>
+          {displayPhone && (
+            <p className={styles.descriptionChange}>
+              <Link href="/auth/login" className={styles.changePhoneLink}>
+                {t("changePhone")}
+              </Link>
+            </p>
+          )}
+          <p className={styles.descriptionWarning}>
+            {t("descriptionLine2")}
+          </p>
+        </div>
 
         <div className={styles.codeRow} onPaste={handlePaste}>
           {code.map((digit, index) => (

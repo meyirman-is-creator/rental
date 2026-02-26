@@ -2,7 +2,8 @@
   "headline": "Код из СМС",
   "descriptionLine1": "Мы отправили код на номер {phoneNumber}",
   "descriptionLine2": "Никому не сообщайте код.",
-  "resendPrompt": "Можете отправить код занова через <seconds>{count}</seconds> секунд",
+  "resendPrompt": "Код можно отправить повторно через <seconds>{count}</seconds> сек.",
   "resendReady": "Отправить код заново",
-  "submitButton": "Отправить код"
+  "submitButton": "Подтвердить",
+  "changePhone": "Изменить номер"
 }

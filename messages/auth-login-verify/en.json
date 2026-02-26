@@ -4,5 +4,6 @@
   "descriptionLine2": "Do not share the code with anyone.",
   "resendPrompt": "You can resend the code in <seconds>{count}</seconds> seconds",
   "resendReady": "Resend code",
-  "submitButton": "Send code"
+  "submitButton": "Confirm",
+  "changePhone": "Change number"
 }

@@ -8,7 +8,7 @@ import { MdArrowBack, MdCheckCircle, MdRadioButtonUnchecked, MdContentCopy } fro
 import { AuthRegistrationFinishDocViewer } from "@/features/auth/auth-registration-finish-page";
 import { signContract } from "@/entities/contracts";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
-import { fetchMe, selectUser } from "@/entities/auth";
+import { fetchMe, selectUser, getMe, saveMeCache } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 const CONTRACT_TYPES = ["USER_AGREEMENT", "CONSENT_TO_DATA_PROCESSING", "MAIN_CONTRACT"] as const;
@@ -87,9 +87,26 @@ export default function RegistrationFinishPage() {
   );
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
       if (!allChecked) return;
+      try {
+        const me = await getMe();
+        saveMeCache({
+          id: me.id,
+          isEmailVerified: me.isEmailVerified,
+          isDocumentsUploaded: me.isDocumentsUploaded,
+          isInformationsFilled: me.isInformationsFilled,
+          isCitizenKz: me.isCitizenKz,
+          isContractsSigned: me.isContractsSigned,
+          isPhotosUploaded: me.isPhotosUploaded,
+          isCertificatesUploaded: me.isCertificatesUploaded,
+          email: me.email,
+          role: me.role,
+        });
+      } catch {
+        // ignore — cookie may be stale, middleware will fetch fresh me on redirect
+      }
       router.push("/auth/upload-document");
     },
     [allChecked, router]

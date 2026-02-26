@@ -133,6 +133,15 @@ function makeResponse(
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // При переходе между страницами внутри приложения (RSC/prefetch) — не выполняем тяжёлую логику
+  const isClientNavigation =
+    request.headers.get("RSC") === "1" ||
+    request.headers.get("Next-Router-Prefetch") !== null;
+  if (isClientNavigation) {
+    return NextResponse.next();
+  }
+
   let accessToken = request.cookies.get(ACCESS_TOKEN_KEY)?.value;
   const refreshTokenValue = request.cookies.get(REFRESH_TOKEN_KEY)?.value;
 

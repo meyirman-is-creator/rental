@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useMemo, useEffect, useRef } from "react";
+import React, { useState, useCallback, useMemo, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
@@ -10,7 +10,7 @@ import {
   type InformationsFieldName,
 } from "@/features/auth/upload-document-informations";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
-import { getMe, getMyApplication, uploadDocuments } from "@/entities/auth";
+import { uploadDocuments } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 type FormErrors = Record<string, string>;
@@ -21,18 +21,20 @@ export default function UploadDocumentInformationsPage() {
   const searchParams = useSearchParams();
   const isCitizen = searchParams.get("citizen") === "true";
 
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [patronymic, setPatronymic] = useState("");
-  const [passportNumber, setPassportNumber] = useState("");
-  const [iin, setIin] = useState("");
-  const [dateOfBirth, setDateOfBirth] = useState("");
-  const [passportExpiry, setPassportExpiry] = useState("");
-  const [idCardExpiry, setIdCardExpiry] = useState("");
-  const [driverLicenseExpiry, setDriverLicenseExpiry] = useState("");
+  const getParam = (key: string) => searchParams.get(key) ?? "";
+
+  const [firstName, setFirstName] = useState(() => getParam("firstName"));
+  const [lastName, setLastName] = useState(() => getParam("lastName"));
+  const [patronymic, setPatronymic] = useState(() => getParam("patronymic"));
+  const [passportNumber, setPassportNumber] = useState(() => getParam("passportNumber"));
+  const [iin, setIin] = useState(() => getParam("iin"));
+  const [dateOfBirth, setDateOfBirth] = useState(() => getParam("birthDate"));
+  const [passportExpiry, setPassportExpiry] = useState(() => getParam("passportExpiry"));
+  const [idCardExpiry, setIdCardExpiry] = useState(() => getParam("idCardExpiry"));
+  const [driverLicenseExpiry, setDriverLicenseExpiry] = useState(() => getParam("driverLicenseExpiry"));
   const [errors, setErrors] = useState<FormErrors>({});
   const [showConsentViewer, setShowConsentViewer] = useState(false);
-  const [initialLoadDone, setInitialLoadDone] = useState(false);
+  const [initialLoadDone] = useState(true);
   const [saveError, setSaveError] = useState<string | null>(null);
   const hasUserChangedRef = useRef(false);
 
@@ -70,43 +72,6 @@ export default function UploadDocumentInformationsPage() {
     idCardExpiry,
   };
   const isValid = isInformationsFormValid(formData, errors, isCitizen);
-
-  // Normalize API date (ISO datetime) to YYYY-MM-DD for form/date picker
-  const toDateOnly = (v: string | null | undefined) =>
-    v && typeof v === "string" && v.length >= 10 ? v.slice(0, 10) : v ?? "";
-
-  // Initial load: pre-fill from me() and myApplication()
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const [user, application] = await Promise.all([
-          getMe(),
-          getMyApplication(),
-        ]);
-        if (cancelled) return;
-        if (user.firstName != null) setFirstName(user.firstName);
-        if (user.lastName != null) setLastName(user.lastName);
-        if (user.middleName != null) setPatronymic(user.middleName);
-        if (user.birthDate != null) setDateOfBirth(toDateOnly(user.birthDate));
-        setIin(application?.iin ?? user.iin ?? "");
-        if (user.passportNumber != null) setPassportNumber(user.passportNumber);
-        if (user.driversLicenseExpiry != null)
-          setDriverLicenseExpiry(toDateOnly(user.driversLicenseExpiry));
-        if (application?.idCardExpiry != null) {
-          const expiry = toDateOnly(application.idCardExpiry);
-          setIdCardExpiry(expiry);
-          setPassportExpiry(expiry); // тот же idCardExpiry для не-граждан (срок паспорта)
-        }
-        setInitialLoadDone(true);
-      } catch {
-        setInitialLoadDone(true);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   type InputOverrides = Partial<{
     dateOfBirth: string;
@@ -351,7 +316,7 @@ export default function UploadDocumentInformationsPage() {
   );
 
   const citizenQuery = isCitizen ? "?citizen=true" : "?citizen=false";
-  const nextPageHref = `/auth/upload-document/photo${citizenQuery}`;
+  const nextPageHref = `/auth/upload-document/photos${citizenQuery}`;
   const backHref = `/auth/upload-document${citizenQuery}`;
 
   const handleSubmit = useCallback(
