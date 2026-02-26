@@ -27,6 +27,7 @@ export default function UploadDocumentCertificatesPage() {
   const [url2, setUrl2] = useState<string | null>(null);
   const [uploading1, setUploading1] = useState(false);
   const [uploading2, setUploading2] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [guideOpen, setGuideOpen] = useState<GuideType>(null);
   const [showConsentViewer, setShowConsentViewer] = useState(false);
@@ -72,13 +73,10 @@ export default function UploadDocumentCertificatesPage() {
         setError(null);
         setUploading1(true);
         uploadFile(file, "documents")
-          .then((res) =>
-            uploadDocuments({
-              psychNeurologyCertificateUrl: res.url,
-              pensionContributionsCertificateUrl: url2Ref.current ?? undefined,
-            } as DocumentUploadInput).then(() => res)
-          )
-          .then((res) => setUrl1(res.url))
+          .then((res) => {
+            setUrl1(res.url);
+            return res;
+          })
           .catch((err) =>
             setError(err instanceof Error ? err.message : t("uploadError"))
           )
@@ -88,13 +86,10 @@ export default function UploadDocumentCertificatesPage() {
         setError(null);
         setUploading2(true);
         uploadFile(file, "documents")
-          .then((res) =>
-            uploadDocuments({
-              psychNeurologyCertificateUrl: url1Ref.current ?? undefined,
-              pensionContributionsCertificateUrl: res.url,
-            } as DocumentUploadInput).then(() => res)
-          )
-          .then((res) => setUrl2(res.url))
+          .then((res) => {
+            setUrl2(res.url);
+            return res;
+          })
           .catch((err) =>
             setError(err instanceof Error ? err.message : t("uploadError"))
           )
@@ -117,9 +112,6 @@ export default function UploadDocumentCertificatesPage() {
       if (prevUrl) {
         deleteFile(prevUrl).catch(() => {});
       }
-      uploadDocuments({
-        psychNeurologyCertificateUrl: null,
-      } as DocumentUploadInput).catch(() => {});
     } else {
       const prevUrl = url2;
       setFile2(null);
@@ -127,19 +119,27 @@ export default function UploadDocumentCertificatesPage() {
       if (prevUrl) {
         deleteFile(prevUrl).catch(() => {});
       }
-      uploadDocuments({
-        pensionContributionsCertificateUrl: null,
-      } as DocumentUploadInput).catch(() => {});
     }
   }, [url1, url2]);
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault();
       if (!url1 || !url2) return;
-      router.push(`/auth/upload-document/informations?citizen=${isCitizen}`);
+      setSubmitting(true);
+      try {
+        await uploadDocuments({
+          psychNeurologyCertificateUrl: url1,
+          pensionContributionsCertificateUrl: url2,
+        } as DocumentUploadInput);
+        router.push(`/auth/upload-document/finish?citizen=${isCitizen}`);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : t("uploadError"));
+      } finally {
+        setSubmitting(false);
+      }
     },
-    [url1, url2, router, isCitizen]
+    [url1, url2, router, isCitizen, t]
   );
 
   const steps1 = t("psychNeurologyGuide").split("⇒").map((s) => s.trim());
@@ -147,6 +147,7 @@ export default function UploadDocumentCertificatesPage() {
 
   const canSubmit = Boolean(url1 && url2);
   const anyUploading = uploading1 || uploading2;
+  const isBusy = anyUploading || submitting;
 
   const renderGuideModal = () => {
     if (!guideOpen) return null;
@@ -360,9 +361,9 @@ export default function UploadDocumentCertificatesPage() {
             <button
               type="submit"
               className={styles.sendBtn}
-              disabled={!canSubmit || anyUploading}
+              disabled={!canSubmit || isBusy}
             >
-              {anyUploading ? t("uploading") : t("sendButton")}
+              {isBusy ? t("uploading") : t("sendButton")}
             </button>
           </div>
         </form>

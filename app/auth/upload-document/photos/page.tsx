@@ -136,8 +136,10 @@ export default function UploadDocumentPhotoPage() {
     if (currentStep < steps.length - 1) {
       setCurrentStep((prev) => prev + 1);
       setError(null);
-    } else {
+    } else if (isCitizen) {
       router.push(`/auth/upload-document/certificates?citizen=${isCitizen}`);
+    } else {
+      router.push(`/auth/upload-document/finish?citizen=${isCitizen}`);
     }
   }, [currentStep, steps.length, isCitizen, router]);
 

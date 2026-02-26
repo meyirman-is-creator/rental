@@ -234,6 +234,7 @@ export async function middleware(request: NextRequest) {
         pathname.startsWith("/auth/upload-document/informations") ||
         pathname.startsWith("/auth/upload-document/photos") ||
         pathname.startsWith("/auth/upload-document/certificates") ||
+        pathname.startsWith("/auth/upload-document/finish") ||
         pathname.startsWith("/auth/upload-document/map");
       if (onUploadDocument) {
         return makeResponse(request, null, newTokens, meForCookie);
@@ -250,6 +251,10 @@ export async function middleware(request: NextRequest) {
     }
 
     // ====== All funnel steps passed — user is fully set up ======
+
+    if (pathname.startsWith("/auth/upload-document/finish")) {
+      return makeResponse(request, null, newTokens, meForCookie);
+    }
 
     if (pathname.startsWith("/auth")) {
       return makeResponse(request, "/client/list", newTokens, meForCookie);
