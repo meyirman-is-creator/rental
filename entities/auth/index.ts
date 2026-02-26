@@ -17,6 +17,8 @@ export {
   getRefreshToken,
   clearTokens,
   isAuthenticated,
+  saveMeCache,
+  clearMeCache,
 } from "./lib/token";
 
 export { doRefresh } from "./lib/refresh";

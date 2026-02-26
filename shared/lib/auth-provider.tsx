@@ -3,12 +3,13 @@
 import { useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "./hooks";
 import { fetchMe } from "@/entities/auth/model/authSlice";
-import { selectAuthStatus } from "@/entities/auth/model/selectors";
-import { getAccessToken, getRefreshToken } from "@/entities/auth/lib/token";
+import { selectAuthStatus, selectUser } from "@/entities/auth/model/selectors";
+import { getAccessToken, getRefreshToken, saveMeCache } from "@/entities/auth/lib/token";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectAuthStatus);
+  const user = useAppSelector(selectUser);
   const didRun = useRef(false);
 
   useEffect(() => {
@@ -19,6 +20,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       dispatch(fetchMe());
     }
   }, [dispatch, status]);
+
+  useEffect(() => {
+    if (!user) return;
+    saveMeCache({
+      id: user.id,
+      isEmailVerified: user.isEmailVerified,
+      isDocumentsUploaded: user.isDocumentsUploaded,
+      isInformationsFilled: user.isInformationsFilled,
+      isCitizenKz: user.isCitizenKz,
+      isContractsSigned: user.isContractsSigned,
+      isPhotosUploaded: user.isPhotosUploaded,
+      isCertificatesUploaded: user.isCertificatesUploaded,
+      email: user.email,
+      role: user.role,
+    });
+  }, [user]);
 
   return <>{children}</>;
 }

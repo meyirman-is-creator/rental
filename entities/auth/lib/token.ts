@@ -1,5 +1,6 @@
 const ACCESS_TOKEN_KEY = "azv_access_token";
 const REFRESH_TOKEN_KEY = "azv_refresh_token";
+const ME_CACHE_KEY = "azv_me_cache";
 
 const TOKEN_MAX_AGE_DAYS = 30;
 
@@ -37,10 +38,34 @@ export function getRefreshToken(): string | null {
 export function clearTokens(): void {
   deleteCookie(ACCESS_TOKEN_KEY);
   deleteCookie(REFRESH_TOKEN_KEY);
+  deleteCookie(ME_CACHE_KEY);
 }
 
 export function isAuthenticated(): boolean {
   return !!getAccessToken();
 }
 
-export { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY };
+export interface MeCacheData {
+  id: string;
+  isEmailVerified: boolean;
+  isDocumentsUploaded: boolean;
+  isInformationsFilled: boolean | null;
+  isCitizenKz: boolean | null;
+  isContractsSigned: boolean | null;
+  isPhotosUploaded: boolean | null;
+  isCertificatesUploaded: boolean;
+  email: string | null;
+  role: string | null;
+}
+
+export function saveMeCache(me: MeCacheData): void {
+  if (typeof document === "undefined") return;
+  setCookie(ME_CACHE_KEY, JSON.stringify(me), TOKEN_MAX_AGE_DAYS);
+}
+
+export function clearMeCache(): void {
+  if (typeof document === "undefined") return;
+  deleteCookie(ME_CACHE_KEY);
+}
+
+export { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY, ME_CACHE_KEY };

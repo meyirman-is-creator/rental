@@ -3,6 +3,8 @@ import type { NextRequest } from "next/server";
 
 const ACCESS_TOKEN_KEY = "azv_access_token";
 const REFRESH_TOKEN_KEY = "azv_refresh_token";
+const ME_CACHE_KEY = "azv_me_cache";
+const COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
 const GRAPHQL_URL =
   process.env.NEXT_PUBLIC_GRAPHQL_URL ?? "https://graphql.azvmotors.kz/graphql";
 
@@ -21,6 +23,8 @@ interface MeData {
   email: string | null;
   role: string | null;
 }
+
+// ── GraphQL helpers ──
 
 async function gqlFetch<T>(query: string, variables: Record<string, unknown> = {}, token?: string): Promise<{ data: T | null; error: boolean }> {
   try {
@@ -58,9 +62,36 @@ async function fetchMe(token: string): Promise<MeData | null> {
   return result.data.me;
 }
 
+// ── Me cache cookie helpers ──
+
+function readMeCache(request: NextRequest): MeData | null {
+  const raw = request.cookies.get(ME_CACHE_KEY)?.value;
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as MeData;
+  } catch {
+    return null;
+  }
+}
+
+function setMeCacheCookie(response: NextResponse, me: MeData): void {
+  response.cookies.set(ME_CACHE_KEY, JSON.stringify(me), {
+    maxAge: COOKIE_MAX_AGE,
+    path: "/",
+    sameSite: "lax",
+  });
+}
+
+function clearMeCacheCookie(response: NextResponse): void {
+  response.cookies.set(ME_CACHE_KEY, "", { maxAge: 0, path: "/" });
+}
+
+// ── Token cookie helpers ──
+
 function clearTokenCookies(response: NextResponse): NextResponse {
   response.cookies.set(ACCESS_TOKEN_KEY, "", { maxAge: 0, path: "/" });
   response.cookies.set(REFRESH_TOKEN_KEY, "", { maxAge: 0, path: "/" });
+  clearMeCacheCookie(response);
   return response;
 }
 
@@ -69,31 +100,36 @@ function setTokenCookies(
   accessToken: string,
   refreshToken: string
 ): NextResponse {
-  const maxAge = 30 * 24 * 60 * 60;
   response.cookies.set(ACCESS_TOKEN_KEY, accessToken, {
-    maxAge,
+    maxAge: COOKIE_MAX_AGE,
     path: "/",
     sameSite: "lax",
   });
   response.cookies.set(REFRESH_TOKEN_KEY, refreshToken, {
-    maxAge,
+    maxAge: COOKIE_MAX_AGE,
     path: "/",
     sameSite: "lax",
   });
   return response;
 }
 
+// ── Response builder ──
+
 function makeResponse(
   request: NextRequest,
   redirectTo: string | null,
   tokens: { accessToken: string; refreshToken: string } | null,
+  me: MeData | null = null,
 ): NextResponse {
   const res = redirectTo
     ? NextResponse.redirect(new URL(redirectTo, request.url))
     : NextResponse.next();
   if (tokens) setTokenCookies(res, tokens.accessToken, tokens.refreshToken);
+  if (me) setMeCacheCookie(res, me);
   return res;
 }
+
+// ── Middleware ──
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -126,15 +162,22 @@ export async function middleware(request: NextRequest) {
     accessToken = newTokens.accessToken;
   }
 
-  // --- Have access token → validate via /me ---
+  // --- Have access token → resolve user data ---
   if (accessToken) {
-    let me = await fetchMe(accessToken);
+    const cachedMe = readMeCache(request);
+    let me: MeData | null = cachedMe;
+    let meFetched = false;
 
-    if (!me && refreshTokenValue && !newTokens) {
-      newTokens = await tryRefresh(refreshTokenValue);
-      if (newTokens) {
-        accessToken = newTokens.accessToken;
-        me = await fetchMe(accessToken);
+    if (!me) {
+      me = await fetchMe(accessToken);
+      meFetched = true;
+
+      if (!me && refreshTokenValue && !newTokens) {
+        newTokens = await tryRefresh(refreshTokenValue);
+        if (newTokens) {
+          accessToken = newTokens.accessToken;
+          me = await fetchMe(accessToken);
+        }
       }
     }
 
@@ -145,41 +188,39 @@ export async function middleware(request: NextRequest) {
       return clearTokenCookies(NextResponse.redirect(new URL("/auth", request.url)));
     }
 
+    const meForCookie = meFetched ? me : null;
+
     // ====== Registration funnel (strict priority) ======
 
-    // 1) No email → /auth/registration/set-email (allow verify-email if email in URL — e.g. just after set-email submit)
     if (me.email == null || me.email.trim() === "") {
       if (pathname.startsWith("/auth/registration/set-email")) {
-        return makeResponse(request, null, newTokens);
+        return makeResponse(request, null, newTokens, meForCookie);
       }
       if (pathname.startsWith("/auth/registration/verify-email") && request.nextUrl.searchParams.get("email")?.trim()) {
-        return makeResponse(request, null, newTokens);
+        return makeResponse(request, null, newTokens, meForCookie);
       }
-      return makeResponse(request, "/auth/registration/set-email", newTokens);
+      return makeResponse(request, "/auth/registration/set-email", newTokens, meForCookie);
     }
 
-    // 2) Email not verified → /auth/registration/verify-email
     if (!me.isEmailVerified) {
       if (pathname.startsWith("/auth/registration/verify-email")) {
-        return makeResponse(request, null, newTokens);
+        return makeResponse(request, null, newTokens, meForCookie);
       }
-      return makeResponse(request, "/auth/registration/verify-email", newTokens);
+      return makeResponse(request, "/auth/registration/verify-email", newTokens, meForCookie);
     }
 
-    // 3) Contracts not signed → /auth/registration/finish
     if (me.isContractsSigned !== true) {
       if (pathname.startsWith("/auth/registration/finish")) {
-        return makeResponse(request, null, newTokens);
+        return makeResponse(request, null, newTokens, meForCookie);
       }
-      return makeResponse(request, "/auth/registration/finish", newTokens);
+      return makeResponse(request, "/auth/registration/finish", newTokens, meForCookie);
     }
 
-    // 5) Citizenship not chosen → /auth/upload-document
     if (me.isCitizenKz == null) {
       if (pathname === "/auth/upload-document" || pathname.startsWith("/auth/upload-document/map")) {
-        return makeResponse(request, null, newTokens);
+        return makeResponse(request, null, newTokens, meForCookie);
       }
-      return makeResponse(request, "/auth/upload-document", newTokens);
+      return makeResponse(request, "/auth/upload-document", newTokens, meForCookie);
     }
 
     const citizen = String(me.isCitizenKz);
@@ -187,7 +228,6 @@ export async function middleware(request: NextRequest) {
     const uploadDocumentComplete =
       me.isInformationsFilled && me.isPhotosUploaded && !certificatesRequired;
 
-    // 6–8) Upload-document flow not complete — allow free navigation between upload pages (incl. map)
     if (!uploadDocumentComplete) {
       const onUploadDocument =
         pathname === "/auth/upload-document" ||
@@ -196,28 +236,26 @@ export async function middleware(request: NextRequest) {
         pathname.startsWith("/auth/upload-document/certificates") ||
         pathname.startsWith("/auth/upload-document/map");
       if (onUploadDocument) {
-        return makeResponse(request, null, newTokens);
+        return makeResponse(request, null, newTokens, meForCookie);
       }
-      // Redirect to first incomplete step when coming from outside
       if (!me.isInformationsFilled) {
-        return makeResponse(request, `/auth/upload-document/informations?citizen=${citizen}`, newTokens);
+        return makeResponse(request, `/auth/upload-document/informations?citizen=${citizen}`, newTokens, meForCookie);
       }
       if (!me.isPhotosUploaded) {
-        return makeResponse(request, `/auth/upload-document/photos?citizen=${citizen}`, newTokens);
+        return makeResponse(request, `/auth/upload-document/photos?citizen=${citizen}`, newTokens, meForCookie);
       }
       if (certificatesRequired) {
-        return makeResponse(request, "/auth/upload-document/certificates?citizen=true", newTokens);
+        return makeResponse(request, "/auth/upload-document/certificates?citizen=true", newTokens, meForCookie);
       }
     }
 
     // ====== All funnel steps passed — user is fully set up ======
 
-    // If still on /auth/*, redirect to /client/list
     if (pathname.startsWith("/auth")) {
-      return makeResponse(request, "/client/list", newTokens);
+      return makeResponse(request, "/client/list", newTokens, meForCookie);
     }
 
-    return makeResponse(request, null, newTokens);
+    return makeResponse(request, null, newTokens, meForCookie);
   }
 
   return NextResponse.next();
