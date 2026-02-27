@@ -26,7 +26,9 @@ function isAuthError(error: unknown): boolean {
 
 /**
  * Runs an authenticated GraphQL request. On auth error (401, "expired", "token expired", etc.)
- * refreshes tokens and retries once.
+ * refreshes tokens and retries. doRefresh already has internal retry logic (3 attempts),
+ * so if refresh fails we re-throw the original request error (not the refresh error)
+ * to avoid logging the user out.
  */
 export async function requestWithAuth<T>(
   fn: () => Promise<T>
@@ -36,7 +38,12 @@ export async function requestWithAuth<T>(
   } catch (error) {
     if (!isAuthError(error)) throw error;
 
-    await doRefresh();
+    try {
+      await doRefresh();
+    } catch {
+      throw error;
+    }
+
     return fn();
   }
 }

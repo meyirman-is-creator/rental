@@ -27,7 +27,11 @@ async function authFetch(
   const res = await fetch(url, { ...init, headers });
 
   if ((res.status === 401 || res.status === 403) && !retried) {
-    await doRefresh();
+    try {
+      await doRefresh();
+    } catch {
+      throw new Error(res.statusText || "Unauthorized");
+    }
     return authFetch(url, init, true);
   }
 

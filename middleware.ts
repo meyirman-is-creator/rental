@@ -68,12 +68,19 @@ async function gqlFetch<T>(query: string, variables: Record<string, unknown> = {
 async function tryRefresh(
   refreshToken: string
 ): Promise<{ accessToken: string; refreshToken: string } | null> {
-  const result = await gqlFetch<{
-    refreshToken: { accessToken: string; refreshToken: string; tokenType: string };
-  }>(REFRESH_MUTATION, { refreshToken });
+  const MAX_ATTEMPTS = 3;
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const result = await gqlFetch<{
+      refreshToken: { accessToken: string; refreshToken: string; tokenType: string };
+    }>(REFRESH_MUTATION, { refreshToken });
 
-  if (result.error || !result.data) return null;
-  return result.data.refreshToken;
+    if (!result.error && result.data) return result.data.refreshToken;
+
+    if (attempt < MAX_ATTEMPTS - 1) {
+      await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+    }
+  }
+  return null;
 }
 
 async function fetchMe(token: string): Promise<MeData | null> {
@@ -222,8 +229,10 @@ export async function middleware(request: NextRequest) {
   if (!accessToken && refreshTokenValue) {
     newTokens = await tryRefresh(refreshTokenValue);
     if (!newTokens) {
-      const res = NextResponse.redirect(new URL("/auth", request.url));
-      return clearTokenCookies(res);
+      // Refresh не удался (сеть/таймаут) — НЕ удаляем refresh cookie,
+      // пропускаем запрос дальше, чтобы не терять сессию пользователя.
+      // При следующем запросе попробуем снова.
+      return NextResponse.next();
     }
     accessToken = newTokens.accessToken;
   }
@@ -248,6 +257,12 @@ export async function middleware(request: NextRequest) {
     }
 
     if (!me) {
+      if (refreshTokenValue) {
+        // Не удалось получить данные пользователя, но refresh token есть —
+        // не выходим, пропускаем запрос (при следующей навигации попробуем снова).
+        return NextResponse.next();
+      }
+      // Нет refresh token — полноценный выход
       if (pathname.startsWith("/auth")) {
         return clearTokenCookies(NextResponse.next());
       }

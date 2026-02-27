@@ -3,21 +3,51 @@ import { REFRESH_TOKEN } from "../api/auth.graphql";
 import { getRefreshToken, saveTokens } from "./token";
 import type { AuthTokens } from "../model/types";
 
-/**
- * Refresh access token using refresh token from cookies.
- * Saves new tokens to cookies. Call when access token is expired or invalid.
- */
-export async function doRefresh(): Promise<AuthTokens> {
+const MAX_REFRESH_ATTEMPTS = 3;
+
+let refreshPromise: Promise<AuthTokens> | null = null;
+
+function wait(ms: number): Promise<void> {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function doRefreshInternal(): Promise<AuthTokens> {
   const refresh = getRefreshToken();
   if (!refresh) {
     throw new Error("No refresh token available");
   }
 
-  const data = await gqlClient.request<{ refreshToken: AuthTokens }>(
-    REFRESH_TOKEN,
-    { refreshToken: refresh }
-  );
-  const tokens = data.refreshToken;
-  saveTokens(tokens.accessToken, tokens.refreshToken);
-  return tokens;
+  let lastError: unknown;
+  for (let attempt = 0; attempt < MAX_REFRESH_ATTEMPTS; attempt++) {
+    try {
+      const data = await gqlClient.request<{ refreshToken: AuthTokens }>(
+        REFRESH_TOKEN,
+        { refreshToken: refresh }
+      );
+      const tokens = data.refreshToken;
+      saveTokens(tokens.accessToken, tokens.refreshToken);
+      return tokens;
+    } catch (err) {
+      lastError = err;
+      if (attempt < MAX_REFRESH_ATTEMPTS - 1) {
+        await wait(500 * (attempt + 1));
+      }
+    }
+  }
+  throw lastError;
+}
+
+/**
+ * Refresh access token using refresh token from cookies.
+ * Retries up to 3 times with backoff. De-duplicates concurrent calls
+ * so multiple parallel requests share the same refresh attempt.
+ */
+export async function doRefresh(): Promise<AuthTokens> {
+  if (refreshPromise) return refreshPromise;
+
+  refreshPromise = doRefreshInternal().finally(() => {
+    refreshPromise = null;
+  });
+
+  return refreshPromise;
 }
