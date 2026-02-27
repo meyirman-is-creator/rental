@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback, useMemo, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdClose } from "react-icons/md";
@@ -8,6 +8,7 @@ import { DocumentPhotoStep, SelfieStep } from "@/widgets/auth/upload-document-ph
 import { ConfirmModal } from "@/features/auth/auth-upload-document-photo/confirm-modal";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import { uploadFile, deleteFile } from "@/shared/api/storage-api";
+import { compressImage } from "@/shared/utils/compressImage";
 import { uploadDocuments, getMe, getMyApplication, saveMeCache, updateMeCachePartial } from "@/entities/auth";
 import { FILE_KEY_TO_FIELD, FIELD_TO_FILE_KEY } from "@/entities/auth";
 import type { DocumentUploadInput } from "@/entities/auth/model/types";
@@ -30,7 +31,7 @@ const FIELD_TO_PARAM: Record<string, string> = {
   selfieWithLicenseUrl: "selfieWithLicenseUrl",
 };
 
-export default function UploadDocumentPhotoPage() {
+function PhotosPageContent() {
   const t = useTranslations("authUploadDocumentPhoto");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -101,7 +102,8 @@ export default function UploadDocumentPhotoPage() {
       setUploading(true);
       setError(null);
       try {
-        const result = await uploadFile(file, "documents");
+        const compressed = await compressImage(file);
+        const result = await uploadFile(compressed, "documents");
         await uploadDocuments({ [field]: result.url } as DocumentUploadInput);
         const nextUrls = { ...uploadedUrls, [step.fileKey]: result.url };
         setUploadedUrls(nextUrls);
@@ -350,5 +352,26 @@ export default function UploadDocumentPhotoPage() {
         />
       )}
     </div>
+  );
+}
+
+export default function UploadDocumentPhotoPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className={styles.container}>
+          <header className={styles.header}>
+            <div className={styles.progress}>
+              <div className={styles.progressBar} style={{ width: "20%" }} />
+            </div>
+          </header>
+          <div className={styles.loadingBar}>
+            <div className={styles.loadingBarInner} />
+          </div>
+        </div>
+      }
+    >
+      <PhotosPageContent />
+    </Suspense>
   );
 }

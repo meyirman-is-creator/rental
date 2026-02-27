@@ -10,7 +10,7 @@ import { MdClose } from "react-icons/md";
 import { ConfirmModal } from "@/features/auth/auth-upload-document-certificates/confirm-modal";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import { uploadFile, deleteFile } from "@/shared/api/storage-api";
-import { uploadDocuments, getMe, saveMeCache, updateMeCachePartial } from "@/entities/auth";
+import { uploadDocuments, getMe, getMyApplication, saveMeCache, updateMeCachePartial } from "@/entities/auth";
 import type { DocumentUploadInput } from "@/entities/auth/model/types";
 import styles from "./page.module.scss";
 
@@ -163,7 +163,7 @@ export default function UploadDocumentCertificatesPage() {
           psychNeurologyCertificateUrl: url1,
           pensionContributionsCertificateUrl: url2,
         } as DocumentUploadInput);
-        const me = await getMe();
+        const [me] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
         saveMeCache({
           id: me.id,
           isEmailVerified: me.isEmailVerified,

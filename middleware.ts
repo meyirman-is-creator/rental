@@ -232,6 +232,11 @@ export async function middleware(request: NextRequest) {
       return makeResponse(request, "/auth/upload-document", newTokens, meForCookie);
     }
 
+    // Страница finish — всегда разрешаем при явном переходе (после загрузки документов)
+    if (pathname.startsWith("/auth/upload-document/finish")) {
+      return makeResponse(request, null, newTokens, meForCookie);
+    }
+
     const citizen = String(me.isCitizenKz);
     const certificatesRequired = me.isCitizenKz === true && !me.isCertificatesUploaded;
     const uploadDocumentComplete =
@@ -260,13 +265,10 @@ export async function middleware(request: NextRequest) {
     }
 
     // ====== All funnel steps passed — user is fully set up ======
-
-    if (pathname.startsWith("/auth/upload-document/finish")) {
-      return makeResponse(request, null, newTokens, meForCookie);
-    }
+    // (finish уже обработан выше — не редиректим)
 
     if (pathname.startsWith("/auth")) {
-      return makeResponse(request, "/client/list", newTokens, meForCookie);
+      return makeResponse(request, "/client/map", newTokens, meForCookie);
     }
 
     return makeResponse(request, null, newTokens, meForCookie);

@@ -26,6 +26,7 @@ export default function RegistrationFinishPage() {
 
   const fullName = [user?.lastName, user?.firstName, user?.middleName].filter(Boolean).join(" ");
   const login = user?.phone ?? "";
+  const email = user?.email ?? "";
   const visitorId = user?.id ?? "";
 
   const [signature, setSignature] = useState("");
@@ -160,6 +161,21 @@ export default function RegistrationFinishPage() {
               </button>
             </div>
             <span className={styles.cardValue}>{login}</span>
+          </div>
+          <div className={styles.cardRow}>
+            <div className={styles.cardLabelRow}>
+              <span className={styles.cardLabel}>{t("labelEmail")}</span>
+              <button
+                type="button"
+                className={styles.cardCopyBtn}
+                onClick={() => copyToClipboard(email)}
+                aria-label={tCommon("actions.copy")}
+                disabled={!email}
+              >
+                <MdContentCopy size={18} />
+              </button>
+            </div>
+            <span className={styles.cardValue}>{email || "—"}</span>
           </div>
           <div className={styles.cardRow}>
             <div className={styles.cardLabelRow}>

@@ -11,6 +11,7 @@ import {
 } from "@/features/auth/upload-document-informations";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import { uploadDocuments, updateMeCachePartial, getMe, getMyApplication, saveMeCache } from "@/entities/auth";
+import type { DocumentUploadInput } from "@/entities/auth/model/types";
 import { FIELD_TO_FILE_KEY } from "@/entities/auth";
 import styles from "./page.module.scss";
 
@@ -381,6 +382,7 @@ export default function UploadDocumentInformationsPage() {
     setSaveError(null);
     setSubmitting(true);
     try {
+      await uploadDocuments({ driversLicenseExpiry: driverLicenseExpiry || null } as DocumentUploadInput);
       const [me, application] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
       saveMeCache({
         id: me.id,
@@ -426,6 +428,18 @@ export default function UploadDocumentInformationsPage() {
       const params = new URLSearchParams(searchParams.toString());
       params.set("citizen", String(isCitizen));
       params.set("step", String(stepIndex));
+      if (firstName.trim()) params.set("firstName", firstName.trim());
+      if (lastName.trim()) params.set("lastName", lastName.trim());
+      if (patronymic.trim()) params.set("patronymic", patronymic.trim());
+      if (dateOfBirth) params.set("birthDate", dateOfBirth);
+      if (iin) params.set("iin", iin);
+      if (passportNumber.trim()) params.set("passportNumber", passportNumber.trim());
+      if (driverLicenseExpiry) params.set("driverLicenseExpiry", driverLicenseExpiry);
+      const expiry = isCitizen ? idCardExpiry : passportExpiry;
+      if (expiry) {
+        params.set("idCardExpiry", expiry);
+        params.set("passportExpiry", expiry);
+      }
       if (me.documentFrontUrl) params.set("documentFrontUrl", me.documentFrontUrl);
       if (me.documentBackUrl) params.set("documentBackUrl", me.documentBackUrl);
       if (me.selfieUrl) params.set("selfieUrl", me.selfieUrl);
@@ -437,7 +451,22 @@ export default function UploadDocumentInformationsPage() {
     } finally {
       setSubmitting(false);
     }
-  }, [isValid, isCitizen, photoStepKeys, searchParams, router]);
+  }, [
+    isValid,
+    isCitizen,
+    photoStepKeys,
+    searchParams,
+    router,
+    driverLicenseExpiry,
+    firstName,
+    lastName,
+    patronymic,
+    dateOfBirth,
+    iin,
+    passportNumber,
+    idCardExpiry,
+    passportExpiry,
+  ]);
 
   const handleSubmit = useCallback(
     (e: React.FormEvent) => {

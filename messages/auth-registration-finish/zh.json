@@ -3,6 +3,7 @@
   "subheadline": "您在此应用中的数据",
   "labelFullName": "您的姓名：",
   "labelLogin": "您的登录名：",
+  "labelEmail": "您的邮箱：",
   "labelId": "您的ID：",
   "labelSignature": "电子签名：",
   "checkAgreement": "我接受<link>协议条款</link>",
