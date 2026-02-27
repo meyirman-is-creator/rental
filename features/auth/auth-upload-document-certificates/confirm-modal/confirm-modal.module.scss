@@ -1,0 +1,91 @@
+$bg-overlay: rgba(0, 0, 0, 0.65);
+$bg-card: #1e1e1e;
+$border-card: rgba(255, 255, 255, 0.1);
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.65);
+$btn-cancel-bg: rgba(255, 255, 255, 0.1);
+$btn-confirm-bg: #e53935;
+$radius: 16px;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: $bg-overlay;
+  animation: fadeIn 0.15s ease;
+}
+
+.card {
+  width: 100%;
+  max-width: 360px;
+  background: $bg-card;
+  border: 1px solid $border-card;
+  border-radius: $radius;
+  padding: 28px 24px 20px;
+  animation: scaleIn 0.2s ease;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: $text-primary;
+  margin: 0 0 10px;
+}
+
+.message {
+  font-size: 14px;
+  line-height: 1.5;
+  color: $text-secondary;
+  margin: 0 0 24px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.cancelBtn,
+.confirmBtn {
+  flex: 1;
+  min-height: 46px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s, transform 0.15s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.cancelBtn {
+  background: $btn-cancel-bg;
+  color: $text-primary;
+}
+
+.confirmBtn {
+  background: $btn-confirm-bg;
+  color: $text-primary;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}

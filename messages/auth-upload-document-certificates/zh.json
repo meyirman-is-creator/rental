@@ -17,5 +17,9 @@
   "guideTitlePension": "养老金缴款证书或银行对账单",
   "consentBeforeLink": "上传文档即表示您同意",
   "consentLink": "个人数据处理",
-  "consentDocTitle": "个人数据处理同意书"
+  "consentDocTitle": "个人数据处理同意书",
+  "deleteConfirmTitle": "删除文档？",
+  "deleteConfirmMessage": "您确定要删除此文档吗？您需要重新上传。",
+  "deleteConfirmYes": "删除",
+  "deleteConfirmNo": "取消"
 }

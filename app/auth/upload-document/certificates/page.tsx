@@ -7,9 +7,10 @@ import { createPortal } from "react-dom";
 import { IoCloudUploadOutline } from "react-icons/io5";
 import { IoIosArrowForward } from "react-icons/io";
 import { MdClose } from "react-icons/md";
+import { ConfirmModal } from "@/features/auth/auth-upload-document-certificates/confirm-modal";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import { uploadFile, deleteFile } from "@/shared/api/storage-api";
-import { uploadDocuments, getMyApplication } from "@/entities/auth";
+import { uploadDocuments, getMe, saveMeCache, updateMeCachePartial } from "@/entities/auth";
 import type { DocumentUploadInput } from "@/entities/auth/model/types";
 import styles from "./page.module.scss";
 
@@ -23,44 +24,49 @@ export default function UploadDocumentCertificatesPage() {
 
   const [file1, setFile1] = useState<File | null>(null);
   const [file2, setFile2] = useState<File | null>(null);
-  const [url1, setUrl1] = useState<string | null>(null);
-  const [url2, setUrl2] = useState<string | null>(null);
+  const getParam = (k: string) => searchParams.get(k) ?? "";
+  const [url1, setUrl1] = useState<string | null>(() => getParam("psychNeurologyCertificateUrl") || null);
+  const [url2, setUrl2] = useState<string | null>(() => getParam("pensionContributionsCertificateUrl") || null);
   const [uploading1, setUploading1] = useState(false);
   const [uploading2, setUploading2] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [guideOpen, setGuideOpen] = useState<GuideType>(null);
   const [showConsentViewer, setShowConsentViewer] = useState(false);
+  const [clearConfirm, setClearConfirm] = useState<1 | 2 | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const input1Ref = useRef<HTMLInputElement>(null);
   const input2Ref = useRef<HTMLInputElement>(null);
   const url1Ref = useRef<string | null>(null);
   const url2Ref = useRef<string | null>(null);
 
+  const backHref = useCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("citizen", String(isCitizen));
+    return `/auth/upload-document/photos?${params.toString()}`;
+  }, [searchParams, isCitizen]);
+
+  const handleBack = useCallback(() => {
+    router.push(backHref());
+  }, [router, backHref]);
+
   useEffect(() => {
     url1Ref.current = url1;
     url2Ref.current = url2;
   }, [url1, url2]);
 
-  const backHref = `/auth/upload-document/photos?citizen=${isCitizen}`;
-  const handleBack = useCallback(() => {
-    router.push(backHref);
-  }, [router, backHref]);
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const app = await getMyApplication();
-        if (cancelled || !app) return;
-        if (app.psychNeurologyCertificateUrl) setUrl1(app.psychNeurologyCertificateUrl);
-        if (app.pensionContributionsCertificateUrl) setUrl2(app.pensionContributionsCertificateUrl);
-      } catch {
-        /* user can still upload new files */
-      }
-    })();
-    return () => { cancelled = true; };
-  }, []);
+  const updateUrlOnly = useCallback((url1Val?: string | null, url2Val?: string | null) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("citizen", String(isCitizen));
+    const u1 = url1Val !== undefined ? url1Val : url1Ref.current;
+    const u2 = url2Val !== undefined ? url2Val : url2Ref.current;
+    if (u1) params.set("psychNeurologyCertificateUrl", u1);
+    else params.delete("psychNeurologyCertificateUrl");
+    if (u2) params.set("pensionContributionsCertificateUrl", u2);
+    else params.delete("pensionContributionsCertificateUrl");
+    router.replace(`/auth/upload-document/certificates?${params.toString()}`, { scroll: false });
+  }, [searchParams, isCitizen, router]);
 
   const handleFileChange = useCallback(
     (which: 1 | 2) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -73,9 +79,13 @@ export default function UploadDocumentCertificatesPage() {
         setError(null);
         setUploading1(true);
         uploadFile(file, "documents")
-          .then((res) => {
+          .then(async (res) => {
             setUrl1(res.url);
-            return res;
+            const payload: DocumentUploadInput = { psychNeurologyCertificateUrl: res.url };
+            if (url2Ref.current) payload.pensionContributionsCertificateUrl = url2Ref.current;
+            await uploadDocuments(payload);
+            if (url2Ref.current) updateMeCachePartial({ isCertificatesUploaded: true });
+            updateUrlOnly(res.url, url2Ref.current);
           })
           .catch((err) =>
             setError(err instanceof Error ? err.message : t("uploadError"))
@@ -86,9 +96,13 @@ export default function UploadDocumentCertificatesPage() {
         setError(null);
         setUploading2(true);
         uploadFile(file, "documents")
-          .then((res) => {
+          .then(async (res) => {
             setUrl2(res.url);
-            return res;
+            const payload: DocumentUploadInput = { pensionContributionsCertificateUrl: res.url };
+            if (url1Ref.current) payload.psychNeurologyCertificateUrl = url1Ref.current;
+            await uploadDocuments(payload);
+            if (url1Ref.current) updateMeCachePartial({ isCertificatesUploaded: true });
+            updateUrlOnly(url1Ref.current, res.url);
           })
           .catch((err) =>
             setError(err instanceof Error ? err.message : t("uploadError"))
@@ -96,7 +110,7 @@ export default function UploadDocumentCertificatesPage() {
           .finally(() => setUploading2(false));
       }
     },
-    [t]
+    [t, updateUrlOnly]
   );
 
   const handleZoneClick = useCallback((which: 1 | 2) => {
@@ -104,23 +118,40 @@ export default function UploadDocumentCertificatesPage() {
     else input2Ref.current?.click();
   }, []);
 
-  const handleClear = useCallback((which: 1 | 2) => {
-    if (which === 1) {
-      const prevUrl = url1;
-      setFile1(null);
-      setUrl1(null);
-      if (prevUrl) {
-        deleteFile(prevUrl).catch(() => {});
+  const handleClearClick = useCallback((which: 1 | 2) => {
+    setClearConfirm(which);
+  }, []);
+
+  const handleClearConfirm = useCallback(async () => {
+    if (!clearConfirm) return;
+    const which = clearConfirm;
+    setClearConfirm(null);
+    const prevUrl = which === 1 ? url1 : url2;
+    if (!prevUrl) return;
+    setDeleting(true);
+    try {
+      await deleteFile(prevUrl);
+      const field = which === 1 ? "psychNeurologyCertificateUrl" : "pensionContributionsCertificateUrl";
+      await uploadDocuments({ [field]: null } as DocumentUploadInput);
+      if (which === 1) {
+        setFile1(null);
+        setUrl1(null);
+        url1Ref.current = null;
+        updateMeCachePartial({ isCertificatesUploaded: false });
+        updateUrlOnly(null, url2Ref.current);
+      } else {
+        setFile2(null);
+        setUrl2(null);
+        url2Ref.current = null;
+        updateMeCachePartial({ isCertificatesUploaded: false });
+        updateUrlOnly(url1Ref.current, null);
       }
-    } else {
-      const prevUrl = url2;
-      setFile2(null);
-      setUrl2(null);
-      if (prevUrl) {
-        deleteFile(prevUrl).catch(() => {});
-      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setDeleting(false);
     }
-  }, [url1, url2]);
+  }, [clearConfirm, url1, url2, updateUrlOnly]);
 
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
@@ -132,6 +163,19 @@ export default function UploadDocumentCertificatesPage() {
           psychNeurologyCertificateUrl: url1,
           pensionContributionsCertificateUrl: url2,
         } as DocumentUploadInput);
+        const me = await getMe();
+        saveMeCache({
+          id: me.id,
+          isEmailVerified: me.isEmailVerified,
+          isDocumentsUploaded: me.isDocumentsUploaded,
+          isInformationsFilled: me.isInformationsFilled,
+          isCitizenKz: me.isCitizenKz,
+          isContractsSigned: me.isContractsSigned,
+          isPhotosUploaded: me.isPhotosUploaded,
+          isCertificatesUploaded: me.isCertificatesUploaded,
+          email: me.email,
+          role: me.role,
+        });
         router.push(`/auth/upload-document/finish?citizen=${isCitizen}`);
       } catch (err) {
         setError(err instanceof Error ? err.message : t("uploadError"));
@@ -248,7 +292,7 @@ export default function UploadDocumentCertificatesPage() {
                 <button
                   type="button"
                   className={styles.clearBtn}
-                  onClick={(e) => { e.stopPropagation(); handleClear(1); }}
+                  onClick={(e) => { e.stopPropagation(); handleClearClick(1); }}
                   aria-label={t("back")}
                 >
                   <MdClose size={18} />
@@ -311,7 +355,7 @@ export default function UploadDocumentCertificatesPage() {
                 <button
                   type="button"
                   className={styles.clearBtn}
-                  onClick={(e) => { e.stopPropagation(); handleClear(2); }}
+                  onClick={(e) => { e.stopPropagation(); handleClearClick(2); }}
                   aria-label={t("back")}
                 >
                   <MdClose size={18} />
@@ -370,6 +414,17 @@ export default function UploadDocumentCertificatesPage() {
       </div>
 
       {guideOpen && renderGuideModal()}
+      {clearConfirm && (
+        <ConfirmModal
+          title={t("deleteConfirmTitle")}
+          message={t("deleteConfirmMessage")}
+          confirmLabel={t("deleteConfirmYes")}
+          cancelLabel={t("deleteConfirmNo")}
+          onConfirm={handleClearConfirm}
+          onCancel={() => setClearConfirm(null)}
+          loading={deleting}
+        />
+      )}
       {showConsentViewer && (
         <UploadDocumentConsentDocViewer
           title={t("consentDocTitle")}

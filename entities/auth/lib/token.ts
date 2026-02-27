@@ -68,4 +68,22 @@ export function clearMeCache(): void {
   deleteCookie(ME_CACHE_KEY);
 }
 
+export function getMeCache(): MeCacheData | null {
+  if (typeof document === "undefined") return null;
+  const raw = getCookie(ME_CACHE_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as MeCacheData;
+  } catch {
+    return null;
+  }
+}
+
+export function updateMeCachePartial(partial: Partial<MeCacheData>): void {
+  if (typeof document === "undefined") return;
+  const current = getMeCache();
+  if (!current) return;
+  saveMeCache({ ...current, ...partial });
+}
+
 export { ACCESS_TOKEN_KEY, REFRESH_TOKEN_KEY, ME_CACHE_KEY };

@@ -17,5 +17,9 @@
   "guideTitlePension": "Зейнетақы аударымдары туралы анықтама немесе банк шоты",
   "consentBeforeLink": "Құжаттарды жүктеу арқылы сіз келесіге келісесіз: ",
   "consentLink": "жеке деректерді өңдеу",
-  "consentDocTitle": "Жеке деректерді өңдеуге келісім"
+  "consentDocTitle": "Жеке деректерді өңдеуге келісім",
+  "deleteConfirmTitle": "Құжатты жоясыз ба?",
+  "deleteConfirmMessage": "Бұл құжатты жойғыңыз келетініне сенімдісіз бе? Оны қайта жүктеу керек болады.",
+  "deleteConfirmYes": "Жою",
+  "deleteConfirmNo": "Болдырмау"
 }

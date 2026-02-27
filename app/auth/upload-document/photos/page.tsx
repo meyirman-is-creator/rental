@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useMemo, useEffect } from "react";
+import React, { useState, useCallback, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdClose } from "react-icons/md";
@@ -8,7 +8,7 @@ import { DocumentPhotoStep, SelfieStep } from "@/widgets/auth/upload-document-ph
 import { ConfirmModal } from "@/features/auth/auth-upload-document-photo/confirm-modal";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import { uploadFile, deleteFile } from "@/shared/api/storage-api";
-import { uploadDocuments, getMe, getMyApplication } from "@/entities/auth";
+import { uploadDocuments, getMe, getMyApplication, saveMeCache, updateMeCachePartial } from "@/entities/auth";
 import { FILE_KEY_TO_FIELD, FIELD_TO_FILE_KEY } from "@/entities/auth";
 import type { DocumentUploadInput } from "@/entities/auth/model/types";
 import styles from "./page.module.scss";
@@ -22,14 +22,20 @@ interface StepConfig {
   buttonText: string;
 }
 
+const FIELD_TO_PARAM: Record<string, string> = {
+  documentFrontUrl: "documentFrontUrl",
+  documentBackUrl: "documentBackUrl",
+  selfieUrl: "selfieUrl",
+  driversLicenseUrl: "driversLicenseUrl",
+  selfieWithLicenseUrl: "selfieWithLicenseUrl",
+};
+
 export default function UploadDocumentPhotoPage() {
   const t = useTranslations("authUploadDocumentPhoto");
   const router = useRouter();
   const searchParams = useSearchParams();
   const isCitizen = searchParams.get("citizen") === "true";
 
-  const [currentStep, setCurrentStep] = useState(0);
-  const [uploadedUrls, setUploadedUrls] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,39 +61,36 @@ export default function UploadDocumentPhotoPage() {
     ];
   }, [isCitizen, t]);
 
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const [user, application] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
-        if (cancelled) return;
-        const urls: Record<string, string> = {};
-        const src: Record<string, string | null> = {
-          documentFrontUrl: user.documentFrontUrl,
-          documentBackUrl: user.documentBackUrl,
-          selfieUrl: user.selfieUrl,
-          driversLicenseUrl: application?.driversLicenseUrl ?? null,
-          selfieWithLicenseUrl: application?.selfieWithLicenseUrl ?? null,
-        };
-        for (const [field, value] of Object.entries(src)) {
-          if (!value) continue;
-          const keys = FIELD_TO_FILE_KEY[field as keyof typeof FIELD_TO_FILE_KEY];
-          if (keys) {
-            for (const fk of keys) {
-              if (steps.some((s) => s.fileKey === fk)) {
-                urls[fk] = value;
-                break;
-              }
-            }
+  const initialUrls = useMemo(() => {
+    const getParam = (k: string) => searchParams.get(k) ?? "";
+    const src: Record<string, string | null> = {
+      documentFrontUrl: getParam("documentFrontUrl") || null,
+      documentBackUrl: getParam("documentBackUrl") || null,
+      selfieUrl: getParam("selfieUrl") || null,
+      driversLicenseUrl: getParam("driversLicenseUrl") || null,
+      selfieWithLicenseUrl: getParam("selfieWithLicenseUrl") || null,
+    };
+    const urls: Record<string, string> = {};
+    for (const [field, value] of Object.entries(src)) {
+      if (!value) continue;
+      const keys = FIELD_TO_FILE_KEY[field as keyof typeof FIELD_TO_FILE_KEY];
+      if (keys) {
+        for (const fk of keys) {
+          if (steps.some((s) => s.fileKey === fk)) {
+            urls[fk] = value;
+            break;
           }
         }
-        if (!cancelled) setUploadedUrls(urls);
-      } catch {
-        /* silently fail — user can still take new photos */
       }
-    })();
-    return () => { cancelled = true; };
-  }, [steps]);
+    }
+    return urls;
+  }, [searchParams, steps]);
+
+  const stepParam = parseInt(searchParams.get("step") ?? "0", 10);
+  const initialStep = Number.isNaN(stepParam) || stepParam < 0 ? 0 : Math.min(stepParam, steps.length - 1);
+
+  const [currentStep, setCurrentStep] = useState(initialStep);
+  const [uploadedUrls, setUploadedUrls] = useState<Record<string, string>>(initialUrls);
 
   const handlePhotoTaken = useCallback(
     async (file: File) => {
@@ -100,14 +103,27 @@ export default function UploadDocumentPhotoPage() {
       try {
         const result = await uploadFile(file, "documents");
         await uploadDocuments({ [field]: result.url } as DocumentUploadInput);
-        setUploadedUrls((prev) => ({ ...prev, [step.fileKey]: result.url }));
+        const nextUrls = { ...uploadedUrls, [step.fileKey]: result.url };
+        setUploadedUrls(nextUrls);
+
+        const allPhotosDone = steps.every((s) => !!(s.fileKey === step.fileKey ? result.url : nextUrls[s.fileKey]));
+        updateMeCachePartial({ isPhotosUploaded: allPhotosDone });
+
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("step", String(currentStep));
+        if (field === "documentFrontUrl") params.set("documentFrontUrl", result.url);
+        if (field === "documentBackUrl") params.set("documentBackUrl", result.url);
+        if (field === "selfieUrl") params.set("selfieUrl", result.url);
+        if (field === "driversLicenseUrl") params.set("driversLicenseUrl", result.url);
+        if (field === "selfieWithLicenseUrl") params.set("selfieWithLicenseUrl", result.url);
+        router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
       } finally {
         setUploading(false);
       }
     },
-    [currentStep, steps],
+    [currentStep, steps, searchParams, router, uploadedUrls],
   );
 
   const handleDeleteConfirm = useCallback(async () => {
@@ -119,35 +135,88 @@ export default function UploadDocumentPhotoPage() {
     try {
       await deleteFile(deleteConfirm.url);
       await uploadDocuments({ [field]: null } as DocumentUploadInput);
-      setUploadedUrls((prev) => {
-        const next = { ...prev };
-        delete next[deleteConfirm.fileKey];
-        return next;
-      });
+      const nextUrls = { ...uploadedUrls };
+      delete nextUrls[deleteConfirm.fileKey];
+      setUploadedUrls(nextUrls);
       setDeleteConfirm(null);
+
+      updateMeCachePartial({ isPhotosUploaded: false });
+
+      const stepIdx = steps.findIndex((s) => s.fileKey === deleteConfirm.fileKey);
+      const params = new URLSearchParams(searchParams.toString());
+      const paramKey = FIELD_TO_PARAM[field];
+      if (paramKey) params.delete(paramKey);
+      params.set("step", String(stepIdx >= 0 ? stepIdx : 0));
+      router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
       setDeleting(false);
     }
-  }, [deleteConfirm]);
+  }, [deleteConfirm, searchParams, router, uploadedUrls, steps]);
 
-  const handleNext = useCallback(() => {
+  const buildCertificatesUrl = useCallback(async () => {
+    const [me, app] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
+    saveMeCache({
+      id: me.id,
+      isEmailVerified: me.isEmailVerified,
+      isDocumentsUploaded: me.isDocumentsUploaded,
+      isInformationsFilled: me.isInformationsFilled,
+      isCitizenKz: me.isCitizenKz,
+      isContractsSigned: me.isContractsSigned,
+      isPhotosUploaded: me.isPhotosUploaded,
+      isCertificatesUploaded: me.isCertificatesUploaded,
+      email: me.email,
+      role: me.role,
+    });
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("citizen", String(isCitizen));
+    if (app?.psychNeurologyCertificateUrl) params.set("psychNeurologyCertificateUrl", app.psychNeurologyCertificateUrl);
+    if (app?.pensionContributionsCertificateUrl) params.set("pensionContributionsCertificateUrl", app.pensionContributionsCertificateUrl);
+    return `/auth/upload-document/certificates?${params.toString()}`;
+  }, [searchParams, isCitizen]);
+
+  const handleNext = useCallback(async () => {
     if (currentStep < steps.length - 1) {
+      const nextStep = currentStep + 1;
       setCurrentStep((prev) => prev + 1);
       setError(null);
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("step", String(nextStep));
+      router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
     } else if (isCitizen) {
-      router.push(`/auth/upload-document/certificates?citizen=${isCitizen}`);
+      const url = await buildCertificatesUrl();
+      router.push(url);
     } else {
       router.push(`/auth/upload-document/finish?citizen=${isCitizen}`);
     }
-  }, [currentStep, steps.length, isCitizen, router]);
+  }, [currentStep, steps.length, isCitizen, router, buildCertificatesUrl, searchParams]);
+
+  const informationsHref = useCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("step");
+    params.delete("documentFrontUrl");
+    params.delete("documentBackUrl");
+    params.delete("selfieUrl");
+    params.delete("driversLicenseUrl");
+    params.delete("selfieWithLicenseUrl");
+    params.delete("psychNeurologyCertificateUrl");
+    params.delete("pensionContributionsCertificateUrl");
+    return `/auth/upload-document/informations?${params.toString()}`;
+  }, [searchParams]);
 
   const handleBack = useCallback(() => {
     setError(null);
-    if (currentStep > 0) setCurrentStep((prev) => prev - 1);
-    else router.back();
-  }, [currentStep, router]);
+    if (currentStep > 0) {
+      const prevStep = currentStep - 1;
+      setCurrentStep((prev) => prev - 1);
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("step", String(prevStep));
+      router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
+    } else {
+      router.push(informationsHref());
+    }
+  }, [currentStep, router, informationsHref, searchParams]);
 
   const step = steps[currentStep];
   const currentUrl = uploadedUrls[step.fileKey];
@@ -253,7 +322,10 @@ export default function UploadDocumentPhotoPage() {
           <button
             type="button"
             className={styles.finishButton}
-            onClick={() => router.push(`/auth/upload-document/certificatesRequired?citizen=${isCitizen}`)}
+            onClick={async () => {
+              const url = await buildCertificatesUrl();
+              router.push(url);
+            }}
           >
             {t("finish")}
           </button>

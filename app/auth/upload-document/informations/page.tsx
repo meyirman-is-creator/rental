@@ -10,7 +10,8 @@ import {
   type InformationsFieldName,
 } from "@/features/auth/upload-document-informations";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
-import { uploadDocuments } from "@/entities/auth";
+import { uploadDocuments, updateMeCachePartial, getMe, getMyApplication, saveMeCache } from "@/entities/auth";
+import { FIELD_TO_FILE_KEY } from "@/entities/auth";
 import styles from "./page.module.scss";
 
 type FormErrors = Record<string, string>;
@@ -36,6 +37,7 @@ export default function UploadDocumentInformationsPage() {
   const [showConsentViewer, setShowConsentViewer] = useState(false);
   const [initialLoadDone] = useState(true);
   const [saveError, setSaveError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const hasUserChangedRef = useRef(false);
 
   const monthNames = useMemo(
@@ -179,6 +181,50 @@ export default function UploadDocumentInformationsPage() {
     passportExpiry,
   ]);
 
+  const citizenQuery = isCitizen ? "?citizen=true" : "?citizen=false";
+  const backHref = `/auth/upload-document${citizenQuery}`;
+
+  const updateUrlFromForm = useCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("citizen", String(isCitizen));
+    if (firstName.trim()) params.set("firstName", firstName.trim());
+    else params.delete("firstName");
+    if (lastName.trim()) params.set("lastName", lastName.trim());
+    else params.delete("lastName");
+    if (patronymic.trim()) params.set("patronymic", patronymic.trim());
+    else params.delete("patronymic");
+    if (dateOfBirth) params.set("birthDate", dateOfBirth);
+    else params.delete("birthDate");
+    if (iin) params.set("iin", iin);
+    else params.delete("iin");
+    if (passportNumber.trim()) params.set("passportNumber", passportNumber.trim());
+    else params.delete("passportNumber");
+    if (driverLicenseExpiry) params.set("driverLicenseExpiry", driverLicenseExpiry);
+    else params.delete("driverLicenseExpiry");
+    const expiry = isCitizen ? idCardExpiry : passportExpiry;
+    if (expiry) {
+      params.set("idCardExpiry", expiry);
+      params.set("passportExpiry", expiry);
+    } else {
+      params.delete("idCardExpiry");
+      params.delete("passportExpiry");
+    }
+    router.replace(`/auth/upload-document/informations?${params.toString()}`, { scroll: false });
+  }, [
+    searchParams,
+    isCitizen,
+    firstName,
+    lastName,
+    patronymic,
+    dateOfBirth,
+    iin,
+    passportNumber,
+    driverLicenseExpiry,
+    idCardExpiry,
+    passportExpiry,
+    router,
+  ]);
+
   /** Проверяет, что все поля в payload проходят валидацию; при ошибке возвращает false. */
   const isPartialPayloadValid = useCallback(
     (payload: Record<string, string | boolean | null>): boolean => {
@@ -236,16 +282,23 @@ export default function UploadDocumentInformationsPage() {
       }
       if (Object.keys(payload).length === 0) return;
       if (!isPartialPayloadValid(payload)) return;
-      uploadDocuments(payload).catch((err: unknown) => {
-        const msg = err instanceof Error ? err.message : String(err);
-        setSaveError(msg || "Ошибка сохранения");
-      });
+      uploadDocuments(payload)
+        .then(() => {
+          updateMeCachePartial({ isInformationsFilled: isValid });
+          updateUrlFromForm();
+        })
+        .catch((err: unknown) => {
+          const msg = err instanceof Error ? err.message : String(err);
+          setSaveError(msg || "Ошибка сохранения");
+        });
     },
     [
       initialLoadDone,
       buildPartialInput,
       buildPartialInputFromOverrides,
       isPartialPayloadValid,
+      isValid,
+      updateUrlFromForm,
     ]
   );
 
@@ -315,16 +368,83 @@ export default function UploadDocumentInformationsPage() {
     [updateField, isCitizen, iin]
   );
 
-  const citizenQuery = isCitizen ? "?citizen=true" : "?citizen=false";
-  const nextPageHref = `/auth/upload-document/photos${citizenQuery}`;
-  const backHref = `/auth/upload-document${citizenQuery}`;
+  const photoStepKeys = useMemo(
+    () =>
+      isCitizen
+        ? ["id_front", "id_back", "drivers_license", "selfie_with_license", "selfie"]
+        : ["passport", "selfie_with_passport", "drivers_license", "selfie_with_license", "selfie"],
+    [isCitizen]
+  );
+
+  const handleContinue = useCallback(async () => {
+    if (!isValid) return;
+    setSaveError(null);
+    setSubmitting(true);
+    try {
+      const [me, application] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
+      saveMeCache({
+        id: me.id,
+        isEmailVerified: me.isEmailVerified,
+        isDocumentsUploaded: me.isDocumentsUploaded,
+        isInformationsFilled: me.isInformationsFilled,
+        isCitizenKz: me.isCitizenKz,
+        isContractsSigned: me.isContractsSigned,
+        isPhotosUploaded: me.isPhotosUploaded,
+        isCertificatesUploaded: me.isCertificatesUploaded,
+        email: me.email,
+        role: me.role,
+      });
+      const src: Record<string, string | null> = {
+        documentFrontUrl: me.documentFrontUrl,
+        documentBackUrl: me.documentBackUrl,
+        selfieUrl: me.selfieUrl,
+        driversLicenseUrl: application?.driversLicenseUrl ?? null,
+        selfieWithLicenseUrl: application?.selfieWithLicenseUrl ?? null,
+      };
+      const urls: Record<string, string> = {};
+      for (const [field, value] of Object.entries(src)) {
+        if (!value) continue;
+        const keys = FIELD_TO_FILE_KEY[field as keyof typeof FIELD_TO_FILE_KEY];
+        if (keys) {
+          for (const fk of keys) {
+            if (photoStepKeys.includes(fk)) {
+              urls[fk] = value;
+              break;
+            }
+          }
+        }
+      }
+      let stepIndex = 0;
+      for (let i = 0; i < photoStepKeys.length; i++) {
+        if (!urls[photoStepKeys[i]]) {
+          stepIndex = i;
+          break;
+        }
+        stepIndex = i + 1;
+      }
+      if (stepIndex >= photoStepKeys.length) stepIndex = photoStepKeys.length - 1;
+      const params = new URLSearchParams(searchParams.toString());
+      params.set("citizen", String(isCitizen));
+      params.set("step", String(stepIndex));
+      if (me.documentFrontUrl) params.set("documentFrontUrl", me.documentFrontUrl);
+      if (me.documentBackUrl) params.set("documentBackUrl", me.documentBackUrl);
+      if (me.selfieUrl) params.set("selfieUrl", me.selfieUrl);
+      if (application?.driversLicenseUrl) params.set("driversLicenseUrl", application.driversLicenseUrl);
+      if (application?.selfieWithLicenseUrl) params.set("selfieWithLicenseUrl", application.selfieWithLicenseUrl);
+      router.push(`/auth/upload-document/photos?${params.toString()}`);
+    } catch (err) {
+      setSaveError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setSubmitting(false);
+    }
+  }, [isValid, isCitizen, photoStepKeys, searchParams, router]);
 
   const handleSubmit = useCallback(
     (e: React.FormEvent) => {
       e.preventDefault();
-      if (isValid) router.push(nextPageHref);
+      handleContinue();
     },
-    [isValid, router, nextPageHref]
+    [handleContinue]
   );
 
   return (
@@ -579,10 +699,10 @@ export default function UploadDocumentInformationsPage() {
             <button
               type="button"
               className={styles.continueBtn}
-              disabled={!isValid}
-              onClick={() => isValid && router.push(nextPageHref)}
+              disabled={!isValid || submitting}
+              onClick={handleContinue}
             >
-              {t("continueButton")}
+              {submitting ? "…" : t("continueButton")}
             </button>
           </div>
         </form>

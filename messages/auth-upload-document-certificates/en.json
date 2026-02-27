@@ -17,5 +17,9 @@
   "guideTitlePension": "Certificate of pension contributions or bank statement",
   "consentBeforeLink": "By uploading documents, you consent to ",
   "consentLink": "the processing of personal data",
-  "consentDocTitle": "Consent to the processing of personal data"
+  "consentDocTitle": "Consent to the processing of personal data",
+  "deleteConfirmTitle": "Delete document?",
+  "deleteConfirmMessage": "Are you sure you want to delete this document? You will need to upload it again.",
+  "deleteConfirmYes": "Delete",
+  "deleteConfirmNo": "Cancel"
 }

@@ -19,6 +19,8 @@ export {
   isAuthenticated,
   saveMeCache,
   clearMeCache,
+  getMeCache,
+  updateMeCachePartial,
 } from "./lib/token";
 
 export { doRefresh } from "./lib/refresh";
