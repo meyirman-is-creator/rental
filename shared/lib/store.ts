@@ -1,11 +1,13 @@
 import { configureStore } from "@reduxjs/toolkit";
 import clientMapReducer from "@/page-layers/client-map/model/clientMapSlice";
 import authReducer from "@/entities/auth/model/authSlice";
+import vehiclesReducer from "@/entities/client/model/vehiclesSlice";
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
     clientMap: clientMapReducer,
+    vehicles: vehiclesReducer,
   },
 });
 

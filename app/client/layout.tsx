@@ -24,6 +24,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { locales, type Locale } from "@/i18n/config";
 import { setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
 import { clearTokens } from "@/entities/auth";
+import { useVehiclesSubscription } from "@/entities/client";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
 import { clearUser } from "@/entities/auth/model/authSlice";
 import { selectUser } from "@/entities/auth/model/selectors";
@@ -57,6 +58,7 @@ export default function ClientLayout({
   const currentLocale = useLocale() as Locale;
   const dispatch = useAppDispatch();
   const user = useAppSelector(selectUser);
+  useVehiclesSubscription();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
 

@@ -25,10 +25,21 @@ const clientMapSlice = createSlice({
       state.selectedCar = null;
       state.searchQuery = "";
     },
+    syncSelectedCar: (state, action: PayloadAction<Car[]>) => {
+      if (!state.selectedCar) return;
+      const updated = action.payload.find(
+        (c) => c.id === state.selectedCar!.id,
+      );
+      if (updated) {
+        state.selectedCar = updated;
+      } else {
+        state.selectedCar = null;
+      }
+    },
   },
 });
 
-export const { setSelectedCar, setSearchQuery, resetMapState } =
+export const { setSelectedCar, setSearchQuery, resetMapState, syncSelectedCar } =
   clientMapSlice.actions;
 
 export default clientMapSlice.reducer;

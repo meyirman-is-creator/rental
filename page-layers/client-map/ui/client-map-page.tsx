@@ -9,9 +9,9 @@ import React, {
 import dynamic from "next/dynamic";
 import type { ViewStateChangeEvent } from "react-map-gl/mapbox";
 import { useTranslations } from "next-intl";
-import { MOCK_CARS } from "@/shared/constants/mock-cars";
-import { Car, CarStatus } from "@/shared/types/car";
+import { Car } from "@/shared/types/car";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import { selectVehicles } from "@/entities/client";
 import { setSelectedCar } from "../model/clientMapSlice";
 import { selectSelectedCar } from "../model/selectors";
 import {
@@ -60,15 +60,16 @@ export function ClientMapPage() {
     setIsMounted(true);
   }, []);
 
+  const vehicles = useAppSelector(selectVehicles);
   const validCars = useMemo(
     () =>
-      MOCK_CARS.filter(
+      vehicles.filter(
         (c) =>
           c.latitude != null &&
           c.longitude != null &&
-          c.status === CarStatus.FREE
+          (c.status.toUpperCase() === "FREE" || c.status.toUpperCase() === "AVAILABLE")
       ),
-    []
+    [vehicles]
   );
 
   const [viewState, setViewState] = useState<ClientMapViewState>(INITIAL_VIEW);

@@ -3,9 +3,9 @@
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MOCK_CARS } from "@/shared/constants/mock-cars";
 import { Car } from "@/shared/types/car";
-import { useAppDispatch } from "@/shared/lib/hooks";
+import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import { selectVehicles } from "@/entities/client";
 import { setSelectedCar } from "@/page-layers/client-map/model/clientMapSlice";
 import { CarListHeader, CarList } from "@/widgets/car-list";
 import styles from "./client-list-page.module.scss";
@@ -24,8 +24,9 @@ export function ClientListPage() {
     router.push("/client/map");
   };
 
+  const vehicles = useAppSelector(selectVehicles);
   const filteredCars = useMemo(() => {
-    let list = MOCK_CARS;
+    let list = vehicles;
     if (search.trim()) {
       const q = search.toLowerCase();
       list = list.filter((c) => c.name.toLowerCase().includes(q));
@@ -39,7 +40,7 @@ export function ClientListPage() {
       list = list.filter((c) => c.status.toUpperCase() === "FREE");
     }
     return list;
-  }, [search, bodyTypes, freeOnly]);
+  }, [vehicles, search, bodyTypes, freeOnly]);
 
   return (
     <div className={styles.container}>
