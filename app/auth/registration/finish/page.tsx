@@ -104,6 +104,16 @@ export default function RegistrationFinishPage() {
           isCertificatesUploaded: me.isCertificatesUploaded,
           email: me.email,
           role: me.role,
+          firstName: me.firstName,
+          lastName: me.lastName,
+          patronymic: me.middleName,
+          iin: me.iin,
+          passportNumber: me.passportNumber,
+          birthDate: me.birthDate,
+          driverLicenseExpiry: me.driversLicenseExpiry,
+          documentFrontUrl: me.documentFrontUrl,
+          documentBackUrl: me.documentBackUrl,
+          selfieUrl: me.selfieUrl,
         });
       } catch {
         // ignore — cookie may be stale, middleware will fetch fresh me on redirect

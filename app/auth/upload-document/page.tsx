@@ -111,6 +111,10 @@ export default function UploadDocumentCitizenshipPage() {
       try {
         await setCitizenKz(isCitizen);
         const [me, application] = await Promise.all([getMe(), getMyApplication()]);
+        const iin = application?.iin ?? me.iin ?? null;
+        const birthDate = toDateOnly(me.birthDate);
+        const driverLicenseExpiry = toDateOnly(me.driversLicenseExpiry);
+        const expiry = toDateOnly(application?.idCardExpiry);
         saveMeCache({
           id: me.id,
           isEmailVerified: me.isEmailVerified,
@@ -122,17 +126,25 @@ export default function UploadDocumentCitizenshipPage() {
           isCertificatesUploaded: me.isCertificatesUploaded,
           email: me.email,
           role: me.role,
+          firstName: me.firstName,
+          lastName: me.lastName,
+          patronymic: me.middleName,
+          iin,
+          passportNumber: me.passportNumber,
+          birthDate,
+          driverLicenseExpiry,
+          idCardExpiry: expiry,
+          passportExpiry: expiry,
         });
         const params = new URLSearchParams();
         params.set("citizen", String(isCitizen));
         if (me.firstName) params.set("firstName", me.firstName);
         if (me.lastName) params.set("lastName", me.lastName);
         if (me.middleName) params.set("patronymic", me.middleName);
-        if (application?.iin ?? me.iin) params.set("iin", (application?.iin ?? me.iin ?? ""));
+        if (iin) params.set("iin", iin);
         if (me.passportNumber) params.set("passportNumber", me.passportNumber);
-        if (me.birthDate) params.set("birthDate", toDateOnly(me.birthDate));
-        if (me.driversLicenseExpiry) params.set("driverLicenseExpiry", toDateOnly(me.driversLicenseExpiry));
-        const expiry = toDateOnly(application?.idCardExpiry);
+        if (birthDate) params.set("birthDate", birthDate);
+        if (driverLicenseExpiry) params.set("driverLicenseExpiry", driverLicenseExpiry);
         if (expiry) {
           params.set("idCardExpiry", expiry);
           params.set("passportExpiry", expiry);

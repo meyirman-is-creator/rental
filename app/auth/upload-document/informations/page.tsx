@@ -285,7 +285,18 @@ export default function UploadDocumentInformationsPage() {
       if (!isPartialPayloadValid(payload)) return;
       uploadDocuments(payload)
         .then(() => {
-          updateMeCachePartial({ isInformationsFilled: isValid });
+          updateMeCachePartial({
+            isInformationsFilled: isValid,
+            firstName: firstName.trim() || null,
+            lastName: lastName.trim() || null,
+            patronymic: patronymic.trim() || null,
+            iin: iin || null,
+            passportNumber: passportNumber.trim() || null,
+            birthDate: dateOfBirth || null,
+            driverLicenseExpiry: driverLicenseExpiry || null,
+            idCardExpiry: isCitizen ? idCardExpiry || null : null,
+            passportExpiry: !isCitizen ? passportExpiry || null : null,
+          });
           updateUrlFromForm();
         })
         .catch((err: unknown) => {
@@ -300,6 +311,16 @@ export default function UploadDocumentInformationsPage() {
       isPartialPayloadValid,
       isValid,
       updateUrlFromForm,
+      firstName,
+      lastName,
+      patronymic,
+      iin,
+      passportNumber,
+      dateOfBirth,
+      driverLicenseExpiry,
+      isCitizen,
+      idCardExpiry,
+      passportExpiry,
     ]
   );
 
@@ -384,6 +405,7 @@ export default function UploadDocumentInformationsPage() {
     try {
       await uploadDocuments({ driversLicenseExpiry: driverLicenseExpiry || null } as DocumentUploadInput);
       const [me, application] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
+      const expiry = isCitizen ? idCardExpiry : passportExpiry;
       saveMeCache({
         id: me.id,
         isEmailVerified: me.isEmailVerified,
@@ -395,6 +417,20 @@ export default function UploadDocumentInformationsPage() {
         isCertificatesUploaded: me.isCertificatesUploaded,
         email: me.email,
         role: me.role,
+        firstName: firstName.trim() || null,
+        lastName: lastName.trim() || null,
+        patronymic: patronymic.trim() || null,
+        iin: iin || null,
+        passportNumber: passportNumber.trim() || null,
+        birthDate: dateOfBirth || null,
+        driverLicenseExpiry: driverLicenseExpiry || null,
+        idCardExpiry: expiry || null,
+        passportExpiry: expiry || null,
+        documentFrontUrl: me.documentFrontUrl,
+        documentBackUrl: me.documentBackUrl,
+        selfieUrl: me.selfieUrl,
+        driversLicenseUrl: application?.driversLicenseUrl ?? null,
+        selfieWithLicenseUrl: application?.selfieWithLicenseUrl ?? null,
       });
       const src: Record<string, string | null> = {
         documentFrontUrl: me.documentFrontUrl,
@@ -435,7 +471,6 @@ export default function UploadDocumentInformationsPage() {
       if (iin) params.set("iin", iin);
       if (passportNumber.trim()) params.set("passportNumber", passportNumber.trim());
       if (driverLicenseExpiry) params.set("driverLicenseExpiry", driverLicenseExpiry);
-      const expiry = isCitizen ? idCardExpiry : passportExpiry;
       if (expiry) {
         params.set("idCardExpiry", expiry);
         params.set("passportExpiry", expiry);

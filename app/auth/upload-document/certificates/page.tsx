@@ -84,7 +84,10 @@ export default function UploadDocumentCertificatesPage() {
             const payload: DocumentUploadInput = { psychNeurologyCertificateUrl: res.url };
             if (url2Ref.current) payload.pensionContributionsCertificateUrl = url2Ref.current;
             await uploadDocuments(payload);
-            if (url2Ref.current) updateMeCachePartial({ isCertificatesUploaded: true });
+            updateMeCachePartial({
+              isCertificatesUploaded: !!url2Ref.current,
+              psychNeurologyCertificateUrl: res.url,
+            });
             updateUrlOnly(res.url, url2Ref.current);
           })
           .catch((err) =>
@@ -101,7 +104,10 @@ export default function UploadDocumentCertificatesPage() {
             const payload: DocumentUploadInput = { pensionContributionsCertificateUrl: res.url };
             if (url1Ref.current) payload.psychNeurologyCertificateUrl = url1Ref.current;
             await uploadDocuments(payload);
-            if (url1Ref.current) updateMeCachePartial({ isCertificatesUploaded: true });
+            updateMeCachePartial({
+              isCertificatesUploaded: !!url1Ref.current,
+              pensionContributionsCertificateUrl: res.url,
+            });
             updateUrlOnly(url1Ref.current, res.url);
           })
           .catch((err) =>
@@ -137,13 +143,13 @@ export default function UploadDocumentCertificatesPage() {
         setFile1(null);
         setUrl1(null);
         url1Ref.current = null;
-        updateMeCachePartial({ isCertificatesUploaded: false });
+        updateMeCachePartial({ isCertificatesUploaded: false, psychNeurologyCertificateUrl: null });
         updateUrlOnly(null, url2Ref.current);
       } else {
         setFile2(null);
         setUrl2(null);
         url2Ref.current = null;
-        updateMeCachePartial({ isCertificatesUploaded: false });
+        updateMeCachePartial({ isCertificatesUploaded: false, pensionContributionsCertificateUrl: null });
         updateUrlOnly(url1Ref.current, null);
       }
     } catch (err) {
@@ -163,7 +169,7 @@ export default function UploadDocumentCertificatesPage() {
           psychNeurologyCertificateUrl: url1,
           pensionContributionsCertificateUrl: url2,
         } as DocumentUploadInput);
-        const [me] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
+        const [me, app] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
         saveMeCache({
           id: me.id,
           isEmailVerified: me.isEmailVerified,
@@ -175,6 +181,22 @@ export default function UploadDocumentCertificatesPage() {
           isCertificatesUploaded: me.isCertificatesUploaded,
           email: me.email,
           role: me.role,
+          firstName: me.firstName,
+          lastName: me.lastName,
+          patronymic: me.middleName,
+          iin: app?.iin ?? me.iin,
+          passportNumber: me.passportNumber,
+          birthDate: me.birthDate,
+          driverLicenseExpiry: me.driversLicenseExpiry,
+          idCardExpiry: app?.idCardExpiry ?? null,
+          passportExpiry: app?.idCardExpiry ?? null,
+          documentFrontUrl: me.documentFrontUrl,
+          documentBackUrl: me.documentBackUrl,
+          selfieUrl: me.selfieUrl,
+          driversLicenseUrl: app?.driversLicenseUrl ?? null,
+          selfieWithLicenseUrl: app?.selfieWithLicenseUrl ?? null,
+          psychNeurologyCertificateUrl: url1,
+          pensionContributionsCertificateUrl: url2,
         });
         router.push(`/auth/upload-document/finish?citizen=${isCitizen}`);
       } catch (err) {

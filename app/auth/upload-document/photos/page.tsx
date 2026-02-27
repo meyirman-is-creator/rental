@@ -109,7 +109,16 @@ function PhotosPageContent() {
         setUploadedUrls(nextUrls);
 
         const allPhotosDone = steps.every((s) => !!(s.fileKey === step.fileKey ? result.url : nextUrls[s.fileKey]));
-        updateMeCachePartial({ isPhotosUploaded: allPhotosDone });
+        const cacheUpdate: Record<string, unknown> = {
+          isPhotosUploaded: allPhotosDone,
+          photosStep: currentStep,
+        };
+        if (field === "documentFrontUrl") cacheUpdate.documentFrontUrl = result.url;
+        if (field === "documentBackUrl") cacheUpdate.documentBackUrl = result.url;
+        if (field === "selfieUrl") cacheUpdate.selfieUrl = result.url;
+        if (field === "driversLicenseUrl") cacheUpdate.driversLicenseUrl = result.url;
+        if (field === "selfieWithLicenseUrl") cacheUpdate.selfieWithLicenseUrl = result.url;
+        updateMeCachePartial(cacheUpdate);
 
         const params = new URLSearchParams(searchParams.toString());
         params.set("step", String(currentStep));
@@ -142,7 +151,13 @@ function PhotosPageContent() {
       setUploadedUrls(nextUrls);
       setDeleteConfirm(null);
 
-      updateMeCachePartial({ isPhotosUploaded: false });
+      const deleteCacheUpdate: Record<string, unknown> = { isPhotosUploaded: false };
+      if (field === "documentFrontUrl") deleteCacheUpdate.documentFrontUrl = null;
+      if (field === "documentBackUrl") deleteCacheUpdate.documentBackUrl = null;
+      if (field === "selfieUrl") deleteCacheUpdate.selfieUrl = null;
+      if (field === "driversLicenseUrl") deleteCacheUpdate.driversLicenseUrl = null;
+      if (field === "selfieWithLicenseUrl") deleteCacheUpdate.selfieWithLicenseUrl = null;
+      updateMeCachePartial(deleteCacheUpdate);
 
       const stepIdx = steps.findIndex((s) => s.fileKey === deleteConfirm.fileKey);
       const params = new URLSearchParams(searchParams.toString());
@@ -170,6 +185,22 @@ function PhotosPageContent() {
       isCertificatesUploaded: me.isCertificatesUploaded,
       email: me.email,
       role: me.role,
+      firstName: me.firstName,
+      lastName: me.lastName,
+      patronymic: me.middleName,
+      iin: app?.iin ?? me.iin,
+      passportNumber: me.passportNumber,
+      birthDate: me.birthDate,
+      driverLicenseExpiry: me.driversLicenseExpiry,
+      idCardExpiry: app?.idCardExpiry ?? null,
+      passportExpiry: app?.idCardExpiry ?? null,
+      documentFrontUrl: me.documentFrontUrl,
+      documentBackUrl: me.documentBackUrl,
+      selfieUrl: me.selfieUrl,
+      driversLicenseUrl: app?.driversLicenseUrl ?? null,
+      selfieWithLicenseUrl: app?.selfieWithLicenseUrl ?? null,
+      psychNeurologyCertificateUrl: app?.psychNeurologyCertificateUrl ?? null,
+      pensionContributionsCertificateUrl: app?.pensionContributionsCertificateUrl ?? null,
     });
     const params = new URLSearchParams(searchParams.toString());
     params.set("citizen", String(isCitizen));

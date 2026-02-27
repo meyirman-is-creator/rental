@@ -34,6 +34,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isCertificatesUploaded: user.isCertificatesUploaded,
       email: user.email,
       role: user.role,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      patronymic: user.middleName,
+      iin: user.iin,
+      passportNumber: user.passportNumber,
+      birthDate: user.birthDate,
+      driverLicenseExpiry: user.driversLicenseExpiry,
+      documentFrontUrl: user.documentFrontUrl,
+      documentBackUrl: user.documentBackUrl,
+      selfieUrl: user.selfieUrl,
     });
   }, [user]);
 

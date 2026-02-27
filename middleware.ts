@@ -24,6 +24,26 @@ interface MeData {
   role: string | null;
 }
 
+interface MeCacheExtended extends MeData {
+  firstName?: string | null;
+  lastName?: string | null;
+  patronymic?: string | null;
+  iin?: string | null;
+  passportNumber?: string | null;
+  birthDate?: string | null;
+  driverLicenseExpiry?: string | null;
+  idCardExpiry?: string | null;
+  passportExpiry?: string | null;
+  documentFrontUrl?: string | null;
+  documentBackUrl?: string | null;
+  selfieUrl?: string | null;
+  driversLicenseUrl?: string | null;
+  selfieWithLicenseUrl?: string | null;
+  psychNeurologyCertificateUrl?: string | null;
+  pensionContributionsCertificateUrl?: string | null;
+  photosStep?: number | null;
+}
+
 // ── GraphQL helpers ──
 
 async function gqlFetch<T>(query: string, variables: Record<string, unknown> = {}, token?: string): Promise<{ data: T | null; error: boolean }> {
@@ -64,14 +84,51 @@ async function fetchMe(token: string): Promise<MeData | null> {
 
 // ── Me cache cookie helpers ──
 
-function readMeCache(request: NextRequest): MeData | null {
+function readMeCache(request: NextRequest): MeCacheExtended | null {
   const raw = request.cookies.get(ME_CACHE_KEY)?.value;
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as MeData;
+    return JSON.parse(raw) as MeCacheExtended;
   } catch {
     return null;
   }
+}
+
+function buildUploadRedirectUrl(
+  basePath: string,
+  me: MeData,
+  cache: MeCacheExtended | null,
+): string {
+  const params = new URLSearchParams();
+  params.set("citizen", String(me.isCitizenKz));
+  if (!cache) return `${basePath}?${params.toString()}`;
+
+  const set = (key: string, val: string | null | undefined) => {
+    if (val) params.set(key, val);
+  };
+
+  set("firstName", cache.firstName);
+  set("lastName", cache.lastName);
+  set("patronymic", cache.patronymic);
+  set("iin", cache.iin);
+  set("passportNumber", cache.passportNumber);
+  set("birthDate", cache.birthDate);
+  set("driverLicenseExpiry", cache.driverLicenseExpiry);
+  set("idCardExpiry", cache.idCardExpiry);
+  set("passportExpiry", cache.passportExpiry);
+  set("documentFrontUrl", cache.documentFrontUrl);
+  set("documentBackUrl", cache.documentBackUrl);
+  set("selfieUrl", cache.selfieUrl);
+  set("driversLicenseUrl", cache.driversLicenseUrl);
+  set("selfieWithLicenseUrl", cache.selfieWithLicenseUrl);
+  set("psychNeurologyCertificateUrl", cache.psychNeurologyCertificateUrl);
+  set("pensionContributionsCertificateUrl", cache.pensionContributionsCertificateUrl);
+
+  if (basePath.includes("/photos") && cache.photosStep != null) {
+    params.set("step", String(cache.photosStep));
+  }
+
+  return `${basePath}?${params.toString()}`;
 }
 
 function setMeCacheCookie(response: NextResponse, me: MeData): void {
@@ -237,7 +294,6 @@ export async function middleware(request: NextRequest) {
       return makeResponse(request, null, newTokens, meForCookie);
     }
 
-    const citizen = String(me.isCitizenKz);
     const certificatesRequired = me.isCitizenKz === true && !me.isCertificatesUploaded;
     const uploadDocumentComplete =
       me.isInformationsFilled && me.isPhotosUploaded && !certificatesRequired;
@@ -254,13 +310,16 @@ export async function middleware(request: NextRequest) {
         return makeResponse(request, null, newTokens, meForCookie);
       }
       if (!me.isInformationsFilled) {
-        return makeResponse(request, `/auth/upload-document/informations?citizen=${citizen}`, newTokens, meForCookie);
+        const url = buildUploadRedirectUrl("/auth/upload-document/informations", me, cachedMe);
+        return makeResponse(request, url, newTokens, meForCookie);
       }
       if (!me.isPhotosUploaded) {
-        return makeResponse(request, `/auth/upload-document/photos?citizen=${citizen}`, newTokens, meForCookie);
+        const url = buildUploadRedirectUrl("/auth/upload-document/photos", me, cachedMe);
+        return makeResponse(request, url, newTokens, meForCookie);
       }
       if (certificatesRequired) {
-        return makeResponse(request, "/auth/upload-document/certificates?citizen=true", newTokens, meForCookie);
+        const url = buildUploadRedirectUrl("/auth/upload-document/certificates", me, cachedMe);
+        return makeResponse(request, url, newTokens, meForCookie);
       }
     }
 

@@ -56,6 +56,23 @@ export interface MeCacheData {
   isCertificatesUploaded: boolean;
   email: string | null;
   role: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
+  patronymic?: string | null;
+  iin?: string | null;
+  passportNumber?: string | null;
+  birthDate?: string | null;
+  driverLicenseExpiry?: string | null;
+  idCardExpiry?: string | null;
+  passportExpiry?: string | null;
+  documentFrontUrl?: string | null;
+  documentBackUrl?: string | null;
+  selfieUrl?: string | null;
+  driversLicenseUrl?: string | null;
+  selfieWithLicenseUrl?: string | null;
+  psychNeurologyCertificateUrl?: string | null;
+  pensionContributionsCertificateUrl?: string | null;
+  photosStep?: number | null;
 }
 
 export function saveMeCache(me: MeCacheData): void {
