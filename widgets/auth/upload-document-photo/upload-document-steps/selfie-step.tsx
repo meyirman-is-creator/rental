@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { MdPerson } from "react-icons/md";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
+import { NativeCamera } from "@/shared/utils/native-camera";
 import styles from "./selfie-step.module.scss";
 
 const CONSENT_DOC_URL = "/docs/html/consent_to_the_processing_of_personaldata.html";
@@ -35,9 +36,19 @@ export function SelfieStep({
   const inputRef = useRef<HTMLInputElement>(null);
   const [showConsentViewer, setShowConsentViewer] = useState(false);
 
-  const handleClick = () => {
+  const handleClick = useCallback(async () => {
+    if (NativeCamera.isAvailable()) {
+      try {
+        const base64 = await NativeCamera.capturePhoto("front");
+        const file = NativeCamera.base64ToFile(base64, "selfie_photo.jpg");
+        onPhotoTaken(file);
+      } catch {
+        inputRef.current?.click();
+      }
+      return;
+    }
     inputRef.current?.click();
-  };
+  }, [onPhotoTaken]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

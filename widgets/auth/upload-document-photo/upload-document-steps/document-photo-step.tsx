@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
+import { NativeCamera } from "@/shared/utils/native-camera";
 import styles from "./document-photo-step.module.scss";
 
 const CONSENT_DOC_URL = "/docs/html/consent_to_the_processing_of_personaldata.html";
@@ -39,9 +40,19 @@ export function DocumentPhotoStep({
   const inputRef = useRef<HTMLInputElement>(null);
   const [showConsentViewer, setShowConsentViewer] = useState(false);
 
-  const handleClick = () => {
+  const handleClick = useCallback(async () => {
+    if (NativeCamera.isAvailable()) {
+      try {
+        const base64 = await NativeCamera.capturePhoto("back");
+        const file = NativeCamera.base64ToFile(base64, "document_photo.jpg");
+        onPhotoTaken(file);
+      } catch {
+        inputRef.current?.click();
+      }
+      return;
+    }
     inputRef.current?.click();
-  };
+  }, [onPhotoTaken]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

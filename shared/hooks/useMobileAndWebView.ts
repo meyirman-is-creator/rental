@@ -16,6 +16,7 @@ export function useMobileAndWebView() {
 
       const inWebView =
         !!window.ReactNativeWebView ||
+        !!window.flutter_inappwebview ||
         !!window.webkit?.messageHandlers ||
         WEBVIEW_USER_AGENT.test(navigator.userAgent);
       setIsWebView(inWebView);
