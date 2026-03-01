@@ -6,9 +6,38 @@ import { MdClose } from "react-icons/md";
 import { useTranslations } from "next-intl";
 import {
   injectContractData,
+  enhanceHtmlForMobile,
   type ContractInjectData,
 } from "./inject-contract-data";
 import styles from "./auth-registration-finish-doc-viewer.module.scss";
+
+function useMobileAndWebView() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [isWebView, setIsWebView] = useState(false);
+
+  useEffect(() => {
+    const check = () => {
+      if (typeof window === "undefined") return;
+      const isMobileDevice = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+        navigator.userAgent
+      );
+      const isSmallScreen = window.innerWidth <= 768;
+      setIsMobile(isMobileDevice || isSmallScreen);
+
+      const inWebView =
+        !!(window as Window & { ReactNativeWebView?: unknown }).ReactNativeWebView ||
+        !!(window as Window & { webkit?: { messageHandlers?: unknown } }).webkit?.messageHandlers ||
+        /wv|WebView/i.test(navigator.userAgent);
+      setIsWebView(inWebView);
+    };
+
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  return { isMobile, isWebView };
+}
 
 export function AuthRegistrationFinishDocViewer({
   url,
@@ -23,6 +52,7 @@ export function AuthRegistrationFinishDocViewer({
   injectData?: ContractInjectData;
 }) {
   const tCommon = useTranslations("common.actions");
+  const { isMobile, isWebView } = useMobileAndWebView();
   const [rawHtml, setRawHtml] = useState<string | null>(null);
   const [injectedHtml, setInjectedHtml] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -85,6 +115,8 @@ export function AuthRegistrationFinishDocViewer({
   }, [onClose]);
 
   const useInjectedContent = Boolean(injectData);
+  /** On mobile/WebView, render HTML directly to avoid iframe/srcdoc issues (like azv-webview). */
+  const useDirectHtml = useInjectedContent && (isMobile || isWebView);
   const iframeSrc = useInjectedContent ? undefined : url;
   const iframeSrcdoc = useInjectedContent ? injectedHtml ?? undefined : undefined;
 
@@ -119,14 +151,27 @@ export function AuthRegistrationFinishDocViewer({
               <span>Ошибка загрузки документа</span>
             </div>
           )}
-          {!loading && !loadError && (
-            <iframe
-              src={iframeSrc}
-              srcDoc={iframeSrcdoc}
-              title={title}
-              className={styles.iframe}
-            />
-          )}
+          {!loading && !loadError &&
+            (useDirectHtml && injectedHtml ? (
+              <div
+                className={styles.docContent}
+                style={{
+                  WebkitOverflowScrolling: "touch",
+                  WebkitTransform: "translate3d(0,0,0)",
+                  transform: "translate3d(0,0,0)",
+                }}
+                dangerouslySetInnerHTML={{
+                  __html: enhanceHtmlForMobile(injectedHtml),
+                }}
+              />
+            ) : (
+              <iframe
+                src={iframeSrc}
+                srcDoc={iframeSrcdoc}
+                title={title}
+                className={styles.iframe}
+              />
+            ))}
         </div>
       </div>
     </div>
