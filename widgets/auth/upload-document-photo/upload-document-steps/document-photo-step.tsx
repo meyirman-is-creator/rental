@@ -4,6 +4,8 @@ import React, { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import { NativeCamera } from "@/shared/utils/native-camera";
+import { DOCUMENT_STENCIL } from "@/shared/constants/camera-stencils";
+import { StencilOverlay } from "../StencilOverlay";
 import styles from "./document-photo-step.module.scss";
 
 const CONSENT_DOC_URL = "/docs/html/consent_to_the_processing_of_personaldata.html";
@@ -39,20 +41,30 @@ export function DocumentPhotoStep({
 }: DocumentPhotoStepProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [showConsentViewer, setShowConsentViewer] = useState(false);
+  const [activeStencil, setActiveStencil] = useState(false);
 
   const handleClick = useCallback(async () => {
     if (NativeCamera.isAvailable()) {
+      setActiveStencil(true);
       try {
-        const base64 = await NativeCamera.capturePhoto("back");
-        const file = NativeCamera.base64ToFile(base64, "document_photo.jpg");
-        onPhotoTaken(file);
+        const base64Images = await NativeCamera.captureMultiplePhotos(
+          1,
+          1,
+          "back",
+          DOCUMENT_STENCIL,
+          title
+        );
+        const files = NativeCamera.base64ArrayToFiles(base64Images, "document_photo");
+        if (files[0]) onPhotoTaken(files[0]);
       } catch {
         inputRef.current?.click();
+      } finally {
+        setTimeout(() => setActiveStencil(false), 120);
       }
       return;
     }
     inputRef.current?.click();
-  }, [onPhotoTaken]);
+  }, [onPhotoTaken, title]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -128,6 +140,7 @@ export function DocumentPhotoStep({
           onClose={() => setShowConsentViewer(false)}
         />
       )}
+      <StencilOverlay stencil={DOCUMENT_STENCIL} visible={activeStencil} />
     </div>
   );
 }

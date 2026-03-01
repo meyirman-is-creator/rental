@@ -21,6 +21,8 @@ interface StepConfig {
   title: string;
   description: string;
   buttonText: string;
+  /** For selfie steps: "selfieWithDocument" when holding document, "selfie" for face only. */
+  stencilType?: "selfie" | "selfieWithDocument";
 }
 
 const FIELD_TO_PARAM: Record<string, string> = {
@@ -49,16 +51,16 @@ function PhotosPageContent() {
         { type: "document", fileKey: "id_front", templateImage: "/upload-document/id.png", title: t("rkStep1Title"), description: t("rkStep1Desc"), buttonText: t("takePhoto") },
         { type: "document", fileKey: "id_back", templateImage: "/upload-document/id-back.png", title: t("rkStep2Title"), description: t("rkStep2Desc"), buttonText: t("takePhoto") },
         { type: "document", fileKey: "drivers_license", templateImage: "/upload-document/car-id.png", title: t("rkStep3Title"), description: t("rkStep3Desc"), buttonText: t("takePhoto") },
-        { type: "selfie", fileKey: "selfie_with_license", title: t("rkStep4Title"), description: t("rkStep4Desc"), buttonText: t("takeSelfie") },
-        { type: "selfie", fileKey: "selfie", title: t("rkStep5Title"), description: t("rkStep5Desc"), buttonText: t("takeSelfie") },
+        { type: "selfie", fileKey: "selfie_with_license", stencilType: "selfieWithDocument", title: t("rkStep4Title"), description: t("rkStep4Desc"), buttonText: t("takeSelfie") },
+        { type: "selfie", fileKey: "selfie", stencilType: "selfie", title: t("rkStep5Title"), description: t("rkStep5Desc"), buttonText: t("takeSelfie") },
       ];
     }
     return [
       { type: "document", fileKey: "passport", templateImage: "/upload-document/passport-template.svg", title: t("foreignStep1Title"), description: t("foreignStep1Desc"), buttonText: t("takePhoto") },
-      { type: "selfie", fileKey: "selfie_with_passport", title: t("foreignStep2Title"), description: t("foreignStep2Desc"), buttonText: t("takeSelfie") },
+      { type: "selfie", fileKey: "selfie_with_passport", stencilType: "selfieWithDocument", title: t("foreignStep2Title"), description: t("foreignStep2Desc"), buttonText: t("takeSelfie") },
       { type: "document", fileKey: "drivers_license", templateImage: "/upload-document/car-id.png", title: t("foreignStep3Title"), description: t("foreignStep3Desc"), buttonText: t("takePhoto") },
-      { type: "selfie", fileKey: "selfie_with_license", title: t("foreignStep4Title"), description: t("foreignStep4Desc"), buttonText: t("takeSelfie") },
-      { type: "selfie", fileKey: "selfie", title: t("foreignStep5Title"), description: t("foreignStep5Desc"), buttonText: t("takeSelfie") },
+      { type: "selfie", fileKey: "selfie_with_license", stencilType: "selfieWithDocument", title: t("foreignStep4Title"), description: t("foreignStep4Desc"), buttonText: t("takeSelfie") },
+      { type: "selfie", fileKey: "selfie", stencilType: "selfie", title: t("foreignStep5Title"), description: t("foreignStep5Desc"), buttonText: t("takeSelfie") },
     ];
   }, [isCitizen, t]);
 
@@ -346,6 +348,7 @@ function PhotosPageContent() {
             consentBeforeLink={t("consentBeforeLink")}
             consentLink={t("consentLink")}
             consentDocTitle={t("consentDocTitle")}
+            stencilType={step.stencilType ?? "selfie"}
           />
         )}
       </div>

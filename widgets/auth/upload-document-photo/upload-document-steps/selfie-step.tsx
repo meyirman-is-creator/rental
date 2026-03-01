@@ -1,12 +1,16 @@
 "use client";
 
-import React, { useCallback, useRef, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { MdPerson } from "react-icons/md";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/auth-upload-document/upload-document-consent-doc-viewer";
 import { NativeCamera } from "@/shared/utils/native-camera";
+import { SELFIE_STENCIL, SELFIE_WITH_DOCUMENT_STENCIL } from "@/shared/constants/camera-stencils";
+import { StencilOverlay } from "../StencilOverlay";
 import styles from "./selfie-step.module.scss";
 
 const CONSENT_DOC_URL = "/docs/html/consent_to_the_processing_of_personaldata.html";
+
+export type SelfieStencilType = "selfie" | "selfieWithDocument";
 
 interface SelfieStepProps {
   stepNumber: number;
@@ -19,6 +23,8 @@ interface SelfieStepProps {
   consentBeforeLink: string;
   consentLink: string;
   consentDocTitle: string;
+  /** Use "selfieWithDocument" for selfie with license/passport. Default: "selfie". */
+  stencilType?: SelfieStencilType;
 }
 
 export function SelfieStep({
@@ -32,23 +38,39 @@ export function SelfieStep({
   consentBeforeLink,
   consentLink,
   consentDocTitle,
+  stencilType = "selfie",
 }: SelfieStepProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [showConsentViewer, setShowConsentViewer] = useState(false);
+  const [activeStencil, setActiveStencil] = useState(false);
+
+  const stencil = useMemo(
+    () => (stencilType === "selfieWithDocument" ? SELFIE_WITH_DOCUMENT_STENCIL : SELFIE_STENCIL),
+    [stencilType]
+  );
 
   const handleClick = useCallback(async () => {
     if (NativeCamera.isAvailable()) {
+      setActiveStencil(true);
       try {
-        const base64 = await NativeCamera.capturePhoto("front");
-        const file = NativeCamera.base64ToFile(base64, "selfie_photo.jpg");
-        onPhotoTaken(file);
+        const base64Images = await NativeCamera.captureMultiplePhotos(
+          1,
+          1,
+          "front",
+          stencil,
+          title
+        );
+        const files = NativeCamera.base64ArrayToFiles(base64Images, "selfie_photo");
+        if (files[0]) onPhotoTaken(files[0]);
       } catch {
         inputRef.current?.click();
+      } finally {
+        setTimeout(() => setActiveStencil(false), 120);
       }
       return;
     }
     inputRef.current?.click();
-  }, [onPhotoTaken]);
+  }, [onPhotoTaken, title, stencil]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -113,6 +135,7 @@ export function SelfieStep({
           onClose={() => setShowConsentViewer(false)}
         />
       )}
+      <StencilOverlay stencil={stencil} visible={activeStencil} />
     </div>
   );
 }

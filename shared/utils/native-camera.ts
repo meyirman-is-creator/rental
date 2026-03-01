@@ -95,6 +95,60 @@ export class NativeCamera {
     });
   }
 
+  /**
+   * Capture multiple photos with native camera (opens custom CameraScreen with stencil overlay).
+   * Use min: 1, max: 1 for single photo to get stencil support.
+   */
+  static captureMultiplePhotos(
+    minPhotos: number,
+    maxPhotos: number,
+    cameraType: "front" | "back",
+    stencil?: unknown,
+    photoTitle?: string
+  ): Promise<string[]> {
+    if (!this.isAvailable()) throw new Error("Native camera is not available");
+
+    return new Promise((resolve, reject) => {
+      clearCallbacks();
+      setResultCallback((r) => {
+        cleanup();
+        if (r.success && Array.isArray(r.data)) resolve(r.data);
+        else reject(new Error(r.error || "Failed to capture photos"));
+      });
+
+      if (
+        !sendMessage("captureMultiplePhotos", {
+          minPhotos,
+          maxPhotos,
+          cameraType,
+          stencil,
+          photoTitle,
+        })
+      ) {
+        cleanup();
+        reject(new Error("Failed to send captureMultiplePhotos message"));
+        return;
+      }
+
+      setTimeout(() => {
+        if (pendingCallback) {
+          cleanup();
+          reject(new Error("Camera timeout"));
+        }
+      }, CAMERA_TIMEOUT);
+    });
+  }
+
+  /** Convert array of base64 strings to File objects. */
+  static base64ArrayToFiles(
+    base64Array: string[],
+    filenamePrefix = "photo"
+  ): File[] {
+    return base64Array.map((base64, i) =>
+      this.base64ToFile(base64, `${filenamePrefix}_${i + 1}.jpg`)
+    );
+  }
+
   /** Pick a single photo from gallery. Returns base64 string. */
   static pickSinglePhoto(): Promise<string> {
     if (!this.isAvailable()) throw new Error("Native camera is not available");
