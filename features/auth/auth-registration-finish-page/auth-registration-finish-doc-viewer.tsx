@@ -23,24 +23,29 @@ export function AuthRegistrationFinishDocViewer({
   injectData?: ContractInjectData;
 }) {
   const tCommon = useTranslations("common.actions");
+  const [rawHtml, setRawHtml] = useState<string | null>(null);
   const [injectedHtml, setInjectedHtml] = useState<string | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(!!injectData);
 
   useEffect(() => {
     if (!injectData) {
+      setRawHtml(null);
       setInjectedHtml(null);
       setLoadError(false);
       setLoading(false);
       return;
     }
+    const abortController = new AbortController();
     let cancelled = false;
     setLoading(true);
     setLoadError(false);
+    setRawHtml(null);
     fetch(url, {
       method: "GET",
       headers: { Accept: "text/html" },
       cache: "no-cache",
+      signal: abortController.signal,
     })
       .then((res) => {
         if (!res.ok) throw new Error(String(res.status));
@@ -48,9 +53,10 @@ export function AuthRegistrationFinishDocViewer({
       })
       .then((html) => {
         if (cancelled) return;
-        setInjectedHtml(injectContractData(html, injectData));
+        setRawHtml(html);
       })
-      .catch(() => {
+      .catch((err) => {
+        if (err?.name === "AbortError") return;
         if (!cancelled) setLoadError(true);
       })
       .finally(() => {
@@ -58,8 +64,17 @@ export function AuthRegistrationFinishDocViewer({
       });
     return () => {
       cancelled = true;
+      abortController.abort();
     };
-  }, [url, injectData]);
+  }, [url]);
+
+  useEffect(() => {
+    if (!rawHtml || !injectData) {
+      setInjectedHtml(null);
+      return;
+    }
+    setInjectedHtml(injectContractData(rawHtml, injectData));
+  }, [rawHtml, injectData]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {

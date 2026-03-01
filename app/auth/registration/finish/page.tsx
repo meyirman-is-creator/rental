@@ -87,6 +87,19 @@ export default function RegistrationFinishPage() {
     [t]
   );
 
+  const injectData = useMemo(
+    () =>
+      docView?.url.includes("main_contract")
+        ? {
+            full_name: fullName,
+            login,
+            client_id: visitorId,
+            digital_signature: signature,
+          }
+        : undefined,
+    [docView?.url, fullName, login, visitorId, signature]
+  );
+
   const handleSubmit = useCallback(
     async (e: React.FormEvent) => {
       e.preventDefault();
@@ -285,16 +298,7 @@ export default function RegistrationFinishPage() {
           url={docView.url}
           title={docView.title}
           onClose={() => setDocView(null)}
-          injectData={
-            docView.url.includes("main_contract")
-              ? {
-                  full_name: fullName,
-                  login,
-                  client_id: visitorId,
-                  digital_signature: signature,
-                }
-              : undefined
-          }
+          injectData={injectData}
         />
       )}
     </div>
