@@ -67,7 +67,7 @@ export function ClientMapPage() {
         (c) =>
           c.latitude != null &&
           c.longitude != null &&
-          (c.status.toUpperCase() === "FREE" || c.status.toUpperCase() === "AVAILABLE")
+          c.status.toUpperCase() === "FREE"
       ),
     [vehicles]
   );

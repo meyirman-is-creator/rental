@@ -1,0 +1,64 @@
+.progressWrapper {
+  padding: 16px 20px 12px;
+  background: #fff;
+}
+
+.progressHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.progressLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.progressCounter {
+  font-size: 12px;
+  color: #999;
+  font-weight: 500;
+}
+
+.progressTrack {
+  position: relative;
+  height: 4px;
+  background: #e8e8e8;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.stepsRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.stepDot {
+  flex: 1;
+  height: 3px;
+  border-radius: 1.5px;
+  background: #e8e8e8;
+  transition: background 0.3s ease;
+}
+
+.stepDotCompleted {
+  background: #4f46e5;
+}
+
+.stepDotActive {
+  background: #7c3aed;
+}

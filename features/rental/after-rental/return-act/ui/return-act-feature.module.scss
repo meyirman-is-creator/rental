@@ -1,0 +1,118 @@
+.returnAct {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.docPreview {
+  background: #f8f8fa;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.docIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border: 1px solid #fcd34d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d97706;
+  margin-bottom: 16px;
+}
+
+.docTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.docDesc {
+  font-size: 13px;
+  color: #888;
+  margin-top: 6px;
+  line-height: 1.5;
+  max-width: 280px;
+}
+
+.summaryCard {
+  background: #f8f8fa;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.summaryTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 12px;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+
+  & + & {
+    border-top: 1px solid #eee;
+  }
+}
+
+.summaryLabel {
+  font-size: 13px;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summaryValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #f8f8fa;
+  border-radius: 14px;
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid #d1d5db;
+  background: #fff;
+  flex-shrink: 0;
+  cursor: pointer;
+  appearance: none;
+  transition: all 0.2s;
+  margin-top: 1px;
+
+  &:checked {
+    background: #4f46e5;
+    border-color: #4f46e5;
+  }
+}
+
+.checkboxLabel {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+  cursor: pointer;
+}

@@ -1,0 +1,156 @@
+.activeRental {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timerCard {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border-radius: 20px;
+  padding: 24px;
+  color: #fff;
+  text-align: center;
+}
+
+.timerLabel {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+.timerValue {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.timerUnit {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.costRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.costLabel {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.costValue {
+  font-size: 18px;
+  font-weight: 700;
+  color: #a5b4fc;
+}
+
+.carInfoCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: #f8f8fa;
+  border-radius: 14px;
+}
+
+.carThumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #e8e8ee;
+}
+
+.carDetails {
+  flex: 1;
+}
+
+.carName {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.carPlate {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.statusPill {
+  padding: 4px 10px;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+.actionsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.actionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background: #f8f8fa;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+
+  &:active {
+    transform: scale(0.97);
+    background: #f0f0f5;
+  }
+}
+
+.actionIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #eef2ff;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+}
+
+.finishButton {
+  width: 100%;
+  height: 52px;
+  border: 2px solid #ef4444;
+  border-radius: 14px;
+  background: #fff;
+  color: #ef4444;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:active {
+    background: #fef2f2;
+    transform: scale(0.98);
+  }
+}

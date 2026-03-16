@@ -19,8 +19,12 @@ import {
   MdBatteryChargingFull,
 } from "react-icons/md";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
 import { Car } from "@/shared/types/car";
 import { formatPrice } from "@/shared/lib/utils";
+import { useAppDispatch } from "@/shared/lib/hooks";
+import { setRental } from "@/entities/rental";
+import { createMockRental } from "@/entities/rental";
 import {
   ClientMapCalcTrip,
   ClientMapOpenUserAgreement,
@@ -43,6 +47,8 @@ export function ClientMapCarBottomSheet({
   const t = useTranslations("clientMap");
   const tBody = useTranslations("common.bodyTypes");
   const tDrive = useTranslations("common.driveTypes");
+  const dispatch = useAppDispatch();
+  const router = useRouter();
 
   const [tariff, setTariff] = useState<TariffType>("minute");
   const [totalPrice, setTotalPrice] = useState(0);
@@ -318,7 +324,14 @@ export function ClientMapCarBottomSheet({
         )}
 
         <div className={styles.sheetButtonWrap}>
-          <button className={styles.sheetButton}>
+          <button
+            className={styles.sheetButton}
+            onClick={() => {
+              const rental = createMockRental(car.id, "mock-user-id");
+              dispatch(setRental(rental));
+              router.push("/client/before-rental/reserved");
+            }}
+          >
             {t("book", { price: formatPrice(totalPrice) })}
           </button>
         </div>

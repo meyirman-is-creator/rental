@@ -14,6 +14,7 @@ import {
 import { syncSelectedCar } from "@/page-layers/client-map/model/clientMapSlice";
 import type { AppDispatch, RootState } from "@/shared/lib/store";
 import { mapVehicleToCar } from "../lib/mapVehicleToCar";
+import { loadMockVehicles } from "../api/vehicles-mock";
 
 const MAX_BACKOFF = 30_000;
 const BASE_DELAY = 2_000;
@@ -34,9 +35,17 @@ export function useVehiclesSubscription() {
         dispatch(setLastUpdated(null));
         dispatch(setConnected(true));
         dispatch(syncSelectedCar(cars));
+        return;
       }
     } catch {
-      /* fallback failed silently — subscription will retry */
+      /* API unreachable — fall through to mock data */
+    }
+    if (mountedRef.current) {
+      const mockCars = loadMockVehicles();
+      dispatch(setVehicles(mockCars));
+      dispatch(setLastUpdated(null));
+      dispatch(setConnected(true));
+      dispatch(syncSelectedCar(mockCars));
     }
   }, [dispatch]);
 

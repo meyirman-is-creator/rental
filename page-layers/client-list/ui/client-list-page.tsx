@@ -26,7 +26,11 @@ export function ClientListPage() {
 
   const vehicles = useAppSelector(selectVehicles);
   const filteredCars = useMemo(() => {
-    let list = vehicles;
+    // показываем только машины со статусами FREE / OCCUPIED / IN_USE
+    let list = vehicles.filter((c) => {
+      const status = c.status.toUpperCase();
+      return status === "FREE" || status === "OCCUPIED" || status === "IN_USE";
+    });
     if (search.trim()) {
       const q = search.toLowerCase();
       list = list.filter((c) => c.name.toLowerCase().includes(q));

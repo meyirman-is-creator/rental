@@ -252,6 +252,11 @@ export async function middleware(request: NextRequest) {
         if (newTokens) {
           accessToken = newTokens.accessToken;
           me = await fetchMe(accessToken);
+          // Если повторный вызов fetchMe после успешного refresh вернул данные —
+          // тоже считаем, что me было получено в рамках этого запроса и обновляем cookie.
+          if (me) {
+            meFetched = true;
+          }
         }
       }
     }
