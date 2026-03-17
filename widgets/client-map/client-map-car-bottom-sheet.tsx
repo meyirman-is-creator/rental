@@ -327,7 +327,7 @@ export function ClientMapCarBottomSheet({
           <button
             className={styles.sheetButton}
             onClick={() => {
-              const rental = createMockRental(car.id, "mock-user-id");
+              const rental = createMockRental(car.id, "mock-user-id", "direct", undefined, tariff);
               dispatch(setRental(rental));
               router.push("/client/before-rental/reserved");
             }}

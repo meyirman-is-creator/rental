@@ -13,6 +13,9 @@ export enum RentalStage {
 
 export type RentalPhase = "before" | "active" | "after";
 
+/** Выбранный на карте тариф (минутный / часовой / суточный). */
+export type RentalTariffType = "minute" | "hour" | "day";
+
 export type RentalOrigin = "direct" | "delivery";
 
 export interface RentalContext {
@@ -28,6 +31,8 @@ export interface Rental {
   status: string;
   stage: RentalStage;
   context: RentalContext;
+  /** Тариф, выбранный при бронировании с карты. */
+  selectedTariff?: RentalTariffType;
   startedAt: string | null;
   finishedAt: string | null;
   totalPrice: number | null;

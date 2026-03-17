@@ -1,8 +1,28 @@
 import { RENTAL_PIPELINE } from "../model/rental-pipeline";
+import type { RentalPhase } from "../model/types";
 import { RentalStage } from "../model/types";
 
 export function getStageIndex(stage: RentalStage): number {
   return RENTAL_PIPELINE.findIndex((s) => s.stage === stage);
+}
+
+/** Этапы текущей фазы (до аренды / активная / после аренды). */
+export function getStagesInPhase(phase: RentalPhase) {
+  return RENTAL_PIPELINE.filter((s) => s.phase === phase);
+}
+
+/** Индекс этапа внутри фазы (0-based). */
+export function getStageIndexInPhase(stage: RentalStage): number {
+  const config = RENTAL_PIPELINE.find((s) => s.stage === stage);
+  if (!config) return 0;
+  const inPhase = getStagesInPhase(config.phase);
+  const idx = inPhase.findIndex((s) => s.stage === stage);
+  return idx >= 0 ? idx : 0;
+}
+
+/** Количество этапов в фазе (для прогресса: "N из total"). */
+export function getTotalStagesInPhase(phase: RentalPhase): number {
+  return getStagesInPhase(phase).length;
 }
 
 export function getRouteForStage(stage: RentalStage): string {

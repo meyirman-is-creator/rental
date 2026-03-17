@@ -9,3 +9,6 @@ export const selectRentalBalance = (state: RootState) =>
   state.rental.rental?.balance ?? 0;
 export const selectRentalCarId = (state: RootState) =>
   state.rental.rental?.carId ?? null;
+
+export const selectRentalSelectedTariff = (state: RootState) =>
+  state.rental.rental?.selectedTariff ?? "minute";

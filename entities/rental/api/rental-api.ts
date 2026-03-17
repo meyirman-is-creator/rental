@@ -1,4 +1,4 @@
-import type { Rental, RentalOrigin } from "../model/types";
+import type { Rental, RentalOrigin, RentalTariffType } from "../model/types";
 import { RentalStage } from "../model/types";
 import { getNextStage } from "../lib/getStageNavigation";
 
@@ -6,7 +6,8 @@ export function createMockRental(
   carId: string,
   userId: string,
   origin: RentalOrigin = "direct",
-  deliveryOrderId?: string
+  deliveryOrderId?: string,
+  selectedTariff: RentalTariffType = "minute"
 ): Rental {
   return {
     id: `rental-${Date.now()}`,
@@ -19,6 +20,7 @@ export function createMockRental(
       deliveryOrderId,
       entryPoint: origin === "delivery" ? "delivery" : "map",
     },
+    selectedTariff,
     startedAt: null,
     finishedAt: null,
     totalPrice: null,

@@ -13,9 +13,10 @@ export {
   selectRentalError,
   selectRentalBalance,
   selectRentalCarId,
+  selectRentalSelectedTariff,
 } from "./model/selectors";
 export { RentalStage } from "./model/types";
-export type { Rental, RentalPhase } from "./model/types";
+export type { Rental, RentalPhase, RentalTariffType } from "./model/types";
 export { RENTAL_PIPELINE } from "./model/rental-pipeline";
 export type { RentalStageConfig } from "./model/rental-pipeline";
 export {
@@ -25,6 +26,10 @@ export {
   getStageIndex,
   getTotalStages,
   getProgressPercent,
+  getStageConfig,
+  getStagesInPhase,
+  getStageIndexInPhase,
+  getTotalStagesInPhase,
 } from "./lib/getStageNavigation";
 export { useRentalNavigation } from "./hooks/useRentalNavigation";
 export { useRentalGuard } from "./hooks/useRentalGuard";
