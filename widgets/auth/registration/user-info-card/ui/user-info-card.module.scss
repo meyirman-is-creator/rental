@@ -1,0 +1,110 @@
+$bg-card: #1e1e1e;
+$border-card: rgba(255, 255, 255, 0.08);
+$text-primary: #ffffff;
+$text-muted: rgba(255, 255, 255, 0.45);
+$radius-card: 16px;
+
+.card {
+  background: $bg-card;
+  border: 1px solid $border-card;
+  border-radius: $radius-card;
+  padding: 20px;
+  margin-bottom: 28px;
+}
+
+.cardRow {
+  padding: 12px 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  & + & {
+    border-top: 1px solid $border-card;
+  }
+}
+
+.cardLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cardLabel {
+  font-size: 13px;
+  font-weight: 400;
+  color: $text-muted;
+}
+
+.cardCopyBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: $text-muted;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s, background 0.2s;
+
+  &:hover:not(:disabled) {
+    color: $text-primary;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.cardValue {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: $text-primary;
+  word-break: break-word;
+}
+
+.cardValueSmall {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: $text-primary;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+@media (min-width: 600px) {
+  .card {
+    padding: 24px;
+    margin-bottom: 32px;
+    border-radius: 20px;
+  }
+
+  .cardRow {
+    padding: 14px 0;
+  }
+
+  .cardLabel {
+    font-size: 14px;
+  }
+
+  .cardValue {
+    font-size: 17px;
+  }
+
+  .cardValueSmall {
+    font-size: 14px;
+  }
+}

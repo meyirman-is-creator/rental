@@ -20,10 +20,17 @@ interface FetchMeResult {
   serverTimeOffsetMs: number;
 }
 
+async function loadGetMeWithServerTime() {
+  if (process.env.NEXT_PUBLIC_USE_MOCK === "true") {
+    return (await import("../api/auth-api.mock")).getMeWithServerTime;
+  }
+  return (await import("../api/auth-api")).getMeWithServerTime;
+}
+
 export const fetchMe = createAsyncThunk<FetchMeResult, void, { rejectValue: string }>(
   "auth/fetchMe",
   async (_, { rejectWithValue }) => {
-    const { getMeWithServerTime } = await import("../api/auth-api");
+    const getMeWithServerTime = await loadGetMeWithServerTime();
     try {
       return await getMeWithServerTime();
     } catch (err) {

@@ -1,0 +1,76 @@
+$bg-input: #1e1e1e;
+$border-input: rgba(255, 255, 255, 0.08);
+$text-primary: #ffffff;
+$radius-input: 12px;
+
+.codeRow {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.sms {
+  gap: 12px;
+}
+
+.email {
+  gap: 8px;
+}
+
+.codeInput {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid $border-input;
+  border-radius: $radius-input;
+  background: $bg-input;
+  color: $text-primary;
+  font-weight: 600;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.sms .codeInput {
+  max-width: 72px;
+  font-size: 24px;
+}
+
+.email .codeInput {
+  max-width: 52px;
+  font-size: 20px;
+}
+
+@media (min-width: 600px) {
+  .codeRow {
+    margin-bottom: 32px;
+    justify-content: center;
+  }
+
+  .sms {
+    gap: 16px;
+  }
+
+  .email {
+    gap: 12px;
+  }
+
+  .sms .codeInput {
+    max-width: 80px;
+    font-size: 28px;
+  }
+
+  .email .codeInput {
+    max-width: 56px;
+    font-size: 22px;
+  }
+}

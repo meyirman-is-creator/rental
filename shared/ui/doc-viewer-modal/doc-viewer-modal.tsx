@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { MdClose } from "react-icons/md";
 import { useTranslations } from "next-intl";
 import { useMobileAndWebView } from "@/shared/hooks/useMobileAndWebView";
-import { enhanceHtmlForMobile } from "@/features/auth/auth-registration-finish-page/inject-contract-data";
+import { enhanceHtmlForMobile } from "@/features/auth/shared/contract-inject/inject-contract-data";
 import styles from "./doc-viewer-modal.module.scss";
 
 export interface DocViewerModalProps {

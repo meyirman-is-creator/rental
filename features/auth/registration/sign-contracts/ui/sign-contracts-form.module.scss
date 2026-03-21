@@ -1,0 +1,230 @@
+$bg-page: #121212;
+$border-card: rgba(255, 255, 255, 0.08);
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.65);
+$text-muted: rgba(255, 255, 255, 0.45);
+$btn-bg: rgba(255, 255, 255, 0.18);
+$btn-text: rgba(255, 255, 255, 0.9);
+$btn-bg-active: rgba(255, 255, 255, 0.28);
+$link-color: #ffffff;
+$radius-btn: 12px;
+
+.container {
+  height: 100dvh;
+  background: $bg-page;
+  color: $text-primary;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-top: max(12px, env(safe-area-inset-top));
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 24px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -10px 0 0 -10px;
+  color: $text-primary;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.content {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+}
+
+.headline {
+  font-size: clamp(24px, 5.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: $text-primary;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.subheadline {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: $text-secondary;
+  margin: 0 0 28px;
+}
+
+.signError {
+  font-size: 13px;
+  color: #e57373;
+  margin: 0 0 12px;
+}
+
+.checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.checkSpinner {
+  flex-shrink: 0;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border: 2px solid $border-card;
+  border-top-color: $text-primary;
+  border-radius: 50%;
+  animation: checkSpinner 0.7s linear infinite;
+}
+
+@keyframes checkSpinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.checkSigning {
+  color: $text-muted;
+  font-size: 13px;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  color: $text-muted;
+  margin-top: 1px;
+  transition: color 0.2s;
+}
+
+.checkIconActive {
+  flex-shrink: 0;
+  color: $text-primary;
+  margin-top: 1px;
+  transition: color 0.2s;
+}
+
+.checkLabel {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $text-secondary;
+}
+
+.checkLink {
+  color: $link-color;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.submitBtn {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 20px;
+  margin-top: auto;
+  border: none;
+  border-radius: $radius-btn;
+  background: $btn-bg;
+  color: $btn-text;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, transform 0.15s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &:not(:disabled):hover {
+    background: $btn-bg-active;
+  }
+}
+
+@media (min-width: 600px) {
+  .container {
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-bottom: 40px;
+  }
+
+  .content {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .header {
+    margin-bottom: 32px;
+  }
+
+  .headline {
+    font-size: clamp(26px, 3vw, 32px);
+    margin-bottom: 16px;
+  }
+
+  .subheadline {
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .checkboxes {
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .checkLabel {
+    font-size: 15px;
+  }
+
+  .submitBtn {
+    min-height: 56px;
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,355 @@
+$bg-page: #1a1a1a;
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.65);
+$text-muted: rgba(255, 255, 255, 0.4);
+$success: #4caf50;
+$error: #e57373;
+$btn-bg: rgba(255, 255, 255, 0.15);
+$btn-bg-active: rgba(255, 255, 255, 0.25);
+$radius-btn: 12px;
+
+.container {
+  height: 100dvh;
+  min-height: 100dvh;
+  background: $bg-page;
+  color: $text-primary;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Header / progress ─────────────────────── */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px
+    max(16px, env(safe-area-inset-left));
+  background: $bg-page;
+}
+
+.progress {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: $text-primary;
+  border-radius: 2px;
+  transition: width 0.35s ease;
+}
+
+/* ── Error bar ─────────────────────────────── */
+
+.errorBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin: 0 16px 8px;
+  background: rgba(229, 115, 115, 0.15);
+  border: 1px solid rgba(229, 115, 115, 0.3);
+  border-radius: 10px;
+  font-size: 13px;
+  color: $error;
+  animation: fadeIn 0.2s ease;
+
+  span {
+    flex: 1;
+    word-break: break-word;
+  }
+}
+
+.errorClose {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: $error;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(229, 115, 115, 0.15);
+  }
+}
+
+/* ── Loading bar ───────────────────────────── */
+
+.loadingBar {
+  height: 3px;
+  margin: 0 16px 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loadingBarInner {
+  height: 100%;
+  width: 40%;
+  background: $text-primary;
+  border-radius: 2px;
+  animation: loadingSlide 1.2s ease-in-out infinite;
+}
+
+@keyframes loadingSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* ── Step wrapper ──────────────────────────── */
+
+.stepWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: stepFadeIn 0.25s ease;
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Preview (uploaded photo) ──────────────── */
+
+.previewContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 max(20px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-right));
+}
+
+.previewImageWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 12px auto 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #111;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 45dvh;
+  object-fit: contain;
+}
+
+.deleteBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: $text-primary;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s, transform 0.15s;
+
+  &:hover {
+    background: rgba(229, 57, 53, 0.8);
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+.previewContent {
+  padding: 20px 0 0;
+  text-align: left;
+}
+
+.previewTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: $text-primary;
+  margin: 0 0 8px;
+}
+
+.previewCheck {
+  font-size: 14px;
+  font-weight: 500;
+  color: $success;
+  margin: 0;
+}
+
+.previewConsentBlock {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: $text-secondary;
+  margin: 12px 0 0;
+}
+
+.previewConsentLink {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #6eb3ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font-size: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #8ac4ff;
+  }
+}
+
+.previewActions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.backButton {
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 0 24px;
+  border: none;
+  border-radius: $radius-btn;
+  background: $btn-bg;
+  color: $text-secondary;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:active {
+    background: $btn-bg-active;
+  }
+}
+
+.nextButton {
+  flex: 1;
+  min-height: 50px;
+  padding: 0 20px;
+  border: none;
+  border-radius: $radius-btn;
+  background: $text-primary;
+  color: $bg-page;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s, transform 0.15s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ── Finish bar ────────────────────────────── */
+
+.finishBar {
+  padding: 16px max(20px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-right));
+}
+
+.finishButton {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: $radius-btn;
+  background: $text-primary;
+  color: $bg-page;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s, transform 0.15s;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ── Responsive ────────────────────────────── */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 600px) {
+  .header {
+    padding: max(20px, env(safe-area-inset-top)) 40px 16px 40px;
+  }
+
+  .progress {
+    height: 5px;
+  }
+
+  .stepWrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .previewContainer {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .previewImageWrapper {
+    max-width: 480px;
+  }
+
+  .errorBar {
+    margin: 0 40px 8px;
+  }
+
+  .loadingBar {
+    margin: 0 40px 4px;
+  }
+
+  .finishBar {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
