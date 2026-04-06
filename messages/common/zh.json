@@ -46,5 +46,16 @@
     "logout": "退出",
     "openMenu": "打开菜单",
     "closeMenu": "关闭菜单"
+  },
+  "registration": {
+    "steps": {
+      "enterPhone": "手机",
+      "verifyPhone": "验证",
+      "signContracts": "合同",
+      "chooseCitizenship": "国籍",
+      "personalInfo": "个人信息",
+      "uploadPhotos": "证件照片",
+      "awaitingModeration": "审核"
+    }
   }
 }

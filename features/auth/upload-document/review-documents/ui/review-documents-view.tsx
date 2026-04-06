@@ -47,7 +47,6 @@ export function ReviewDocumentsView() {
   const isCitizen = user ? (user.isCitizenKz ?? urlCitizen) : urlCitizen;
   const citizenQuery = `?citizen=${isCitizen}`;
   const photosPath = `/auth/upload-document/photos${citizenQuery}`;
-  const certificatesPath = `/auth/upload-document/certificates${citizenQuery}`;
   const informationsPath = `/auth/upload-document/informations${citizenQuery}`;
 
   const photoDocuments: DocumentItem[] = useMemo(() => {
@@ -57,7 +56,6 @@ export function ReviewDocumentsView() {
         { label: t("idFront"), url: user.documentFrontUrl },
         { label: t("idBack"), url: user.documentBackUrl },
         { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
-        { label: t("selfieWithLicense"), url: application?.selfieWithLicenseUrl ?? null },
         { label: t("selfie"), url: user.selfieUrl },
       ];
     }
@@ -65,17 +63,9 @@ export function ReviewDocumentsView() {
       { label: t("passport"), url: user.documentFrontUrl },
       { label: t("selfieWithPassport"), url: user.selfieUrl },
       { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
-      { label: t("selfieWithLicense"), url: application?.selfieWithLicenseUrl ?? null },
+      { label: t("selfie"), url: user.selfieUrl },
     ];
   }, [user, application, isCitizen, t]);
-
-  const certificateDocuments: DocumentItem[] = useMemo(() => {
-    if (!isCitizen || !application) return [];
-    return [
-      { label: t("psychNeurology"), url: application.psychNeurologyCertificateUrl },
-      { label: t("pension"), url: application.pensionContributionsCertificateUrl },
-    ];
-  }, [application, isCitizen, t]);
 
   const formatDate = (iso: string | null) => {
     if (!iso) return null;
@@ -118,27 +108,6 @@ export function ReviewDocumentsView() {
             pdfFileText={t("pdfFile")}
           />
         </section>
-
-        {isCitizen && certificateDocuments.length > 0 && (
-          <section className={styles.section}>
-            <div className={styles.sectionHeader}>
-              <h2 className={styles.sectionTitle}>{t("certificatesSection")}</h2>
-              <button
-                type="button"
-                className={styles.editBtn}
-                onClick={() => router.push(certificatesPath)}
-              >
-                <MdEdit size={16} />
-                {t("edit")}
-              </button>
-            </div>
-            <DocumentGrid
-              documents={certificateDocuments}
-              noPhotoText={t("noPhoto")}
-              pdfFileText={t("pdfFile")}
-            />
-          </section>
-        )}
 
         <section className={styles.section}>
           <div className={styles.sectionHeader}>

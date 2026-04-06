@@ -62,14 +62,12 @@ export function ChooseCitizenshipForm() {
         params.set("citizen", String(isCitizen));
         if (me.firstName) params.set("firstName", me.firstName);
         if (me.lastName) params.set("lastName", me.lastName);
-        if (me.middleName) params.set("patronymic", me.middleName);
         if (iin) params.set("iin", iin);
         if (me.passportNumber) params.set("passportNumber", me.passportNumber);
         if (birthDate) params.set("birthDate", birthDate);
-        if (driverLicenseExpiry) params.set("driverLicenseExpiry", driverLicenseExpiry);
-        if (expiry) {
-          params.set("idCardExpiry", expiry);
+        if (!isCitizen && expiry) {
           params.set("passportExpiry", expiry);
+          params.set("idCardExpiry", expiry);
         }
         router.push(`/auth/upload-document/informations?${params.toString()}`);
       } catch (e) {

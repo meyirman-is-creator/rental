@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { AuthDocViewer } from "@/features/auth/shared/doc-viewer";
-import { AuthSupportWithSheet } from "@/features/shared/support";
+import { AuthSupportWithSheet } from "@/features/auth/shared/support";
 import { sendCode } from "@/entities/auth";
 import { formatPhone, parseDigits } from "../lib/phone-format";
 import styles from "./enter-phone-form.module.scss";
@@ -21,7 +21,6 @@ export function EnterPhoneForm() {
   const [digits, setDigits] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [middleName, setMiddleName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [docView, setDocView] = useState<{ url: string; title: string } | null>(null);
@@ -50,7 +49,6 @@ export function EnterPhoneForm() {
         await sendCode(phone, {
           firstName: firstName.trim() || undefined,
           lastName: lastName.trim() || undefined,
-          middleName: middleName.trim() || undefined,
         });
         router.push(`/auth/registration/verify-sms?phone=${encodeURIComponent(phone)}`);
       } catch (err) {
@@ -59,7 +57,7 @@ export function EnterPhoneForm() {
         setLoading(false);
       }
     },
-    [isValid, loading, digits, firstName, lastName, middleName, router]
+    [isValid, loading, digits, firstName, lastName, router]
   );
 
   return (
@@ -96,15 +94,6 @@ export function EnterPhoneForm() {
           value={lastName}
           onChange={(e) => setLastName(e.target.value)}
           aria-label={t("surnamePlaceholder")}
-        />
-        <input
-          type="text"
-          autoComplete="additional-name"
-          className={styles.textInput}
-          placeholder={t("patronymicPlaceholder")}
-          value={middleName}
-          onChange={(e) => setMiddleName(e.target.value)}
-          aria-label={t("patronymicPlaceholder")}
         />
 
         <div className={styles.phoneWrap}>

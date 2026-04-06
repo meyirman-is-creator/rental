@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { AuthDocViewer } from "@/features/auth/shared/doc-viewer";
-import { AuthSupportWithSheet } from "@/features/shared/support";
+import { AuthSupportWithSheet } from "@/features/auth/shared/support";
 import { sendCode } from "@/entities/auth";
 import styles from "./login-form.module.scss";
 

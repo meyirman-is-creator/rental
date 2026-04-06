@@ -9,6 +9,10 @@ export interface RegistrationStepConfig {
   isApplicable: (ctx: RegistrationContext) => boolean;
 }
 
+/**
+ * Онбординг: телефон → договоры → документы → модерация.
+ * Шаги ввода/подтверждения email и загрузки справок исключены.
+ */
 export const REGISTRATION_PIPELINE: RegistrationStepConfig[] = [
   {
     step: RegistrationStep.ENTER_PHONE,
@@ -22,20 +26,6 @@ export const REGISTRATION_PIPELINE: RegistrationStepConfig[] = [
     slug: "verify-phone",
     labelKey: "registration.steps.verifyPhone",
     phase: "auth",
-    isApplicable: () => true,
-  },
-  {
-    step: RegistrationStep.ENTER_EMAIL,
-    slug: "set-email",
-    labelKey: "registration.steps.enterEmail",
-    phase: "verification",
-    isApplicable: () => true,
-  },
-  {
-    step: RegistrationStep.VERIFY_EMAIL,
-    slug: "verify-email",
-    labelKey: "registration.steps.verifyEmail",
-    phase: "verification",
     isApplicable: () => true,
   },
   {
@@ -65,13 +55,6 @@ export const REGISTRATION_PIPELINE: RegistrationStepConfig[] = [
     labelKey: "registration.steps.uploadPhotos",
     phase: "documents",
     isApplicable: () => true,
-  },
-  {
-    step: RegistrationStep.UPLOAD_CERTIFICATES,
-    slug: "certificates",
-    labelKey: "registration.steps.uploadCertificates",
-    phase: "documents",
-    isApplicable: (ctx) => ctx.isCitizenKz === true,
   },
   {
     step: RegistrationStep.AWAITING_MODERATION,

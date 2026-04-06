@@ -30,13 +30,10 @@ export function PersonalInfoForm() {
 
   const [firstName, setFirstName] = useState(() => getParam("firstName"));
   const [lastName, setLastName] = useState(() => getParam("lastName"));
-  const [patronymic, setPatronymic] = useState(() => getParam("patronymic"));
   const [passportNumber, setPassportNumber] = useState(() => getParam("passportNumber"));
   const [iin, setIin] = useState(() => getParam("iin"));
   const [dateOfBirth, setDateOfBirth] = useState(() => getParam("birthDate"));
   const [passportExpiry, setPassportExpiry] = useState(() => getParam("passportExpiry"));
-  const [idCardExpiry, setIdCardExpiry] = useState(() => getParam("idCardExpiry"));
-  const [driverLicenseExpiry, setDriverLicenseExpiry] = useState(() => getParam("driverLicenseExpiry"));
   const [errors, setErrors] = useState<FormErrors>({});
   const [showConsentViewer, setShowConsentViewer] = useState(false);
   const [initialLoadDone] = useState(true);
@@ -68,16 +65,27 @@ export function PersonalInfoForm() {
   }, []);
 
   const formData = {
-    firstName, lastName, dateOfBirth, driverLicenseExpiry,
-    passportNumber, passportExpiry, iin, idCardExpiry,
+    firstName,
+    lastName,
+    dateOfBirth,
+    passportNumber,
+    passportExpiry,
+    iin,
   };
   const isValid = isInformationsFormValid(formData, errors, isCitizen);
 
-  const formState: FormState = {
-    firstName, lastName, patronymic, dateOfBirth,
-    driverLicenseExpiry, passportExpiry, idCardExpiry,
-    passportNumber, iin, isCitizen,
-  };
+  const formState = useMemo(
+    (): FormState => ({
+      firstName,
+      lastName,
+      dateOfBirth,
+      passportExpiry,
+      passportNumber,
+      iin,
+      isCitizen,
+    }),
+    [firstName, lastName, dateOfBirth, passportExpiry, passportNumber, iin, isCitizen]
+  );
 
   const doUrlUpdate = useCallback(() => {
     updateUrlFromForm(new URLSearchParams(searchParams.toString()), formState, router);
@@ -137,12 +145,6 @@ export function PersonalInfoForm() {
         case "passportExpiry":
           setPassportExpiry(value);
           break;
-        case "idCardExpiry":
-          setIdCardExpiry(value);
-          break;
-        case "driverLicenseExpiry":
-          setDriverLicenseExpiry(value);
-          break;
       }
       const valueToValidate = name === "iin" ? value.replace(/\D/g, "").slice(0, 12) : value;
       updateField(name, valueToValidate);
@@ -165,8 +167,8 @@ export function PersonalInfoForm() {
   const photoStepKeys = useMemo(
     () =>
       isCitizen
-        ? ["id_front", "id_back", "drivers_license", "selfie_with_license", "selfie"]
-        : ["passport", "selfie_with_passport", "drivers_license", "selfie_with_license", "selfie"],
+        ? ["id_front", "id_back", "drivers_license", "selfie"]
+        : ["passport", "selfie_with_passport", "drivers_license", "selfie"],
     [isCitizen]
   );
 
@@ -178,9 +180,9 @@ export function PersonalInfoForm() {
     setSaveError(null);
     setSubmitting(true);
     try {
-      await uploadDocuments({ driversLicenseExpiry: driverLicenseExpiry || null } as DocumentUploadInput);
+      await uploadDocuments(buildInput(formState) as DocumentUploadInput);
       const [me, application] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
-      const expiry = isCitizen ? idCardExpiry : passportExpiry;
+      const expiryForCache = !isCitizen ? passportExpiry : null;
       saveMeCache({
         id: me.id,
         isEmailVerified: me.isEmailVerified,
@@ -194,13 +196,13 @@ export function PersonalInfoForm() {
         role: me.role,
         firstName: firstName.trim() || null,
         lastName: lastName.trim() || null,
-        patronymic: patronymic.trim() || null,
+        patronymic: null,
         iin: iin || null,
         passportNumber: passportNumber.trim() || null,
         birthDate: dateOfBirth || null,
-        driverLicenseExpiry: driverLicenseExpiry || null,
-        idCardExpiry: expiry || null,
-        passportExpiry: expiry || null,
+        driverLicenseExpiry: null,
+        idCardExpiry: expiryForCache,
+        passportExpiry: expiryForCache,
         documentFrontUrl: me.documentFrontUrl,
         documentBackUrl: me.documentBackUrl,
         selfieUrl: me.selfieUrl,
@@ -212,7 +214,6 @@ export function PersonalInfoForm() {
         documentBackUrl: me.documentBackUrl,
         selfieUrl: me.selfieUrl,
         driversLicenseUrl: application?.driversLicenseUrl ?? null,
-        selfieWithLicenseUrl: application?.selfieWithLicenseUrl ?? null,
       };
       const urls: Record<string, string> = {};
       for (const [field, value] of Object.entries(src)) {
@@ -241,20 +242,17 @@ export function PersonalInfoForm() {
       params.set("step", String(stepIndex));
       if (firstName.trim()) params.set("firstName", firstName.trim());
       if (lastName.trim()) params.set("lastName", lastName.trim());
-      if (patronymic.trim()) params.set("patronymic", patronymic.trim());
       if (dateOfBirth) params.set("birthDate", dateOfBirth);
       if (iin) params.set("iin", iin);
       if (passportNumber.trim()) params.set("passportNumber", passportNumber.trim());
-      if (driverLicenseExpiry) params.set("driverLicenseExpiry", driverLicenseExpiry);
-      if (expiry) {
-        params.set("idCardExpiry", expiry);
-        params.set("passportExpiry", expiry);
+      if (!isCitizen && passportExpiry) {
+        params.set("passportExpiry", passportExpiry);
+        params.set("idCardExpiry", passportExpiry);
       }
       if (me.documentFrontUrl) params.set("documentFrontUrl", me.documentFrontUrl);
       if (me.documentBackUrl) params.set("documentBackUrl", me.documentBackUrl);
       if (me.selfieUrl) params.set("selfieUrl", me.selfieUrl);
       if (application?.driversLicenseUrl) params.set("driversLicenseUrl", application.driversLicenseUrl);
-      if (application?.selfieWithLicenseUrl) params.set("selfieWithLicenseUrl", application.selfieWithLicenseUrl);
       router.push(`/auth/upload-document/photos?${params.toString()}`);
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : String(err));
@@ -262,9 +260,18 @@ export function PersonalInfoForm() {
       setSubmitting(false);
     }
   }, [
-    isValid, isCitizen, photoStepKeys, searchParams, router,
-    driverLicenseExpiry, firstName, lastName, patronymic,
-    dateOfBirth, iin, passportNumber, idCardExpiry, passportExpiry,
+    isValid,
+    isCitizen,
+    photoStepKeys,
+    searchParams,
+    router,
+    formState,
+    firstName,
+    lastName,
+    dateOfBirth,
+    iin,
+    passportNumber,
+    passportExpiry,
   ]);
 
   const handleSubmit = useCallback(
@@ -325,25 +332,6 @@ export function PersonalInfoForm() {
                 {errors.lastName}
               </p>
             )}
-          </div>
-          <div className={styles.fieldGroup}>
-            <label className={styles.label} htmlFor="patronymic">
-              {t("patronymic")}
-            </label>
-            <input
-              id="patronymic"
-              type="text"
-              autoComplete="off"
-              className={styles.textInput}
-              placeholder={t("patronymic")}
-              value={patronymic}
-              onChange={(e) => {
-                hasUserChangedRef.current = true;
-                setPatronymic(e.target.value);
-              }}
-              onBlur={() => saveOnBlur("patronymic")}
-              aria-label={t("patronymic")}
-            />
           </div>
 
           {isCitizen ? (
@@ -424,31 +412,7 @@ export function PersonalInfoForm() {
             )}
           </div>
 
-          {isCitizen ? (
-            <div className={styles.fieldGroup}>
-              <label className={styles.label} htmlFor="idCardExpiry">
-                {t("idCardExpiry")} <span className={styles.required}>*</span>
-              </label>
-              <CustomDatePicker
-                id="idCardExpiry"
-                value={idCardExpiry}
-                onChange={(v) => { handleChange("idCardExpiry", v); saveOnBlur({ idCardExpiry: v }); }}
-                minYear={expiryMinYear}
-                maxYear={expiryMaxYear}
-                minDate={tomorrowStr}
-                hasError={!!errors.idCardExpiry}
-                monthNames={monthNames}
-                placeholderYear={t("placeholderYear")}
-                placeholderMonth={t("placeholderMonth")}
-                placeholderDay={t("placeholderDay")}
-              />
-              {errors.idCardExpiry && (
-                <p className={styles.errorMessage} role="alert">
-                  {errors.idCardExpiry}
-                </p>
-              )}
-            </div>
-          ) : (
+          {!isCitizen && (
             <div className={styles.fieldGroup}>
               <label className={styles.label} htmlFor="passportExpiry">
                 {t("passportExpiry")} <span className={styles.required}>*</span>
@@ -473,30 +437,6 @@ export function PersonalInfoForm() {
               )}
             </div>
           )}
-
-          <div className={styles.fieldGroup}>
-            <label className={styles.label} htmlFor="driverLicenseExpiry">
-              {t("driverLicenseExpiry")} <span className={styles.required}>*</span>
-            </label>
-            <CustomDatePicker
-              id="driverLicenseExpiry"
-              value={driverLicenseExpiry}
-              onChange={(v) => { handleChange("driverLicenseExpiry", v); saveOnBlur({ driverLicenseExpiry: v }); }}
-              minYear={expiryMinYear}
-              maxYear={expiryMaxYear}
-              minDate={tomorrowStr}
-              hasError={!!errors.driverLicenseExpiry}
-              monthNames={monthNames}
-              placeholderYear={t("placeholderYear")}
-              placeholderMonth={t("placeholderMonth")}
-              placeholderDay={t("placeholderDay")}
-            />
-            {errors.driverLicenseExpiry && (
-              <p className={styles.errorMessage} role="alert">
-                {errors.driverLicenseExpiry}
-              </p>
-            )}
-          </div>
 
           <p className={styles.consentBlock}>
             {t("consentBeforeLink")}

@@ -3,7 +3,6 @@
   "subheadline": "Ваши данные для этого приложения",
   "labelFullName": "Ваше ФИО:",
   "labelLogin": "Ваш логин:",
-  "labelEmail": "Ваш email:",
   "labelId": "Ваш ID:",
   "labelSignature": "Электронная подпись:",
   "checkAgreement": "Я принимаю <link>условия соглашения</link>",

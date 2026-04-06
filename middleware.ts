@@ -214,9 +214,7 @@ export async function middleware(request: NextRequest) {
     if (
       pathname.startsWith("/client") ||
       pathname.startsWith("/auth/upload-document") ||
-      pathname.startsWith("/auth/registration/finish") ||
-      pathname.startsWith("/auth/registration/set-email") ||
-      pathname.startsWith("/auth/registration/verify-email")
+      pathname.startsWith("/auth/registration/finish")
     ) {
       return NextResponse.redirect(new URL("/auth", request.url));
     }
@@ -278,23 +276,6 @@ export async function middleware(request: NextRequest) {
 
     // ====== Registration funnel (strict priority) ======
 
-    if (me.email == null || me.email.trim() === "") {
-      if (pathname.startsWith("/auth/registration/set-email")) {
-        return makeResponse(request, null, newTokens, meForCookie);
-      }
-      if (pathname.startsWith("/auth/registration/verify-email") && request.nextUrl.searchParams.get("email")?.trim()) {
-        return makeResponse(request, null, newTokens, meForCookie);
-      }
-      return makeResponse(request, "/auth/registration/set-email", newTokens, meForCookie);
-    }
-
-    if (!me.isEmailVerified) {
-      if (pathname.startsWith("/auth/registration/verify-email")) {
-        return makeResponse(request, null, newTokens, meForCookie);
-      }
-      return makeResponse(request, "/auth/registration/verify-email", newTokens, meForCookie);
-    }
-
     if (me.isContractsSigned !== true) {
       if (pathname.startsWith("/auth/registration/finish")) {
         return makeResponse(request, null, newTokens, meForCookie);
@@ -314,16 +295,14 @@ export async function middleware(request: NextRequest) {
       return makeResponse(request, null, newTokens, meForCookie);
     }
 
-    const certificatesRequired = me.isCitizenKz === true && !me.isCertificatesUploaded;
     const uploadDocumentComplete =
-      me.isInformationsFilled && me.isPhotosUploaded && !certificatesRequired;
+      me.isInformationsFilled === true && me.isPhotosUploaded === true;
 
     if (!uploadDocumentComplete) {
       const onUploadDocument =
         pathname === "/auth/upload-document" ||
         pathname.startsWith("/auth/upload-document/informations") ||
         pathname.startsWith("/auth/upload-document/photos") ||
-        pathname.startsWith("/auth/upload-document/certificates") ||
         pathname.startsWith("/auth/upload-document/finish") ||
         pathname.startsWith("/auth/upload-document/map");
       if (onUploadDocument) {
@@ -335,10 +314,6 @@ export async function middleware(request: NextRequest) {
       }
       if (!me.isPhotosUploaded) {
         const url = buildUploadRedirectUrl("/auth/upload-document/photos", me, cachedMe);
-        return makeResponse(request, url, newTokens, meForCookie);
-      }
-      if (certificatesRequired) {
-        const url = buildUploadRedirectUrl("/auth/upload-document/certificates", me, cachedMe);
         return makeResponse(request, url, newTokens, meForCookie);
       }
     }

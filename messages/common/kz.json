@@ -46,5 +46,16 @@
     "logout": "Шығу",
     "openMenu": "Мәзірді ашу",
     "closeMenu": "Мәзірді жабу"
+  },
+  "registration": {
+    "steps": {
+      "enterPhone": "Телефон",
+      "verifyPhone": "Растау",
+      "signContracts": "Шарттар",
+      "chooseCitizenship": "Азаматтық",
+      "personalInfo": "Жеке деректер",
+      "uploadPhotos": "Құжат фотолары",
+      "awaitingModeration": "Тексеру"
+    }
   }
 }

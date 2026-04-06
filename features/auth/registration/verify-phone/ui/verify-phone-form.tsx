@@ -5,10 +5,10 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
-import { verifyCode, sendCode, changeEmail, getMe, saveMeCache, getRedirectAfterLogin } from "@/entities/auth";
+import { verifyCode, sendCode, getMe, saveMeCache, getRedirectAfterLogin } from "@/entities/auth";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/model/authSlice";
-import { AuthSupportWithSheet } from "@/features/shared/support";
+import { AuthSupportWithSheet } from "@/features/auth/shared/support";
 import { formatPhoneForDisplay, parsePhoneFromSearch } from "../lib/phone-display";
 import styles from "./verify-phone-form.module.scss";
 
@@ -87,11 +87,6 @@ export function VerifyPhoneForm() {
       try {
         await verifyCode(phone, codeString);
         dispatch(fetchMe());
-
-        const email = searchParams.get("email");
-        if (email) {
-          await changeEmail(email);
-        }
 
         const me = await getMe();
         saveMeCache({

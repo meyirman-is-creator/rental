@@ -9,7 +9,7 @@ import { AuthRegistrationFinishDocViewer } from "@/features/auth/shared/contract
 import { signContract } from "@/entities/contracts";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
 import { fetchMe, selectUser, getMe, saveMeCache, getRedirectAfterLogin } from "@/entities/auth";
-import { AuthSupportWithSheet } from "@/features/shared/support";
+import { AuthSupportWithSheet } from "@/features/auth/shared/support";
 import { UserInfoCard } from "@/widgets/auth/registration/user-info-card";
 import styles from "./sign-contracts-form.module.scss";
 
@@ -28,7 +28,6 @@ export function SignContractsForm() {
 
   const fullName = [user?.lastName, user?.firstName, user?.middleName].filter(Boolean).join(" ");
   const login = user?.phone ?? "";
-  const email = user?.email ?? "";
   const visitorId = user?.id ?? "";
 
   const [signature, setSignature] = useState("");
@@ -141,11 +140,10 @@ export function SignContractsForm() {
     () => [
       { label: t("labelFullName"), value: fullName },
       { label: t("labelLogin"), value: login },
-      { label: t("labelEmail"), value: email },
       { label: t("labelId"), value: visitorId, small: true },
       { label: t("labelSignature"), value: signature, small: true },
     ],
-    [t, fullName, login, email, visitorId, signature]
+    [t, fullName, login, visitorId, signature]
   );
 
   return (

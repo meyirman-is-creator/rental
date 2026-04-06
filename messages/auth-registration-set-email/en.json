@@ -1,9 +1,0 @@
-{
-  "headline": "Enter your email",
-  "description": "We will send a verification code to this address.",
-  "emailPlaceholder": "Your email",
-  "submitButton": "Send code",
-  "legal": "By using the app, you agree to the <userAgreement>User Agreement</userAgreement> and <privacyPolicy>Privacy Policy</privacyPolicy>",
-  "docTitleUserAgreement": "User Agreement",
-  "docTitlePrivacyPolicy": "Privacy Policy"
-}

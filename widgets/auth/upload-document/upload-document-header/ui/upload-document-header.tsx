@@ -4,7 +4,7 @@ import React, { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { MdLanguage, MdChevronRight, MdCheck } from "react-icons/md";
-import { AuthSupportButton } from "@/features/shared/support";
+import { AuthSupportButton } from "@/features/auth/shared/support";
 import { clearTokens } from "@/entities/auth";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { clearUser } from "@/entities/auth/model/authSlice";

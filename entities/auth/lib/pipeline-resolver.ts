@@ -7,6 +7,24 @@ import { RegistrationStep } from "../model/registration-step";
 import { isStepCompleted } from "../model/step-completion";
 import type { User } from "../model/types";
 
+const STEP_ROUTE_MAP: Record<RegistrationStep, (user: User) => string> = {
+  [RegistrationStep.ENTER_PHONE]: () => "/auth/registration",
+  [RegistrationStep.VERIFY_PHONE]: () => "/auth/registration/verify-sms",
+  [RegistrationStep.SIGN_CONTRACTS]: () => "/auth/registration/finish",
+  [RegistrationStep.CHOOSE_CITIZENSHIP]: () => "/auth/upload-document",
+  [RegistrationStep.PERSONAL_INFO]: (u) =>
+    `/auth/upload-document/informations?citizen=${u.isCitizenKz ?? false}`,
+  [RegistrationStep.UPLOAD_PHOTOS]: (u) =>
+    `/auth/upload-document/photos?citizen=${u.isCitizenKz ?? false}`,
+  [RegistrationStep.AWAITING_MODERATION]: () => "/auth/upload-document/finish",
+};
+
+export function deriveContext(user: User | null): RegistrationContext {
+  return {
+    isCitizenKz: user?.isCitizenKz ?? null,
+  };
+}
+
 export function resolveApplicableSteps(
   ctx: RegistrationContext
 ): RegistrationStepConfig[] {
@@ -65,29 +83,6 @@ export function getFirstIncompleteStep(
   return steps.find((s) => !isStepCompleted(s.step, user)) ?? null;
 }
 
-export function deriveContext(user: User | null): RegistrationContext {
-  return {
-    isCitizenKz: user?.isCitizenKz ?? null,
-  };
-}
-
-const STEP_ROUTE_MAP: Record<RegistrationStep, (user: User) => string> = {
-  [RegistrationStep.ENTER_PHONE]: () => "/auth/registration",
-  [RegistrationStep.VERIFY_PHONE]: () => "/auth/registration/verify-sms",
-  [RegistrationStep.ENTER_EMAIL]: () => "/auth/registration/set-email",
-  [RegistrationStep.VERIFY_EMAIL]: () => "/auth/registration/verify-email",
-  [RegistrationStep.SIGN_CONTRACTS]: () => "/auth/registration/finish",
-  [RegistrationStep.CHOOSE_CITIZENSHIP]: () => "/auth/upload-document",
-  [RegistrationStep.PERSONAL_INFO]: (u) =>
-    `/auth/upload-document/informations?citizen=${u.isCitizenKz ?? false}`,
-  [RegistrationStep.UPLOAD_PHOTOS]: (u) =>
-    `/auth/upload-document/photos?citizen=${u.isCitizenKz ?? false}`,
-  [RegistrationStep.UPLOAD_CERTIFICATES]: () =>
-    "/auth/upload-document/certificates?citizen=true",
-  [RegistrationStep.AWAITING_MODERATION]: () =>
-    "/auth/upload-document/finish",
-};
-
 export function getRedirectAfterLogin(user: User): string {
   const ctx = deriveContext(user);
   const step = getFirstIncompleteStep(user, ctx);
@@ -95,13 +90,18 @@ export function getRedirectAfterLogin(user: User): string {
   return STEP_ROUTE_MAP[step.step](user);
 }
 
+/**
+ * Базовый URL шага. С `user` учитываются citizen и реальные маршруты приложения.
+ * Без `user` — тот же маршрут с минимальным контекстом (например для ссылок до загрузки профиля).
+ */
 export function getStepRoute(
   config: RegistrationStepConfig,
   user?: User | null
 ): string {
-  if (user) return STEP_ROUTE_MAP[config.step](user);
-  if (config.phase === "documents" || config.phase === "review") {
-    return `/auth/upload-document/${config.slug}`;
-  }
-  return `/auth/registration/${config.slug}`;
+  const u =
+    user ??
+    ({
+      isCitizenKz: null,
+    } as User);
+  return STEP_ROUTE_MAP[config.step](u);
 }

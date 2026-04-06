@@ -26,13 +26,11 @@ export interface InformationsFormData {
   firstName: string;
   lastName: string;
   dateOfBirth: string;
-  driverLicenseExpiry: string;
   /** Для не граждан РК */
   passportNumber?: string;
   passportExpiry?: string;
   /** Для граждан РК */
   iin?: string;
-  idCardExpiry?: string;
 }
 
 const MIN_NAME_LENGTH = 2;
@@ -200,9 +198,7 @@ export type InformationsFieldName =
   | "passportNumber"
   | "passportExpiry"
   | "iin"
-  | "idCardExpiry"
-  | "dateOfBirth"
-  | "driverLicenseExpiry";
+  | "dateOfBirth";
 
 /**
  * Валидация одного поля при изменении.
@@ -221,21 +217,18 @@ export function validateInformationsField(
     case "passportNumber":
       return validatePassportNumber(value);
     case "passportExpiry":
-    case "idCardExpiry":
       return validateExpiryDate(value);
     case "iin":
       return context?.isCitizen ? validateIIN(value, context.birthDate) : "";
     case "dateOfBirth":
       return validateDateOfBirth(value);
-    case "driverLicenseExpiry":
-      return validateExpiryDate(value);
     default:
       return "";
   }
 }
 
 /**
- * Проверка, что форма полностью валидна. Для граждан РК проверяются iin и idCardExpiry, иначе passportNumber и passportExpiry.
+ * Проверка, что форма полностью валидна. Для граждан РК — ИИН; для иностранцев — паспорт и срок паспорта.
  */
 export function isInformationsFormValid(
   data: InformationsFormData,
@@ -245,16 +238,16 @@ export function isInformationsFormValid(
   const hasFirstName = data.firstName.trim().length >= MIN_NAME_LENGTH;
   const hasLastName = data.lastName.trim().length >= MIN_NAME_LENGTH;
   const hasBirthDate = !!data.dateOfBirth && validateAge(data.dateOfBirth);
-  const hasLicenseExpiry = !!data.driverLicenseExpiry && validateExpiryDate(data.driverLicenseExpiry) === "";
   const hasNoErrors = Object.keys(errors).length === 0;
 
   if (isCitizen) {
-    const hasIin = (data.iin ?? "").replace(/\D/g, "").length === 12 && validateIIN(data.iin ?? "", data.dateOfBirth) === "";
-    const hasIdCardExpiry = !!data.idCardExpiry && validateExpiryDate(data.idCardExpiry) === "";
-    return hasFirstName && hasLastName && hasBirthDate && hasIin && hasIdCardExpiry && hasLicenseExpiry && hasNoErrors;
+    const hasIin =
+      (data.iin ?? "").replace(/\D/g, "").length === 12 &&
+      validateIIN(data.iin ?? "", data.dateOfBirth) === "";
+    return hasFirstName && hasLastName && hasBirthDate && hasIin && hasNoErrors;
   }
 
   const hasPassport = (data.passportNumber ?? "").trim().length > 0;
   const hasPassportExpiry = !!data.passportExpiry && validateExpiryDate(data.passportExpiry) === "";
-  return hasFirstName && hasLastName && hasPassport && hasBirthDate && hasPassportExpiry && hasLicenseExpiry && hasNoErrors;
+  return hasFirstName && hasLastName && hasPassport && hasBirthDate && hasPassportExpiry && hasNoErrors;
 }

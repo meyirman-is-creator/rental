@@ -46,5 +46,16 @@
     "logout": "Выйти",
     "openMenu": "Открыть меню",
     "closeMenu": "Закрыть меню"
+  },
+  "registration": {
+    "steps": {
+      "enterPhone": "Телефон",
+      "verifyPhone": "Подтверждение",
+      "signContracts": "Договоры",
+      "chooseCitizenship": "Гражданство",
+      "personalInfo": "Личные данные",
+      "uploadPhotos": "Фото документов",
+      "awaitingModeration": "Проверка"
+    }
   }
 }

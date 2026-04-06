@@ -3,7 +3,6 @@
   "subheadline": "Your data for this application",
   "labelFullName": "Your full name:",
   "labelLogin": "Your login:",
-  "labelEmail": "Your email:",
   "labelId": "Your ID:",
   "labelSignature": "Digital signature:",
   "checkAgreement": "I accept the <link>terms of the agreement</link>",

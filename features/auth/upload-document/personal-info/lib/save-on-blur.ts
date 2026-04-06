@@ -30,10 +30,9 @@ function isPartialPayloadValid(
   if ("firstName" in payload && !v("firstName", str(payload.firstName))) return false;
   if ("lastName" in payload && !v("lastName", str(payload.lastName))) return false;
   if ("birthDate" in payload && !v("dateOfBirth", str(payload.birthDate))) return false;
-  if ("driversLicenseExpiry" in payload && !v("driverLicenseExpiry", str(payload.driversLicenseExpiry))) return false;
-  if ("idCardExpiry" in payload) {
+  if ("idCardExpiry" in payload && !isCitizen) {
     const val = str(payload.idCardExpiry);
-    if (!v(isCitizen ? "idCardExpiry" : "passportExpiry", val)) return false;
+    if (!v("passportExpiry", val)) return false;
   }
   if ("passportNumber" in payload && !v("passportNumber", str(payload.passportNumber))) return false;
   if ("iin" in payload && !v("iin", str(payload.iin))) return false;
@@ -54,12 +53,7 @@ export function saveOnBlur(
     payload = buildPartialInput(fieldOrOverrides, state);
   } else if (typeof fieldOrOverrides === "object") {
     const overrides = fieldOrOverrides;
-    if (
-      overrides.dateOfBirth === undefined &&
-      overrides.passportExpiry === undefined &&
-      overrides.idCardExpiry === undefined &&
-      overrides.driverLicenseExpiry === undefined
-    ) {
+    if (overrides.dateOfBirth === undefined && overrides.passportExpiry === undefined) {
       return;
     }
     payload = buildPartialInputFromOverrides(overrides);
@@ -76,12 +70,12 @@ export function saveOnBlur(
         isInformationsFilled: isValid,
         firstName: state.firstName.trim() || null,
         lastName: state.lastName.trim() || null,
-        patronymic: state.patronymic.trim() || null,
+        patronymic: null,
         iin: state.iin || null,
         passportNumber: state.passportNumber.trim() || null,
         birthDate: state.dateOfBirth || null,
-        driverLicenseExpiry: state.driverLicenseExpiry || null,
-        idCardExpiry: state.isCitizen ? state.idCardExpiry || null : null,
+        driverLicenseExpiry: null,
+        idCardExpiry: state.isCitizen ? null : state.passportExpiry || null,
         passportExpiry: !state.isCitizen ? state.passportExpiry || null : null,
       });
       onUrlUpdate();

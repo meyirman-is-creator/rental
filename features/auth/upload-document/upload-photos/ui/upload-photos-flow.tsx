@@ -20,7 +20,6 @@ const FIELD_TO_PARAM: Record<string, string> = {
   documentBackUrl: "documentBackUrl",
   selfieUrl: "selfieUrl",
   driversLicenseUrl: "driversLicenseUrl",
-  selfieWithLicenseUrl: "selfieWithLicenseUrl",
 };
 
 export function UploadPhotosFlow() {
@@ -58,7 +57,6 @@ export function UploadPhotosFlow() {
       documentBackUrl: getParam("documentBackUrl") || null,
       selfieUrl: getParam("selfieUrl") || null,
       driversLicenseUrl: getParam("driversLicenseUrl") || null,
-      selfieWithLicenseUrl: getParam("selfieWithLicenseUrl") || null,
     };
     const urls: Record<string, string> = {};
     for (const [field, value] of Object.entries(src)) {
@@ -106,7 +104,6 @@ export function UploadPhotosFlow() {
         if (field === "documentBackUrl") cacheUpdate.documentBackUrl = result.url;
         if (field === "selfieUrl") cacheUpdate.selfieUrl = result.url;
         if (field === "driversLicenseUrl") cacheUpdate.driversLicenseUrl = result.url;
-        if (field === "selfieWithLicenseUrl") cacheUpdate.selfieWithLicenseUrl = result.url;
         updateMeCachePartial(cacheUpdate);
 
         const params = new URLSearchParams(searchParams.toString());
@@ -115,7 +112,6 @@ export function UploadPhotosFlow() {
         if (field === "documentBackUrl") params.set("documentBackUrl", result.url);
         if (field === "selfieUrl") params.set("selfieUrl", result.url);
         if (field === "driversLicenseUrl") params.set("driversLicenseUrl", result.url);
-        if (field === "selfieWithLicenseUrl") params.set("selfieWithLicenseUrl", result.url);
         router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
@@ -145,7 +141,6 @@ export function UploadPhotosFlow() {
       if (field === "documentBackUrl") deleteCacheUpdate.documentBackUrl = null;
       if (field === "selfieUrl") deleteCacheUpdate.selfieUrl = null;
       if (field === "driversLicenseUrl") deleteCacheUpdate.driversLicenseUrl = null;
-      if (field === "selfieWithLicenseUrl") deleteCacheUpdate.selfieWithLicenseUrl = null;
       updateMeCachePartial(deleteCacheUpdate);
 
       const stepIdx = steps.findIndex((s) => s.fileKey === deleteConfirm.fileKey);
@@ -161,7 +156,7 @@ export function UploadPhotosFlow() {
     }
   }, [deleteConfirm, searchParams, router, uploadedUrls, steps]);
 
-  const buildCertificatesUrl = useCallback(async () => {
+  const syncCacheBeforeFinish = useCallback(async () => {
     const [me, app] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
     saveMeCache({
       id: me.id,
@@ -191,12 +186,7 @@ export function UploadPhotosFlow() {
       psychNeurologyCertificateUrl: app?.psychNeurologyCertificateUrl ?? null,
       pensionContributionsCertificateUrl: app?.pensionContributionsCertificateUrl ?? null,
     });
-    const params = new URLSearchParams(searchParams.toString());
-    params.set("citizen", String(isCitizen));
-    if (app?.psychNeurologyCertificateUrl) params.set("psychNeurologyCertificateUrl", app.psychNeurologyCertificateUrl);
-    if (app?.pensionContributionsCertificateUrl) params.set("pensionContributionsCertificateUrl", app.pensionContributionsCertificateUrl);
-    return `/auth/upload-document/certificates?${params.toString()}`;
-  }, [searchParams, isCitizen]);
+  }, []);
 
   const handleNext = useCallback(async () => {
     if (currentStep < steps.length - 1) {
@@ -206,13 +196,11 @@ export function UploadPhotosFlow() {
       const params = new URLSearchParams(searchParams.toString());
       params.set("step", String(nextStep));
       router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
-    } else if (isCitizen) {
-      const url = await buildCertificatesUrl();
-      router.push(url);
     } else {
+      await syncCacheBeforeFinish();
       router.push(`/auth/upload-document/finish?citizen=${isCitizen}`);
     }
-  }, [currentStep, steps.length, isCitizen, router, buildCertificatesUrl, searchParams]);
+  }, [currentStep, steps.length, isCitizen, router, syncCacheBeforeFinish, searchParams]);
 
   const informationsHref = useCallback(() => {
     const params = new URLSearchParams(searchParams.toString());
@@ -221,7 +209,6 @@ export function UploadPhotosFlow() {
     params.delete("documentBackUrl");
     params.delete("selfieUrl");
     params.delete("driversLicenseUrl");
-    params.delete("selfieWithLicenseUrl");
     params.delete("psychNeurologyCertificateUrl");
     params.delete("pensionContributionsCertificateUrl");
     return `/auth/upload-document/informations?${params.toString()}`;
@@ -346,8 +333,8 @@ export function UploadPhotosFlow() {
             type="button"
             className={styles.finishButton}
             onClick={async () => {
-              const url = await buildCertificatesUrl();
-              router.push(url);
+              await syncCacheBeforeFinish();
+              router.push(`/auth/upload-document/finish?citizen=${isCitizen}`);
             }}
           >
             {t("finish")}
