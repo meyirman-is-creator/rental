@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { verifyEmailChange, resendEmailCode, getMe, saveMeCache, getRedirectAfterLogin } from "@/entities/auth";
+import { AuthSupportWithSheet } from "@/features/shared/support";
 import styles from "./verify-email-form.module.scss";
 
 const CODE_LENGTH = 6;
@@ -177,6 +178,7 @@ export function VerifyEmailForm() {
           <Link href={backHref} className={styles.backLink} aria-label={tCommon("actions.back")}>
             <MdArrowBack size={26} />
           </Link>
+          <AuthSupportWithSheet />
         </header>
         <div className={styles.content}>
           <p className={styles.description}>...</p>
@@ -192,6 +194,7 @@ export function VerifyEmailForm() {
           <Link href={backHref} className={styles.backLink} aria-label={tCommon("actions.back")}>
             <MdArrowBack size={26} />
           </Link>
+          <AuthSupportWithSheet />
         </header>
         <div className={styles.content}>
           <p className={styles.description}>...</p>
@@ -210,6 +213,7 @@ export function VerifyEmailForm() {
         >
           <MdArrowBack size={26} />
         </Link>
+        <AuthSupportWithSheet />
       </header>
 
       <form className={styles.content} onSubmit={handleSubmit}>

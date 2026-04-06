@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { AuthDocViewer } from "@/features/auth/shared/doc-viewer";
+import { AuthSupportWithSheet } from "@/features/shared/support";
 import { sendCode } from "@/entities/auth";
 import styles from "./login-form.module.scss";
 
@@ -75,6 +76,7 @@ export function LoginForm() {
         >
           <MdArrowBack size={26} />
         </Link>
+        <AuthSupportWithSheet />
       </header>
 
       <form className={styles.content} onSubmit={handleSubmit}>

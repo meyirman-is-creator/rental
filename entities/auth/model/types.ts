@@ -23,7 +23,7 @@ export interface User {
   iin: string | null;
   passportNumber: string | null;
   driversLicenseExpiry: string | null;
-  isCitizenKz: boolean;
+  isCitizenKz: boolean | null;
   digitalSignature: string | null;
   role: string | null;
   autoClass: string | null;

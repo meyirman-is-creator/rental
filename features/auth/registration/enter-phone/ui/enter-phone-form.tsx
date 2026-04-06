@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { AuthDocViewer } from "@/features/auth/shared/doc-viewer";
+import { AuthSupportWithSheet } from "@/features/shared/support";
 import { sendCode } from "@/entities/auth";
 import { formatPhone, parseDigits } from "../lib/phone-format";
 import styles from "./enter-phone-form.module.scss";
@@ -71,6 +72,7 @@ export function EnterPhoneForm() {
         >
           <MdArrowBack size={26} />
         </Link>
+        <AuthSupportWithSheet />
       </header>
 
       <form className={styles.content} onSubmit={handleSubmit}>

@@ -8,6 +8,7 @@ import { MdArrowBack } from "react-icons/md";
 import { verifyCode, sendCode, getMe, getMyApplication, getRedirectAfterLogin } from "@/entities/auth";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/model/authSlice";
+import { AuthSupportWithSheet } from "@/features/shared/support";
 import styles from "./verify-login-sms-form.module.scss";
 
 const CODE_LENGTH = 4;
@@ -136,6 +137,7 @@ export function VerifyLoginSmsForm() {
         >
           <MdArrowBack size={26} />
         </Link>
+        <AuthSupportWithSheet />
       </header>
 
       <form className={styles.content} onSubmit={handleSubmit}>

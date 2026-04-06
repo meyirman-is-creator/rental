@@ -9,6 +9,7 @@ import { AuthRegistrationFinishDocViewer } from "@/features/auth/shared/contract
 import { signContract } from "@/entities/contracts";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
 import { fetchMe, selectUser, getMe, saveMeCache, getRedirectAfterLogin } from "@/entities/auth";
+import { AuthSupportWithSheet } from "@/features/shared/support";
 import { UserInfoCard } from "@/widgets/auth/registration/user-info-card";
 import styles from "./sign-contracts-form.module.scss";
 
@@ -157,6 +158,7 @@ export function SignContractsForm() {
         >
           <MdArrowBack size={26} />
         </Link>
+        <AuthSupportWithSheet />
       </header>
 
       <form className={styles.content} onSubmit={handleSubmit}>

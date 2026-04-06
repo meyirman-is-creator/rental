@@ -1,6 +1,4 @@
 $text-primary: #ffffff;
-$icon-circle-bg: #ffffff;
-$icon-color: #0a0a0a;
 
 .header {
   display: flex;
@@ -155,26 +153,6 @@ $icon-color: #0a0a0a;
 .langCheck {
   color: #4ade80;
   flex-shrink: 0;
-}
-
-.supportBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: $icon-circle-bg;
-  color: $icon-color;
-  border: none;
-  border-radius: 12px;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s, transform 0.15s;
-
-  &:active {
-    opacity: 0.85;
-    transform: scale(0.94);
-  }
 }
 
 @media (min-width: 600px) {

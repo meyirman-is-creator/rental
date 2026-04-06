@@ -13,7 +13,7 @@ export const EMPTY_USER: User = {
   iin: null,
   passportNumber: null,
   driversLicenseExpiry: null,
-  isCitizenKz: false,
+  isCitizenKz: null as User["isCitizenKz"],
   digitalSignature: null,
   role: "client",
   autoClass: null,

@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { AuthDocViewer } from "@/features/auth/shared/doc-viewer";
+import { AuthSupportWithSheet } from "@/features/shared/support";
 import { changeEmail } from "@/entities/auth";
 import styles from "./change-email-form.module.scss";
 
@@ -75,6 +76,7 @@ export function ChangeEmailForm() {
         >
           <MdArrowBack size={26} />
         </Link>
+        <AuthSupportWithSheet />
       </header>
 
       <form className={styles.content} onSubmit={handleSubmit}>

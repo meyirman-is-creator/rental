@@ -3,7 +3,8 @@
 import React, { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import { MdHeadsetMic, MdLanguage, MdChevronRight, MdCheck } from "react-icons/md";
+import { MdLanguage, MdChevronRight, MdCheck } from "react-icons/md";
+import { AuthSupportButton } from "@/features/shared/support";
 import { clearTokens } from "@/entities/auth";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { clearUser } from "@/entities/auth/model/authSlice";
@@ -103,15 +104,7 @@ export function UploadDocumentHeader({ onSupportOpen }: UploadDocumentHeaderProp
             </>
           )}
         </div>
-        <button
-          type="button"
-          className={styles.supportBtn}
-          onClick={onSupportOpen}
-          aria-label={tCommon("sidebar.support") ?? "Support"}
-          title={tCommon("sidebar.support") ?? "Support"}
-        >
-          <MdHeadsetMic size={22} aria-hidden />
-        </button>
+        <AuthSupportButton onClick={onSupportOpen} />
       </div>
     </header>
   );

@@ -12,6 +12,10 @@ import type { SendCodeOptions, GetMeWithServerTimeResult } from "./auth-api";
 
 const MOCK_DELAY = 400;
 
+/** Electronic signature is created when user enters phone, not when signing contracts. */
+const MOCK_SIGNATURE =
+  "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2";
+
 function delay(ms = MOCK_DELAY): Promise<void> {
   return new Promise((r) => setTimeout(r, ms));
 }
@@ -26,6 +30,7 @@ export async function sendCode(
     firstName: options?.firstName ?? null,
     lastName: options?.lastName ?? null,
     middleName: options?.middleName ?? null,
+    digitalSignature: MOCK_SIGNATURE,
   });
   return { success: true, message: null };
 }

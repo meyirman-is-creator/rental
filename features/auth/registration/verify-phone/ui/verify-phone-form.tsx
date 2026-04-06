@@ -8,6 +8,7 @@ import { MdArrowBack } from "react-icons/md";
 import { verifyCode, sendCode, changeEmail, getMe, saveMeCache, getRedirectAfterLogin } from "@/entities/auth";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/model/authSlice";
+import { AuthSupportWithSheet } from "@/features/shared/support";
 import { formatPhoneForDisplay, parsePhoneFromSearch } from "../lib/phone-display";
 import styles from "./verify-phone-form.module.scss";
 
@@ -148,6 +149,7 @@ export function VerifyPhoneForm() {
         >
           <MdArrowBack size={26} />
         </Link>
+        <AuthSupportWithSheet />
       </header>
 
       <form className={styles.content} onSubmit={handleSubmit}>

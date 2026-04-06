@@ -30,7 +30,7 @@ export async function signContract(
       break;
     case "MAIN_CONTRACT":
       update.mainContractSigned = true;
-      update.digitalSignature = MOCK_SIGNATURE;
+      /* digitalSignature is created at phone entry, not here */
       break;
   }
 
@@ -50,7 +50,7 @@ export async function signContract(
     contractFileId: "mock-contract-file-" + contractType,
     contractType,
     digitalSignature:
-      contractType === "MAIN_CONTRACT" ? MOCK_SIGNATURE : null,
+      contractType === "MAIN_CONTRACT" ? (user.digitalSignature ?? MOCK_SIGNATURE) : null,
     signedAt: new Date().toISOString(),
     rentalId: null,
     guarantorRelationshipId: null,

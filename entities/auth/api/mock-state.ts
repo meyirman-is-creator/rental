@@ -1,31 +1,17 @@
 import type { User, Application } from "../model/types";
 import { EMPTY_USER, EMPTY_APPLICATION } from "./mock-data";
 
-const STORAGE_KEY = "azv_mock_user";
-const APP_STORAGE_KEY = "azv_mock_application";
-
-function load<T>(key: string, fallback: T): T {
-  if (typeof window === "undefined") return fallback;
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function save<T>(key: string, value: T): void {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(key, JSON.stringify(value));
-}
-
+/**
+ * Mock state lives only in memory — no localStorage persistence.
+ * On page reload, state resets to empty so the flow can be tested multiple times.
+ */
 class MockState {
   private _user: User;
   private _application: Application;
 
   constructor() {
-    this._user = load(STORAGE_KEY, { ...EMPTY_USER });
-    this._application = load(APP_STORAGE_KEY, { ...EMPTY_APPLICATION });
+    this._user = { ...EMPTY_USER };
+    this._application = { ...EMPTY_APPLICATION };
   }
 
   get user(): User {
@@ -42,7 +28,6 @@ class MockState {
       ...partial,
       updatedAt: new Date().toISOString(),
     };
-    save(STORAGE_KEY, this._user);
     return this.user;
   }
 
@@ -52,7 +37,6 @@ class MockState {
       ...partial,
       updatedAt: new Date().toISOString(),
     };
-    save(APP_STORAGE_KEY, this._application);
     return this.application;
   }
 
@@ -62,8 +46,6 @@ class MockState {
       ...EMPTY_APPLICATION,
       createdAt: new Date().toISOString(),
     };
-    save(STORAGE_KEY, this._user);
-    save(APP_STORAGE_KEY, this._application);
   }
 
   loadPreset(user: User, application?: Application): void {
@@ -71,8 +53,6 @@ class MockState {
     this._application = application
       ? { ...application }
       : { ...EMPTY_APPLICATION };
-    save(STORAGE_KEY, this._user);
-    save(APP_STORAGE_KEY, this._application);
   }
 }
 

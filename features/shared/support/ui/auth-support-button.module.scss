@@ -1,0 +1,23 @@
+$icon-circle-bg: #ffffff;
+$icon-color: #0a0a0a;
+
+.supportBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: $icon-circle-bg;
+  color: $icon-color;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.2s, transform 0.15s;
+  flex-shrink: 0;
+
+  &:active {
+    opacity: 0.85;
+    transform: scale(0.94);
+  }
+}
