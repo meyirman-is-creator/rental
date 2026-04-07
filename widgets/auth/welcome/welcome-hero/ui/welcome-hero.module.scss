@@ -1,0 +1,143 @@
+$color-bg-overlay: rgba(0, 0, 0, 0.5);
+$color-text: #ffffff;
+$color-text-muted: rgba(255, 255, 255, 0.92);
+$color-btn-outline-bg: rgba(0, 0, 0, 0.4);
+$color-btn-outline-border: rgba(255, 255, 255, 0.9);
+$color-btn-primary-bg: #ffffff;
+$color-btn-primary-text: #0a0a0a;
+$radius-btn: 12px;
+$font-weight-headline: 700;
+$font-weight-sub: 400;
+
+.backgroundWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      $color-bg-overlay 0%,
+      rgba(0, 0, 0, 0.35) 45%,
+      transparent 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+.backgroundImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 32px 20px max(28px, env(safe-area-inset-bottom));
+  margin-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 480px;
+}
+
+.headline {
+  font-size: clamp(22px, 5.2vw, 28px);
+  font-weight: $font-weight-headline;
+  line-height: 1.25;
+  color: $color-text;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.subheadline {
+  font-size: clamp(14px, 3.2vw, 16px);
+  font-weight: $font-weight-sub;
+  line-height: 1.4;
+  color: $color-text-muted;
+  margin: 0;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: $radius-btn;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  border: 1px solid transparent;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.register {
+  background: $color-btn-outline-bg;
+  color: $color-text;
+  border-color: $color-btn-outline-border;
+
+  &:hover {
+    opacity: 0.95;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.login {
+  background: $color-btn-primary-bg;
+  color: $color-btn-primary-text;
+
+  &:hover {
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.25);
+  }
+}
+
+@media (min-width: 600px) {
+  .content {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-bottom: 48px;
+    margin-bottom: 64px;
+  }
+
+  .headline {
+    font-size: clamp(26px, 3vw, 32px);
+  }
+
+  .subheadline {
+    font-size: 16px;
+  }
+
+  .buttons {
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .button {
+    min-height: 56px;
+    font-size: 17px;
+    max-width: 240px;
+  }
+}
