@@ -10,7 +10,7 @@ import {
   type InformationsFieldName,
 } from "@/features/auth/upload-document/validation";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/upload-document/consent-doc-viewer";
-import { uploadDocuments, getMe, getMyApplication, saveMeCache } from "@/entities/auth";
+import { uploadDocuments, getMe, getMyApplication, saveMeCache, getMeCache } from "@/entities/auth";
 import type { DocumentUploadInput } from "@/entities/auth/model/types";
 import { FIELD_TO_FILE_KEY } from "@/entities/auth";
 import { buildInput, type FormState, type InputOverrides, type SaveableField } from "../lib/build-payload";
@@ -164,14 +164,6 @@ export function PersonalInfoForm() {
     [updateField, isCitizen, iin, t]
   );
 
-  const photoStepKeys = useMemo(
-    () =>
-      isCitizen
-        ? ["selfie", "id_front", "id_back", "drivers_license"]
-        : ["selfie", "passport", "drivers_license"],
-    [isCitizen]
-  );
-
   const citizenQuery = isCitizen ? "?citizen=true" : "?citizen=false";
   const backHref = `/auth/upload-document${citizenQuery}`;
 
@@ -209,6 +201,16 @@ export function PersonalInfoForm() {
         driversLicenseUrl: application?.driversLicenseUrl ?? null,
         selfieWithLicenseUrl: application?.selfieWithLicenseUrl ?? null,
       });
+      const photoStepKeys = (() => {
+        if (!isCitizen) return ["selfie", "passport", "drivers_license"];
+        const fromUrl = searchParams.get("mode");
+        if (fromUrl === "electronic") return ["selfie", "id_front", "drivers_license"];
+        if (fromUrl === "photo") return ["selfie", "id_front", "id_back", "drivers_license"];
+        const fromCache = typeof window !== "undefined" ? getMeCache()?.kzDocumentsUploadMode : null;
+        if (fromCache === "electronic") return ["selfie", "id_front", "drivers_license"];
+        return ["selfie", "id_front", "id_back", "drivers_license"];
+      })();
+
       const src: Record<string, string | null> = {
         documentFrontUrl: me.documentFrontUrl,
         documentBackUrl: me.documentBackUrl,
@@ -253,6 +255,10 @@ export function PersonalInfoForm() {
       if (me.documentBackUrl) params.set("documentBackUrl", me.documentBackUrl);
       if (me.selfieUrl) params.set("selfieUrl", me.selfieUrl);
       if (application?.driversLicenseUrl) params.set("driversLicenseUrl", application.driversLicenseUrl);
+      if (isCitizen && typeof window !== "undefined") {
+        const m = getMeCache()?.kzDocumentsUploadMode;
+        if (m === "electronic" || m === "photo") params.set("mode", m);
+      }
       router.push(`/auth/upload-document/photos?${params.toString()}`);
     } catch (err) {
       setSaveError(err instanceof Error ? err.message : String(err));
@@ -262,7 +268,6 @@ export function PersonalInfoForm() {
   }, [
     isValid,
     isCitizen,
-    photoStepKeys,
     searchParams,
     router,
     formState,

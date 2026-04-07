@@ -1,0 +1,47 @@
+.wrap {
+  width: 100%;
+  max-height: 45dvh;
+  overflow: auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-overflow-scrolling: touch;
+}
+
+.document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.page {
+  max-width: 100%;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.loading {
+  padding: 32px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+.fallback {
+  padding: 20px;
+  text-align: center;
+}
+
+.fallbackText {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.45;
+}
+
+.fallbackLink {
+  color: #6eb3ff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -42,6 +42,7 @@ interface MeCacheExtended extends MeData {
   psychNeurologyCertificateUrl?: string | null;
   pensionContributionsCertificateUrl?: string | null;
   photosStep?: number | null;
+  kzDocumentsUploadMode?: "electronic" | "photo" | null;
 }
 
 // ── GraphQL helpers ──
@@ -131,15 +132,22 @@ function buildUploadRedirectUrl(
   set("psychNeurologyCertificateUrl", cache.psychNeurologyCertificateUrl);
   set("pensionContributionsCertificateUrl", cache.pensionContributionsCertificateUrl);
 
-  if (basePath.includes("/photos") && cache.photosStep != null) {
-    params.set("step", String(cache.photosStep));
+  if (basePath.includes("/photos")) {
+    if (cache.photosStep != null) {
+      params.set("step", String(cache.photosStep));
+    }
+    if (cache.kzDocumentsUploadMode === "electronic" || cache.kzDocumentsUploadMode === "photo") {
+      params.set("mode", cache.kzDocumentsUploadMode);
+    }
   }
 
   return `${basePath}?${params.toString()}`;
 }
 
-function setMeCacheCookie(response: NextResponse, me: MeData): void {
-  response.cookies.set(ME_CACHE_KEY, JSON.stringify(me), {
+function setMeCacheCookie(response: NextResponse, me: MeData, request: NextRequest): void {
+  const prev = readMeCache(request);
+  const merged: MeCacheExtended = { ...(prev ?? {}), ...me };
+  response.cookies.set(ME_CACHE_KEY, JSON.stringify(merged), {
     maxAge: COOKIE_MAX_AGE,
     path: "/",
     sameSite: "lax",
@@ -189,7 +197,7 @@ function makeResponse(
     ? NextResponse.redirect(new URL(redirectTo, request.url))
     : NextResponse.next();
   if (tokens) setTokenCookies(res, tokens.accessToken, tokens.refreshToken);
-  if (me) setMeCacheCookie(res, me);
+  if (me) setMeCacheCookie(res, me, request);
   return res;
 }
 

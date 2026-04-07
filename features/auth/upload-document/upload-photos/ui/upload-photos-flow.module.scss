@@ -161,6 +161,14 @@ $radius-btn: 12px;
   object-fit: contain;
 }
 
+.pdfPreview {
+  width: 100%;
+  min-height: 120px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
 .deleteBtn {
   position: absolute;
   top: 10px;

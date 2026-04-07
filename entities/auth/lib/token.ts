@@ -73,11 +73,21 @@ export interface MeCacheData {
   psychNeurologyCertificateUrl?: string | null;
   pensionContributionsCertificateUrl?: string | null;
   photosStep?: number | null;
+  /** Режим загрузки документов для граждан КЗ: электронные PDF или фото. */
+  kzDocumentsUploadMode?: "electronic" | "photo" | null;
 }
 
 export function saveMeCache(me: MeCacheData): void {
   if (typeof document === "undefined") return;
-  setCookie(ME_CACHE_KEY, JSON.stringify(me), TOKEN_MAX_AGE_DAYS);
+  const prev = getMeCache();
+  const merged: MeCacheData = {
+    ...(prev ?? {}),
+    ...me,
+  } as MeCacheData;
+  if (me.kzDocumentsUploadMode === undefined && prev?.kzDocumentsUploadMode != null) {
+    merged.kzDocumentsUploadMode = prev.kzDocumentsUploadMode;
+  }
+  setCookie(ME_CACHE_KEY, JSON.stringify(merged), TOKEN_MAX_AGE_DAYS);
 }
 
 export function clearMeCache(): void {

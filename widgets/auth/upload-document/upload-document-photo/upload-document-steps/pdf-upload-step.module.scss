@@ -1,0 +1,103 @@
+$text-primary: #ffffff;
+$text-secondary: rgba(255, 255, 255, 0.65);
+$btn-bg: rgba(255, 255, 255, 0.15);
+$radius-btn: 12px;
+
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 max(20px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-right));
+}
+
+.iconArea {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 8px;
+}
+
+.pdfIcon {
+  color: #e57373;
+  opacity: 0.95;
+}
+
+.content {
+  text-align: left;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: $text-primary;
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.consentBlock {
+  font-size: 13px;
+  line-height: 1.5;
+  color: $text-secondary;
+  margin: 20px 0 0;
+}
+
+.consentLink {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #6eb3ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font-size: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.buttonArea {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 28px;
+  align-items: stretch;
+}
+
+.backButton {
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 0 24px;
+  border: none;
+  border-radius: $radius-btn;
+  background: $btn-bg;
+  color: $text-primary;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton {
+  flex: 1;
+  min-height: 50px;
+  padding: 0 20px;
+  border: none;
+  border-radius: $radius-btn;
+  background: $text-primary;
+  color: #1a1a1a;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hiddenInput {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}

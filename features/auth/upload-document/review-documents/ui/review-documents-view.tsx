@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdEdit } from "react-icons/md";
 import { DocumentGrid } from "@/widgets/auth/upload-document/document-grid";
-import { getMe, getMyApplication } from "@/entities/auth";
+import { getMe, getMyApplication, getMeCache } from "@/entities/auth";
 import type { User, Application } from "@/entities/auth/model/types";
 import styles from "./review-documents-view.module.scss";
 
@@ -19,6 +19,7 @@ export function ReviewDocumentsView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const urlCitizen = searchParams.get("citizen") === "true";
+  const urlMode = searchParams.get("mode");
 
   const [user, setUser] = useState<User | null>(null);
   const [application, setApplication] = useState<Application | null>(null);
@@ -45,12 +46,40 @@ export function ReviewDocumentsView() {
   }, []);
 
   const isCitizen = user ? (user.isCitizenKz ?? urlCitizen) : urlCitizen;
+
+  const [kzModeResolved, setKzModeResolved] = useState<"electronic" | "photo" | null>(() =>
+    urlMode === "electronic" || urlMode === "photo" ? urlMode : null
+  );
+
+  useEffect(() => {
+    if (urlMode === "electronic" || urlMode === "photo") {
+      setKzModeResolved(urlMode);
+      return;
+    }
+    const s = getMeCache()?.kzDocumentsUploadMode;
+    if (s === "electronic" || s === "photo") setKzModeResolved(s);
+  }, [urlMode]);
+
+  const kzElectronic = isCitizen && kzModeResolved === "electronic";
+
   const citizenQuery = `?citizen=${isCitizen}`;
-  const photosPath = `/auth/upload-document/photos${citizenQuery}`;
+  const photosPath = useMemo(() => {
+    const q = new URLSearchParams();
+    q.set("citizen", String(isCitizen));
+    if (kzModeResolved) q.set("mode", kzModeResolved);
+    return `/auth/upload-document/photos?${q.toString()}`;
+  }, [isCitizen, kzModeResolved]);
   const informationsPath = `/auth/upload-document/informations${citizenQuery}`;
 
   const photoDocuments: DocumentItem[] = useMemo(() => {
     if (!user) return [];
+    if (isCitizen && kzElectronic) {
+      return [
+        { label: t("selfie"), url: user.selfieUrl },
+        { label: t("idFront"), url: user.documentFrontUrl },
+        { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
+      ];
+    }
     if (isCitizen) {
       return [
         { label: t("selfie"), url: user.selfieUrl },
@@ -64,7 +93,7 @@ export function ReviewDocumentsView() {
       { label: t("passport"), url: user.documentFrontUrl },
       { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
     ];
-  }, [user, application, isCitizen, t]);
+  }, [user, application, isCitizen, kzElectronic, t]);
 
   const formatDate = (iso: string | null) => {
     if (!iso) return null;
