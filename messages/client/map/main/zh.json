@@ -1,0 +1,67 @@
+{
+  "apiKeyNotFound": "未找到 Google Maps API Key",
+  "closePanel": "关闭面板",
+  "support": "客服",
+  "zoomAndLocation": "缩放和位置",
+  "zoomIn": "放大",
+  "zoomOut": "缩小",
+  "myLocation": "我的位置",
+  "sheet": {
+    "collapse": "收起",
+    "expand": "展开",
+    "close": "关闭"
+  },
+  "tariff": {
+    "minute": "分钟",
+    "hour": "小时",
+    "day": "天"
+  },
+  "carDetails": {
+    "driveType": "驱动",
+    "engine": "发动机",
+    "electric": "电动",
+    "gasoline": "汽油，{volume} 升",
+    "body": "车身",
+    "year": "出厂年份",
+    "class": "等级"
+  },
+  "actions": {
+    "carLocation": "车辆位置",
+    "orderDelivery": "订购车辆配送"
+  },
+  "tariffIncluded": {
+    "title": "费率包含内容",
+    "minRentalHour": "最低租赁时间：1小时",
+    "minRentalDay": "最低租赁时间：1天",
+    "fuelNotIncluded": "燃油不包含在内。应用程序会自动从您的余额中扣除行程中消耗的燃油费用"
+  },
+  "requirements": {
+    "title": "租赁要求",
+    "documents": "有效护照和驾驶执照",
+    "deposit": "押金取决于车辆等级"
+  },
+  "insurance": {
+    "title": "保险",
+    "ogpo": "包含交强险",
+    "roadHelp": "道路救援"
+  },
+  "additionalServices": {
+    "title": "附加服务",
+    "techSupport": "技术支持 — 24/7",
+    "fuelInfo": "如果您的费率是按分钟计费，我们将承担加油费用",
+    "parking": "在指定区域停车",
+    "userAgreement": "用户协议"
+  },
+  "book": "预订 · {price}",
+  "supports": {
+    "title": "客服",
+    "police": "102 — 警察",
+    "ambulance": "103 — 急救",
+    "techSupport": "技术支持 — 24/7",
+    "telegram": "Telegram 机器人",
+    "email": "邮箱",
+    "copyEmail": "复制邮箱",
+    "copied": "已复制",
+    "understand": "明白了"
+  }
+}

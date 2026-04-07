@@ -1,0 +1,67 @@
+{
+  "apiKeyNotFound": "Google Maps API Key табылмады",
+  "closePanel": "Панельді жабу",
+  "support": "Қолдау",
+  "zoomAndLocation": "Масштаб және орналасу",
+  "zoomIn": "Үлкейту",
+  "zoomOut": "Кішірейту",
+  "myLocation": "Менің орналасуым",
+  "sheet": {
+    "collapse": "Жию",
+    "expand": "Жаю",
+    "close": "Жабу"
+  },
+  "tariff": {
+    "minute": "Минут",
+    "hour": "Сағат",
+    "day": "Күн"
+  },
+  "carDetails": {
+    "driveType": "Жетек",
+    "engine": "Қозғалтқыш",
+    "electric": "Электр",
+    "gasoline": "Бензин, {volume} л",
+    "body": "Шанақ",
+    "year": "Шығарылған жылы",
+    "class": "Класс"
+  },
+  "actions": {
+    "carLocation": "Автокөлік нүктесі",
+    "orderDelivery": "Автокөлік жеткізуге тапсырыс беру"
+  },
+  "tariffIncluded": {
+    "title": "Тарифке не кіреді",
+    "minRentalHour": "Жалдаудың ең аз уақыты: 1 сағат",
+    "minRentalDay": "Жалдаудың ең аз уақыты: 1 күн",
+    "fuelNotIncluded": "Бензин құнға кірмейді. Қолданба сапар кезінде жұмсалған отын үшін балансыңыздан автоматты түрде шегереді"
+  },
+  "requirements": {
+    "title": "Жалдау талаптары",
+    "documents": "Жарамды паспорт және жүргізуші куәлігі",
+    "deposit": "Депозит автокөлік класына байланысты"
+  },
+  "insurance": {
+    "title": "Сақтандыру",
+    "ogpo": "МАЖС кіреді",
+    "roadHelp": "Жолдағы көмек"
+  },
+  "additionalServices": {
+    "title": "Қосымша қызметтер",
+    "techSupport": "Техникалық қолдау — 24/7",
+    "fuelInfo": "Тарифіңіз минуттық болса, біздің есебімізден жанармай құю",
+    "parking": "Арнайы орындарда тұрақтау",
+    "userAgreement": "Пайдаланушы келісімі"
+  },
+  "book": "Брондау · {price}",
+  "supports": {
+    "title": "Қолдау",
+    "police": "102 — Полиция",
+    "ambulance": "103 — Жедел жәрдем",
+    "techSupport": "Техникалық қолдау — 24/7",
+    "telegram": "Telegram бот",
+    "email": "Пошта",
+    "copyEmail": "Поштаны көшіру",
+    "copied": "Көшірілді",
+    "understand": "Түсінікті"
+  }
+}

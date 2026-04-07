@@ -1,0 +1,20 @@
+export const NAMESPACES: Record<string, string | string[]> = {
+  common:                         "common",
+  auth:                           "auth/welcome",
+  authLogin:                      "auth/login/phone",
+  authLoginVerify:                "auth/login/verify-sms",
+  authRegistration:               "auth/registration/enter-phone",
+  authRegistrationVerify:         "auth/registration/verify-sms",
+  authRegistrationFinish:         "auth/registration/finish",
+  authUploadDocument:             "auth/upload-document/main",
+  authUploadDocumentInformations: "auth/upload-document/informations",
+  authUploadDocumentPhoto:        "auth/upload-document/photo",
+  authUploadDocumentFinish:       "auth/upload-document/finish",
+  clientList:                     "client/list",
+  clientMap: [
+    "client/map/main",
+    "client/map/calc-trip",
+    "client/map/user-agreement",
+    "client/map/photo-slider",
+  ],
+};

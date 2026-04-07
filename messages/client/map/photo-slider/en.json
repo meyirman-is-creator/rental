@@ -1,0 +1,10 @@
+{
+  "photoSlider": {
+    "fullscreen": "Fullscreen photo",
+    "close": "Close",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "openPhoto": "Open photo {number} fullscreen",
+    "photo": "Photo {number}"
+  }
+}

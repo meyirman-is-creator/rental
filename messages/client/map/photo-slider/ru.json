@@ -1,0 +1,10 @@
+{
+  "photoSlider": {
+    "fullscreen": "Фото на весь экран",
+    "close": "Закрыть",
+    "prevPhoto": "Предыдущее фото",
+    "nextPhoto": "Следующее фото",
+    "openPhoto": "Открыть фото {number} на весь экран",
+    "photo": "Фото {number}"
+  }
+}

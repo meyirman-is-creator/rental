@@ -1,0 +1,10 @@
+{
+  "photoSlider": {
+    "fullscreen": "Толық экранда фото",
+    "close": "Жабу",
+    "prevPhoto": "Алдыңғы фото",
+    "nextPhoto": "Келесі фото",
+    "openPhoto": "Фото {number} толық экранда ашу",
+    "photo": "Фото {number}"
+  }
+}

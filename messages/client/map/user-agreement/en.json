@@ -1,0 +1,73 @@
+{
+  "userAgreement": {
+    "title": "User Agreement",
+    "mainTitle": "User Agreement",
+    "description": "Terms of use for AZV Motors car rental service",
+    "effectiveFrom": "Effective from",
+    "version": "Version 3.0",
+    "sections": {
+      "generalProvisions": {
+        "title": "1. General Provisions",
+        "items": [
+          "This User Agreement (hereinafter — \"Agreement\") is concluded between AZV Motors (hereinafter — \"Company\", \"we\") and the user (hereinafter — \"User\", \"you\") of our car rental services.",
+          "Using our services means full agreement with the terms of this agreement."
+        ]
+      },
+      "serviceDescription": {
+        "title": "2. Service Description",
+        "items": [
+          "We provide car rental services through our mobile and web applications.",
+          "Our services include short-term car rental by the minute, hour, or day."
+        ]
+      },
+      "userObligations": {
+        "title": "3. User Obligations",
+        "description": "The user agrees to comply with the following requirements:",
+        "items": [
+          "Have a valid driver's license",
+          "Follow traffic rules",
+          "Maintain the cleanliness and proper condition of the vehicle",
+          "Immediately report any damage or issues",
+          "Return the vehicle on time"
+        ]
+      },
+      "costAndPayment": {
+        "title": "4. Cost and Payment",
+        "items": [
+          "Rental cost is calculated based on the selected tariff (per-minute/hourly/daily).",
+          "Additional charges may apply for late return, damage, or violations."
+        ]
+      },
+      "insuranceAndLiability": {
+        "title": "5. Insurance and Liability",
+        "items": [
+          "Our vehicles are insured in accordance with local legislation.",
+          "Users are responsible for damage caused by negligence or violation of terms."
+        ]
+      }
+    },
+    "driverRequirements": {
+      "title": "6. Driver Requirements",
+      "age": { "label": "Age", "value": "18+ years" },
+      "drivingExperience": { "label": "Driving experience", "value": "2+ years" },
+      "documents": { "label": "Documents", "value": "Passport + License" },
+      "violations": { "label": "Violations", "value": "No serious violations" }
+    },
+    "rules": {
+      "title": "7. Rules of Use",
+      "items": [
+        "Use the vehicle only within the permitted territory",
+        "Do not hand over the vehicle to third parties",
+        "Do not use the vehicle for commercial purposes without agreement",
+        "Follow parking and stopping rules"
+      ]
+    },
+    "footer": {
+      "agreementText": "By accepting these terms, you confirm that you have read all the clauses and agree to comply with them.",
+      "supportText": "If you have any questions, please contact our support team.",
+      "copyright": "© 2024 AZV Motors. All rights reserved."
+    },
+    "readContract": "Read the contract",
+    "readContractTitle": "Adhesion contract (for rental)"
+  }
+}

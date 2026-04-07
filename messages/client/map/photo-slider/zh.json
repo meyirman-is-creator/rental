@@ -1,0 +1,10 @@
+{
+  "photoSlider": {
+    "fullscreen": "全屏照片",
+    "close": "关闭",
+    "prevPhoto": "上一张照片",
+    "nextPhoto": "下一张照片",
+    "openPhoto": "全屏打开照片 {number}",
+    "photo": "照片 {number}"
+  }
+}

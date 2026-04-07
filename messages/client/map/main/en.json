@@ -1,0 +1,67 @@
+{
+  "apiKeyNotFound": "Google Maps API Key not found",
+  "closePanel": "Close panel",
+  "support": "Support",
+  "zoomAndLocation": "Zoom and location",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "myLocation": "My location",
+  "sheet": {
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "close": "Close"
+  },
+  "tariff": {
+    "minute": "Minute",
+    "hour": "Hour",
+    "day": "Day"
+  },
+  "carDetails": {
+    "driveType": "Drive",
+    "engine": "Engine",
+    "electric": "Electric",
+    "gasoline": "Gasoline, {volume} L",
+    "body": "Body",
+    "year": "Year",
+    "class": "Class"
+  },
+  "actions": {
+    "carLocation": "Car location",
+    "orderDelivery": "Order car delivery"
+  },
+  "tariffIncluded": {
+    "title": "What's included in the tariff",
+    "minRentalHour": "Minimum rental time: 1 hour",
+    "minRentalDay": "Minimum rental time: 1 day",
+    "fuelNotIncluded": "Fuel is not included. The app automatically deducts the amount from your balance for fuel used during the trip"
+  },
+  "requirements": {
+    "title": "Rental requirements",
+    "documents": "Valid passport and driver's license",
+    "deposit": "Deposit depends on the car class"
+  },
+  "insurance": {
+    "title": "Insurance",
+    "ogpo": "MTPL included",
+    "roadHelp": "Roadside assistance"
+  },
+  "additionalServices": {
+    "title": "Additional services",
+    "techSupport": "Technical support — 24/7",
+    "fuelInfo": "Refueling at our expense if your tariff is per-minute",
+    "parking": "Parking in designated areas",
+    "userAgreement": "User agreement"
+  },
+  "book": "Book · {price}",
+  "supports": {
+    "title": "Support",
+    "police": "102 — Police",
+    "ambulance": "103 — Ambulance",
+    "techSupport": "Technical support — 24/7",
+    "telegram": "Telegram bot",
+    "email": "Email",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "understand": "Got it"
+  }
+}
