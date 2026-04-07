@@ -14,9 +14,19 @@ interface PdfInlinePreviewProps {
   url: string;
   errorMessage: string;
   openInNewTabLabel: string;
+  /** When true, error state shows only text (e.g. parent supplies the open link). */
+  hideFallbackLink?: boolean;
+  /** Smaller max height for grid thumbnails (finish / review screen). */
+  compact?: boolean;
 }
 
-export function PdfInlinePreview({ url, errorMessage, openInNewTabLabel }: PdfInlinePreviewProps) {
+export function PdfInlinePreview({
+  url,
+  errorMessage,
+  openInNewTabLabel,
+  hideFallbackLink,
+  compact,
+}: PdfInlinePreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(320);
   const [loadError, setLoadError] = useState(false);
@@ -41,15 +51,20 @@ export function PdfInlinePreview({ url, errorMessage, openInNewTabLabel }: PdfIn
     return (
       <div className={styles.fallback}>
         <p className={styles.fallbackText}>{errorMessage}</p>
-        <a href={url} target="_blank" rel="noopener noreferrer" className={styles.fallbackLink}>
-          {openInNewTabLabel}
-        </a>
+        {!hideFallbackLink && (
+          <a href={url} target="_blank" rel="noopener noreferrer" className={styles.fallbackLink}>
+            {openInNewTabLabel}
+          </a>
+        )}
       </div>
     );
   }
 
   return (
-    <div ref={containerRef} className={styles.wrap}>
+    <div
+      ref={containerRef}
+      className={compact ? `${styles.wrap} ${styles.wrapCompact}` : styles.wrap}
+    >
       <Document
         file={url}
         loading={<div className={styles.loading}>…</div>}

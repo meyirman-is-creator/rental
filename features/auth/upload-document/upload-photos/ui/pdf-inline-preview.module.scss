@@ -7,6 +7,10 @@
   -webkit-overflow-scrolling: touch;
 }
 
+.wrapCompact {
+  max-height: 200px;
+}
+
 .document {
   display: flex;
   flex-direction: column;

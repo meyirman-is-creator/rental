@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { IoDocumentTextOutline } from "react-icons/io5";
+import { PdfInlinePreview } from "@/features/auth/upload-document/upload-photos/ui/pdf-inline-preview";
 import styles from "./document-grid.module.scss";
 
 interface DocumentItem {
@@ -12,7 +12,8 @@ interface DocumentItem {
 interface DocumentGridProps {
   documents: DocumentItem[];
   noPhotoText: string;
-  pdfFileText: string;
+  pdfPreviewError: string;
+  openPdfLabel: string;
 }
 
 function isPdf(url: string): boolean {
@@ -20,11 +21,16 @@ function isPdf(url: string): boolean {
     const path = new URL(url).pathname;
     return path.toLowerCase().endsWith(".pdf");
   } catch {
-    return url.toLowerCase().endsWith(".pdf");
+    return url.toLowerCase().includes(".pdf");
   }
 }
 
-export function DocumentGrid({ documents, noPhotoText, pdfFileText }: DocumentGridProps) {
+export function DocumentGrid({
+  documents,
+  noPhotoText,
+  pdfPreviewError,
+  openPdfLabel,
+}: DocumentGridProps) {
   return (
     <div className={styles.documentsGrid}>
       {documents.map((doc, index) => (
@@ -32,9 +38,24 @@ export function DocumentGrid({ documents, noPhotoText, pdfFileText }: DocumentGr
           <div className={styles.documentImageWrap}>
             {doc.url ? (
               isPdf(doc.url) ? (
-                <div className={styles.pdfPlaceholder}>
-                  <IoDocumentTextOutline size={32} />
-                  <span>{pdfFileText}</span>
+                <div className={styles.pdfBlock}>
+                  <div className={styles.pdfPreviewArea}>
+                    <PdfInlinePreview
+                      url={doc.url}
+                      errorMessage={pdfPreviewError}
+                      openInNewTabLabel={openPdfLabel}
+                      hideFallbackLink
+                      compact
+                    />
+                  </div>
+                  <a
+                    href={doc.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.pdfOpenLink}
+                  >
+                    {openPdfLabel}
+                  </a>
                 </div>
               ) : (
                 /* eslint-disable-next-line @next/next/no-img-element */

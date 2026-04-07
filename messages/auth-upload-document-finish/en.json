@@ -8,6 +8,8 @@
   "loading": "Loading…",
   "noPhoto": "Not uploaded",
   "pdfFile": "PDF file",
+  "openPdf": "Open PDF",
+  "pdfPreviewError": "Could not display the PDF here. Open it in the browser.",
   "idFront": "ID card (front side)",
   "idBack": "ID card (back side)",
   "driversLicense": "Driver's license",

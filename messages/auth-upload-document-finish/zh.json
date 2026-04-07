@@ -8,6 +8,8 @@
   "loading": "加载中…",
   "noPhoto": "未上传",
   "pdfFile": "PDF文件",
+  "openPdf": "打开 PDF",
+  "pdfPreviewError": "此处无法显示 PDF。请在浏览器中打开。",
   "idFront": "身份证（正面）",
   "idBack": "身份证（反面）",
   "driversLicense": "驾驶证",

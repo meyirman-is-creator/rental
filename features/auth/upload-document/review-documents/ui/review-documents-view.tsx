@@ -133,7 +133,8 @@ export function ReviewDocumentsView() {
           <DocumentGrid
             documents={photoDocuments}
             noPhotoText={t("noPhoto")}
-            pdfFileText={t("pdfFile")}
+            pdfPreviewError={t("pdfPreviewError")}
+            openPdfLabel={t("openPdf")}
           />
         </section>
 
