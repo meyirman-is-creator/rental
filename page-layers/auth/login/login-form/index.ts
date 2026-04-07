@@ -1,1 +1,1 @@
-export { LoginForm } from "@/features/auth/login/login-form";
+export { LoginPage } from "./ui/login-page";

@@ -1,5 +1,5 @@
-import { LoginForm } from "@/page-layers/auth/login/login-form";
+import { LoginPage } from "@/page-layers/auth/login";
 
 export default function AuthLoginPage() {
-  return <LoginForm />;
+  return <LoginPage />;
 }

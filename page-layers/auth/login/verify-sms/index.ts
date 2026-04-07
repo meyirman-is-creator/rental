@@ -1,1 +1,1 @@
-export { VerifyLoginSmsForm } from "@/features/auth/login/verify-sms";
+export { VerifyLoginSmsPage } from "./ui/verify-login-sms-page";

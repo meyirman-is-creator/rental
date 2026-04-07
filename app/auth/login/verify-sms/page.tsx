@@ -1,5 +1,5 @@
-import { VerifyLoginSmsForm } from "@/page-layers/auth/login/verify-sms";
+import { VerifyLoginSmsPage } from "@/page-layers/auth/login";
 
 export default function VerifySmsPage() {
-  return <VerifyLoginSmsForm />;
+  return <VerifyLoginSmsPage />;
 }
