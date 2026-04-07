@@ -55,6 +55,7 @@
       "chooseCitizenship": "国籍",
       "personalInfo": "个人信息",
       "uploadPhotos": "证件照片",
+      "reviewDocuments": "核对上传",
       "awaitingModeration": "审核"
     }
   }

@@ -10,7 +10,7 @@ const STEP_COMPLETION_MAP: Record<RegistrationStep, CompletionChecker> = {
   [RegistrationStep.CHOOSE_CITIZENSHIP]: (u) => u.isCitizenKz !== null && u.isCitizenKz !== undefined,
   [RegistrationStep.PERSONAL_INFO]: (u) => u.isInformationsFilled === true,
   [RegistrationStep.UPLOAD_PHOTOS]: (u) => u.isPhotosUploaded === true,
-  [RegistrationStep.AWAITING_MODERATION]: () => false,
+  [RegistrationStep.REVIEW_DOCUMENTS]: () => false,
 };
 
 export function isStepCompleted(step: RegistrationStep, user: User): boolean {

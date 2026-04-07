@@ -57,9 +57,9 @@ export const REGISTRATION_PIPELINE: RegistrationStepConfig[] = [
     isApplicable: () => true,
   },
   {
-    step: RegistrationStep.AWAITING_MODERATION,
-    slug: "awaiting-moderation",
-    labelKey: "registration.steps.awaitingModeration",
+    step: RegistrationStep.REVIEW_DOCUMENTS,
+    slug: "review-documents",
+    labelKey: "registration.steps.reviewDocuments",
     phase: "review",
     isApplicable: () => true,
   },

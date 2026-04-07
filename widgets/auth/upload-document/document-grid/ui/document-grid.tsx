@@ -1,19 +1,23 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { MdEdit } from "react-icons/md";
 import { PdfInlinePreview } from "@/features/auth/upload-document/upload-photos/ui/pdf-inline-preview";
 import styles from "./document-grid.module.scss";
 
-interface DocumentItem {
+export interface DocumentGridItem {
   label: string;
   url: string | null;
+  editHref: string;
 }
 
 interface DocumentGridProps {
-  documents: DocumentItem[];
+  documents: DocumentGridItem[];
   noPhotoText: string;
   pdfPreviewError: string;
   openPdfLabel: string;
+  editLabel: string;
 }
 
 function isPdf(url: string): boolean {
@@ -30,12 +34,21 @@ export function DocumentGrid({
   noPhotoText,
   pdfPreviewError,
   openPdfLabel,
+  editLabel,
 }: DocumentGridProps) {
   return (
     <div className={styles.documentsGrid}>
       {documents.map((doc, index) => (
         <div key={index} className={styles.documentCard}>
           <div className={styles.documentImageWrap}>
+            <Link
+              href={doc.editHref}
+              className={styles.cardEditBtn}
+              aria-label={`${editLabel}: ${doc.label}`}
+              scroll={false}
+            >
+              <MdEdit size={18} aria-hidden />
+            </Link>
             {doc.url ? (
               isPdf(doc.url) ? (
                 <div className={styles.pdfBlock}>

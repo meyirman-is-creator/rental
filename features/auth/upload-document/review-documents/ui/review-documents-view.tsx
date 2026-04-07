@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdEdit } from "react-icons/md";
@@ -9,9 +9,10 @@ import { getMe, getMyApplication, getMeCache } from "@/entities/auth";
 import type { User, Application } from "@/entities/auth/model/types";
 import styles from "./review-documents-view.module.scss";
 
-interface DocumentItem {
+interface PhotoDocumentItem {
   label: string;
   url: string | null;
+  editHref: string;
 }
 
 export function ReviewDocumentsView() {
@@ -62,38 +63,51 @@ export function ReviewDocumentsView() {
 
   const kzElectronic = isCitizen && kzModeResolved === "electronic";
 
-  const citizenQuery = `?citizen=${isCitizen}`;
-  const photosPath = useMemo(() => {
-    const q = new URLSearchParams();
+  const informationsPath = useMemo(() => {
+    const q = new URLSearchParams(searchParams.toString());
     q.set("citizen", String(isCitizen));
-    if (kzModeResolved) q.set("mode", kzModeResolved);
-    return `/auth/upload-document/photos?${q.toString()}`;
-  }, [isCitizen, kzModeResolved]);
-  const informationsPath = `/auth/upload-document/informations${citizenQuery}`;
+    const mode = kzModeResolved ?? (isCitizen ? "photo" : null);
+    if (mode === "electronic" || mode === "photo") q.set("mode", mode);
+    q.delete("step");
+    return `/auth/upload-document/informations?${q.toString()}`;
+  }, [searchParams, isCitizen, kzModeResolved]);
 
-  const photoDocuments: DocumentItem[] = useMemo(() => {
+  const buildPhotosEditHref = useCallback(
+    (stepIndex: number) => {
+      const q = new URLSearchParams(searchParams.toString());
+      q.set("citizen", String(isCitizen));
+      const mode =
+        kzModeResolved ?? (isCitizen ? "photo" : null);
+      if (mode === "electronic" || mode === "photo") q.set("mode", mode);
+      q.set("step", String(stepIndex));
+      return `/auth/upload-document/photos?${q.toString()}`;
+    },
+    [searchParams, isCitizen, kzModeResolved]
+  );
+
+  const photoDocuments: PhotoDocumentItem[] = useMemo(() => {
     if (!user) return [];
     if (isCitizen && kzElectronic) {
       return [
-        { label: t("selfie"), url: user.selfieUrl },
-        { label: t("idFront"), url: user.documentFrontUrl },
-        { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
+        { label: t("selfie"), url: user.selfieUrl, editHref: buildPhotosEditHref(0) },
+        { label: t("idFront"), url: user.documentFrontUrl, editHref: buildPhotosEditHref(1) },
+        { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null, editHref: buildPhotosEditHref(2) },
       ];
     }
     if (isCitizen) {
       return [
-        { label: t("selfie"), url: user.selfieUrl },
-        { label: t("idFront"), url: user.documentFrontUrl },
-        { label: t("idBack"), url: user.documentBackUrl },
-        { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
+        { label: t("selfie"), url: user.selfieUrl, editHref: buildPhotosEditHref(0) },
+        { label: t("idFront"), url: user.documentFrontUrl, editHref: buildPhotosEditHref(1) },
+        { label: t("idBack"), url: user.documentBackUrl, editHref: buildPhotosEditHref(2) },
+        { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null, editHref: buildPhotosEditHref(3) },
       ];
     }
     return [
-      { label: t("selfie"), url: user.selfieUrl },
-      { label: t("passport"), url: user.documentFrontUrl },
-      { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
+      { label: t("selfie"), url: user.selfieUrl, editHref: buildPhotosEditHref(0) },
+      { label: t("passport"), url: user.documentFrontUrl, editHref: buildPhotosEditHref(1) },
+      { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null, editHref: buildPhotosEditHref(2) },
     ];
-  }, [user, application, isCitizen, kzElectronic, t]);
+  }, [user, application, isCitizen, kzElectronic, t, buildPhotosEditHref]);
 
   const formatDate = (iso: string | null) => {
     if (!iso) return null;
@@ -121,20 +135,13 @@ export function ReviewDocumentsView() {
         <section className={styles.section}>
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>{t("photosSection")}</h2>
-            <button
-              type="button"
-              className={styles.editBtn}
-              onClick={() => router.push(photosPath)}
-            >
-              <MdEdit size={16} />
-              {t("edit")}
-            </button>
           </div>
           <DocumentGrid
             documents={photoDocuments}
             noPhotoText={t("noPhoto")}
             pdfPreviewError={t("pdfPreviewError")}
             openPdfLabel={t("openPdf")}
+            editLabel={t("edit")}
           />
         </section>
 
@@ -216,9 +223,9 @@ export function ReviewDocumentsView() {
           <button
             type="button"
             className={styles.viewCarsBtn}
-            onClick={() => router.push("/auth/upload-document/map")}
+            onClick={() => router.push("/client/map")}
           >
-            {t("viewCars")}
+            {t("claimBonusTenge")}
           </button>
         </div>
       </div>

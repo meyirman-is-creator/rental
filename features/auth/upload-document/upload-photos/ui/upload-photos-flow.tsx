@@ -17,13 +17,6 @@ import { DocumentModeSelector } from "./document-mode-selector";
 import { PdfInlinePreview } from "./pdf-inline-preview";
 import styles from "./upload-photos-flow.module.scss";
 
-const FIELD_TO_PARAM: Record<string, string> = {
-  documentFrontUrl: "documentFrontUrl",
-  documentBackUrl: "documentBackUrl",
-  selfieUrl: "selfieUrl",
-  driversLicenseUrl: "driversLicenseUrl",
-};
-
 type FlowStep = {
   type: "document" | "selfie" | "pdf";
   fileKey: string;
@@ -71,6 +64,23 @@ export function UploadPhotosFlow() {
     [stepConfigs, t]
   );
 
+  const buildPhotosParams = useCallback(
+    (step: number) => {
+      const p = new URLSearchParams(searchParams.toString());
+      p.set("citizen", String(isCitizen));
+      const mode =
+        kzMode ??
+        (() => {
+          const c = getMeCache()?.kzDocumentsUploadMode;
+          return c === "electronic" || c === "photo" ? c : null;
+        })();
+      if (mode) p.set("mode", mode);
+      p.set("step", String(step));
+      return p;
+    },
+    [isCitizen, kzMode, searchParams]
+  );
+
   useEffect(() => {
     if (!isCitizen) return;
     const inUrl = searchParams.get("mode");
@@ -79,18 +89,19 @@ export function UploadPhotosFlow() {
     if (fromCache === "electronic" || fromCache === "photo") {
       const params = new URLSearchParams(searchParams.toString());
       params.set("mode", fromCache);
-      if (!params.get("step")) params.set("step", "0");
+      params.set("step", "0");
       router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
     }
   }, [isCitizen, searchParams, router]);
 
   const initialUrls = useMemo(() => {
+    const cache = getMeCache();
     const getParam = (k: string) => searchParams.get(k) ?? "";
     const src: Record<string, string | null> = {
-      documentFrontUrl: getParam("documentFrontUrl") || null,
-      documentBackUrl: getParam("documentBackUrl") || null,
-      selfieUrl: getParam("selfieUrl") || null,
-      driversLicenseUrl: getParam("driversLicenseUrl") || null,
+      documentFrontUrl: getParam("documentFrontUrl") || cache?.documentFrontUrl || null,
+      documentBackUrl: getParam("documentBackUrl") || cache?.documentBackUrl || null,
+      selfieUrl: getParam("selfieUrl") || cache?.selfieUrl || null,
+      driversLicenseUrl: getParam("driversLicenseUrl") || cache?.driversLicenseUrl || null,
     };
     const urls: Record<string, string> = {};
     for (const [field, value] of Object.entries(src)) {
@@ -185,20 +196,17 @@ export function UploadPhotosFlow() {
         if (field === "driversLicenseUrl") cacheUpdate.driversLicenseUrl = result.url;
         updateMeCachePartial(cacheUpdate);
 
-        const params = new URLSearchParams(searchParams.toString());
-        params.set("step", String(currentStep));
-        if (field === "documentFrontUrl") params.set("documentFrontUrl", result.url);
-        if (field === "documentBackUrl") params.set("documentBackUrl", result.url);
-        if (field === "selfieUrl") params.set("selfieUrl", result.url);
-        if (field === "driversLicenseUrl") params.set("driversLicenseUrl", result.url);
-        router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
+        router.replace(
+          `/auth/upload-document/photos?${buildPhotosParams(currentStep).toString()}`,
+          { scroll: false }
+        );
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
       } finally {
         setUploading(false);
       }
     },
-    [currentStep, steps, searchParams, router, uploadedUrls, t]
+    [currentStep, steps, router, uploadedUrls, t, buildPhotosParams]
   );
 
   const handleDeleteConfirm = useCallback(async () => {
@@ -223,17 +231,17 @@ export function UploadPhotosFlow() {
       updateMeCachePartial(deleteCacheUpdate);
 
       const stepIdx = steps.findIndex((s) => s.fileKey === deleteConfirm.fileKey);
-      const params = new URLSearchParams(searchParams.toString());
-      const paramKey = FIELD_TO_PARAM[field];
-      if (paramKey) params.delete(paramKey);
-      params.set("step", String(stepIdx >= 0 ? stepIdx : 0));
-      router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
+      const step = stepIdx >= 0 ? stepIdx : 0;
+      router.replace(
+        `/auth/upload-document/photos?${buildPhotosParams(step).toString()}`,
+        { scroll: false }
+      );
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
       setDeleting(false);
     }
-  }, [deleteConfirm, searchParams, router, uploadedUrls, steps]);
+  }, [deleteConfirm, router, uploadedUrls, steps, buildPhotosParams]);
 
   const syncCacheBeforeFinish = useCallback(async () => {
     const [me, app] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
@@ -269,33 +277,35 @@ export function UploadPhotosFlow() {
 
   const pushFinish = useCallback(async () => {
     await syncCacheBeforeFinish();
-    const q = new URLSearchParams();
+    const q = new URLSearchParams(searchParams.toString());
     q.set("citizen", String(isCitizen));
     if (isCitizen && kzMode) q.set("mode", kzMode);
     router.push(`/auth/upload-document/finish?${q.toString()}`);
-  }, [syncCacheBeforeFinish, router, isCitizen, kzMode]);
+  }, [syncCacheBeforeFinish, router, isCitizen, kzMode, searchParams]);
 
   const handleNext = useCallback(async () => {
     if (currentStep < steps.length - 1) {
       const nextStep = currentStep + 1;
       setCurrentStep((prev) => prev + 1);
       setError(null);
-      const params = new URLSearchParams(searchParams.toString());
-      params.set("step", String(nextStep));
-      router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
+      router.replace(
+        `/auth/upload-document/photos?${buildPhotosParams(nextStep).toString()}`,
+        { scroll: false }
+      );
     } else {
       await pushFinish();
     }
-  }, [currentStep, steps.length, searchParams, router, pushFinish]);
+  }, [currentStep, steps.length, router, pushFinish, buildPhotosParams]);
 
   const handleBack = useCallback(() => {
     setError(null);
     if (currentStep > 0) {
       const prevStep = currentStep - 1;
       setCurrentStep((prev) => prev - 1);
-      const params = new URLSearchParams(searchParams.toString());
-      params.set("step", String(prevStep));
-      router.replace(`/auth/upload-document/photos?${params.toString()}`, { scroll: false });
+      router.replace(
+        `/auth/upload-document/photos?${buildPhotosParams(prevStep).toString()}`,
+        { scroll: false }
+      );
     } else if (isCitizen && kzMode) {
       updateMeCachePartial({ kzDocumentsUploadMode: null });
       const params = new URLSearchParams(searchParams.toString());
@@ -305,7 +315,16 @@ export function UploadPhotosFlow() {
     } else {
       router.push(informationsHref());
     }
-  }, [currentStep, router, informationsHref, searchParams, isCitizen, kzMode, updateMeCachePartial]);
+  }, [
+    currentStep,
+    router,
+    informationsHref,
+    isCitizen,
+    kzMode,
+    updateMeCachePartial,
+    buildPhotosParams,
+    searchParams,
+  ]);
 
   if (showModeSelector) {
     return (

@@ -16,7 +16,11 @@ const STEP_ROUTE_MAP: Record<RegistrationStep, (user: User) => string> = {
     `/auth/upload-document/informations?citizen=${u.isCitizenKz ?? false}`,
   [RegistrationStep.UPLOAD_PHOTOS]: (u) =>
     `/auth/upload-document/photos?citizen=${u.isCitizenKz ?? false}`,
-  [RegistrationStep.AWAITING_MODERATION]: () => "/auth/upload-document/finish",
+  [RegistrationStep.REVIEW_DOCUMENTS]: (u) => {
+    const q = new URLSearchParams();
+    q.set("citizen", String(u.isCitizenKz ?? false));
+    return `/auth/upload-document/finish?${q.toString()}`;
+  },
 };
 
 export function deriveContext(user: User | null): RegistrationContext {

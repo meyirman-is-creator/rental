@@ -102,6 +102,22 @@ function readMeCache(request: NextRequest): MeCacheExtended | null {
   }
 }
 
+/** Редирект на /finish: не сбрасываем query текущего запроса, добавляем citizen + mode из профиля/кэша. */
+function buildFinishRedirectUrl(
+  request: NextRequest,
+  me: MeData,
+  cache: MeCacheExtended | null,
+): string {
+  const params = new URLSearchParams(request.nextUrl.searchParams);
+  params.set("citizen", String(me.isCitizenKz));
+  if (cache?.kzDocumentsUploadMode === "electronic" || cache?.kzDocumentsUploadMode === "photo") {
+    params.set("mode", cache.kzDocumentsUploadMode);
+  }
+  const dest = new URL("/auth/upload-document/finish", request.url);
+  dest.search = params.toString();
+  return dest.pathname + dest.search;
+}
+
 function buildUploadRedirectUrl(
   basePath: string,
   me: MeData,
@@ -109,6 +125,7 @@ function buildUploadRedirectUrl(
 ): string {
   const params = new URLSearchParams();
   params.set("citizen", String(me.isCitizenKz));
+
   if (!cache) return `${basePath}?${params.toString()}`;
 
   const set = (key: string, val: string | null | undefined) => {
@@ -326,11 +343,24 @@ export async function middleware(request: NextRequest) {
       }
     }
 
-    // ====== All funnel steps passed — user is fully set up ======
-    // (finish уже обработан выше — не редиректим)
+    // ====== Документы загружены: превью только по явному переходу (кнопка «Дальше») ======
+    // Пока пользователь на шагах загрузки (/photos и т.д.) — не редиректим на /finish.
+
+    if (
+      pathname.startsWith("/auth/upload-document/photos") ||
+      pathname.startsWith("/auth/upload-document/informations") ||
+      pathname === "/auth/upload-document"
+    ) {
+      return makeResponse(request, null, newTokens, meForCookie);
+    }
+
+    if (pathname.startsWith("/auth/upload-document/map")) {
+      return makeResponse(request, null, newTokens, meForCookie);
+    }
 
     if (pathname.startsWith("/auth")) {
-      return makeResponse(request, "/client/map", newTokens, meForCookie);
+      const url = buildFinishRedirectUrl(request, me, cachedMe);
+      return makeResponse(request, url, newTokens, meForCookie);
     }
 
     return makeResponse(request, null, newTokens, meForCookie);

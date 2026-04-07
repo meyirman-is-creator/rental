@@ -55,6 +55,7 @@
       "chooseCitizenship": "Гражданство",
       "personalInfo": "Личные данные",
       "uploadPhotos": "Фото документов",
+      "reviewDocuments": "Проверка загрузок",
       "awaitingModeration": "Проверка"
     }
   }

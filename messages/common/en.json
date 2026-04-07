@@ -55,6 +55,7 @@
       "chooseCitizenship": "Citizenship",
       "personalInfo": "Personal details",
       "uploadPhotos": "Document photos",
+      "reviewDocuments": "Review uploads",
       "awaitingModeration": "Review"
     }
   }
