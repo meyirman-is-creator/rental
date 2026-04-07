@@ -11,6 +11,7 @@ export const getMe = authApi.getMe;
 export const getMyApplication = authApi.getMyApplication;
 export const getRegistrationInfo = authApi.getRegistrationInfo;
 export const uploadDocuments = authApi.uploadDocuments;
+export const changeEmail = authApi.changeEmail;
 
 export {
   saveTokens,
