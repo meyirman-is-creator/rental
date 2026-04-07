@@ -11,7 +11,7 @@ export default function UploadDocumentPhotoPage() {
         <div className={styles.container}>
           <header className={styles.header}>
             <div className={styles.progress}>
-              <div className={styles.progressBar} style={{ width: "20%" }} />
+              <div className={styles.progressBar} style={{ width: "25%" }} />
             </div>
           </header>
           <div className={styles.loadingBar}>

@@ -16,7 +16,6 @@ export const FILE_KEY_TO_FIELD: Record<string, UrlField> = {
   selfie_with_license: "selfieWithLicenseUrl",
   selfie: "selfieUrl",
   passport: "documentFrontUrl",
-  selfie_with_passport: "selfieUrl",
 };
 
 export const FIELD_TO_FILE_KEY: Record<UrlField, string[]> = {
@@ -24,5 +23,5 @@ export const FIELD_TO_FILE_KEY: Record<UrlField, string[]> = {
   documentBackUrl: ["id_back"],
   driversLicenseUrl: ["drivers_license"],
   selfieWithLicenseUrl: ["selfie_with_license"],
-  selfieUrl: ["selfie", "selfie_with_passport"],
+  selfieUrl: ["selfie"],
 };

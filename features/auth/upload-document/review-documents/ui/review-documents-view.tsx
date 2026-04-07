@@ -53,17 +53,16 @@ export function ReviewDocumentsView() {
     if (!user) return [];
     if (isCitizen) {
       return [
+        { label: t("selfie"), url: user.selfieUrl },
         { label: t("idFront"), url: user.documentFrontUrl },
         { label: t("idBack"), url: user.documentBackUrl },
         { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
-        { label: t("selfie"), url: user.selfieUrl },
       ];
     }
     return [
-      { label: t("passport"), url: user.documentFrontUrl },
-      { label: t("selfieWithPassport"), url: user.selfieUrl },
-      { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
       { label: t("selfie"), url: user.selfieUrl },
+      { label: t("passport"), url: user.documentFrontUrl },
+      { label: t("driversLicense"), url: application?.driversLicenseUrl ?? null },
     ];
   }, [user, application, isCitizen, t]);
 

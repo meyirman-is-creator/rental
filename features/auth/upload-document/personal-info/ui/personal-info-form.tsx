@@ -167,8 +167,8 @@ export function PersonalInfoForm() {
   const photoStepKeys = useMemo(
     () =>
       isCitizen
-        ? ["id_front", "id_back", "drivers_license", "selfie"]
-        : ["passport", "selfie_with_passport", "drivers_license", "selfie"],
+        ? ["selfie", "id_front", "id_back", "drivers_license"]
+        : ["selfie", "passport", "drivers_license"],
     [isCitizen]
   );
 
