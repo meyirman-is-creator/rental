@@ -1,5 +1,5 @@
-import { SignContractsForm } from "@/page-layers/auth/registration/sign-contracts";
+import { SignContractsPage } from "@/page-layers/auth/registration";
 
 export default function RegistrationFinishPage() {
-  return <SignContractsForm />;
+  return <SignContractsPage />;
 }

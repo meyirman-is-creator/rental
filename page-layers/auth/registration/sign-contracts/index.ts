@@ -1,1 +1,1 @@
-export { SignContractsForm } from "@/features/auth/registration/sign-contracts";
+export { SignContractsPage } from "./ui/sign-contracts-page";

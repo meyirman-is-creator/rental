@@ -1,1 +1,1 @@
-export { EnterPhoneForm } from "@/features/auth/registration/enter-phone";
+export { EnterPhonePage } from "./ui/enter-phone-page";

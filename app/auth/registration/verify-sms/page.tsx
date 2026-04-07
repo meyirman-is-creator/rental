@@ -1,5 +1,5 @@
-import { VerifyPhoneForm } from "@/page-layers/auth/registration/verify-phone";
+import { VerifyPhonePage } from "@/page-layers/auth/registration";
 
 export default function RegistrationVerifySmsPage() {
-  return <VerifyPhoneForm />;
+  return <VerifyPhonePage />;
 }

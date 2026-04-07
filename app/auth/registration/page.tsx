@@ -1,5 +1,5 @@
-import { EnterPhoneForm } from "@/page-layers/auth/registration/enter-phone";
+import { EnterPhonePage } from "@/page-layers/auth/registration";
 
 export default function AuthRegistrationPage() {
-  return <EnterPhoneForm />;
+  return <EnterPhonePage />;
 }

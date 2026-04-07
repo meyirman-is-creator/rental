@@ -1,1 +1,1 @@
-export { VerifyPhoneForm } from "@/features/auth/registration/verify-phone";
+export { VerifyPhonePage } from "./ui/verify-phone-page";
