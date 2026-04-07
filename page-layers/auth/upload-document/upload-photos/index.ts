@@ -1,1 +1,1 @@
-export { UploadPhotosFlow } from "@/features/auth/upload-document/upload-photos";
+export { UploadPhotosPage } from "./ui/upload-photos-page";

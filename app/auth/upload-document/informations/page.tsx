@@ -1,5 +1,5 @@
-import { PersonalInfoForm } from "@/page-layers/auth/upload-document/personal-info";
+import { PersonalInfoPage } from "@/page-layers/auth/upload-document/personal-info";
 
 export default function UploadDocumentInformationsPage() {
-  return <PersonalInfoForm />;
+  return <PersonalInfoPage />;
 }

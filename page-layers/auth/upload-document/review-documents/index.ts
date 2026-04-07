@@ -1,1 +1,1 @@
-export { ReviewDocumentsView } from "@/features/auth/upload-document/review-documents";
+export { ReviewDocumentsPage } from "./ui/review-documents-page";

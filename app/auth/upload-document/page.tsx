@@ -1,5 +1,5 @@
-import { ChooseCitizenshipForm } from "@/page-layers/auth/upload-document/choose-citizenship";
+import { ChooseCitizenshipPage } from "@/page-layers/auth/upload-document/choose-citizenship";
 
 export default function UploadDocumentCitizenshipPage() {
-  return <ChooseCitizenshipForm />;
+  return <ChooseCitizenshipPage />;
 }

@@ -1,1 +1,1 @@
-export { ChooseCitizenshipForm } from "@/features/auth/upload-document/choose-citizenship";
+export { ChooseCitizenshipPage } from "./ui/choose-citizenship-page";

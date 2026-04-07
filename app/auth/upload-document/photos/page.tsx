@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
-import { UploadPhotosFlow } from "@/page-layers/auth/upload-document/upload-photos";
+import { UploadPhotosPage } from "@/page-layers/auth/upload-document/upload-photos";
 import styles from "./page.module.scss";
 
 export default function UploadDocumentPhotoPage() {
@@ -20,7 +20,7 @@ export default function UploadDocumentPhotoPage() {
         </div>
       }
     >
-      <UploadPhotosFlow />
+      <UploadPhotosPage />
     </Suspense>
   );
 }

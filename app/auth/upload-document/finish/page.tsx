@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
-import { ReviewDocumentsView } from "@/page-layers/auth/upload-document/review-documents";
+import { ReviewDocumentsPage } from "@/page-layers/auth/upload-document/review-documents";
 import styles from "./page.module.scss";
 
 export default function UploadDocumentFinishPage() {
@@ -20,7 +20,7 @@ export default function UploadDocumentFinishPage() {
         </div>
       }
     >
-      <ReviewDocumentsView />
+      <ReviewDocumentsPage />
     </Suspense>
   );
 }

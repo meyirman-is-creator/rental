@@ -1,1 +1,1 @@
-export { PersonalInfoForm } from "@/features/auth/upload-document/personal-info";
+export { PersonalInfoPage } from "./ui/personal-info-page";
