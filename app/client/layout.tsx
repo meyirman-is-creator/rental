@@ -19,6 +19,8 @@ import {
   MdLanguage,
   MdCheck,
   MdLogout,
+  MdAdd,
+  MdPerson,
 } from "react-icons/md";
 import { useTranslations, useLocale } from "next-intl";
 import { locales, type Locale } from "@/i18n/config";
@@ -62,6 +64,8 @@ export default function ClientLayout({
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
 
+  const notificationCount = 0;
+
   const isRentalFlow =
     pathname.includes("/before-rental") ||
     pathname.includes("/rental") ||
@@ -70,6 +74,11 @@ export default function ClientLayout({
 
   const isMapActive = pathname === "/client/map";
   const isListActive = pathname === "/client/list";
+  const isTopUpActive = pathname === "/client/top-up";
+  const isNotificationsActive = pathname === "/client/notifications";
+  const isProfileActive = pathname === "/client/profile";
+
+  const userInitial = user?.firstName?.[0]?.toUpperCase() ?? "";
 
   const closeSidebar = useCallback(() => {
     setSidebarOpen(false);
@@ -248,6 +257,51 @@ export default function ClientLayout({
           >
             <MdList size={24} aria-hidden />
             <span>{t("nav.list")}</span>
+          </Link>
+          <Link
+            href="/client/top-up"
+            className={`${styles.navItem} ${isTopUpActive ? styles.navItemActive : ""}`}
+            aria-current={isTopUpActive ? "page" : undefined}
+          >
+            <span className={styles.balanceNavIcon}>
+              <MdAdd size={20} aria-hidden />
+            </span>
+            <span>{t("nav.balance")}</span>
+          </Link>
+          <Link
+            href="/client/notifications"
+            className={`${styles.navItem} ${isNotificationsActive ? styles.navItemActive : ""}`}
+            aria-current={isNotificationsActive ? "page" : undefined}
+          >
+            <span className={styles.navIconWrap}>
+              <MdNotifications size={24} aria-hidden />
+              {notificationCount > 0 && (
+                <span className={styles.badge}>
+                  {notificationCount > 99 ? "99+" : notificationCount}
+                </span>
+              )}
+            </span>
+            <span>{t("nav.notifications")}</span>
+          </Link>
+          <Link
+            href="/client/profile"
+            className={`${styles.navItem} ${styles.navItemProfile} ${isProfileActive ? styles.navItemActive : ""}`}
+            aria-current={isProfileActive ? "page" : undefined}
+            aria-label={t("nav.profile")}
+          >
+            {user?.selfieUrl ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={user.selfieUrl}
+                alt=""
+                className={styles.profileAvatar}
+              />
+            ) : (
+              <span className={styles.profileAvatarFallback}>
+                {userInitial || <MdPerson size={18} aria-hidden />}
+              </span>
+            )}
+            <span className={styles.profileName}>{t("nav.profile")}</span>
           </Link>
         </nav>
       )}

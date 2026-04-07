@@ -1,7 +1,10 @@
 {
   "nav": {
     "map": "地图",
-    "list": "列表"
+    "list": "列表",
+    "balance": "余额",
+    "notifications": "通知",
+    "profile": "我的"
   },
   "actions": {
     "close": "关闭",

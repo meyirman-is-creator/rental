@@ -1,7 +1,10 @@
 {
   "nav": {
     "map": "Карта",
-    "list": "Тізім"
+    "list": "Тізім",
+    "balance": "Баланс",
+    "notifications": "Хабарлар",
+    "profile": "Профиль"
   },
   "actions": {
     "close": "Жабу",

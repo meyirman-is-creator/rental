@@ -1,7 +1,10 @@
 {
   "nav": {
     "map": "Map",
-    "list": "List"
+    "list": "List",
+    "balance": "Balance",
+    "notifications": "Alerts",
+    "profile": "Profile"
   },
   "actions": {
     "close": "Close",
