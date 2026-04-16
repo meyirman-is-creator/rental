@@ -1,52 +1,22 @@
-import { gql } from "graphql-request";
-import { gqlClient } from "@/shared/api/graphql-client";
+import { authGetJson } from "@/shared/api/rest-client";
+import { getRestApiOrigin } from "@/shared/api/rest-client";
 
-const AVAILABLE_VEHICLES = gql`
-  query AvailableVehicles($limit: Int, $offset: Int) {
-    availableVehicles(limit: $limit, offset: $offset) {
-      id
-      imei
-      plateNumber
-      brand
-      model
-      year
-      color
-      autoClass
-      fuelType
-      bodyType
-      transmission
-      driveType
-      engineVolume
-      seats
-      status
-      lat
-      lon
-      speed
-      fuelLevel
-      mileage
-      engineOn
-      pricePerMinute
-      pricePerHour
-      pricePerDay
-      openFee
-      photos
-      rating
-    }
-  }
-`;
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-interface AvailableVehiclesResponse {
-  availableVehicles: Record<string, unknown>[];
+interface GetVehiclesResponse {
+  vehicles: Record<string, unknown>[];
 }
 
 export async function fetchAvailableVehicles(
-  limit = 200,
-  offset = 0,
+  userLatitude?: number | null,
+  userLongitude?: number | null,
 ): Promise<Record<string, unknown>[]> {
-  const data = await gqlClient.request<AvailableVehiclesResponse>(
-    AVAILABLE_VEHICLES,
-    { limit, offset },
+  const origin = getRestApiOrigin();
+  const params = new URLSearchParams();
+  if (userLatitude != null) params.set("user_latitude", String(userLatitude));
+  if (userLongitude != null) params.set("user_longitude", String(userLongitude));
+
+  const qs = params.toString();
+  const data = await authGetJson<GetVehiclesResponse>(
+    `${origin}/vehicles/get_vehicles${qs ? `?${qs}` : ""}`,
   );
-  return data.availableVehicles;
+  return data.vehicles ?? [];
 }

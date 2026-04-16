@@ -8,24 +8,13 @@ import {
   getAccessToken,
   getRefreshToken,
   saveMeCache,
-  clearTokens,
-  clearMeCache,
 } from "@/entities/auth/lib/token";
-
-const IS_MOCK = process.env.NEXT_PUBLIC_USE_MOCK === "true";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectAuthStatus);
   const user = useAppSelector(selectUser);
   const didRun = useRef(false);
-
-  useEffect(() => {
-    if (IS_MOCK) {
-      clearTokens();
-      clearMeCache();
-    }
-  }, []);
 
   useEffect(() => {
     if (didRun.current) return;

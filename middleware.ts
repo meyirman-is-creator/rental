@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { mapUserMeToMiddlewareMe } from "@/entities/auth/lib/map-user-me";
 
 const ACCESS_TOKEN_KEY = "azv_access_token";
 const REFRESH_TOKEN_KEY = "azv_refresh_token";
 const ME_CACHE_KEY = "azv_me_cache";
 const COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
-const GRAPHQL_URL =
-  process.env.NEXT_PUBLIC_GRAPHQL_URL ?? "https://graphql.azvmotors.kz/graphql";
 
-const ME_QUERY = `query Me { me { id isEmailVerified isDocumentsUploaded isInformationsFilled isCitizenKz isContractsSigned isPhotosUploaded isCertificatesUploaded email role } }`;
-const REFRESH_MUTATION = `mutation RefreshToken($refreshToken: String!) { refreshToken(refreshToken: $refreshToken) { accessToken refreshToken tokenType } }`;
+function getApiOrigin(): string {
+  const raw =
+    process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://api.azvmotors.kz/";
+  return raw.replace(/\/?$/, "");
+}
 
 interface MeData {
   id: string;
@@ -45,38 +47,29 @@ interface MeCacheExtended extends MeData {
   kzDocumentsUploadMode?: "electronic" | "photo" | null;
 }
 
-// ── GraphQL helpers ──
-
-async function gqlFetch<T>(query: string, variables: Record<string, unknown> = {}, token?: string): Promise<{ data: T | null; error: boolean }> {
-  try {
-    const headers: Record<string, string> = { "Content-Type": "application/json" };
-    if (token) headers["Authorization"] = `Bearer ${token}`;
-
-    const res = await fetch(GRAPHQL_URL, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ query, variables }),
-    });
-
-    const json = await res.json();
-    if (json.errors?.length) return { data: null, error: true };
-    return { data: json.data as T, error: false };
-  } catch {
-    return { data: null, error: true };
-  }
-}
-
 async function tryRefresh(
-  refreshToken: string
+  refreshToken: string,
 ): Promise<{ accessToken: string; refreshToken: string } | null> {
   const MAX_ATTEMPTS = 3;
+  const origin = getApiOrigin();
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    const result = await gqlFetch<{
-      refreshToken: { accessToken: string; refreshToken: string; tokenType: string };
-    }>(REFRESH_MUTATION, { refreshToken });
-
-    if (!result.error && result.data) return result.data.refreshToken;
-
+    try {
+      const res = await fetch(`${origin}/auth/refresh_token/`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${refreshToken}` },
+      });
+      if (!res.ok) continue;
+      const json = (await res.json()) as {
+        access_token: string;
+        refresh_token: string;
+      };
+      return {
+        accessToken: json.access_token,
+        refreshToken: json.refresh_token,
+      };
+    } catch {
+      /* retry */
+    }
     if (attempt < MAX_ATTEMPTS - 1) {
       await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
     }
@@ -85,12 +78,17 @@ async function tryRefresh(
 }
 
 async function fetchMe(token: string): Promise<MeData | null> {
-  const result = await gqlFetch<{ me: MeData }>(ME_QUERY, {}, token);
-  if (result.error || !result.data) return null;
-  return result.data.me;
+  try {
+    const res = await fetch(`${getApiOrigin()}/api/v2/auth/user/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) return null;
+    const raw = (await res.json()) as Record<string, unknown>;
+    return mapUserMeToMiddlewareMe(raw as Record<string, any>);
+  } catch {
+    return null;
+  }
 }
-
-// ── Me cache cookie helpers ──
 
 function readMeCache(request: NextRequest): MeCacheExtended | null {
   const raw = request.cookies.get(ME_CACHE_KEY)?.value;
@@ -102,7 +100,6 @@ function readMeCache(request: NextRequest): MeCacheExtended | null {
   }
 }
 
-/** Редирект на /finish: не сбрасываем query текущего запроса, добавляем citizen + mode из профиля/кэша. */
 function buildFinishRedirectUrl(
   request: NextRequest,
   me: MeData,
@@ -175,8 +172,6 @@ function clearMeCacheCookie(response: NextResponse): void {
   response.cookies.set(ME_CACHE_KEY, "", { maxAge: 0, path: "/" });
 }
 
-// ── Token cookie helpers ──
-
 function clearTokenCookies(response: NextResponse): NextResponse {
   response.cookies.set(ACCESS_TOKEN_KEY, "", { maxAge: 0, path: "/" });
   response.cookies.set(REFRESH_TOKEN_KEY, "", { maxAge: 0, path: "/" });
@@ -187,7 +182,7 @@ function clearTokenCookies(response: NextResponse): NextResponse {
 function setTokenCookies(
   response: NextResponse,
   accessToken: string,
-  refreshToken: string
+  refreshToken: string,
 ): NextResponse {
   response.cookies.set(ACCESS_TOKEN_KEY, accessToken, {
     maxAge: COOKIE_MAX_AGE,
@@ -201,8 +196,6 @@ function setTokenCookies(
   });
   return response;
 }
-
-// ── Response builder ──
 
 function makeResponse(
   request: NextRequest,
@@ -218,12 +211,9 @@ function makeResponse(
   return res;
 }
 
-// ── Middleware ──
-
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // При переходе между страницами внутри приложения (RSC/prefetch) — не выполняем тяжёлую логику
   const isClientNavigation =
     request.headers.get("RSC") === "1" ||
     request.headers.get("Next-Router-Prefetch") !== null;
@@ -234,7 +224,6 @@ export async function middleware(request: NextRequest) {
   let accessToken = request.cookies.get(ACCESS_TOKEN_KEY)?.value;
   const refreshTokenValue = request.cookies.get(REFRESH_TOKEN_KEY)?.value;
 
-  // --- Protected pages without any token → redirect to /auth ---
   if (!accessToken && !refreshTokenValue) {
     if (
       pathname.startsWith("/client") ||
@@ -246,21 +235,16 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // --- No access token but have refresh → try refresh ---
   let newTokens: { accessToken: string; refreshToken: string } | null = null;
 
   if (!accessToken && refreshTokenValue) {
     newTokens = await tryRefresh(refreshTokenValue);
     if (!newTokens) {
-      // Refresh не удался (сеть/таймаут) — НЕ удаляем refresh cookie,
-      // пропускаем запрос дальше, чтобы не терять сессию пользователя.
-      // При следующем запросе попробуем снова.
       return NextResponse.next();
     }
     accessToken = newTokens.accessToken;
   }
 
-  // --- Have access token → resolve user data ---
   if (accessToken) {
     const cachedMe = readMeCache(request);
     let me: MeData | null = cachedMe;
@@ -275,8 +259,6 @@ export async function middleware(request: NextRequest) {
         if (newTokens) {
           accessToken = newTokens.accessToken;
           me = await fetchMe(accessToken);
-          // Если повторный вызов fetchMe после успешного refresh вернул данные —
-          // тоже считаем, что me было получено в рамках этого запроса и обновляем cookie.
           if (me) {
             meFetched = true;
           }
@@ -286,11 +268,8 @@ export async function middleware(request: NextRequest) {
 
     if (!me) {
       if (refreshTokenValue) {
-        // Не удалось получить данные пользователя, но refresh token есть —
-        // не выходим, пропускаем запрос (при следующей навигации попробуем снова).
         return NextResponse.next();
       }
-      // Нет refresh token — полноценный выход
       if (pathname.startsWith("/auth")) {
         return clearTokenCookies(NextResponse.next());
       }
@@ -298,8 +277,6 @@ export async function middleware(request: NextRequest) {
     }
 
     const meForCookie = meFetched ? me : null;
-
-    // ====== Registration funnel (strict priority) ======
 
     if (me.isContractsSigned !== true) {
       if (pathname.startsWith("/auth/registration/finish")) {
@@ -315,7 +292,6 @@ export async function middleware(request: NextRequest) {
       return makeResponse(request, "/auth/upload-document", newTokens, meForCookie);
     }
 
-    // Страница finish — всегда разрешаем при явном переходе (после загрузки документов)
     if (pathname.startsWith("/auth/upload-document/finish")) {
       return makeResponse(request, null, newTokens, meForCookie);
     }
@@ -342,9 +318,6 @@ export async function middleware(request: NextRequest) {
         return makeResponse(request, url, newTokens, meForCookie);
       }
     }
-
-    // ====== Документы загружены: превью только по явному переходу (кнопка «Дальше») ======
-    // Пока пользователь на шагах загрузки (/photos и т.д.) — не редиректим на /finish.
 
     if (
       pathname.startsWith("/auth/upload-document/photos") ||

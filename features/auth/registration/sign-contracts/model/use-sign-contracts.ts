@@ -17,10 +17,11 @@ import {
   getRedirectAfterLogin,
 } from "@/entities/auth";
 
+/** Значения `ContractType` на бэкенде (POST /api/v2/auth/contract_sign), не имена enum в UPPER_CASE. */
 export const SIGN_CONTRACT_TYPES = [
-  "USER_AGREEMENT",
-  "CONSENT_TO_DATA_PROCESSING",
-  "MAIN_CONTRACT",
+  "user_agreement",
+  "consent_to_data_processing",
+  "main_contract",
 ] as const;
 
 export interface SignContractsDocTitles {

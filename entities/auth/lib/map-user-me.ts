@@ -1,0 +1,222 @@
+import type { Application, RegistrationInfo, User } from "../model/types";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+function str(v: unknown): string | null {
+  if (v == null) return null;
+  if (typeof v === "string") return v;
+  return String(v);
+}
+
+function bool(v: unknown): boolean | null {
+  if (v == null) return null;
+  if (typeof v === "boolean") return v;
+  return null;
+}
+
+/** Разбор sign_contracts (v2) или плоских полей legacy. */
+function resolveSignContracts(raw: Record<string, any>): {
+  userAgreementSigned: boolean;
+  consentSigned: boolean;
+  mainContractSigned: boolean;
+  contractReadConfirmed: boolean;
+  isContractsSigned: boolean;
+  signContractUserUid: string | null;
+} {
+  const sc = raw.sign_contracts;
+  if (sc != null && typeof sc === "object") {
+    return {
+      userAgreementSigned: Boolean(sc.user_agreement?.signed),
+      consentSigned: Boolean(sc.consent_to_data_processing?.signed),
+      mainContractSigned: Boolean(sc.main_contract?.signed),
+      contractReadConfirmed: Boolean(sc.contract_read?.confirmed),
+      isContractsSigned: Boolean(sc.all_signed),
+      signContractUserUid:
+        sc.user_uid != null && sc.user_uid !== "" ? String(sc.user_uid) : null,
+    };
+  }
+  const userAgreementSigned = Boolean(raw.is_user_agreement);
+  const consentSigned = Boolean(raw.is_consent_to_data_processing);
+  const mainContractSigned = Boolean(raw.main_contract_signed);
+  const contractReadConfirmed = Boolean(raw.is_contract_read);
+  return {
+    userAgreementSigned,
+    consentSigned,
+    mainContractSigned,
+    contractReadConfirmed,
+    isContractsSigned:
+      userAgreementSigned &&
+      consentSigned &&
+      mainContractSigned &&
+      contractReadConfirmed,
+    signContractUserUid: null,
+  };
+}
+
+/** GET /api/v2/auth/user/me (или legacy /auth/user/me) — snake_case JSON профиля. */
+export function mapUserMePayload(raw: Record<string, any>): User {
+  const docs = raw.documents ?? {};
+  const app = raw.application ?? {};
+
+  const autoClassRaw = raw.auto_class;
+  const autoClass =
+    autoClassRaw == null
+      ? null
+      : Array.isArray(autoClassRaw)
+        ? JSON.stringify(autoClassRaw)
+        : String(autoClassRaw);
+
+  const idCard = docs.id_card ?? {};
+  const dl = docs.drivers_license ?? {};
+  const contracts = resolveSignContracts(raw);
+
+  return {
+    id: str(raw.id) ?? "",
+    shortId: str(raw.id),
+    phone: str(raw.phone_number),
+    email: str(raw.email),
+    firstName: str(raw.first_name),
+    lastName: str(raw.last_name),
+    middleName: str(raw.middle_name),
+    birthDate: str(raw.birth_date),
+    locale: str(raw.locale),
+    iin: str(raw.iin),
+    passportNumber: str(raw.passport_number),
+    driversLicenseExpiry: str(dl.expiry),
+    isCitizenKz: bool(raw.is_citizen_kz),
+    digitalSignature: str(raw.digital_signature),
+    role: str(raw.role),
+    autoClass,
+    canExitZone:
+      typeof raw.can_exit_zone === "boolean" ? raw.can_exit_zone : true,
+    isPhoneVerified: true,
+    isEmailVerified: Boolean(raw.is_verified_email),
+    isDocumentsUploaded: Boolean(docs.documents_verified),
+    isCertificatesUploaded: Boolean(
+      docs.psych_neurology_certificate_url && docs.pension_contributions_certificate_url,
+    ),
+    isActive: true,
+    isBlocked: false,
+    emailStatus: null,
+    bounceCount: 0,
+    lastBounceAt: null,
+    selfieUrl: str(docs.selfie_url),
+    documentFrontUrl: str(idCard.front_url),
+    documentBackUrl: str(idCard.back_url),
+    rating:
+      raw.rating != null && Number.isFinite(Number(raw.rating))
+        ? Number(raw.rating)
+        : null,
+    lastActivityAt: null,
+    adminComment: str(raw.admin_comment),
+    createdAt: str(raw.created_at),
+    updatedAt: null,
+    userAgreementSigned: contracts.userAgreementSigned,
+    consentSigned: contracts.consentSigned,
+    mainContractSigned: contracts.mainContractSigned,
+    contractReadConfirmed: contracts.contractReadConfirmed,
+    signContractUserUid: contracts.signContractUserUid,
+    isInformationsFilled: inferInformationsFilled(raw),
+    isContractsSigned: contracts.isContractsSigned,
+    isPhotosUploaded: inferPhotosUploaded(docs),
+  };
+}
+
+function inferInformationsFilled(raw: Record<string, any>): boolean | null {
+  const hasNames = Boolean(str(raw.first_name) && str(raw.last_name));
+  const hasBirth = Boolean(str(raw.birth_date));
+  const hasId = Boolean(str(raw.iin) || str(raw.passport_number));
+  return hasNames && hasBirth && hasId;
+}
+
+function inferPhotosUploaded(docs: Record<string, any>): boolean | null {
+  const selfie = str(docs.selfie_url);
+  const front = str(docs.id_card?.front_url);
+  return Boolean(selfie && front);
+}
+
+export function mapUserMeToApplication(
+  raw: Record<string, any>,
+  userId: string,
+): Application | null {
+  const docs = raw.documents ?? {};
+  const app = raw.application ?? {};
+
+  const finRaw = str(app.financier_status);
+  const mvdRaw = str(app.mvd_status);
+  const fin = (finRaw ?? "").toUpperCase();
+  const mvd = (mvdRaw ?? "").toUpperCase();
+  let status = "PENDING";
+  if (fin === "APPROVED" && mvd === "APPROVED") status = "APPROVED";
+  else if (fin === "REJECTED" || mvd === "REJECTED") status = "REJECTED";
+
+  return {
+    id: userId,
+    userId,
+    status,
+    financierStatus: finRaw,
+    mvdStatus: mvdRaw,
+    rejectionReason: str(app.reason),
+    selfieWithLicenseUrl: str(docs.selfie_with_license_url),
+    driversLicenseUrl: str(docs.drivers_license?.url),
+    idCardExpiry: str(docs.id_card?.expiry),
+    iin: str(raw.iin),
+    psychNeurologyCertificateUrl: str(docs.psych_neurology_certificate_url),
+    narcologyCertificateUrl: null,
+    pensionContributionsCertificateUrl: str(
+      docs.pension_contributions_certificate_url,
+    ),
+    financierReviewedBy: null,
+    financierReviewedAt: str(app.financier_approved_at),
+    mvdReviewedBy: null,
+    mvdReviewedAt: str(app.mvd_approved_at),
+    createdAt: str(raw.created_at),
+    updatedAt: null,
+  };
+}
+
+export function mapUserMeToRegistrationInfo(
+  u: User,
+  application: Application | null,
+): RegistrationInfo {
+  return {
+    stage: "registration",
+    isPhoneVerified: true,
+    isNameFilled: Boolean(u.firstName && u.lastName),
+    isDocumentsUploaded: u.isDocumentsUploaded,
+    isEmailVerified: u.isEmailVerified,
+    hasSelfie: Boolean(u.selfieUrl),
+    hasApplication: application != null,
+    applicationStatus: application?.status ?? null,
+    role: u.role ?? "client",
+    nextStep: "",
+  };
+}
+
+/** Minimal профиля для Next.js middleware cookie + redirects. */
+export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
+  id: string;
+  isEmailVerified: boolean;
+  isDocumentsUploaded: boolean;
+  isInformationsFilled: boolean;
+  isCitizenKz: boolean | null;
+  isContractsSigned: boolean | null;
+  isPhotosUploaded: boolean | null;
+  isCertificatesUploaded: boolean;
+  email: string | null;
+  role: string | null;
+} {
+  const u = mapUserMePayload(raw);
+  return {
+    id: u.id,
+    isEmailVerified: u.isEmailVerified,
+    isDocumentsUploaded: u.isDocumentsUploaded,
+    isInformationsFilled: u.isInformationsFilled ?? false,
+    isCitizenKz: u.isCitizenKz,
+    isContractsSigned: u.isContractsSigned ?? null,
+    isPhotosUploaded: u.isPhotosUploaded ?? null,
+    isCertificatesUploaded: u.isCertificatesUploaded,
+    email: u.email,
+    role: u.role,
+  };
+}

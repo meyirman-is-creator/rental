@@ -1,17 +1,14 @@
-const USE_MOCK = process.env.NEXT_PUBLIC_USE_MOCK === "true";
-
-const authApi: typeof import("./api/auth-api") = USE_MOCK
-  ? require("./api/auth-api.mock")
-  : require("./api/auth-api");
-
-export const sendCode = authApi.sendCode;
-export const verifyCode = authApi.verifyCode;
-export const refreshToken = authApi.refreshToken;
-export const getMe = authApi.getMe;
-export const getMyApplication = authApi.getMyApplication;
-export const getRegistrationInfo = authApi.getRegistrationInfo;
-export const uploadDocuments = authApi.uploadDocuments;
-export const changeEmail = authApi.changeEmail;
+export {
+  sendLoginSms,
+  sendRegistrationSms,
+  verifyCode,
+  refreshToken,
+  getMe,
+  getMyApplication,
+  getRegistrationInfo,
+  uploadDocuments,
+  changeEmail,
+} from "./api/auth-api";
 
 export {
   saveTokens,
@@ -45,6 +42,9 @@ export type {
   Application,
   RegistrationInfo,
   DocumentUploadInput,
+  RegistrationSendSmsOptions,
+  VerifyCodeOptions,
+  GetMeWithServerTimeResult,
 } from "./model/types";
 
 export { RegistrationStep } from "./model/registration-step";

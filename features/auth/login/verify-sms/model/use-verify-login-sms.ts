@@ -9,13 +9,14 @@ import {
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   verifyCode,
-  sendCode,
+  sendLoginSms,
   getMe,
   getMyApplication,
   getRedirectAfterLogin,
 } from "@/entities/auth";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/model/authSlice";
+import { tryGetGeoForVerify } from "@/entities/auth/lib/verify-geo";
 
 const CODE_LENGTH = 4;
 const RESEND_COOLDOWN_SEC = 300;
@@ -111,7 +112,8 @@ export function useVerifyLoginSms() {
       setError(null);
 
       try {
-        await verifyCode(phone, codeString);
+        const geo = await tryGetGeoForVerify();
+        await verifyCode(phone, codeString, geo);
         const [me] = await Promise.all([
           getMe(),
           dispatch(fetchMe()).unwrap(),
@@ -132,7 +134,7 @@ export function useVerifyLoginSms() {
     if (!canResend) return;
     const phone = searchParams.get("phone") ?? "7" + phoneDigits;
     try {
-      await sendCode(phone);
+      await sendLoginSms(phone);
       setResendSeconds(RESEND_COOLDOWN_SEC);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));

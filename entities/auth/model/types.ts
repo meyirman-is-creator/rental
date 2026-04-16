@@ -48,6 +48,10 @@ export interface User {
   userAgreementSigned: boolean;
   consentSigned: boolean;
   mainContractSigned: boolean;
+  /** Подтверждение ознакомления с договором (из sign_contracts.contract_read.confirmed или legacy is_contract_read). */
+  contractReadConfirmed: boolean;
+  /** UUID пользователя из бэка, если не все договоры подписаны (sign_contracts.user_uid). */
+  signContractUserUid: string | null;
   isInformationsFilled: boolean | null;
   isContractsSigned: boolean | null;
   isPhotosUploaded: boolean | null;
@@ -109,4 +113,26 @@ export interface RegistrationInfo {
   applicationStatus: string | null;
   role: string;
   nextStep: string;
+}
+
+/** Параметры POST /api/v2/auth/registration/send_sms (клиентский слой). */
+export interface RegistrationSendSmsOptions {
+  firstName?: string | null;
+  lastName?: string | null;
+  middleName?: string | null;
+  email?: string | null;
+  promoCode?: string | null;
+  axis?: boolean | null;
+}
+
+/** Опции POST /api/v2/auth/verify_code (опционально latitude/longitude). */
+export interface VerifyCodeOptions {
+  latitude?: number | null;
+  longitude?: number | null;
+}
+
+/** Результат getMeWithServerTime: профиль + смещение времени по заголовку Date. */
+export interface GetMeWithServerTimeResult {
+  user: User;
+  serverTimeOffsetMs: number;
 }

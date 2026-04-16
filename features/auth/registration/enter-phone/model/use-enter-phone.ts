@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { sendCode } from "@/entities/auth";
+import { sendRegistrationSms } from "@/entities/auth";
 import { formatPhone, parseDigits } from "../lib/phone-format";
 
 const DIGITS_ONLY = /^\d*$/;
@@ -44,7 +44,7 @@ export function useEnterPhone() {
       setError(null);
 
       try {
-        await sendCode(phone, {
+        await sendRegistrationSms(phone, {
           firstName: firstName.trim() || undefined,
           lastName: lastName.trim() || undefined,
         });

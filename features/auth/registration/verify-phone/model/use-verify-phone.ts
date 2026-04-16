@@ -9,7 +9,7 @@ import {
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   verifyCode,
-  sendCode,
+  sendRegistrationSms,
   getMe,
   saveMeCache,
   getRedirectAfterLogin,
@@ -17,6 +17,7 @@ import {
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/model/authSlice";
 import { formatPhoneForDisplay, parsePhoneFromSearch } from "../lib/phone-display";
+import { tryGetGeoForVerify } from "@/entities/auth/lib/verify-geo";
 
 const CODE_LENGTH = 4;
 const RESEND_COOLDOWN_SEC = 300;
@@ -96,7 +97,8 @@ export function useVerifyPhone() {
       setError(null);
 
       try {
-        await verifyCode(phone, codeString);
+        const geo = await tryGetGeoForVerify();
+        await verifyCode(phone, codeString, geo);
         dispatch(fetchMe());
 
         const me = await getMe();
@@ -138,7 +140,7 @@ export function useVerifyPhone() {
     if (!canResend) return;
     const phone = searchParams.get("phone") ?? "7" + phoneDigits;
     try {
-      await sendCode(phone);
+      await sendRegistrationSms(phone);
       setResendSeconds(RESEND_COOLDOWN_SEC);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));

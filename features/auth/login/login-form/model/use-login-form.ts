@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { sendCode } from "@/entities/auth";
+import { sendLoginSms } from "@/entities/auth";
 
 const DIGITS_ONLY = /^\d*$/;
 
@@ -58,7 +58,7 @@ export function useLoginForm() {
       setError(null);
 
       try {
-        await sendCode(phone);
+        await sendLoginSms(phone);
         router.push(`/auth/login/verify-sms?phone=${encodeURIComponent(phone)}`);
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
