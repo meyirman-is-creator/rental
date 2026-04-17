@@ -3,3 +3,4 @@ import { PersonalInfoPage } from "@/page-layers/auth/upload-document/personal-in
 export default function UploadDocumentInformationsPage() {
   return <PersonalInfoPage />;
 }
+

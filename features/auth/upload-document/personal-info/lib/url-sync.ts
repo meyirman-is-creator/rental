@@ -7,7 +7,6 @@ interface UrlSyncState {
   dateOfBirth: string;
   iin: string;
   passportNumber: string;
-  passportExpiry: string;
 }
 
 export function updateUrlFromForm(
@@ -29,13 +28,8 @@ export function updateUrlFromForm(
   if (state.passportNumber.trim()) params.set("passportNumber", state.passportNumber.trim());
   else params.delete("passportNumber");
 
-  if (!state.isCitizen && state.passportExpiry) {
-    params.set("passportExpiry", state.passportExpiry);
-    params.set("idCardExpiry", state.passportExpiry);
-  } else {
-    params.delete("passportExpiry");
-    params.delete("idCardExpiry");
-  }
+  params.delete("passportExpiry");
+  params.delete("idCardExpiry");
 
   router.replace(`/auth/upload-document/informations?${params.toString()}`, { scroll: false });
 }

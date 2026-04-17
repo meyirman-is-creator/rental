@@ -28,7 +28,6 @@ export interface InformationsFormData {
   dateOfBirth: string;
   /** Для не граждан РК */
   passportNumber?: string;
-  passportExpiry?: string;
   /** Для граждан РК */
   iin?: string;
 }
@@ -196,7 +195,6 @@ export type InformationsFieldName =
   | "firstName"
   | "lastName"
   | "passportNumber"
-  | "passportExpiry"
   | "iin"
   | "dateOfBirth";
 
@@ -216,8 +214,6 @@ export function validateInformationsField(
       return validateLastName(value);
     case "passportNumber":
       return validatePassportNumber(value);
-    case "passportExpiry":
-      return validateExpiryDate(value);
     case "iin":
       return context?.isCitizen ? validateIIN(value, context.birthDate) : "";
     case "dateOfBirth":
@@ -228,7 +224,7 @@ export function validateInformationsField(
 }
 
 /**
- * Проверка, что форма полностью валидна. Для граждан РК — ИИН; для иностранцев — паспорт и срок паспорта.
+ * Проверка, что форма полностью валидна. Для граждан РК — ИИН; для иностранцев — паспорт.
  */
 export function isInformationsFormValid(
   data: InformationsFormData,
@@ -248,6 +244,5 @@ export function isInformationsFormValid(
   }
 
   const hasPassport = (data.passportNumber ?? "").trim().length > 0;
-  const hasPassportExpiry = !!data.passportExpiry && validateExpiryDate(data.passportExpiry) === "";
-  return hasFirstName && hasLastName && hasPassport && hasBirthDate && hasPassportExpiry && hasNoErrors;
+  return hasFirstName && hasLastName && hasPassport && hasBirthDate && hasNoErrors;
 }

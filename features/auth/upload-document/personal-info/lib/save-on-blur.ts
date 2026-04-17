@@ -30,10 +30,6 @@ function isPartialPayloadValid(
   if ("firstName" in payload && !v("firstName", str(payload.firstName))) return false;
   if ("lastName" in payload && !v("lastName", str(payload.lastName))) return false;
   if ("birthDate" in payload && !v("dateOfBirth", str(payload.birthDate))) return false;
-  if ("idCardExpiry" in payload && !isCitizen) {
-    const val = str(payload.idCardExpiry);
-    if (!v("passportExpiry", val)) return false;
-  }
   if ("passportNumber" in payload && !v("passportNumber", str(payload.passportNumber))) return false;
   if ("iin" in payload && !v("iin", str(payload.iin))) return false;
   return true;
@@ -53,7 +49,7 @@ export function saveOnBlur(
     payload = buildPartialInput(fieldOrOverrides, state);
   } else if (typeof fieldOrOverrides === "object") {
     const overrides = fieldOrOverrides;
-    if (overrides.dateOfBirth === undefined && overrides.passportExpiry === undefined) {
+    if (overrides.dateOfBirth === undefined) {
       return;
     }
     payload = buildPartialInputFromOverrides(overrides);

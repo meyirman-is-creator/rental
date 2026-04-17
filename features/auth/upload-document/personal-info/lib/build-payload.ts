@@ -2,20 +2,17 @@ export type SaveableField =
   | "firstName"
   | "lastName"
   | "dateOfBirth"
-  | "passportExpiry"
   | "passportNumber"
   | "iin";
 
 export type InputOverrides = Partial<{
   dateOfBirth: string;
-  passportExpiry: string;
 }>;
 
 export interface FormState {
   firstName: string;
   lastName: string;
   dateOfBirth: string;
-  passportExpiry: string;
   passportNumber: string;
   iin: string;
   isCitizen: boolean;
@@ -33,8 +30,6 @@ export function buildPartialInput(
       return { lastName: empty(state.lastName) };
     case "dateOfBirth":
       return { birthDate: state.dateOfBirth || null };
-    case "passportExpiry":
-      return { idCardExpiry: state.passportExpiry || null };
     case "passportNumber":
       return { passportNumber: empty(state.passportNumber) };
     case "iin":
@@ -49,7 +44,6 @@ export function buildPartialInputFromOverrides(
 ): Record<string, string | boolean | null> {
   const out: Record<string, string | null> = {};
   if (overrides.dateOfBirth !== undefined) out.birthDate = overrides.dateOfBirth || null;
-  if (overrides.passportExpiry !== undefined) out.idCardExpiry = overrides.passportExpiry || null;
   return out;
 }
 
@@ -67,7 +61,7 @@ export function buildInput(state: FormState): Record<string, string | boolean | 
     input.iin = state.iin.replace(/\D/g, "") || null;
   } else {
     input.passportNumber = state.passportNumber.trim() || null;
-    input.idCardExpiry = state.passportExpiry || null;
+    input.idCardExpiry = null;
   }
   return input;
 }

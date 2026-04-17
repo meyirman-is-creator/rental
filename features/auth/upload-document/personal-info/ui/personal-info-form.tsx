@@ -13,16 +13,12 @@ export function PersonalInfoForm(props: PersonalInfoFormProps) {
     passportNumber,
     iin,
     dateOfBirth,
-    passportExpiry,
     errors,
     isCitizen,
     isValid,
     monthNames,
     todayStr,
-    tomorrowStr,
     currentYear,
-    expiryMinYear,
-    expiryMaxYear,
     saveError,
     submitting,
     showConsentViewer,
@@ -166,35 +162,6 @@ export function PersonalInfoForm(props: PersonalInfoFormProps) {
               </p>
             )}
           </div>
-
-          {!isCitizen && (
-            <div className={styles.fieldGroup}>
-              <label className={styles.label} htmlFor="passportExpiry">
-                {t("passportExpiry")} <span className={styles.required}>*</span>
-              </label>
-              <CustomDatePicker
-                id="passportExpiry"
-                value={passportExpiry}
-                onChange={(v) => {
-                  handleChange("passportExpiry", v);
-                  saveOnBlur({ passportExpiry: v });
-                }}
-                minYear={expiryMinYear}
-                maxYear={expiryMaxYear}
-                minDate={tomorrowStr}
-                hasError={!!errors.passportExpiry}
-                monthNames={monthNames}
-                placeholderYear={t("placeholderYear")}
-                placeholderMonth={t("placeholderMonth")}
-                placeholderDay={t("placeholderDay")}
-              />
-              {errors.passportExpiry && (
-                <p className={styles.errorMessage} role="alert">
-                  {errors.passportExpiry}
-                </p>
-              )}
-            </div>
-          )}
 
           <p className={styles.consentBlock}>
             {t("consentBeforeLink")}

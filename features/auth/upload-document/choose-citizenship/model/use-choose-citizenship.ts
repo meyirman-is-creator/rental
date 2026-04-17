@@ -25,7 +25,6 @@ export function useChooseCitizenship() {
         const [me, application] = await Promise.all([getMe(), getMyApplication()]);
         const iin = application?.iin ?? me.iin ?? null;
         const birthDate = toDateOnly(me.birthDate);
-        const expiry = toDateOnly(application?.idCardExpiry);
         saveMeCache({
           id: me.id,
           isEmailVerified: me.isEmailVerified,
@@ -51,10 +50,6 @@ export function useChooseCitizenship() {
         if (iin) params.set("iin", iin);
         if (me.passportNumber) params.set("passportNumber", me.passportNumber);
         if (birthDate) params.set("birthDate", birthDate);
-        if (!isCitizen && expiry) {
-          params.set("passportExpiry", expiry);
-          params.set("idCardExpiry", expiry);
-        }
         router.push(`/auth/upload-document/informations?${params.toString()}`);
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));

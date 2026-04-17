@@ -36,7 +36,6 @@ export function usePersonalInfo() {
   const [passportNumber, setPassportNumber] = useState(() => getParam("passportNumber"));
   const [iin, setIin] = useState(() => getParam("iin"));
   const [dateOfBirth, setDateOfBirth] = useState(() => getParam("birthDate"));
-  const [passportExpiry, setPassportExpiry] = useState(() => getParam("passportExpiry"));
   const [errors, setErrors] = useState<FormErrors>({});
   const [showConsentViewer, setShowConsentViewer] = useState(false);
   const [initialLoadDone] = useState(true);
@@ -62,18 +61,13 @@ export function usePersonalInfo() {
     [t]
   );
 
-  const { todayStr, tomorrowStr, currentYear, expiryMinYear, expiryMaxYear } = useMemo(() => {
+  const { todayStr, currentYear } = useMemo(() => {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
     const pad = (n: number) => String(n).padStart(2, "0");
     const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
-    const tomorrowStr = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}`;
     const currentYear = now.getFullYear();
-    const expiryMinYear = tomorrow.getFullYear();
-    const expiryMaxYear = expiryMinYear + 15;
-    return { todayStr, tomorrowStr, currentYear, expiryMinYear, expiryMaxYear };
+    return { todayStr, currentYear };
   }, []);
 
   const formData = {
@@ -81,7 +75,6 @@ export function usePersonalInfo() {
     lastName,
     dateOfBirth,
     passportNumber,
-    passportExpiry,
     iin,
   };
   const isValid = isInformationsFormValid(formData, errors, isCitizen);
@@ -91,12 +84,11 @@ export function usePersonalInfo() {
       firstName,
       lastName,
       dateOfBirth,
-      passportExpiry,
       passportNumber,
       iin,
       isCitizen,
     }),
-    [firstName, lastName, dateOfBirth, passportExpiry, passportNumber, iin, isCitizen]
+    [firstName, lastName, dateOfBirth, passportNumber, iin, isCitizen]
   );
 
   const doUrlUpdate = useCallback(() => {
@@ -153,9 +145,6 @@ export function usePersonalInfo() {
           break;
         case "dateOfBirth":
           setDateOfBirth(value);
-          break;
-        case "passportExpiry":
-          setPassportExpiry(value);
           break;
       }
       const valueToValidate = name === "iin" ? value.replace(/\D/g, "").slice(0, 12) : value;
@@ -255,10 +244,6 @@ export function usePersonalInfo() {
       if (dateOfBirth) params.set("birthDate", dateOfBirth);
       if (iin) params.set("iin", iin);
       if (passportNumber.trim()) params.set("passportNumber", passportNumber.trim());
-      if (!isCitizen && passportExpiry) {
-        params.set("passportExpiry", passportExpiry);
-        params.set("idCardExpiry", passportExpiry);
-      }
       if (me.documentFrontUrl) params.set("documentFrontUrl", me.documentFrontUrl);
       if (me.documentBackUrl) params.set("documentBackUrl", me.documentBackUrl);
       if (me.selfieUrl) params.set("selfieUrl", me.selfieUrl);
@@ -284,7 +269,6 @@ export function usePersonalInfo() {
     dateOfBirth,
     iin,
     passportNumber,
-    passportExpiry,
   ]);
 
   const handleSubmit = useCallback(
@@ -306,16 +290,12 @@ export function usePersonalInfo() {
     passportNumber,
     iin,
     dateOfBirth,
-    passportExpiry,
     errors,
     isCitizen,
     isValid,
     monthNames,
     todayStr,
-    tomorrowStr,
     currentYear,
-    expiryMinYear,
-    expiryMaxYear,
     saveError,
     submitting,
     showConsentViewer,
