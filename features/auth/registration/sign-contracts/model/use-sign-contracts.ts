@@ -43,7 +43,9 @@ export function useSignContracts(docTitles: SignContractsDocTitles) {
     .filter(Boolean)
     .join(" ");
   const login = user?.phone ?? "";
+  /** Короткий SID; для карточки договоров показываем UUID из API (`sign_contracts.user_uid`). */
   const visitorId = user?.id ?? "";
+  const userUid = user?.signContractUserUid?.trim() || visitorId;
 
   const [signature, setSignature] = useState("");
 
@@ -152,7 +154,6 @@ export function useSignContracts(docTitles: SignContractsDocTitles) {
           iin: me.iin,
           passportNumber: me.passportNumber,
           birthDate: me.birthDate,
-          driverLicenseExpiry: me.driversLicenseExpiry,
           documentFrontUrl: me.documentFrontUrl,
           documentBackUrl: me.documentBackUrl,
           selfieUrl: me.selfieUrl,
@@ -171,6 +172,7 @@ export function useSignContracts(docTitles: SignContractsDocTitles) {
     fullName,
     login,
     visitorId,
+    userUid,
     signature,
     checks,
     signingIndex,

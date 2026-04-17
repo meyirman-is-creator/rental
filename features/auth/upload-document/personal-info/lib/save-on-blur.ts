@@ -74,9 +74,6 @@ export function saveOnBlur(
         iin: state.iin || null,
         passportNumber: state.passportNumber.trim() || null,
         birthDate: state.dateOfBirth || null,
-        driverLicenseExpiry: null,
-        idCardExpiry: state.isCitizen ? null : state.passportExpiry || null,
-        passportExpiry: !state.isCitizen ? state.passportExpiry || null : null,
       });
       onUrlUpdate();
     })

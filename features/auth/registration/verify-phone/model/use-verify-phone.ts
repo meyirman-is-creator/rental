@@ -119,7 +119,6 @@ export function useVerifyPhone() {
           iin: me.iin,
           passportNumber: me.passportNumber,
           birthDate: me.birthDate,
-          driverLicenseExpiry: me.driversLicenseExpiry,
           documentFrontUrl: me.documentFrontUrl,
           documentBackUrl: me.documentBackUrl,
           selfieUrl: me.selfieUrl,

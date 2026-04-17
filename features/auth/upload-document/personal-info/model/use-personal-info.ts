@@ -9,6 +9,7 @@ import {
   type InformationsFieldName,
 } from "@/features/auth/upload-document/validation";
 import { uploadDocuments, getMe, getMyApplication, saveMeCache, getMeCache } from "@/entities/auth";
+import type { MeCacheData } from "@/entities/auth/lib/token";
 import type { DocumentUploadInput } from "@/entities/auth/model/types";
 import { FIELD_TO_FILE_KEY } from "@/entities/auth";
 import {
@@ -185,8 +186,7 @@ export function usePersonalInfo() {
     try {
       await uploadDocuments(buildInput(formState) as DocumentUploadInput);
       const [me, application] = await Promise.all([getMe(), getMyApplication().catch(() => null)]);
-      const expiryForCache = !isCitizen ? passportExpiry : null;
-      saveMeCache({
+      const meCachePayload: MeCacheData = {
         id: me.id,
         isEmailVerified: me.isEmailVerified,
         isDocumentsUploaded: me.isDocumentsUploaded,
@@ -203,15 +203,12 @@ export function usePersonalInfo() {
         iin: iin || null,
         passportNumber: passportNumber.trim() || null,
         birthDate: dateOfBirth || null,
-        driverLicenseExpiry: null,
-        idCardExpiry: expiryForCache,
-        passportExpiry: expiryForCache,
         documentFrontUrl: me.documentFrontUrl,
         documentBackUrl: me.documentBackUrl,
         selfieUrl: me.selfieUrl,
         driversLicenseUrl: application?.driversLicenseUrl ?? null,
-        selfieWithLicenseUrl: application?.selfieWithLicenseUrl ?? null,
-      });
+      };
+      saveMeCache(meCachePayload);
       const photoStepKeys = (() => {
         if (!isCitizen) return ["selfie", "passport", "drivers_license"];
         const fromUrl = searchParams.get("mode");

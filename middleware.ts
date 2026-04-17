@@ -5,7 +5,8 @@ import { mapUserMeToMiddlewareMe } from "@/entities/auth/lib/map-user-me";
 const ACCESS_TOKEN_KEY = "azv_access_token";
 const REFRESH_TOKEN_KEY = "azv_refresh_token";
 const ME_CACHE_KEY = "azv_me_cache";
-const COOKIE_MAX_AGE = 30 * 24 * 60 * 60;
+/** 1 год — срок жизни access / refresh / me cache cookie */
+const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
 function getApiOrigin(): string {
   const raw =
@@ -33,48 +34,12 @@ interface MeCacheExtended extends MeData {
   iin?: string | null;
   passportNumber?: string | null;
   birthDate?: string | null;
-  driverLicenseExpiry?: string | null;
-  idCardExpiry?: string | null;
-  passportExpiry?: string | null;
   documentFrontUrl?: string | null;
   documentBackUrl?: string | null;
   selfieUrl?: string | null;
   driversLicenseUrl?: string | null;
-  selfieWithLicenseUrl?: string | null;
-  psychNeurologyCertificateUrl?: string | null;
-  pensionContributionsCertificateUrl?: string | null;
   photosStep?: number | null;
   kzDocumentsUploadMode?: "electronic" | "photo" | null;
-}
-
-async function tryRefresh(
-  refreshToken: string,
-): Promise<{ accessToken: string; refreshToken: string } | null> {
-  const MAX_ATTEMPTS = 3;
-  const origin = getApiOrigin();
-  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    try {
-      const res = await fetch(`${origin}/auth/refresh_token/`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${refreshToken}` },
-      });
-      if (!res.ok) continue;
-      const json = (await res.json()) as {
-        access_token: string;
-        refresh_token: string;
-      };
-      return {
-        accessToken: json.access_token,
-        refreshToken: json.refresh_token,
-      };
-    } catch {
-      /* retry */
-    }
-    if (attempt < MAX_ATTEMPTS - 1) {
-      await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
-    }
-  }
-  return null;
 }
 
 async function fetchMe(token: string): Promise<MeData | null> {
@@ -135,16 +100,10 @@ function buildUploadRedirectUrl(
   set("iin", cache.iin);
   set("passportNumber", cache.passportNumber);
   set("birthDate", cache.birthDate);
-  set("driverLicenseExpiry", cache.driverLicenseExpiry);
-  set("idCardExpiry", cache.idCardExpiry);
-  set("passportExpiry", cache.passportExpiry);
   set("documentFrontUrl", cache.documentFrontUrl);
   set("documentBackUrl", cache.documentBackUrl);
   set("selfieUrl", cache.selfieUrl);
   set("driversLicenseUrl", cache.driversLicenseUrl);
-  set("selfieWithLicenseUrl", cache.selfieWithLicenseUrl);
-  set("psychNeurologyCertificateUrl", cache.psychNeurologyCertificateUrl);
-  set("pensionContributionsCertificateUrl", cache.pensionContributionsCertificateUrl);
 
   if (basePath.includes("/photos")) {
     if (cache.photosStep != null) {
@@ -179,36 +138,24 @@ function clearTokenCookies(response: NextResponse): NextResponse {
   return response;
 }
 
-function setTokenCookies(
-  response: NextResponse,
-  accessToken: string,
-  refreshToken: string,
-): NextResponse {
-  response.cookies.set(ACCESS_TOKEN_KEY, accessToken, {
-    maxAge: COOKIE_MAX_AGE,
-    path: "/",
-    sameSite: "lax",
-  });
-  response.cookies.set(REFRESH_TOKEN_KEY, refreshToken, {
-    maxAge: COOKIE_MAX_AGE,
-    path: "/",
-    sameSite: "lax",
-  });
-  return response;
-}
-
 function makeResponse(
   request: NextRequest,
   redirectTo: string | null,
-  tokens: { accessToken: string; refreshToken: string } | null,
   me: MeData | null = null,
 ): NextResponse {
   const res = redirectTo
     ? NextResponse.redirect(new URL(redirectTo, request.url))
     : NextResponse.next();
-  if (tokens) setTokenCookies(res, tokens.accessToken, tokens.refreshToken);
   if (me) setMeCacheCookie(res, me, request);
   return res;
+}
+
+function isProtectedAuthPath(pathname: string): boolean {
+  return (
+    pathname.startsWith("/client") ||
+    pathname.startsWith("/auth/upload-document") ||
+    pathname.startsWith("/auth/registration/finish")
+  );
 }
 
 export async function middleware(request: NextRequest) {
@@ -221,125 +168,95 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  let accessToken = request.cookies.get(ACCESS_TOKEN_KEY)?.value;
-  const refreshTokenValue = request.cookies.get(REFRESH_TOKEN_KEY)?.value;
+  const accessToken = request.cookies.get(ACCESS_TOKEN_KEY)?.value;
 
-  if (!accessToken && !refreshTokenValue) {
-    if (
-      pathname.startsWith("/client") ||
-      pathname.startsWith("/auth/upload-document") ||
-      pathname.startsWith("/auth/registration/finish")
-    ) {
+  if (!accessToken) {
+    if (isProtectedAuthPath(pathname)) {
       return NextResponse.redirect(new URL("/auth", request.url));
     }
     return NextResponse.next();
   }
 
-  let newTokens: { accessToken: string; refreshToken: string } | null = null;
+  const cachedMe = readMeCache(request);
+  let me: MeData | null = cachedMe;
+  let meFetched = false;
 
-  if (!accessToken && refreshTokenValue) {
-    newTokens = await tryRefresh(refreshTokenValue);
-    if (!newTokens) {
-      return NextResponse.next();
-    }
-    accessToken = newTokens.accessToken;
+  if (!me) {
+    me = await fetchMe(accessToken);
+    meFetched = true;
   }
 
-  if (accessToken) {
-    const cachedMe = readMeCache(request);
-    let me: MeData | null = cachedMe;
-    let meFetched = false;
-
-    if (!me) {
-      me = await fetchMe(accessToken);
-      meFetched = true;
-
-      if (!me && refreshTokenValue && !newTokens) {
-        newTokens = await tryRefresh(refreshTokenValue);
-        if (newTokens) {
-          accessToken = newTokens.accessToken;
-          me = await fetchMe(accessToken);
-          if (me) {
-            meFetched = true;
-          }
-        }
-      }
+  if (!me) {
+    if (pathname.startsWith("/auth")) {
+      return clearTokenCookies(NextResponse.next());
     }
-
-    if (!me) {
-      if (refreshTokenValue) {
-        return NextResponse.next();
-      }
-      if (pathname.startsWith("/auth")) {
-        return clearTokenCookies(NextResponse.next());
-      }
+    if (isProtectedAuthPath(pathname)) {
       return clearTokenCookies(NextResponse.redirect(new URL("/auth", request.url)));
     }
-
-    const meForCookie = meFetched ? me : null;
-
-    if (me.isContractsSigned !== true) {
-      if (pathname.startsWith("/auth/registration/finish")) {
-        return makeResponse(request, null, newTokens, meForCookie);
-      }
-      return makeResponse(request, "/auth/registration/finish", newTokens, meForCookie);
-    }
-
-    if (me.isCitizenKz == null) {
-      if (pathname === "/auth/upload-document" || pathname.startsWith("/auth/upload-document/map")) {
-        return makeResponse(request, null, newTokens, meForCookie);
-      }
-      return makeResponse(request, "/auth/upload-document", newTokens, meForCookie);
-    }
-
-    if (pathname.startsWith("/auth/upload-document/finish")) {
-      return makeResponse(request, null, newTokens, meForCookie);
-    }
-
-    const uploadDocumentComplete =
-      me.isInformationsFilled === true && me.isPhotosUploaded === true;
-
-    if (!uploadDocumentComplete) {
-      const onUploadDocument =
-        pathname === "/auth/upload-document" ||
-        pathname.startsWith("/auth/upload-document/informations") ||
-        pathname.startsWith("/auth/upload-document/photos") ||
-        pathname.startsWith("/auth/upload-document/finish") ||
-        pathname.startsWith("/auth/upload-document/map");
-      if (onUploadDocument) {
-        return makeResponse(request, null, newTokens, meForCookie);
-      }
-      if (!me.isInformationsFilled) {
-        const url = buildUploadRedirectUrl("/auth/upload-document/informations", me, cachedMe);
-        return makeResponse(request, url, newTokens, meForCookie);
-      }
-      if (!me.isPhotosUploaded) {
-        const url = buildUploadRedirectUrl("/auth/upload-document/photos", me, cachedMe);
-        return makeResponse(request, url, newTokens, meForCookie);
-      }
-    }
-
-    if (
-      pathname.startsWith("/auth/upload-document/photos") ||
-      pathname.startsWith("/auth/upload-document/informations") ||
-      pathname === "/auth/upload-document"
-    ) {
-      return makeResponse(request, null, newTokens, meForCookie);
-    }
-
-    if (pathname.startsWith("/auth/upload-document/map")) {
-      return makeResponse(request, null, newTokens, meForCookie);
-    }
-
-    if (pathname.startsWith("/auth")) {
-      const url = buildFinishRedirectUrl(request, me, cachedMe);
-      return makeResponse(request, url, newTokens, meForCookie);
-    }
-
-    return makeResponse(request, null, newTokens, meForCookie);
+    return clearTokenCookies(NextResponse.redirect(new URL("/auth", request.url)));
   }
 
-  return NextResponse.next();
+  const meForCookie = meFetched ? me : null;
+
+  if (me.isContractsSigned !== true) {
+    if (pathname.startsWith("/auth/registration/finish")) {
+      return makeResponse(request, null, meForCookie);
+    }
+    return makeResponse(request, "/auth/registration/finish", meForCookie);
+  }
+
+  if (me.isCitizenKz == null) {
+    if (pathname === "/auth/upload-document" || pathname.startsWith("/auth/upload-document/map")) {
+      return makeResponse(request, null, meForCookie);
+    }
+    return makeResponse(request, "/auth/upload-document", meForCookie);
+  }
+
+  if (pathname.startsWith("/auth/upload-document/finish")) {
+    return makeResponse(request, null, meForCookie);
+  }
+
+  const uploadDocumentComplete =
+    me.isInformationsFilled === true && me.isPhotosUploaded === true;
+
+  if (!uploadDocumentComplete) {
+    const onUploadDocument =
+      pathname === "/auth/upload-document" ||
+      pathname.startsWith("/auth/upload-document/informations") ||
+      pathname.startsWith("/auth/upload-document/photos") ||
+      pathname.startsWith("/auth/upload-document/finish") ||
+      pathname.startsWith("/auth/upload-document/map");
+    if (onUploadDocument) {
+      return makeResponse(request, null, meForCookie);
+    }
+    if (!me.isInformationsFilled) {
+      const url = buildUploadRedirectUrl("/auth/upload-document/informations", me, cachedMe);
+      return makeResponse(request, url, meForCookie);
+    }
+    if (!me.isPhotosUploaded) {
+      const url = buildUploadRedirectUrl("/auth/upload-document/photos", me, cachedMe);
+      return makeResponse(request, url, meForCookie);
+    }
+  }
+
+  if (
+    pathname.startsWith("/auth/upload-document/photos") ||
+    pathname.startsWith("/auth/upload-document/informations") ||
+    pathname === "/auth/upload-document"
+  ) {
+    return makeResponse(request, null, meForCookie);
+  }
+
+  if (pathname.startsWith("/auth/upload-document/map")) {
+    return makeResponse(request, null, meForCookie);
+  }
+
+  if (pathname.startsWith("/auth")) {
+    const url = buildFinishRedirectUrl(request, me, cachedMe);
+    return makeResponse(request, url, meForCookie);
+  }
+
+  return makeResponse(request, null, meForCookie);
 }
 
 export const config = {

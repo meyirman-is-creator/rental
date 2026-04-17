@@ -2,7 +2,7 @@ const ACCESS_TOKEN_KEY = "azv_access_token";
 const REFRESH_TOKEN_KEY = "azv_refresh_token";
 const ME_CACHE_KEY = "azv_me_cache";
 
-const TOKEN_MAX_AGE_DAYS = 30;
+const TOKEN_MAX_AGE_DAYS = 365;
 
 function setCookie(name: string, value: string, days: number): void {
   const expires = new Date(Date.now() + days * 864e5).toUTCString();
@@ -62,16 +62,10 @@ export interface MeCacheData {
   iin?: string | null;
   passportNumber?: string | null;
   birthDate?: string | null;
-  driverLicenseExpiry?: string | null;
-  idCardExpiry?: string | null;
-  passportExpiry?: string | null;
   documentFrontUrl?: string | null;
   documentBackUrl?: string | null;
   selfieUrl?: string | null;
   driversLicenseUrl?: string | null;
-  selfieWithLicenseUrl?: string | null;
-  psychNeurologyCertificateUrl?: string | null;
-  pensionContributionsCertificateUrl?: string | null;
   photosStep?: number | null;
   /** Режим загрузки документов для граждан КЗ: электронные PDF или фото. */
   kzDocumentsUploadMode?: "electronic" | "photo" | null;

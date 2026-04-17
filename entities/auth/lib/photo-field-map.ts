@@ -25,3 +25,13 @@ export const FIELD_TO_FILE_KEY: Record<UrlField, string[]> = {
   selfieWithLicenseUrl: ["selfie_with_license"],
   selfieUrl: ["selfie"],
 };
+
+/** Имена multipart-полей для PATCH /api/v2/auth/upload_documents (совпадают с бэкендом). */
+export const FILE_KEY_TO_API_FORM: Record<string, string> = {
+  id_front: "id_front",
+  id_back: "id_back",
+  drivers_license: "drivers_license",
+  selfie_with_license: "selfie_with_license",
+  selfie: "selfie",
+  passport: "id_front",
+};

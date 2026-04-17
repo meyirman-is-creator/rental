@@ -7,8 +7,11 @@ export {
   getMyApplication,
   getRegistrationInfo,
   uploadDocuments,
+  patchUploadDocumentFiles,
   changeEmail,
 } from "./api/auth-api";
+
+export type { KycUploadFormField } from "./api/auth-api";
 
 export {
   saveTokens,
@@ -33,7 +36,11 @@ export {
   selectServerTimeOffsetMs,
 } from "./model/selectors";
 
-export { FILE_KEY_TO_FIELD, FIELD_TO_FILE_KEY } from "./lib/photo-field-map";
+export {
+  FILE_KEY_TO_FIELD,
+  FIELD_TO_FILE_KEY,
+  FILE_KEY_TO_API_FORM,
+} from "./lib/photo-field-map";
 
 export type {
   AuthTokens,

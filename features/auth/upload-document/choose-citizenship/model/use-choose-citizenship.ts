@@ -25,7 +25,6 @@ export function useChooseCitizenship() {
         const [me, application] = await Promise.all([getMe(), getMyApplication()]);
         const iin = application?.iin ?? me.iin ?? null;
         const birthDate = toDateOnly(me.birthDate);
-        const driverLicenseExpiry = toDateOnly(me.driversLicenseExpiry);
         const expiry = toDateOnly(application?.idCardExpiry);
         saveMeCache({
           id: me.id,
@@ -44,9 +43,6 @@ export function useChooseCitizenship() {
           iin,
           passportNumber: me.passportNumber,
           birthDate,
-          driverLicenseExpiry,
-          idCardExpiry: expiry,
-          passportExpiry: expiry,
         });
         const params = new URLSearchParams();
         params.set("citizen", String(isCitizen));

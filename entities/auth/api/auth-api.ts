@@ -251,8 +251,50 @@ async function appendFileFromUrl(
   fd.append(field, new File([blob], name, { type: blob.type || "application/octet-stream" }));
 }
 
+/** Поля multipart для PATCH /api/v2/auth/upload_documents (kyc.py). */
+export type KycUploadFormField =
+  | "id_front"
+  | "id_back"
+  | "drivers_license"
+  | "selfie_with_license"
+  | "selfie"
+  | "psych_neurology_certificate"
+  | "pension_contributions_certificate";
+
+/**
+ * Загрузка файлов документов напрямую в KYC (без /api/v1/storage/upload).
+ * По умолчанию overwrite=true — можно перезаписать уже загруженный документ.
+ */
+export async function patchUploadDocumentFiles(
+  files: Partial<Record<KycUploadFormField, File | Blob>>,
+  options?: { overwrite?: boolean },
+): Promise<void> {
+  const fd = new FormData();
+  let hasFile = false;
+  for (const [key, file] of Object.entries(files) as [KycUploadFormField, File | Blob | undefined][]) {
+    if (file == null) continue;
+    // browser-image-compression и воркеры иногда отдают Blob без прототипа File
+    if (file instanceof Blob) {
+      if (file instanceof File) {
+        fd.append(key, file);
+      } else {
+        fd.append(key, file, `${key}.jpg`);
+      }
+      hasFile = true;
+    }
+  }
+  if (!hasFile) return;
+  const overwrite = options?.overwrite !== false;
+  fd.append("overwrite", overwrite ? "true" : "false");
+  await authPatchFormData(
+    `${getRestApiOrigin()}/api/v2/auth/upload_documents`,
+    fd,
+  );
+}
+
 export async function uploadDocuments(
   input: DocumentUploadInput,
+  options?: { overwrite?: boolean },
 ): Promise<Application> {
   const cleaned = cleanDocumentInput(input);
   const fd = new FormData();
@@ -277,7 +319,7 @@ export async function uploadDocuments(
     fd.append("is_citizen_kz", cleaned.isCitizenKz ? "true" : "false");
   }
 
-  fd.append("overwrite", "false");
+  fd.append("overwrite", options?.overwrite ? "true" : "false");
 
   await authPatchFormData(
     `${getRestApiOrigin()}/api/v2/auth/upload_documents`,

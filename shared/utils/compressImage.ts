@@ -14,5 +14,11 @@ export async function compressImage(file: File): Promise<File> {
 
   const compressed = await imageCompression(file, COMPRESSION_OPTIONS);
   if (compressed.size >= file.size) return file;
-  return compressed;
+  if (compressed instanceof File) return compressed;
+  const blob = compressed as unknown as Blob;
+  const base = file.name.replace(/\.[^.]+$/, "") || "photo";
+  return new File([blob], `${base}.jpg`, {
+    type: blob.type || "image/jpeg",
+    lastModified: Date.now(),
+  });
 }

@@ -7,11 +7,23 @@ import { MdClose } from "react-icons/md";
 import { DocumentPhotoStep, SelfieStep, PdfUploadStep } from "@/widgets/auth/upload-document/upload-document-photo/upload-document-steps";
 import { ConfirmModal } from "@/widgets/auth/upload-document/confirm-modal";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/upload-document/consent-doc-viewer";
-import { uploadFile, deleteFile } from "@/shared/api/storage-api";
 import { compressImage } from "@/shared/utils/compressImage";
-import { uploadDocuments, getMe, getMyApplication, saveMeCache, updateMeCachePartial, getMeCache } from "@/entities/auth";
-import { FILE_KEY_TO_FIELD, FIELD_TO_FILE_KEY } from "@/entities/auth";
-import type { DocumentUploadInput } from "@/entities/auth/model/types";
+import {
+  patchUploadDocumentFiles,
+  uploadDocuments,
+  getMe,
+  getMyApplication,
+  saveMeCache,
+  updateMeCachePartial,
+  getMeCache,
+} from "@/entities/auth";
+import {
+  FILE_KEY_TO_FIELD,
+  FIELD_TO_FILE_KEY,
+  FILE_KEY_TO_API_FORM,
+} from "@/entities/auth";
+import type { DocumentUploadInput, User, Application } from "@/entities/auth/model/types";
+import type { KycUploadFormField } from "@/entities/auth";
 import { getStepsForCitizenship, type DocumentMode } from "../model/steps-config";
 import { DocumentModeSelector } from "./document-mode-selector";
 import { PdfInlinePreview } from "./pdf-inline-preview";
@@ -26,6 +38,31 @@ type FlowStep = {
   buttonText: string;
   stencilType?: "selfie" | "selfieWithDocument";
 };
+
+function pickDocumentUrlFromProfile(
+  field: keyof DocumentUploadInput,
+  me: User,
+  app: Application | null,
+): string | null {
+  switch (field) {
+    case "documentFrontUrl":
+      return me.documentFrontUrl;
+    case "documentBackUrl":
+      return me.documentBackUrl;
+    case "selfieUrl":
+      return me.selfieUrl;
+    case "driversLicenseUrl":
+      return app?.driversLicenseUrl ?? null;
+    case "selfieWithLicenseUrl":
+      return app?.selfieWithLicenseUrl ?? null;
+    case "psychNeurologyCertificateUrl":
+      return app?.psychNeurologyCertificateUrl ?? null;
+    case "pensionContributionsCertificateUrl":
+      return app?.pensionContributionsCertificateUrl ?? null;
+    default:
+      return null;
+  }
+}
 
 export function UploadPhotosFlow() {
   const t = useTranslations("authUploadDocumentPhoto");
@@ -121,10 +158,24 @@ export function UploadPhotosFlow() {
 
   const [currentStep, setCurrentStep] = useState(0);
   const [uploadedUrls, setUploadedUrls] = useState<Record<string, string>>(initialUrls);
+  // Локальные object-URL для мгновенного превью (серверный WebP генерится асинхронно Celery и поначалу 404)
+  const [localPreviews, setLocalPreviews] = useState<Record<string, string>>({});
 
   useEffect(() => {
     setUploadedUrls((prev) => ({ ...prev, ...initialUrls }));
   }, [initialUrls]);
+
+  useEffect(() => {
+    return () => {
+      for (const url of Object.values(localPreviews)) {
+        try {
+          URL.revokeObjectURL(url);
+        } catch {
+          /* noop */
+        }
+      }
+    };
+  }, [localPreviews]);
 
   useEffect(() => {
     if (steps.length === 0) return;
@@ -160,9 +211,15 @@ export function UploadPhotosFlow() {
   const handleFileUploaded = useCallback(
     async (file: File) => {
       const step = steps[currentStep];
-      if (!step) return;
+      if (!step || steps.length === 0) {
+        setError("Нет шагов загрузки. Выберите режим документов или обновите страницу.");
+        return;
+      }
       const field = FILE_KEY_TO_FIELD[step.fileKey];
-      if (!field) return;
+      if (!field) {
+        setError("Неизвестный тип документа для этого шага.");
+        return;
+      }
 
       if (step.type === "pdf") {
         const ok =
@@ -178,22 +235,52 @@ export function UploadPhotosFlow() {
       try {
         const isPdf = step.type === "pdf";
         const toUpload = isPdf ? file : await compressImage(file);
-        const result = await uploadFile(toUpload, "documents");
-        await uploadDocuments({ [field]: result.url } as DocumentUploadInput);
-        const nextUrls = { ...uploadedUrls, [step.fileKey]: result.url };
+        const apiFormKey = FILE_KEY_TO_API_FORM[step.fileKey];
+        if (!apiFormKey) {
+          setError("Неизвестный тип шага загрузки");
+          return;
+        }
+
+        const localBlobUrl = !isPdf ? URL.createObjectURL(toUpload) : null;
+        if (localBlobUrl) {
+          setLocalPreviews((prev) => {
+            const old = prev[step.fileKey];
+            if (old) {
+              try {
+                URL.revokeObjectURL(old);
+              } catch {
+                /* noop */
+              }
+            }
+            return { ...prev, [step.fileKey]: localBlobUrl };
+          });
+        }
+
+        await patchUploadDocumentFiles(
+          { [apiFormKey]: toUpload } as Partial<Record<KycUploadFormField, File>>,
+          { overwrite: true },
+        );
+        const [me, app] = await Promise.all([getMe(), getMyApplication()]);
+        const newUrl = pickDocumentUrlFromProfile(field, me, app);
+        if (!newUrl) {
+          throw new Error(
+            "Документ сохранён, но не удалось получить ссылку. Обновите страницу или попробуйте снова.",
+          );
+        }
+        const nextUrls = { ...uploadedUrls, [step.fileKey]: newUrl };
         setUploadedUrls(nextUrls);
 
         const allPhotosDone = steps.every((s) =>
-          !!(s.fileKey === step.fileKey ? result.url : nextUrls[s.fileKey])
+          !!(s.fileKey === step.fileKey ? newUrl : nextUrls[s.fileKey])
         );
         const cacheUpdate: Record<string, unknown> = {
           isPhotosUploaded: allPhotosDone,
           photosStep: currentStep,
         };
-        if (field === "documentFrontUrl") cacheUpdate.documentFrontUrl = result.url;
-        if (field === "documentBackUrl") cacheUpdate.documentBackUrl = result.url;
-        if (field === "selfieUrl") cacheUpdate.selfieUrl = result.url;
-        if (field === "driversLicenseUrl") cacheUpdate.driversLicenseUrl = result.url;
+        if (field === "documentFrontUrl") cacheUpdate.documentFrontUrl = newUrl;
+        if (field === "documentBackUrl") cacheUpdate.documentBackUrl = newUrl;
+        if (field === "selfieUrl") cacheUpdate.selfieUrl = newUrl;
+        if (field === "driversLicenseUrl") cacheUpdate.driversLicenseUrl = newUrl;
         updateMeCachePartial(cacheUpdate);
 
         router.replace(
@@ -216,11 +303,24 @@ export function UploadPhotosFlow() {
 
     setDeleting(true);
     try {
-      await deleteFile(deleteConfirm.url);
       await uploadDocuments({ [field]: null } as DocumentUploadInput);
       const nextUrls = { ...uploadedUrls };
       delete nextUrls[deleteConfirm.fileKey];
       setUploadedUrls(nextUrls);
+      setLocalPreviews((prev) => {
+        if (!(deleteConfirm.fileKey in prev)) return prev;
+        const rest = { ...prev };
+        const old = rest[deleteConfirm.fileKey];
+        if (old) {
+          try {
+            URL.revokeObjectURL(old);
+          } catch {
+            /* noop */
+          }
+        }
+        delete rest[deleteConfirm.fileKey];
+        return rest;
+      });
       setDeleteConfirm(null);
 
       const deleteCacheUpdate: Record<string, unknown> = { isPhotosUploaded: false };
@@ -262,16 +362,10 @@ export function UploadPhotosFlow() {
       iin: app?.iin ?? me.iin,
       passportNumber: me.passportNumber,
       birthDate: me.birthDate,
-      driverLicenseExpiry: me.driversLicenseExpiry,
-      idCardExpiry: app?.idCardExpiry ?? null,
-      passportExpiry: app?.idCardExpiry ?? null,
       documentFrontUrl: me.documentFrontUrl,
       documentBackUrl: me.documentBackUrl,
       selfieUrl: me.selfieUrl,
       driversLicenseUrl: app?.driversLicenseUrl ?? null,
-      selfieWithLicenseUrl: app?.selfieWithLicenseUrl ?? null,
-      psychNeurologyCertificateUrl: app?.psychNeurologyCertificateUrl ?? null,
-      pensionContributionsCertificateUrl: app?.pensionContributionsCertificateUrl ?? null,
     });
   }, []);
 
@@ -337,6 +431,9 @@ export function UploadPhotosFlow() {
 
   const step = steps[currentStep];
   const currentUrl = step ? uploadedUrls[step.fileKey] : undefined;
+  const currentLocalPreview = step ? localPreviews[step.fileKey] : undefined;
+  // Для image <img> предпочитаем локальный blob (Celery ещё не сконвертил серверный WebP сразу после загрузки).
+  const previewSrc = currentLocalPreview ?? currentUrl;
   const progressPct = steps.length > 0 ? ((currentStep + 1) / steps.length) * 100 : 0;
   const allUploaded = steps.length > 0 && steps.every((s) => !!uploadedUrls[s.fileKey]);
 
@@ -379,7 +476,18 @@ export function UploadPhotosFlow() {
                 ) : (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={currentUrl} alt={step.title} className={styles.previewImage} />
+                    <img
+                      src={previewSrc}
+                      alt={step.title}
+                      className={styles.previewImage}
+                      onError={(e) => {
+                        // Если локальный blob недоступен (например, после hot-reload) — падаем на серверный URL.
+                        const img = e.currentTarget;
+                        if (currentUrl && img.src !== currentUrl) {
+                          img.src = currentUrl;
+                        }
+                      }}
+                    />
                   </>
                 )}
                 <button

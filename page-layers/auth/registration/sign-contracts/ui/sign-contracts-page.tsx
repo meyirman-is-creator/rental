@@ -24,7 +24,7 @@ export function SignContractsPage() {
   const cardRows = [
     { label: t("labelFullName"), value: s.fullName },
     { label: t("labelLogin"), value: s.login },
-    { label: t("labelId"), value: s.visitorId, small: true as const },
+    { label: t("labelId"), value: s.userUid, small: true as const },
     { label: t("labelSignature"), value: s.signature, small: true as const },
   ];
 

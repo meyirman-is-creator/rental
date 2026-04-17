@@ -44,7 +44,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       iin: user.iin,
       passportNumber: user.passportNumber,
       birthDate: user.birthDate,
-      driverLicenseExpiry: user.driversLicenseExpiry,
       documentFrontUrl: user.documentFrontUrl,
       documentBackUrl: user.documentBackUrl,
       selfieUrl: user.selfieUrl,
