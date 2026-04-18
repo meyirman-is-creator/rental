@@ -6,7 +6,7 @@ import type { MonthStats } from "@/entities/client/my-car/detail";
 import {
   formatMinutesCompact,
   formatMoney,
-} from "@/features/client/my-cars/trip-card";
+} from "@/features/client/my-cars/trip-detail/format-trip";
 import styles from "@/page-layers/client/my-cars/detail/ui/client-my-car-detail-page.module.scss";
 
 interface StatsCardProps {

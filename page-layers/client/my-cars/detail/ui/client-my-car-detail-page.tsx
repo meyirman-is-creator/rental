@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { useMyCarDetail, useMyCarMonths } from "@/entities/client/my-car/detail";
-import { useMonthSelector } from "@/features/client/my-cars/month-selector";
+import { useMonthSelector } from "@/features/client/my-cars/detail/month-selector";
 import {
   MonthPicker,
   StatsCard,

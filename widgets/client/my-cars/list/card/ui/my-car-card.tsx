@@ -8,8 +8,8 @@ import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import type { MyCar } from "@/entities/client/my-car/list";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { formatPrice } from "@/shared/lib/utils";
-import { AvailabilityBadge } from "@/features/client/my-cars/availability-badge";
-import styles from "@/page-layers/client/my-cars/ui/client-my-cars-page.module.scss";
+import { AvailabilityBadge } from "@/features/client/my-cars/list/availability-badge";
+import styles from "@/page-layers/client/my-cars/list/ui/client-my-cars-page.module.scss";
 
 function MyCarPhotoSlider({
   photos,

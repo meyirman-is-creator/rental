@@ -7,8 +7,8 @@ import {
   formatMinutes,
   getAvailableMinutes,
   isAboveThreshold,
-} from "@/features/client/my-cars/availability-badge/lib/availability-threshold";
-import styles from "@/page-layers/client/my-cars/ui/client-my-cars-page.module.scss";
+} from "@/features/client/my-cars/list/availability-badge/lib/availability-threshold";
+import styles from "@/page-layers/client/my-cars/list/ui/client-my-cars-page.module.scss";
 
 export function AvailabilityBadge({ timer }: { timer: MyCarTimer }) {
   const t = useTranslations("clientMyCars.timer");

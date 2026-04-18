@@ -7,7 +7,7 @@ import {
   formatMoney,
   formatTripDate,
   formatTripTimeRange,
-} from "@/features/client/my-cars/trip-card";
+} from "@/features/client/my-cars/trip-detail/format-trip";
 import styles from "@/page-layers/client/my-cars/detail/ui/client-my-car-detail-page.module.scss";
 
 interface TripCardProps {
@@ -17,7 +17,7 @@ interface TripCardProps {
 const KNOWN_RENTAL_KEYS = new Set(["minutes", "hours", "days"]);
 
 export function TripCard({ trip }: TripCardProps) {
-  const t = useTranslations("clientMyCarDetail.trips");
+  const t = useTranslations("clientMyCarTripDetail");
 
   const rentalKey = KNOWN_RENTAL_KEYS.has(trip.rental_type)
     ? (trip.rental_type as "minutes" | "hours" | "days")

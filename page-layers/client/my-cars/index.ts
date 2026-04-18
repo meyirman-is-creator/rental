@@ -1,1 +1,2 @@
-export { ClientMyCarsPage } from "./ui/client-my-cars-page";
+export { ClientMyCarsPage } from "./list";
+export { ClientMyCarDetailPage } from "./detail";

@@ -27,17 +27,5 @@
     "availableMinutes": "Қолжетімді минуттар",
     "spentMinutes": "Жұмсалған минуттар",
     "earnings": "Табыс"
-  },
-  "trips": {
-    "sectionTitle": "Сапарлар",
-    "empty": "Бұл айда сапар болған жоқ",
-    "yourTrip": "Сіздің сапарыңыз",
-    "fuel": "Жанармай",
-    "delivery": "Жеткізу",
-    "rentalType": {
-      "minutes": "Минөттік",
-      "hours": "Сағаттық",
-      "days": "Тәуліктік"
-    }
   }
 }

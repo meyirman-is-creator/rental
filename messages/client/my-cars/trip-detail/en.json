@@ -1,0 +1,12 @@
+{
+  "sectionTitle": "Trips",
+  "empty": "No trips this month",
+  "yourTrip": "Your trip",
+  "fuel": "Fuel",
+  "delivery": "Delivery",
+  "rentalType": {
+    "minutes": "Per minute",
+    "hours": "Hourly",
+    "days": "Daily"
+  }
+}

@@ -3,7 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import type { TripItem } from "@/entities/client/my-car/trip-detail";
-import { TripCard } from "./trip-card";
+import { TripCard } from "@/widgets/client/my-cars/trip-detail";
 import styles from "@/page-layers/client/my-cars/detail/ui/client-my-car-detail-page.module.scss";
 
 interface TripsListProps {
@@ -11,7 +11,7 @@ interface TripsListProps {
 }
 
 export function TripsList({ trips }: TripsListProps) {
-  const t = useTranslations("clientMyCarDetail.trips");
+  const t = useTranslations("clientMyCarTripDetail");
 
   return (
     <div className={styles.tripsSection}>

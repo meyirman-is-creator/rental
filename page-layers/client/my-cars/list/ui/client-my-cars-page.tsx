@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { useMyCars } from "@/entities/client/my-car/list";
-import { useMyCarsFilters } from "@/features/client/my-cars/filters";
+import { useMyCarsFilters } from "@/features/client/my-cars/list/filters";
 import {
   AvailabilityInfoCard,
   MyCarsFilterBar,

@@ -7,8 +7,8 @@ import {
   REQUIRED_DAYS_PER_MONTH,
   REQUIRED_MINUTES_PER_MONTH,
   formatMinutes,
-} from "@/features/client/my-cars/availability-badge";
-import styles from "@/page-layers/client/my-cars/ui/client-my-cars-page.module.scss";
+} from "@/features/client/my-cars/list/availability-badge";
+import styles from "@/page-layers/client/my-cars/list/ui/client-my-cars-page.module.scss";
 
 export function AvailabilityInfoCard() {
   const t = useTranslations("clientMyCars.availabilityInfo");

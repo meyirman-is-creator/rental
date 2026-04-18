@@ -27,17 +27,5 @@
     "availableMinutes": "Доступные минуты",
     "spentMinutes": "Потраченные минуты",
     "earnings": "Заработок"
-  },
-  "trips": {
-    "sectionTitle": "Поездки",
-    "empty": "В этом месяце поездок не было",
-    "yourTrip": "Ваша поездка",
-    "fuel": "Бензин",
-    "delivery": "Доставка",
-    "rentalType": {
-      "minutes": "Поминутный",
-      "hours": "Почасовой",
-      "days": "Посуточный"
-    }
   }
 }

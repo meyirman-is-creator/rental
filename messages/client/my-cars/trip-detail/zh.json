@@ -1,0 +1,12 @@
+{
+  "sectionTitle": "行程",
+  "empty": "本月暂无行程",
+  "yourTrip": "您的行程",
+  "fuel": "燃油",
+  "delivery": "送车",
+  "rentalType": {
+    "minutes": "按分钟",
+    "hours": "按小时",
+    "days": "按天"
+  }
+}

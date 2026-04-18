@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import styles from "@/page-layers/client/my-cars/ui/client-my-cars-page.module.scss";
+import styles from "@/page-layers/client/my-cars/list/ui/client-my-cars-page.module.scss";
 
 export function MyCarsBottomSheet({
   open,
