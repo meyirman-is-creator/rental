@@ -1,0 +1,30 @@
+{
+  "title": "My cars",
+  "back": "Back",
+  "carsCount": "My cars: {count}",
+  "empty": "You don't have any cars yet",
+  "loading": "Loading...",
+  "error": "Failed to load the list",
+  "retry": "Retry",
+  "filters": {
+    "bodyType": "Body type",
+    "bodyTypeSubtitle": "Select one or more",
+    "autoClass": "Class",
+    "autoClassSubtitle": "Select a car class"
+  },
+  "timer": {
+    "label": "Available this month",
+    "minutesShort": "min"
+  },
+  "availabilityInfo": {
+    "title": "Rental availability",
+    "description": "Your car must be available for rent at least {days} days per month ({minutes} minutes).",
+    "legendOk": "Green — target met, the car is available for ≥ 15 days.",
+    "legendLow": "Red — availability below target, increase the rental window."
+  },
+  "card": {
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "photo": "Photo {number}"
+  }
+}

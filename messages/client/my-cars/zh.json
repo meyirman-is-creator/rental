@@ -1,0 +1,30 @@
+{
+  "title": "我的汽车",
+  "back": "返回",
+  "carsCount": "我的车辆：{count}",
+  "empty": "您还没有车辆",
+  "loading": "加载中...",
+  "error": "加载列表失败",
+  "retry": "重试",
+  "filters": {
+    "bodyType": "车身类型",
+    "bodyTypeSubtitle": "选择一个或多个",
+    "autoClass": "车辆级别",
+    "autoClassSubtitle": "选择车辆级别"
+  },
+  "timer": {
+    "label": "本月可用",
+    "minutesShort": "分钟"
+  },
+  "availabilityInfo": {
+    "title": "租赁可用性",
+    "description": "您的车辆每月至少需可供租赁 {days} 天（{minutes} 分钟）。",
+    "legendOk": "绿色 — 已达标，车辆可用 ≥ 15 天。",
+    "legendLow": "红色 — 可用性低于目标，请延长租赁时间。"
+  },
+  "card": {
+    "prevPhoto": "上一张照片",
+    "nextPhoto": "下一张照片",
+    "photo": "照片 {number}"
+  }
+}
