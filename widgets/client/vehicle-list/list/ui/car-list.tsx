@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Car } from "@/shared/types/car";
+import { Car } from "@/entities/client/vehicle";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { formatPrice } from "@/shared/lib/utils";
 import { useTranslations } from "next-intl";

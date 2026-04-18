@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import type { MyCar } from "@/shared/types/my-car";
+import type { MyCar } from "@/entities/client/my-car/list";
 import { MyCarCard } from "@/widgets/client/my-cars/card";
 import styles from "@/page-layers/client/my-cars/ui/client-my-cars-page.module.scss";
 

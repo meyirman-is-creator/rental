@@ -10,14 +10,14 @@ import { useRouter, useSearchParams } from "next/navigation";
 import {
   verifyCode,
   sendRegistrationSms,
-  getMe,
   saveMeCache,
-  getRedirectAfterLogin,
-} from "@/entities/auth";
+} from "@/entities/auth/session";
+import { getMe } from "@/entities/auth/me";
+import { getRedirectAfterLogin } from "@/entities/auth/registration";
 import { useAppDispatch } from "@/shared/lib/hooks";
-import { fetchMe } from "@/entities/auth/model/authSlice";
+import { fetchMe } from "@/entities/auth/session";
 import { formatPhoneForDisplay, parsePhoneFromSearch } from "../lib/phone-display";
-import { tryGetGeoForVerify } from "@/entities/auth/lib/verify-geo";
+import { tryGetGeoForVerify } from "@/entities/auth/session";
 
 const CODE_LENGTH = 4;
 const RESEND_COOLDOWN_SEC = 300;

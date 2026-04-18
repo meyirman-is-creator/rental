@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import type { User } from "@/entities/auth";
+import type { User } from "@/entities/auth/me";
 import { formatDateDisplay } from "@/shared/lib/format-date";
 import { formatPhoneDisplay } from "@/shared/lib/format-phone";
 import styles from "./personal-info.module.scss";

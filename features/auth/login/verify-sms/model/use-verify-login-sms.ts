@@ -7,16 +7,12 @@ import {
   useEffect,
 } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  verifyCode,
-  sendLoginSms,
-  getMe,
-  getMyApplication,
-  getRedirectAfterLogin,
-} from "@/entities/auth";
+import { verifyCode, sendLoginSms } from "@/entities/auth/session";
+import { getMe, getMyApplication } from "@/entities/auth/me";
+import { getRedirectAfterLogin } from "@/entities/auth/registration";
 import { useAppDispatch } from "@/shared/lib/hooks";
-import { fetchMe } from "@/entities/auth/model/authSlice";
-import { tryGetGeoForVerify } from "@/entities/auth/lib/verify-geo";
+import { fetchMe } from "@/entities/auth/session";
+import { tryGetGeoForVerify } from "@/entities/auth/session";
 
 const CODE_LENGTH = 4;
 const RESEND_COOLDOWN_SEC = 300;

@@ -2,7 +2,7 @@
 
 import { RentalStageWrapper } from "@/widgets/rental/rental-stage-wrapper";
 import { ExteriorPhotosFeature } from "@/features/rental/after-rental/exterior-photos";
-import { RentalStage } from "@/entities/rental";
+import { RentalStage } from "@/entities/client/rental";
 
 export default function ExteriorPhotosPage() {
   return (

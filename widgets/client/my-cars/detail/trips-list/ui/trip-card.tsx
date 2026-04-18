@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import type { TripItem } from "@/shared/types/my-car-detail";
+import type { TripItem } from "@/entities/client/my-car/trip-detail";
 import {
   formatMoney,
   formatTripDate,

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { IoCarSportOutline } from "react-icons/io5";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
-import type { MyCar } from "@/shared/types/my-car";
+import type { MyCar } from "@/entities/client/my-car/list";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { formatPrice } from "@/shared/lib/utils";
 import { AvailabilityBadge } from "@/features/client/my-cars/availability-badge";

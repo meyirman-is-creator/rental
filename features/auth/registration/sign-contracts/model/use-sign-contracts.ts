@@ -7,15 +7,11 @@ import {
   useEffect,
 } from "react";
 import { useRouter } from "next/navigation";
-import { signContract } from "@/entities/contracts";
+import { signContract } from "@/entities/client/contract";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
-import {
-  fetchMe,
-  selectUser,
-  getMe,
-  saveMeCache,
-  getRedirectAfterLogin,
-} from "@/entities/auth";
+import { fetchMe, selectUser, saveMeCache } from "@/entities/auth/session";
+import { getMe } from "@/entities/auth/me";
+import { getRedirectAfterLogin } from "@/entities/auth/registration";
 
 /** Значения `ContractType` на бэкенде (POST /api/v2/auth/contract_sign), не имена enum в UPPER_CASE. */
 export const SIGN_CONTRACT_TYPES = [

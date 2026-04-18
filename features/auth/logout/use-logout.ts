@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { clearTokens, clearUser } from "@/entities/auth";
+import { clearTokens, clearUser } from "@/entities/auth/session";
 import { useAppDispatch } from "@/shared/lib/hooks";
 
 /** Выход: очистка токенов, Redux, переход на /auth. */

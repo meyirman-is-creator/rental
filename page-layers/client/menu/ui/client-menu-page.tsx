@@ -14,8 +14,8 @@ import { locales, type Locale } from "@/i18n/config";
 import { setLocale } from "@/shared/lib/locale";
 import { useLogout } from "@/features/auth/logout";
 import { useAppSelector } from "@/shared/lib/hooks";
-import { selectUser } from "@/entities/auth/model/selectors";
-import type { User } from "@/entities/auth";
+import { selectUser } from "@/entities/auth/session";
+import type { User } from "@/entities/auth/me";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import {
   MenuProfileCard,

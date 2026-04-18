@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import type { MonthOption } from "@/shared/types/my-car-detail";
+import type { MonthOption } from "@/entities/client/my-car/detail";
 import styles from "@/page-layers/client/my-cars/detail/ui/client-my-car-detail-page.module.scss";
 
 interface MonthPickerProps {

@@ -16,7 +16,7 @@ import {
   selectVehicles,
   setSelectedCar,
   selectSelectedCar,
-} from "@/entities/client";
+} from "@/entities/client/vehicle";
 import { useSelectVehicleOnMap } from "@/features/client/vehicles/select-on-map";
 import type { ClientMapViewState } from "@/features/client/map/lib/map-view-state";
 import {

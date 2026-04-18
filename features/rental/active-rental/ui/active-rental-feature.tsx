@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { useAppSelector } from "@/shared/lib/hooks";
-import { selectRental, selectRentalCarId } from "@/entities/rental";
-import { useRentalNavigation } from "@/entities/rental/hooks/useRentalNavigation";
-import { Car } from "@/shared/types/car";
+import { selectRental, selectRentalCarId } from "@/entities/client/rental";
+import { useRentalNavigation } from "@/entities/client/rental/hooks/useRentalNavigation";
+import { Car } from "@/entities/client/vehicle";
 import { formatPrice } from "@/shared/lib/utils";
 import {
   MdPhone,

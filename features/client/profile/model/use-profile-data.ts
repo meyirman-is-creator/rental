@@ -2,13 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
-import {
-  fetchMe,
-  getMyApplication,
-  selectAuthStatus,
-  selectUser,
-} from "@/entities/auth";
-import type { Application } from "@/entities/auth";
+import { fetchMe, selectAuthStatus, selectUser } from "@/entities/auth/session";
+import { getMyApplication } from "@/entities/auth/me";
+import type { Application } from "@/entities/auth/me";
 
 export function useProfileData() {
   const dispatch = useAppDispatch();

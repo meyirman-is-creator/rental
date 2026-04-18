@@ -20,11 +20,11 @@ import {
 } from "react-icons/md";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { Car } from "@/shared/types/car";
+import { Car } from "@/entities/client/vehicle";
 import { formatPrice } from "@/shared/lib/utils";
 import { useAppDispatch } from "@/shared/lib/hooks";
-import { setRental } from "@/entities/rental";
-import { createMockRental } from "@/entities/rental";
+import { setRental } from "@/entities/client/rental";
+import { createMockRental } from "@/entities/client/rental";
 import {
   ClientMapCalcTrip,
   type TariffType,

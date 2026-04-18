@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { useTranslations } from "next-intl";
 import { MyCarsBottomSheet } from "@/widgets/client/my-cars/bottom-sheet";
-import type { MyCarsFilters } from "@/shared/types/my-car";
+import type { MyCarsFilters } from "@/entities/client/my-car/list";
 import styles from "@/page-layers/client/my-cars/ui/client-my-cars-page.module.scss";
 
 type SheetKey = "bodyType" | "autoClass" | null;

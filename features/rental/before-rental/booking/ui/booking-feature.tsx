@@ -7,8 +7,8 @@ import {
   selectRentalCarId,
   selectRentalBalance,
   selectRentalSelectedTariff,
-} from "@/entities/rental";
-import { Car } from "@/shared/types/car";
+} from "@/entities/client/rental";
+import { Car } from "@/entities/client/vehicle";
 import { formatPrice } from "@/shared/lib/utils";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import {

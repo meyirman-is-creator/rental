@@ -3,8 +3,8 @@
 import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/shared/lib/hooks";
-import { setSelectedCar } from "@/entities/client/model/clientMapSlice";
-import type { Car } from "@/shared/types/car";
+import { setSelectedCar } from "@/entities/client/vehicle";
+import type { Car } from "@/entities/client/vehicle";
 
 /** List row / card: select vehicle and open map. */
 export function useSelectVehicleFromList() {

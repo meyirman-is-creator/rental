@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useAppSelector } from "@/shared/lib/hooks";
-import { selectRentalBalance } from "@/entities/rental";
+import { selectRentalBalance } from "@/entities/client/rental";
 import { formatPrice } from "@/shared/lib/utils";
 import { MdStar } from "react-icons/md";
 import styles from "./finish-rental-feature.module.scss";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { MyCar } from "@/shared/types/my-car";
+import type { MyCar } from "@/entities/client/my-car/list";
 
 export type MyCarsFilterState = {
   bodyTypes: Set<string>;

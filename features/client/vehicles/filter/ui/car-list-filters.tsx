@@ -3,7 +3,7 @@
 import React from "react";
 import { MdKeyboardArrowDown } from "react-icons/md";
 import { useTranslations } from "next-intl";
-import { CarBodyType } from "@/shared/types/car";
+import { CarBodyType } from "@/entities/client/vehicle";
 import { CarListBottomSheet } from "@/widgets/client/vehicle-list/bottom-sheet";
 import styles from "@/page-layers/client/list/ui/client-list-page.module.scss";
 

@@ -12,19 +12,21 @@ import { getImageUrl } from "@/shared/utils/imageUtils";
 import {
   patchUploadDocumentFiles,
   uploadDocuments,
-  getMe,
-  getMyApplication,
-  saveMeCache,
-  updateMeCachePartial,
-  getMeCache,
-} from "@/entities/auth";
-import {
   FILE_KEY_TO_FIELD,
   FIELD_TO_FILE_KEY,
   FILE_KEY_TO_API_FORM,
-} from "@/entities/auth";
-import type { DocumentUploadInput, User, Application } from "@/entities/auth/model/types";
-import type { KycUploadFormField } from "@/entities/auth";
+} from "@/entities/auth/kyc";
+import type {
+  DocumentUploadInput,
+  KycUploadFormField,
+} from "@/entities/auth/kyc";
+import { getMe, getMyApplication } from "@/entities/auth/me";
+import {
+  saveMeCache,
+  updateMeCachePartial,
+  getMeCache,
+} from "@/entities/auth/session";
+import type { User, Application } from "@/entities/auth/me";
 import { getStepsForCitizenship, type DocumentMode } from "../model/steps-config";
 import { DocumentModeSelector } from "./document-mode-selector";
 import { PdfInlinePreview } from "./pdf-inline-preview";

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import type { MyCarTimer } from "@/shared/types/my-car";
+import type { MyCarTimer } from "@/entities/client/my-car/list";
 import {
   formatMinutes,
   getAvailableMinutes,

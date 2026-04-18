@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { mapUserMeToMiddlewareMe } from "@/entities/auth/lib/map-user-me";
+import { mapUserMeToMiddlewareMe } from "@/entities/auth/me";
 
 const ACCESS_TOKEN_KEY = "azv_access_token";
 const REFRESH_TOKEN_KEY = "azv_refresh_token";

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import type { MonthStats } from "@/shared/types/my-car-detail";
+import type { MonthStats } from "@/entities/client/my-car/detail";
 import {
   formatMinutesCompact,
   formatMoney,

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
-import { useMyCars } from "@/entities/client";
+import { useMyCars } from "@/entities/client/my-car/list";
 import { useMyCarsFilters } from "@/features/client/my-cars/filters";
 import {
   AvailabilityInfoCard,

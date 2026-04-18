@@ -3,7 +3,7 @@
 import { useCallback } from "react";
 import MapGL, { ViewStateChangeEvent, MapProvider } from "react-map-gl/mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { Car } from "@/shared/types/car";
+import { Car } from "@/entities/client/vehicle";
 import { ClientMapServiceZonePolygonMapbox } from "@/features/client/map/service-zone-polygon";
 import { ClientMapUserLocationMarkerMapbox } from "@/features/client/map/user-location-marker";
 import { ClientMapCarMarkerMapbox } from "@/features/client/map/vehicle-marker";

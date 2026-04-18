@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { MdEdit, MdPerson, MdVisibility } from "react-icons/md";
-import type { User } from "@/entities/auth";
+import type { User } from "@/entities/auth/me";
 import { getUserInitials } from "@/shared/lib/user-initials";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./profile-avatar.module.scss";

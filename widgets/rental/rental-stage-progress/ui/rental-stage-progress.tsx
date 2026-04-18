@@ -6,7 +6,7 @@ import {
   getStageIndex,
   getTotalStages,
   RENTAL_PIPELINE,
-} from "@/entities/rental";
+} from "@/entities/client/rental";
 import styles from "./rental-stage-progress.module.scss";
 
 export function RentalStageProgress() {

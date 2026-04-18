@@ -2,13 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { useAppDispatch, useAppSelector } from "./hooks";
-import { fetchMe } from "@/entities/auth/model/authSlice";
-import { selectAuthStatus, selectUser } from "@/entities/auth/model/selectors";
+import { fetchMe } from "@/entities/auth/session";
+import { selectAuthStatus, selectUser } from "@/entities/auth/session";
 import {
   getAccessToken,
   getRefreshToken,
   saveMeCache,
-} from "@/entities/auth/lib/token";
+} from "@/entities/auth/session";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();

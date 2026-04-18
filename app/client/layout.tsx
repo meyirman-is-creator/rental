@@ -11,7 +11,7 @@ import {
   MdHeadsetMic,
 } from "react-icons/md";
 import { useTranslations } from "next-intl";
-import { useVehiclesSubscription } from "@/entities/client";
+import { useVehiclesSubscription } from "@/entities/client/vehicle";
 import {
   ClientAppHeaderProvider,
   useClientAppHeader,

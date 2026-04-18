@@ -13,7 +13,7 @@ import {
   MdHelpOutline,
 } from "react-icons/md";
 import { useTranslations } from "next-intl";
-import { Car } from "@/shared/types/car";
+import { Car } from "@/entities/client/vehicle";
 import { formatPrice } from "@/shared/lib/utils";
 import styles from "@/page-layers/client/map/ui/client-map-page.module.scss";
 

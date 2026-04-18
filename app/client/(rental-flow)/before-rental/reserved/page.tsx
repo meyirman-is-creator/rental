@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { RentalStageWrapper } from "@/widgets/rental/rental-stage-wrapper";
 import { BookingFeature } from "@/features/rental/before-rental/booking";
-import { RentalStage } from "@/entities/rental";
-import { clearRental } from "@/entities/rental/model/rentalSlice";
+import { RentalStage } from "@/entities/client/rental";
+import { clearRental } from "@/entities/client/rental/model/rentalSlice";
 
 export default function ReservedPage() {
   const dispatch = useAppDispatch();

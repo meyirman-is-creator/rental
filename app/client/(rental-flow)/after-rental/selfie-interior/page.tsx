@@ -2,7 +2,7 @@
 
 import { RentalStageWrapper } from "@/widgets/rental/rental-stage-wrapper";
 import { SelfieInteriorFeature } from "@/features/rental/after-rental/selfie-interior";
-import { RentalStage } from "@/entities/rental";
+import { RentalStage } from "@/entities/client/rental";
 
 export default function SelfieInteriorPage() {
   return (

@@ -2,8 +2,8 @@
 
 import { useCallback, type Dispatch, type SetStateAction } from "react";
 import { useAppDispatch } from "@/shared/lib/hooks";
-import { setSelectedCar } from "@/entities/client/model/clientMapSlice";
-import type { Car } from "@/shared/types/car";
+import { setSelectedCar } from "@/entities/client/vehicle";
+import type { Car } from "@/entities/client/vehicle";
 import type { ClientMapViewState } from "@/features/client/map/lib/map-view-state";
 
 const DEFAULT_CAR_FOCUS_ZOOM = 15;

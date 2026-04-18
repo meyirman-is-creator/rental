@@ -3,7 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import { MdErrorOutline } from "react-icons/md";
-import type { Application, User } from "@/entities/auth";
+import type { Application, User } from "@/entities/auth/me";
 import { formatDateDisplay, isDatePassed } from "@/shared/lib/format-date";
 import { DocThumb } from "./doc-thumb";
 import styles from "./documents-section.module.scss";

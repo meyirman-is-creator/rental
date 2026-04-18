@@ -2,7 +2,8 @@ import {
   validateInformationsField,
   type InformationsFieldName,
 } from "@/features/auth/upload-document/validation";
-import { uploadDocuments, updateMeCachePartial } from "@/entities/auth";
+import { uploadDocuments } from "@/entities/auth/kyc";
+import { updateMeCachePartial } from "@/entities/auth/session";
 import {
   buildPartialInput,
   buildPartialInputFromOverrides,

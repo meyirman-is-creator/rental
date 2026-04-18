@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { sendRegistrationSms } from "@/entities/auth";
+import { sendRegistrationSms } from "@/entities/auth/session";
 import { formatPhone, parseDigits } from "../lib/phone-format";
 
 const DIGITS_ONLY = /^\d*$/;

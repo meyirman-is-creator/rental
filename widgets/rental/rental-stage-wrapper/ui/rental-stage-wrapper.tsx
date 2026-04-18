@@ -9,9 +9,9 @@ import {
   getStageIndexInPhase,
   getTotalStagesInPhase,
   RentalStage,
-} from "@/entities/rental";
-import { useRentalGuard } from "@/entities/rental/hooks/useRentalGuard";
-import { useRentalNavigation } from "@/entities/rental/hooks/useRentalNavigation";
+} from "@/entities/client/rental";
+import { useRentalGuard } from "@/entities/client/rental/hooks/useRentalGuard";
+import { useRentalNavigation } from "@/entities/client/rental/hooks/useRentalNavigation";
 import styles from "./rental-stage-wrapper.module.scss";
 
 /** Подписи этапов на русском (по labelKey). */

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { useAppSelector } from "@/shared/lib/hooks";
-import { selectServerTimeOffsetMs } from "@/entities/auth/model/selectors";
+import { selectServerTimeOffsetMs } from "@/entities/auth/session";
 import styles from "./bonus-timer.module.scss";
 
 const BONUS_DURATION_MS = 6 * 60 * 60 * 1000;

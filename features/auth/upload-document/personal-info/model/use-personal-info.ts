@@ -8,10 +8,14 @@ import {
   isInformationsFormValid,
   type InformationsFieldName,
 } from "@/features/auth/upload-document/validation";
-import { uploadDocuments, getMe, getMyApplication, saveMeCache, getMeCache } from "@/entities/auth";
-import type { MeCacheData } from "@/entities/auth/lib/token";
-import type { DocumentUploadInput } from "@/entities/auth/model/types";
-import { FIELD_TO_FILE_KEY } from "@/entities/auth";
+import { uploadDocuments, FIELD_TO_FILE_KEY } from "@/entities/auth/kyc";
+import { getMe, getMyApplication } from "@/entities/auth/me";
+import {
+  saveMeCache,
+  getMeCache,
+  type MeCacheData,
+} from "@/entities/auth/session";
+import type { DocumentUploadInput } from "@/entities/auth/kyc";
 import {
   buildInput,
   type FormState,

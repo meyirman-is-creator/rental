@@ -2,7 +2,7 @@
 
 import React, { useMemo } from "react";
 import { IoCarSportOutline } from "react-icons/io5";
-import type { MyCarDetailVehicle } from "@/shared/types/my-car-detail";
+import type { MyCarDetailVehicle } from "@/entities/client/my-car/detail";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "@/page-layers/client/my-cars/detail/ui/client-my-car-detail-page.module.scss";
 

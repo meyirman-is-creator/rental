@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { sendLoginSms } from "@/entities/auth";
+import { sendLoginSms } from "@/entities/auth/session";
 
 const DIGITS_ONLY = /^\d*$/;
 

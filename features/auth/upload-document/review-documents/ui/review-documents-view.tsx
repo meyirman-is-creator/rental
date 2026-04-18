@@ -5,8 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdEdit } from "react-icons/md";
 import { DocumentGrid } from "@/widgets/auth/upload-document/document-grid";
-import { getMe, getMyApplication, getMeCache } from "@/entities/auth";
-import type { User, Application } from "@/entities/auth/model/types";
+import { getMe, getMyApplication } from "@/entities/auth/me";
+import { getMeCache } from "@/entities/auth/session";
+import type { User, Application } from "@/entities/auth/me";
 import styles from "./review-documents-view.module.scss";
 
 interface PhotoDocumentItem {

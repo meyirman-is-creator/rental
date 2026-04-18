@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { MonthOption } from "@/shared/types/my-car-detail";
+import type { MonthOption } from "@/entities/client/my-car/detail";
 
 export interface MonthSelection {
   year: number;

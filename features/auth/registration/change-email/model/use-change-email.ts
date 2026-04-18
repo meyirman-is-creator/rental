@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { changeEmail } from "@/entities/auth";
+import { changeEmail } from "@/entities/auth/me";
 
 export interface DocViewState {
   url: string;

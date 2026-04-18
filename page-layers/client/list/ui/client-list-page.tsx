@@ -4,7 +4,7 @@ import React, { useLayoutEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { useAppSelector } from "@/shared/lib/hooks";
-import { selectVehicles } from "@/entities/client";
+import { selectVehicles } from "@/entities/client/vehicle";
 import { useSelectVehicleFromList } from "@/features/client/vehicles/select-from-list";
 import { CarListHeader, CarList } from "@/widgets/client/vehicle-list";
 import styles from "./client-list-page.module.scss";

@@ -2,8 +2,9 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { setCitizenKz } from "@/entities/client";
-import { getMe, getMyApplication, saveMeCache } from "@/entities/auth";
+import { setCitizenKz } from "@/entities/client/profile";
+import { getMe, getMyApplication } from "@/entities/auth/me";
+import { saveMeCache } from "@/entities/auth/session";
 
 export function useChooseCitizenship() {
   const router = useRouter();

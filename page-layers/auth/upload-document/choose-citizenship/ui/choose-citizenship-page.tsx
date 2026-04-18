@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useAppSelector } from "@/shared/lib/hooks";
-import { selectUser } from "@/entities/auth/model/selectors";
+import { selectUser } from "@/entities/auth/session";
 import {
   ChooseCitizenshipForm,
   useChooseCitizenship,
