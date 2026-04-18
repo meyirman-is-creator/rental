@@ -1,0 +1,455 @@
+/* ─── Container ────────────────────────────────────────── */
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+
+.headerBackBtn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid #ededed;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.15s;
+  padding: 0;
+
+  &:active {
+    transform: scale(0.94);
+    background: #f3f3f3;
+  }
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 24px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  gap: 12px;
+
+  p {
+    color: #888;
+    font-size: 15px;
+    text-align: center;
+    margin: 0;
+  }
+}
+
+.retryBtn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #222;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: #f5f5f5;
+  }
+}
+
+/* ─── Vehicle header ──────────────────────────────────── */
+.vehicleHeader {
+  background: #fff;
+  border-radius: 16px;
+  margin: 16px 16px 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vehiclePhotoWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.vehiclePhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vehiclePhotoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+  background: #e8e8e8;
+}
+
+.vehicleBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px;
+}
+
+.vehicleNameWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.vehicleName {
+  font-size: 17px;
+  font-weight: 700;
+  color: #000;
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vehicleMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+  flex-wrap: wrap;
+}
+
+.vehicleMetaChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: #f2f2f2;
+  border-radius: 6px;
+  color: #444;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.vehiclePlate {
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 3px 8px;
+  background: #f2f2f2;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Month picker ────────────────────────────────────── */
+.monthSection {
+  padding: 16px 16px 0;
+}
+
+.monthLabel {
+  margin: 0 4px 10px;
+  color: #999;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.monthList {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.monthChip {
+  flex-shrink: 0;
+  min-width: 88px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1.5px solid #e6e6e6;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+
+  &:active {
+    background: #f5f5f5;
+  }
+}
+
+.monthChipMuted {
+  opacity: 0.55;
+}
+
+.monthChipActive {
+  border-color: #111;
+  border-width: 2px;
+  background: #fff;
+  opacity: 1;
+}
+
+.monthChipTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.2;
+}
+
+.monthChipMuted .monthChipTitle {
+  color: #555;
+}
+
+.monthChipActive .monthChipTitle {
+  color: #000;
+}
+
+.monthChipYear {
+  font-size: 11px;
+  color: #999;
+  font-weight: 500;
+}
+
+/* ─── Stats card ──────────────────────────────────────── */
+.statsCard {
+  margin: 14px 16px 0;
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 16px;
+  padding: 8px 16px;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+  color: #111;
+
+  & + & {
+    border-top: 1px solid #f3f3f3;
+  }
+}
+
+.statsLabel {
+  color: #555;
+  font-weight: 500;
+}
+
+.statsValue {
+  color: #111;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.statsDivider {
+  border-top: 1px solid #ededed;
+  margin: 0;
+}
+
+.statsEarningsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 12px;
+  font-size: 16px;
+}
+
+.statsEarningsLabel {
+  color: #000;
+  font-weight: 700;
+}
+
+.statsEarningsValue {
+  color: #000;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Trips list ──────────────────────────────────────── */
+.tripsSection {
+  margin: 18px 16px 0;
+}
+
+.tripsTitle {
+  margin: 0 4px 10px;
+  color: #999;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.tripsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tripCard {
+  position: relative;
+  background: #f3f3f3;
+  border-radius: 14px;
+  padding: 14px 16px;
+  overflow: hidden;
+}
+
+.tripCardOwner {
+  background: #f3f3f3;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #111;
+    border-radius: 4px 0 0 4px;
+  }
+}
+
+.tripHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tripDate {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.2;
+}
+
+.tripTime {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #888;
+  font-weight: 500;
+}
+
+.tripType {
+  margin: 0;
+  font-size: 13px;
+  color: #111;
+  font-weight: 600;
+}
+
+.tripEarnings {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tripOwnerBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  margin-bottom: 8px;
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+
+.tripCostsList {
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed #ddd;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tripCostRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #555;
+  font-weight: 500;
+}
+
+.tripCostValue {
+  color: #333;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tripsEmpty {
+  padding: 28px 16px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  background: #fff;
+  border: 1px dashed #e3e3e3;
+  border-radius: 14px;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (min-width: 768px) {
+  .vehicleHeader {
+    margin: 20px 24px 0;
+  }
+
+  .monthSection,
+  .statsCard,
+  .tripsSection {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+}

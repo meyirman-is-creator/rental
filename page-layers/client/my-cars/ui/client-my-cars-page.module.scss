@@ -229,11 +229,20 @@
 
 /* Card */
 .card {
+  display: block;
   margin-bottom: 20px;
   background: #fff;
   border-radius: 16px;
   padding: 12px;
+  color: inherit;
+  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition: transform 0.15s;
+
+  &:active {
+    transform: scale(0.995);
+  }
 }
 
 .cardPhotoWrap {

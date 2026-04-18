@@ -1,0 +1,31 @@
+"use client";
+
+import React from "react";
+import { useTranslations } from "next-intl";
+import type { TripItem } from "@/shared/types/my-car-detail";
+import { TripCard } from "./trip-card";
+import styles from "@/page-layers/client/my-cars/detail/ui/client-my-car-detail-page.module.scss";
+
+interface TripsListProps {
+  trips: TripItem[];
+}
+
+export function TripsList({ trips }: TripsListProps) {
+  const t = useTranslations("clientMyCarDetail.trips");
+
+  return (
+    <div className={styles.tripsSection}>
+      <p className={styles.tripsTitle}>{t("sectionTitle")}</p>
+
+      {trips.length === 0 ? (
+        <div className={styles.tripsEmpty}>{t("empty")}</div>
+      ) : (
+        <div className={styles.tripsList}>
+          {trips.map((trip) => (
+            <TripCard key={trip.id} trip={trip} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

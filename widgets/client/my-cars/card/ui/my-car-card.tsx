@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { IoCarSportOutline } from "react-icons/io5";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
@@ -97,7 +98,7 @@ export function MyCarCard({ car }: { car: MyCar }) {
   const tPricing = useTranslations("common.pricing");
 
   return (
-    <div className={styles.card}>
+    <Link href={`/client/my-cars/${car.id}`} className={styles.card}>
       <MyCarPhotoSlider photos={car.photos ?? []} name={car.name}>
         <AvailabilityBadge timer={car.timer} />
       </MyCarPhotoSlider>
@@ -138,6 +139,6 @@ export function MyCarCard({ car }: { car: MyCar }) {
           </span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }

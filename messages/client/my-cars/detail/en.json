@@ -1,0 +1,43 @@
+{
+  "title": "Car",
+  "back": "Back",
+  "loading": "Loading...",
+  "error": "Failed to load data",
+  "retry": "Retry",
+  "yearSuffix": "",
+  "months": {
+    "jan": "January",
+    "feb": "February",
+    "mar": "March",
+    "apr": "April",
+    "may": "May",
+    "jun": "June",
+    "jul": "July",
+    "aug": "August",
+    "sep": "September",
+    "oct": "October",
+    "nov": "November",
+    "dec": "December"
+  },
+  "calendar": {
+    "label": "Calendar"
+  },
+  "stats": {
+    "tripsCount": "Trips count",
+    "availableMinutes": "Available minutes",
+    "spentMinutes": "Spent minutes",
+    "earnings": "Earnings"
+  },
+  "trips": {
+    "sectionTitle": "Trips",
+    "empty": "No trips this month",
+    "yourTrip": "Your trip",
+    "fuel": "Fuel",
+    "delivery": "Delivery",
+    "rentalType": {
+      "minutes": "Per minute",
+      "hours": "Hourly",
+      "days": "Daily"
+    }
+  }
+}
