@@ -1,6 +1,6 @@
 "use client";
 
-import { DocViewerModal } from "@/shared/ui/doc-viewer-modal";
+import { DocViewerModal } from "./ui/doc-viewer-modal";
 
 export function AuthDocViewer({
   url,

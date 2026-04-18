@@ -1,6 +1,6 @@
 "use client";
 
-import { DocViewerModal } from "@/shared/ui/doc-viewer-modal";
+import { DocViewerModal } from "@/features/auth/shared/doc-viewer";
 
 const CONSENT_DOC_URL = "/docs/html/consent_to_the_processing_of_personaldata.html";
 

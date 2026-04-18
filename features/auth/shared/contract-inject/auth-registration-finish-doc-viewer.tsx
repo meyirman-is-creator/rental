@@ -1,6 +1,6 @@
 "use client";
 
-import { DocViewerModal } from "@/shared/ui/doc-viewer-modal";
+import { DocViewerModal } from "@/features/auth/shared/doc-viewer";
 import { useContractHtml } from "./hooks/useContractHtml";
 import type { ContractInjectData } from "./inject-contract-data";
 
