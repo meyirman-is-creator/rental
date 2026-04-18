@@ -126,7 +126,7 @@ export function DocumentPhotoStep({
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/jpg,image/png,image/webp,image/heic,image/*"
           capture="environment"
           onChange={handleChange}
           className={styles.hiddenInput}

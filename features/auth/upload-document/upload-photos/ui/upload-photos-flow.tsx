@@ -8,6 +8,7 @@ import { DocumentPhotoStep, SelfieStep, PdfUploadStep } from "@/widgets/auth/upl
 import { ConfirmModal } from "@/widgets/auth/upload-document/confirm-modal";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/upload-document/consent-doc-viewer";
 import { compressImage } from "@/shared/utils/compressImage";
+import { getImageUrl } from "@/shared/utils/imageUtils";
 import {
   patchUploadDocumentFiles,
   uploadDocuments,
@@ -432,8 +433,11 @@ export function UploadPhotosFlow() {
   const step = steps[currentStep];
   const currentUrl = step ? uploadedUrls[step.fileKey] : undefined;
   const currentLocalPreview = step ? localPreviews[step.fileKey] : undefined;
+  /** Серверные пути uploads/... без домена — через getImageUrl, иначе браузер клеит к /auth/upload-document/photos/... */
+  const resolvedServerUrl =
+    currentUrl && !currentLocalPreview ? getImageUrl(currentUrl) ?? currentUrl : undefined;
   // Для image <img> предпочитаем локальный blob (Celery ещё не сконвертил серверный WebP сразу после загрузки).
-  const previewSrc = currentLocalPreview ?? currentUrl;
+  const previewSrc = currentLocalPreview ?? resolvedServerUrl;
   const progressPct = steps.length > 0 ? ((currentStep + 1) / steps.length) * 100 : 0;
   const allUploaded = steps.length > 0 && steps.every((s) => !!uploadedUrls[s.fileKey]);
 
@@ -468,7 +472,7 @@ export function UploadPhotosFlow() {
                 {step.type === "pdf" ? (
                   <div className={styles.pdfPreview}>
                     <PdfInlinePreview
-                      url={currentUrl}
+                      url={resolvedServerUrl ?? currentUrl!}
                       errorMessage={t("pdfPreviewError")}
                       openInNewTabLabel={t("openPdf")}
                     />
@@ -477,14 +481,15 @@ export function UploadPhotosFlow() {
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={previewSrc}
+                      src={previewSrc ?? ""}
                       alt={step.title}
                       className={styles.previewImage}
                       onError={(e) => {
                         // Если локальный blob недоступен (например, после hot-reload) — падаем на серверный URL.
                         const img = e.currentTarget;
-                        if (currentUrl && img.src !== currentUrl) {
-                          img.src = currentUrl;
+                        const fallback = resolvedServerUrl ?? currentUrl;
+                        if (fallback && img.src !== fallback) {
+                          img.src = fallback;
                         }
                       }}
                     />

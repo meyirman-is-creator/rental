@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { MdEdit, MdPerson, MdVisibility } from "react-icons/md";
 import type { User } from "@/entities/auth";
 import { getUserInitials } from "@/shared/lib/user-initials";
+import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./profile-avatar.module.scss";
 
 export interface ProfileAvatarProps {
@@ -24,15 +26,24 @@ export function ProfileAvatar({
   openPhotoAriaLabel,
 }: ProfileAvatarProps) {
   const initials = getUserInitials(user.firstName, user.lastName);
+  const selfieSrc = getImageUrl(user.selfieUrl);
 
   return (
     <div className={styles.avatarWrap}>
       <div
         className={`${styles.avatar} ${onEditPhoto || (user.selfieUrl && onOpenSelfie) ? styles.avatarWithOverlay : ""}`}
       >
-        {user.selfieUrl ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={user.selfieUrl} alt="" className={styles.avatarImg} />
+        {selfieSrc ? (
+          <Image
+            src={selfieSrc}
+            alt=""
+            width={96}
+            height={96}
+            className={styles.avatarImg}
+            unoptimized
+            sizes="96px"
+            decoding="async"
+          />
         ) : (
           <span className={styles.avatarFallback}>
             {initials || <MdPerson size={36} aria-hidden />}

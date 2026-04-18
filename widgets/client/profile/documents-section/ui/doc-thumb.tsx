@@ -2,6 +2,7 @@
 
 import React from "react";
 import { MdCheckCircle, MdVisibility } from "react-icons/md";
+import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./doc-thumb.module.scss";
 
 export interface DocThumbProps {
@@ -17,11 +18,12 @@ export function DocThumb({
   onOpenClick,
   openPhotoAriaLabel,
 }: DocThumbProps) {
+  const src = getImageUrl(url);
   return (
     <div className={`${styles.thumb} ${small ? styles.thumbSmall : ""}`}>
-      {url ? (
+      {src ? (
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={url} alt="" className={styles.thumbImg} />
+        <img src={src} alt="" className={styles.thumbImg} />
       ) : (
         <span className={styles.thumbPlaceholder} aria-hidden />
       )}

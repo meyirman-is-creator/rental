@@ -1,8 +1,10 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { MdChevronRight, MdPerson } from "react-icons/md";
+import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./profile-card.module.scss";
 
 export function MenuProfileCard({
@@ -20,12 +22,21 @@ export function MenuProfileCard({
   initials: string;
   selfieUrl?: string | null;
 }) {
+  const selfieSrc = getImageUrl(selfieUrl);
   return (
     <Link href={href} className={styles.card}>
       <div className={styles.avatarWrap}>
-        {selfieUrl ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img src={selfieUrl} alt="" className={styles.avatar} />
+        {selfieSrc ? (
+          <Image
+            src={selfieSrc}
+            alt=""
+            width={56}
+            height={56}
+            className={styles.avatar}
+            unoptimized
+            sizes="56px"
+            decoding="async"
+          />
         ) : (
           <span className={styles.avatarFallback}>
             {initials || <MdPerson size={26} aria-hidden />}

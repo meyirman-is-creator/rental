@@ -6,6 +6,7 @@ import { MdClose } from "react-icons/md";
 import { useTranslations } from "next-intl";
 import { useMobileAndWebView } from "@/shared/hooks/useMobileAndWebView";
 import { enhanceHtmlForMobile } from "@/features/auth/shared/contract-inject/inject-contract-data";
+import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./doc-viewer-modal.module.scss";
 
 export interface DocViewerModalProps {
@@ -83,7 +84,7 @@ export function DocViewerModal({
     }
     return (
       <iframe
-        src={url}
+        src={getImageUrl(url) ?? url}
         title={title}
         className={styles.iframe}
       />

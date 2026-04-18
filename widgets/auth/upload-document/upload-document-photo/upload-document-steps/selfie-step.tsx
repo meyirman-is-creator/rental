@@ -121,7 +121,7 @@ export function SelfieStep({
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/jpg,image/png,image/webp,image/heic,image/*"
           capture="user"
           onChange={handleChange}
           className={styles.hiddenInput}

@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { MdClose } from "react-icons/md";
+import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./fullscreen-photo.module.scss";
 
 export interface FullscreenPhotoProps {
@@ -47,6 +48,8 @@ export function FullscreenPhoto({
 
   if (!open || !url?.trim() || !mounted) return null;
 
+  const src = getImageUrl(url) ?? url;
+
   const node = (
     <div
       className={styles.overlay}
@@ -77,7 +80,7 @@ export function FullscreenPhoto({
         aria-label={closeAriaLabel}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={url} alt="" className={styles.image} draggable={false} />
+        <img src={src} alt="" className={styles.image} draggable={false} />
       </button>
     </div>
   );

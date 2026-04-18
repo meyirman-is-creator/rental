@@ -29,7 +29,7 @@ export function FileUploadZone({
   onFileSelect,
   onClear,
   clearLabel,
-  accept = ".pdf,.jpg,.jpeg,.png",
+  accept = ".pdf,.jpg,.jpeg,.png,.webp",
   ariaLabel,
 }: FileUploadZoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);

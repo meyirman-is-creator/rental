@@ -4,6 +4,7 @@ import React from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { MdEdit } from "react-icons/md";
+import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./document-grid.module.scss";
 
 const PdfInlinePreview = dynamic(
@@ -46,7 +47,9 @@ export function DocumentGrid({
 }: DocumentGridProps) {
   return (
     <div className={styles.documentsGrid}>
-      {documents.map((doc, index) => (
+      {documents.map((doc, index) => {
+        const resolvedUrl = doc.url ? getImageUrl(doc.url) ?? doc.url : null;
+        return (
         <div key={index} className={styles.documentCard}>
           <div className={styles.documentImageWrap}>
             <Link
@@ -57,12 +60,12 @@ export function DocumentGrid({
             >
               <MdEdit size={18} aria-hidden />
             </Link>
-            {doc.url ? (
-              isPdf(doc.url) ? (
+            {resolvedUrl ? (
+              isPdf(doc.url ?? "") ? (
                 <div className={styles.pdfBlock}>
                   <div className={styles.pdfPreviewArea}>
                     <PdfInlinePreview
-                      url={doc.url}
+                      url={resolvedUrl}
                       errorMessage={pdfPreviewError}
                       openInNewTabLabel={openPdfLabel}
                       hideFallbackLink
@@ -70,7 +73,7 @@ export function DocumentGrid({
                     />
                   </div>
                   <a
-                    href={doc.url}
+                    href={resolvedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.pdfOpenLink}
@@ -80,7 +83,7 @@ export function DocumentGrid({
                 </div>
               ) : (
                 /* eslint-disable-next-line @next/next/no-img-element */
-                <img src={doc.url} alt={doc.label} className={styles.documentImage} />
+                <img src={resolvedUrl} alt={doc.label} className={styles.documentImage} />
               )
             ) : (
               <div className={styles.noImage}>
@@ -90,7 +93,8 @@ export function DocumentGrid({
           </div>
           <p className={styles.documentLabel}>{doc.label}</p>
         </div>
-      ))}
+      );
+      })}
     </div>
   );
 }
