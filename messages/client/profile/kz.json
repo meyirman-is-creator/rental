@@ -1,0 +1,52 @@
+{
+  "title": "Менің профилім",
+  "back": "Артқа",
+  "fields": {
+    "fullName": "Толық аты-жөні",
+    "email": "Email",
+    "phone": "Телефон",
+    "birthDate": "Туған күні",
+    "iin": "ЖСН",
+    "passportNumber": "Паспорт нөмірі",
+    "notFilled": "Толтырылмаған"
+  },
+  "documents": {
+    "sectionTitle": "Құжаттар және жеке куәлікті растау",
+    "idCard": "Жеке куәлігіңіздің екі жағы:",
+    "passport": "Паспортыңыз:",
+    "driversLicense": "Жүргізуші куәлігіңіз:",
+    "selfie": "Селфи:",
+    "uploaded": "Жүктелді {current}/{total}",
+    "validUntil": "{date} дейін жарамды",
+    "expired": "{date} өткен",
+    "notUploaded": "Жүктелмеген"
+  },
+  "viewer": {
+    "openPhoto": "Толық экранда ашу",
+    "close": "Жабу"
+  },
+  "photoTitleSelfie": "Селфи",
+  "photoTitleIdFront": "Жеке куәлік — алдыңғы жағы",
+  "photoTitleIdBack": "Жеке куәлік — артқы жағы",
+  "photoTitlePassportDoc": "Паспорт",
+  "photoTitleDriversLicense": "Жүргізуші куәлігі",
+  "actions": {
+    "logout": "Аккаунттан шығу",
+    "deleteAccount": "Аккаунтты жою"
+  },
+  "logoutConfirm": {
+    "title": "Аккаунттан шығу керек пе?",
+    "message": "Кез келген уақытта қайта кіре аласыз.",
+    "confirm": "Шығу",
+    "cancel": "Болдырмау"
+  },
+  "deleteConfirm": {
+    "title": "Аккаунтты жою керек пе?",
+    "message": "Бұл әрекетті кері қайтару мүмкін емес. Барлық деректеріңіз біржола өшіріледі.",
+    "confirm": "Жою",
+    "cancel": "Болдырмау"
+  },
+  "errors": {
+    "failedToLoad": "Профиль деректерін жүктеу мүмкін болмады"
+  }
+}

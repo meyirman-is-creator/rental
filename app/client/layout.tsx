@@ -25,10 +25,9 @@ import {
 import { useTranslations, useLocale } from "next-intl";
 import { locales, type Locale } from "@/i18n/config";
 import { setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
-import { clearTokens } from "@/entities/auth";
+import { useLogout } from "@/features/auth/logout";
 import { useVehiclesSubscription } from "@/entities/client";
-import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
-import { clearUser } from "@/entities/auth/model/authSlice";
+import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/model/selectors";
 import type { User } from "@/entities/auth";
 import styles from "./layout.module.scss";
@@ -58,7 +57,7 @@ export default function ClientLayout({
   const router = useRouter();
   const t = useTranslations("common");
   const currentLocale = useLocale() as Locale;
-  const dispatch = useAppDispatch();
+  const logout = useLogout();
   const user = useAppSelector(selectUser);
   useVehiclesSubscription();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -217,9 +216,7 @@ export default function ClientLayout({
             className={styles.sidebarLogout}
             onClick={() => {
               closeSidebar();
-              clearTokens();
-              dispatch(clearUser());
-              router.push("/auth");
+              logout();
             }}
           >
             <MdLogout size={22} />

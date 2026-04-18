@@ -1,0 +1,10 @@
+export { ProfileHeader } from "./profile-header";
+export type { ProfileHeaderProps } from "./profile-header";
+export { ProfileAvatar } from "./profile-avatar";
+export type { ProfileAvatarProps } from "./profile-avatar";
+export { PersonalInfo } from "./personal-info";
+export type { PersonalInfoProps } from "./personal-info";
+export { DocumentsSection, DocThumb } from "./documents-section";
+export type { DocumentsSectionProps, DocThumbProps } from "./documents-section";
+export { AccountActions } from "./account-actions";
+export type { AccountActionsProps } from "./account-actions";

@@ -1,0 +1,52 @@
+{
+  "title": "我的资料",
+  "back": "返回",
+  "fields": {
+    "fullName": "全名",
+    "email": "邮箱",
+    "phone": "电话",
+    "birthDate": "出生日期",
+    "iin": "IIN",
+    "passportNumber": "护照号码",
+    "notFilled": "未填写"
+  },
+  "documents": {
+    "sectionTitle": "证件与身份验证",
+    "idCard": "您的身份证（正反面）：",
+    "passport": "您的护照：",
+    "driversLicense": "您的驾驶证：",
+    "selfie": "自拍：",
+    "uploaded": "已上传 {current}/{total}",
+    "validUntil": "有效期至 {date}",
+    "expired": "已于 {date} 过期",
+    "notUploaded": "未上传"
+  },
+  "viewer": {
+    "openPhoto": "全屏打开",
+    "close": "关闭"
+  },
+  "photoTitleSelfie": "自拍",
+  "photoTitleIdFront": "身份证 — 正面",
+  "photoTitleIdBack": "身份证 — 背面",
+  "photoTitlePassportDoc": "护照",
+  "photoTitleDriversLicense": "驾驶证",
+  "actions": {
+    "logout": "退出登录",
+    "deleteAccount": "删除账号"
+  },
+  "logoutConfirm": {
+    "title": "退出登录？",
+    "message": "您可以随时重新登录。",
+    "confirm": "退出",
+    "cancel": "取消"
+  },
+  "deleteConfirm": {
+    "title": "删除账号？",
+    "message": "此操作无法撤销。您的所有数据将被永久删除。",
+    "confirm": "删除",
+    "cancel": "取消"
+  },
+  "errors": {
+    "failedToLoad": "无法加载资料信息"
+  }
+}

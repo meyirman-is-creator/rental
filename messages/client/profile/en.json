@@ -1,0 +1,52 @@
+{
+  "title": "My profile",
+  "back": "Back",
+  "fields": {
+    "fullName": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "birthDate": "Date of birth",
+    "iin": "IIN",
+    "passportNumber": "Passport number",
+    "notFilled": "Not filled"
+  },
+  "documents": {
+    "sectionTitle": "Documents and identity verification",
+    "idCard": "Your ID card, both sides:",
+    "passport": "Your passport:",
+    "driversLicense": "Your driver's license:",
+    "selfie": "Selfie:",
+    "uploaded": "Uploaded {current}/{total}",
+    "validUntil": "Valid until {date}",
+    "expired": "Expired {date}",
+    "notUploaded": "Not uploaded"
+  },
+  "viewer": {
+    "openPhoto": "Open fullscreen",
+    "close": "Close"
+  },
+  "photoTitleSelfie": "Selfie",
+  "photoTitleIdFront": "ID card — front",
+  "photoTitleIdBack": "ID card — back",
+  "photoTitlePassportDoc": "Passport",
+  "photoTitleDriversLicense": "Driver's license",
+  "actions": {
+    "logout": "Sign out",
+    "deleteAccount": "Delete account"
+  },
+  "logoutConfirm": {
+    "title": "Sign out?",
+    "message": "You can sign back in at any time.",
+    "confirm": "Sign out",
+    "cancel": "Cancel"
+  },
+  "deleteConfirm": {
+    "title": "Delete account?",
+    "message": "This action cannot be undone. All your data will be permanently removed.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "errors": {
+    "failedToLoad": "Failed to load profile data"
+  }
+}

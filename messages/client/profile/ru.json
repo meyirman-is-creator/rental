@@ -1,0 +1,52 @@
+{
+  "title": "Мой профиль",
+  "back": "Назад",
+  "fields": {
+    "fullName": "ФИО",
+    "email": "Почта",
+    "phone": "Номер",
+    "birthDate": "День рождения",
+    "iin": "ИИН",
+    "passportNumber": "Номер паспорта",
+    "notFilled": "Не заполнено"
+  },
+  "documents": {
+    "sectionTitle": "Документы и подтверждение личности",
+    "idCard": "Ваше удостоверение личности с обоих сторон:",
+    "passport": "Ваш паспорт:",
+    "driversLicense": "Ваши водительские права:",
+    "selfie": "Селфи:",
+    "uploaded": "Загружено {current}/{total}",
+    "validUntil": "Действителен до {date}",
+    "expired": "Истёк {date}",
+    "notUploaded": "Не загружено"
+  },
+  "viewer": {
+    "openPhoto": "Открыть на весь экран",
+    "close": "Закрыть"
+  },
+  "photoTitleSelfie": "Селфи",
+  "photoTitleIdFront": "Удостоверение — лицевая сторона",
+  "photoTitleIdBack": "Удостоверение — обратная сторона",
+  "photoTitlePassportDoc": "Паспорт",
+  "photoTitleDriversLicense": "Водительские права",
+  "actions": {
+    "logout": "Выйти с аккаунта",
+    "deleteAccount": "Удалить аккаунт"
+  },
+  "logoutConfirm": {
+    "title": "Выйти из аккаунта?",
+    "message": "Вы можете войти снова в любой момент.",
+    "confirm": "Выйти",
+    "cancel": "Отмена"
+  },
+  "deleteConfirm": {
+    "title": "Удалить аккаунт?",
+    "message": "Это действие нельзя отменить. Все ваши данные будут удалены безвозвратно.",
+    "confirm": "Удалить",
+    "cancel": "Отмена"
+  },
+  "errors": {
+    "failedToLoad": "Не удалось загрузить данные профиля"
+  }
+}

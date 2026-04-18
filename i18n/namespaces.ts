@@ -11,6 +11,7 @@ export const NAMESPACES: Record<string, string | string[]> = {
   authUploadDocumentPhoto:        "auth/upload-document/photo",
   authUploadDocumentFinish:       "auth/upload-document/finish",
   clientList:                     "client/list",
+  clientProfile:                  "client/profile",
   clientMap: [
     "client/map/main",
     "client/map/calc-trip",

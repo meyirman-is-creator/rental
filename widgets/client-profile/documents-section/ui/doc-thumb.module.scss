@@ -1,0 +1,84 @@
+.thumb {
+  position: relative;
+  width: calc(50% - 5px);
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+  background: #e8e8e8;
+  overflow: hidden;
+}
+
+.thumbSmall {
+  width: 64px;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+}
+
+.thumbImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumbPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: repeating-linear-gradient(
+    45deg,
+    #eaeaea,
+    #eaeaea 10px,
+    #e0e0e0 10px,
+    #e0e0e0 20px
+  );
+  opacity: 0.6;
+}
+
+.thumbOpen {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s, background 0.15s;
+
+  &:active {
+    transform: scale(0.94);
+    background: #f2f2f2;
+  }
+}
+
+.thumbOpenSmall {
+  width: 24px;
+  height: 24px;
+  bottom: 4px;
+  left: 4px;
+}
+
+.thumbCheck {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  z-index: 1;
+}
