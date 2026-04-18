@@ -1,4 +1,4 @@
-import { ClientProfilePage } from "@/page-layers/client-profile/ui/client-profile-page";
+import { ClientProfilePage } from "@/page-layers/client/profile";
 
 export default function ProfileRoute() {
   return <ClientProfilePage />;

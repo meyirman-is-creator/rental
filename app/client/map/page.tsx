@@ -1,4 +1,4 @@
-import { ClientMapPage } from "@/page-layers/client-map/ui/client-map-page";
+import { ClientMapPage } from "@/page-layers/client/map";
 
 export default function MapRoute() {
   return <ClientMapPage />;

@@ -8,7 +8,7 @@ import {
   setConnected,
   setLastUpdated,
 } from "../model/vehiclesSlice";
-import { syncSelectedCar } from "@/page-layers/client-map/model/clientMapSlice";
+import { syncSelectedCar } from "../model/clientMapSlice";
 import { mapVehicleToCar } from "../lib/mapVehicleToCar";
 
 const POLL_MS = 15_000;

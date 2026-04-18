@@ -1,0 +1,30 @@
+"use client";
+
+import React, { type ReactNode } from "react";
+import Link from "next/link";
+import { MdChevronRight } from "react-icons/md";
+import styles from "./menu-list.module.scss";
+
+export type MenuListItem = {
+  label: string;
+  href: string;
+  icon: ReactNode;
+};
+
+export function MenuList({ items }: { items: MenuListItem[] }) {
+  return (
+    <nav className={styles.menuCard}>
+      {items.map((item) => (
+        <Link key={item.label} href={item.href} className={styles.menuItem}>
+          <span className={styles.menuIcon}>{item.icon}</span>
+          <span className={styles.menuLabel}>{item.label}</span>
+          <MdChevronRight
+            size={20}
+            className={styles.menuChevron}
+            aria-hidden
+          />
+        </Link>
+      ))}
+    </nav>
+  );
+}

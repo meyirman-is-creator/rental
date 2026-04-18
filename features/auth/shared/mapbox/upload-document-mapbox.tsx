@@ -2,7 +2,7 @@
 
 import MapGL, { MapProvider } from "react-map-gl/mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { ClientMapServiceZonePolygonMapbox } from "@/widgets/client-map/client-map-service-zone-polygon-mapbox";
+import { ClientMapServiceZonePolygonMapbox } from "@/features/client/map/service-zone-polygon";
 import { UploadDocumentCarMarker } from "./upload-document-car-marker";
 
 const MAPBOX_STYLE = "mapbox://styles/mapbox/streets-v12";

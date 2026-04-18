@@ -1,0 +1,75 @@
+.menuCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #efefef;
+  border-radius: 18px;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 12px;
+  text-decoration: none;
+  color: #151515;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 14px;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+
+  & + & {
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 54px;
+      right: 12px;
+      height: 1px;
+      background: #f0f0f0;
+    }
+  }
+
+  &:hover {
+    background: #fafafa;
+  }
+
+  &:active {
+    background: #f3f3f3;
+  }
+}
+
+.menuIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: #f3f3f3;
+  color: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.menuLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menuChevron {
+  color: #c5c5c5;
+  flex-shrink: 0;
+}

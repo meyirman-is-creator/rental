@@ -1,4 +1,4 @@
-import { ClientListPage } from "@/page-layers/client-list/ui/client-list-page";
+import { ClientListPage } from "@/page-layers/client/list";
 
 export default function ListRoute() {
   return <ClientListPage />;
