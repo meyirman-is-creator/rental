@@ -1660,32 +1660,6 @@ button.infoRow {
   }
 }
 
-/* ─── Support Button (top-left on map) ─────────────────── */
-.supportBtn {
-  position: absolute;
-  right: 16px;
-  top: 16px;
-  z-index: 10;
-  width: 44px;
-  height: 44px;
-  background: #fff;
-  color: #000;
-  border: none;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: box-shadow 0.2s, transform 0.15s;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    transform: scale(0.94);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-  }
-}
-
 /* ─── Support Sheet ────────────────────────────────────── */
 .supportBackdrop {
   position: fixed;

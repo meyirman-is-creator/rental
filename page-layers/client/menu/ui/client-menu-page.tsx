@@ -4,9 +4,9 @@ import React, { useLayoutEffect } from "react";
 import {
   MdDirectionsCar,
   MdVerifiedUser,
-  MdHeadsetMic,
   MdGavel,
   MdHistory,
+  MdBlock,
   MdLogout,
 } from "react-icons/md";
 import { useTranslations, useLocale } from "next-intl";
@@ -57,10 +57,10 @@ export function ClientMenuPage() {
   };
 
   const menuItems = [
-    { label: t("sidebar.trips"), icon: <MdHistory size={22} />, href: "#" },
+    { label: t("sidebar.tripsOnly"), icon: <MdHistory size={22} />, href: "/client/trips" },
+    { label: t("sidebar.sanctions"), icon: <MdBlock size={22} />, href: "/client/sanctions" },
     { label: t("sidebar.myCars"), icon: <MdDirectionsCar size={22} />, href: "#" },
     { label: t("sidebar.guarantor"), icon: <MdVerifiedUser size={22} />, href: "#" },
-    { label: t("sidebar.support"), icon: <MdHeadsetMic size={22} />, href: "#" },
     { label: t("sidebar.rules"), icon: <MdGavel size={22} />, href: "#" },
   ];
 

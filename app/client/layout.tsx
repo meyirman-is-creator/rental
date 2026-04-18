@@ -1,13 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
   MdMap,
   MdList,
   MdMenu,
-  MdNotifications,
   MdAdd,
+  MdHeadsetMic,
 } from "react-icons/md";
 import { useTranslations } from "next-intl";
 import { useVehiclesSubscription } from "@/entities/client";
@@ -15,6 +16,7 @@ import {
   ClientAppHeaderProvider,
   useClientAppHeader,
 } from "@/shared/lib/client-app-header";
+import { ClientMapSupports } from "@/widgets/client/map";
 import styles from "./layout.module.scss";
 
 function ClientAppHeaderBar() {
@@ -40,7 +42,7 @@ export default function ClientLayout({
   const t = useTranslations("common");
   useVehiclesSubscription();
 
-  const notificationCount = 0;
+  const [supportOpen, setSupportOpen] = useState(false);
 
   const isRentalFlow =
     pathname.includes("/before-rental") ||
@@ -89,21 +91,15 @@ export default function ClientLayout({
               </span>
               <span>{t("nav.balance")}</span>
             </Link>
-            <Link
-              href="/client/notifications"
-              className={`${styles.navItem} ${isNotificationsActive ? styles.navItemActive : ""}`}
-              aria-current={isNotificationsActive ? "page" : undefined}
+            <button
+              type="button"
+              className={styles.navItem}
+              onClick={() => setSupportOpen(true)}
+              aria-label={t("nav.support")}
             >
-              <span className={styles.navIconWrap}>
-                <MdNotifications size={24} aria-hidden />
-                {notificationCount > 0 && (
-                  <span className={styles.badge}>
-                    {notificationCount > 99 ? "99+" : notificationCount}
-                  </span>
-                )}
-              </span>
-              <span>{t("nav.notifications")}</span>
-            </Link>
+              <MdHeadsetMic size={24} aria-hidden />
+              <span>{t("nav.support")}</span>
+            </button>
             <Link
               href="/client/menu"
               className={`${styles.navItem} ${isMenuActive ? styles.navItemActive : ""}`}
@@ -113,6 +109,13 @@ export default function ClientLayout({
               <span>{t("nav.menu")}</span>
             </Link>
           </nav>
+        )}
+
+        {!isRentalFlow && (
+          <ClientMapSupports
+            open={supportOpen}
+            onClose={() => setSupportOpen(false)}
+          />
         )}
       </ClientAppHeaderProvider>
     </div>

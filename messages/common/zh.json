@@ -5,7 +5,8 @@
     "menu": "菜单",
     "balance": "余额",
     "notifications": "通知",
-    "profile": "我的"
+    "profile": "我的",
+    "support": "客服"
   },
   "actions": {
     "close": "关闭",
@@ -38,7 +39,8 @@
   },
   "sidebar": {
     "myProfile": "我的资料",
-    "trips": "行程与罚款",
+    "tripsOnly": "行程",
+    "sanctions": "处罚",
     "myCars": "我的汽车",
     "wallet": "钱包",
     "carList": "车辆列表",

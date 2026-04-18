@@ -5,7 +5,8 @@
     "menu": "Меню",
     "balance": "Баланс",
     "notifications": "Уведомления",
-    "profile": "Профиль"
+    "profile": "Профиль",
+    "support": "Поддержка"
   },
   "actions": {
     "close": "Закрыть",
@@ -38,7 +39,8 @@
   },
   "sidebar": {
     "myProfile": "Мой профиль",
-    "trips": "Поездки и санкции",
+    "tripsOnly": "Поездки",
+    "sanctions": "Санкции",
     "myCars": "Мои авто",
     "wallet": "Кошелек",
     "carList": "Список авто",

@@ -23,13 +23,9 @@ import {
   MdAdd,
   MdRemove,
   MdMyLocation,
-  MdHeadsetMic,
 } from "react-icons/md";
 import styles from "./client-map-page.module.scss";
-import {
-  ClientMapCarBottomSheet,
-  ClientMapSupports,
-} from "@/widgets/client/map";
+import { ClientMapCarBottomSheet } from "@/widgets/client/map";
 
 // ─── Zoom constraints ───────────────────────────────────────────
 const ZOOM = { MIN: 10, MAX: 18, DEFAULT: 13, CAR_FOCUS: 15 } as const;
@@ -118,7 +114,6 @@ export function ClientMapPage() {
   }, []);
 
   const [sheetExpanded, setSheetExpanded] = useState(false);
-  const [supportOpen, setSupportOpen] = useState(false);
   const handleExpandToggle = useCallback(() => {
     setSheetExpanded((prev) => !prev);
   }, []);
@@ -182,16 +177,6 @@ export function ClientMapPage() {
         )}
       </div>
 
-      <button
-        type="button"
-        className={styles.supportBtn}
-        onClick={() => setSupportOpen(true)}
-        aria-label={t("support")}
-        title={t("support")}
-      >
-        <MdHeadsetMic size={22} aria-hidden />
-      </button>
-
       <div
         className={styles.zoomControls}
         role="group"
@@ -242,10 +227,6 @@ export function ClientMapPage() {
           onExpandToggle={handleExpandToggle}
         />
       )}
-      <ClientMapSupports
-        open={supportOpen}
-        onClose={() => setSupportOpen(false)}
-      />
     </div>
   );
 }

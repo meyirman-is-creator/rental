@@ -5,7 +5,8 @@
     "menu": "Menu",
     "balance": "Balance",
     "notifications": "Alerts",
-    "profile": "Profile"
+    "profile": "Profile",
+    "support": "Support"
   },
   "actions": {
     "close": "Close",
@@ -38,7 +39,8 @@
   },
   "sidebar": {
     "myProfile": "My Profile",
-    "trips": "Trips & Penalties",
+    "tripsOnly": "Trips",
+    "sanctions": "Sanctions",
     "myCars": "My Cars",
     "wallet": "Wallet",
     "carList": "Car List",
