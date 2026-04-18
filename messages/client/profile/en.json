@@ -3,7 +3,6 @@
   "back": "Back",
   "fields": {
     "fullName": "Full name",
-    "email": "Email",
     "phone": "Phone",
     "birthDate": "Date of birth",
     "iin": "IIN",

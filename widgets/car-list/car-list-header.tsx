@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import { useTranslations } from "next-intl";
 import { CarListSearch, CarListFilters } from "@/features/client/client-list-page";
-import styles from "@/page-layers/client-list/ui/client-list-page.module.scss";
 
 export function CarListHeader({
   search,
@@ -24,14 +22,8 @@ export function CarListHeader({
   bodySheetOpen: boolean;
   onBodySheetOpenChange: (open: boolean) => void;
 }) {
-  const t = useTranslations("clientList");
-
   return (
     <>
-      <div className={styles.header}>
-        <h1 className={styles.title}>{t("title")}</h1>
-      </div>
-
       <CarListSearch value={search} onChange={onSearchChange} />
 
       <CarListFilters

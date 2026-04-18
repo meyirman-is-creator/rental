@@ -1,10 +1,18 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { MdEdit } from "react-icons/md";
-import { PdfInlinePreview } from "@/features/auth/upload-document/upload-photos/ui/pdf-inline-preview";
 import styles from "./document-grid.module.scss";
+
+const PdfInlinePreview = dynamic(
+  () =>
+    import("@/features/auth/upload-document/upload-photos/ui/pdf-inline-preview").then(
+      (m) => m.PdfInlinePreview,
+    ),
+  { ssr: false },
+);
 
 export interface DocumentGridItem {
   label: string;

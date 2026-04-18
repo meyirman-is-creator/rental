@@ -3,7 +3,6 @@
   "back": "返回",
   "fields": {
     "fullName": "全名",
-    "email": "邮箱",
     "phone": "电话",
     "birthDate": "出生日期",
     "iin": "IIN",

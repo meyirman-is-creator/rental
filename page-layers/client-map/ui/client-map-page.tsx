@@ -4,11 +4,13 @@ import React, {
   useState,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
 } from "react";
 import dynamic from "next/dynamic";
 import type { ViewStateChangeEvent } from "react-map-gl/mapbox";
 import { useTranslations } from "next-intl";
+import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { Car } from "@/shared/types/car";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
 import { selectVehicles } from "@/entities/client";
@@ -54,7 +56,14 @@ export function ClientMapPage() {
   const dispatch = useAppDispatch();
   const selectedCar = useAppSelector(selectSelectedCar);
   const t = useTranslations("clientMap");
+  const tCommon = useTranslations("common");
+  const { setHeader } = useClientAppHeader();
   const [isMounted, setIsMounted] = useState(false);
+
+  useLayoutEffect(() => {
+    setHeader({ title: tCommon("nav.map"), left: null, right: null });
+    return () => setHeader({ title: null, left: null, right: null });
+  }, [tCommon, setHeader]);
 
   useEffect(() => {
     setIsMounted(true);
@@ -73,6 +82,11 @@ export function ClientMapPage() {
   );
 
   const [viewState, setViewState] = useState<ClientMapViewState>(INITIAL_VIEW);
+
+  const [userPosition, setUserPosition] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
 
   const handleMove = useCallback((evt: ViewStateChangeEvent) => {
     setViewState(evt.viewState);
@@ -112,11 +126,6 @@ export function ClientMapPage() {
       { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
     );
   }, []);
-
-  const [userPosition, setUserPosition] = useState<{
-    lat: number;
-    lng: number;
-  } | null>(null);
 
   const [sheetExpanded, setSheetExpanded] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);

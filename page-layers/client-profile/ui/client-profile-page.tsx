@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { MdArrowBack } from "react-icons/md";
 import { useLogout } from "@/features/auth/logout";
 import {
   FullscreenPhoto,
@@ -16,13 +17,13 @@ import {
   DocumentsSection,
   PersonalInfo,
   ProfileAvatar,
-  ProfileHeader,
 } from "@/widgets/client-profile";
+import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import styles from "./client-profile-page.module.scss";
 
 export function ClientProfilePage() {
-  const t = useTranslations("clientProfile");
   const router = useRouter();
+  const t = useTranslations("clientProfile");
   const { user, status, application } = useProfileData();
   const { viewer, openPhoto, closePhoto } = useProfilePhotoViewer();
   const logout = useLogout();
@@ -38,14 +39,6 @@ export function ClientProfilePage() {
       .join(" ");
   }, [user]);
 
-  const handleBack = useCallback(() => {
-    if (typeof window !== "undefined" && window.history.length > 1) {
-      router.back();
-      return;
-    }
-    router.push("/client/map");
-  }, [router]);
-
   const handleLogout = useCallback(() => {
     setLogoutOpen(false);
     logout();
@@ -55,6 +48,26 @@ export function ClientProfilePage() {
     setDeleteOpen(false);
     deleteAccount();
   }, [deleteAccount]);
+
+  const { setHeader } = useClientAppHeader();
+
+  useLayoutEffect(() => {
+    setHeader({
+      title: t("title"),
+      left: (
+        <button
+          type="button"
+          className={styles.headerBackBtn}
+          onClick={() => router.back()}
+          aria-label={t("back")}
+        >
+          <MdArrowBack size={22} aria-hidden />
+        </button>
+      ),
+      right: null,
+    });
+    return () => setHeader({ title: null, left: null, right: null });
+  }, [t, setHeader]);
 
   if (!user && status === "loading") {
     return (
@@ -69,11 +82,6 @@ export function ClientProfilePage() {
   if (!user) {
     return (
       <div className={styles.container}>
-        <ProfileHeader
-          title={t("title")}
-          onBack={handleBack}
-          backAriaLabel={t("back")}
-        />
         <p className={styles.errorText}>{t("errors.failedToLoad")}</p>
       </div>
     );
@@ -81,12 +89,6 @@ export function ClientProfilePage() {
 
   return (
     <div className={styles.container}>
-      <ProfileHeader
-        title={t("title")}
-        onBack={handleBack}
-        backAriaLabel={t("back")}
-      />
-
       <div className={styles.scroll}>
         <ProfileAvatar
           user={user}

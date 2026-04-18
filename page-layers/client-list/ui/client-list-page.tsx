@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useLayoutEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { Car } from "@/shared/types/car";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
 import { selectVehicles } from "@/entities/client";
@@ -14,7 +15,13 @@ export function ClientListPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const t = useTranslations("clientList");
+  const { setHeader } = useClientAppHeader();
   const [search, setSearch] = useState("");
+
+  useLayoutEffect(() => {
+    setHeader({ title: t("title"), left: null, right: null });
+    return () => setHeader({ title: null, left: null, right: null });
+  }, [t, setHeader]);
   const [bodyTypes, setBodyTypes] = useState<Set<string>>(new Set());
   const [freeOnly, setFreeOnly] = useState(false);
   const [bodySheetOpen, setBodySheetOpen] = useState(false);

@@ -26,15 +26,6 @@ export function PersonalInfo({ user, fullName }: PersonalInfoProps) {
         </div>
       </section>
 
-      <section className={styles.card}>
-        <div className={styles.field}>
-          <span className={styles.fieldLabel}>{t("fields.email")}</span>
-          <span className={styles.fieldValue}>
-            {user.email || t("fields.notFilled")}
-          </span>
-        </div>
-      </section>
-
       <section className={`${styles.card} ${styles.cardRow}`}>
         <div className={`${styles.field} ${styles.fieldHalf}`}>
           <span className={styles.fieldLabel}>{t("fields.phone")}</span>

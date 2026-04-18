@@ -3,7 +3,6 @@
   "back": "Артқа",
   "fields": {
     "fullName": "Толық аты-жөні",
-    "email": "Email",
     "phone": "Телефон",
     "birthDate": "Туған күні",
     "iin": "ЖСН",

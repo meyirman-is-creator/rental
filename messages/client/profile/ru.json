@@ -3,7 +3,6 @@
   "back": "Назад",
   "fields": {
     "fullName": "ФИО",
-    "email": "Почта",
     "phone": "Номер",
     "birthDate": "День рождения",
     "iin": "ИИН",
