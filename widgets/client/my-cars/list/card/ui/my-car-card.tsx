@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { IoCarSportOutline } from "react-icons/io5";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
@@ -55,6 +55,7 @@ function MyCarPhotoSlider({
             type="button"
             className={`${styles.cardArrow} ${styles.cardArrowLeft}`}
             onClick={(e) => {
+              e.preventDefault();
               e.stopPropagation();
               prev();
             }}
@@ -66,6 +67,7 @@ function MyCarPhotoSlider({
             type="button"
             className={`${styles.cardArrow} ${styles.cardArrowRight}`}
             onClick={(e) => {
+              e.preventDefault();
               e.stopPropagation();
               next();
             }}
@@ -80,6 +82,7 @@ function MyCarPhotoSlider({
                 type="button"
                 className={`${styles.cardPhotoDot} ${i === index ? styles.cardPhotoDotActive : ""}`}
                 onClick={(e) => {
+                  e.preventDefault();
                   e.stopPropagation();
                   setIndex(i);
                 }}
@@ -95,10 +98,30 @@ function MyCarPhotoSlider({
 }
 
 export function MyCarCard({ car }: { car: MyCar }) {
+  const router = useRouter();
   const tPricing = useTranslations("common.pricing");
+  const detailHref = `/client/my-cars/${car.id}`;
+
+  const goToDetail = (e: React.MouseEvent) => {
+    const target = e.target as HTMLElement;
+    if (target.closest("button")) return;
+    router.push(detailHref);
+  };
 
   return (
-    <Link href={`/client/my-cars/${car.id}`} className={styles.card}>
+    <div
+      className={styles.card}
+      role="link"
+      tabIndex={0}
+      aria-label={car.name}
+      onClick={goToDetail}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          router.push(detailHref);
+        }
+      }}
+    >
       <MyCarPhotoSlider photos={car.photos ?? []} name={car.name}>
         <AvailabilityBadge timer={car.timer} />
       </MyCarPhotoSlider>
@@ -139,6 +162,6 @@ export function MyCarCard({ car }: { car: MyCar }) {
           </span>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }

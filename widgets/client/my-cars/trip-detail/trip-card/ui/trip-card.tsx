@@ -31,6 +31,10 @@ export function TripCard({ trip }: TripCardProps) {
     trip.is_owner_trip &&
     ((trip.fuel_cost ?? 0) > 0 || (trip.delivery_cost ?? 0) > 0);
 
+  /** Показ даты/времени от бронирования; если нет — как раньше от start_time. */
+  const tripStartForDisplay =
+    trip.reservation_time ?? trip.start_time;
+
   return (
     <div className={classes.join(" ")}>
       {trip.is_owner_trip && (
@@ -39,9 +43,9 @@ export function TripCard({ trip }: TripCardProps) {
 
       <div className={styles.tripHeader}>
         <div>
-          <p className={styles.tripDate}>{formatTripDate(trip.start_time)}</p>
+          <p className={styles.tripDate}>{formatTripDate(tripStartForDisplay)}</p>
           <p className={styles.tripTime}>
-            {formatTripTimeRange(trip.start_time, trip.end_time)}
+            {formatTripTimeRange(tripStartForDisplay, trip.end_time)}
           </p>
           <p className={styles.tripType}>{rentalLabel}</p>
         </div>
