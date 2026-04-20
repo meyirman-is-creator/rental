@@ -73,10 +73,15 @@ export function useMyCarMonths(
     };
   }, [carId, state.tick]);
 
+  const months = state.data?.months ?? [];
+  // API returns months newest-first; default to the latest (first) month, not "first with trips"
+  const defaultSelection =
+    months.length > 0 ? months[0] : (state.data?.default_selection ?? null);
+
   return {
     vehicle: state.data?.vehicle ?? null,
-    months: state.data?.months ?? [],
-    defaultSelection: state.data?.default_selection ?? null,
+    months,
+    defaultSelection,
     loading: state.loading,
     error: state.error,
     refetch,

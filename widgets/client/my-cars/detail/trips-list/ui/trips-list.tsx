@@ -8,9 +8,10 @@ import styles from "@/page-layers/client/my-cars/detail/ui/client-my-car-detail-
 
 interface TripsListProps {
   trips: TripItem[];
+  carId?: string;
 }
 
-export function TripsList({ trips }: TripsListProps) {
+export function TripsList({ trips, carId }: TripsListProps) {
   const t = useTranslations("clientMyCarTripDetail");
 
   return (
@@ -22,7 +23,7 @@ export function TripsList({ trips }: TripsListProps) {
       ) : (
         <div className={styles.tripsList}>
           {trips.map((trip) => (
-            <TripCard key={trip.id} trip={trip} />
+            <TripCard key={trip.id} trip={trip} carId={carId} />
           ))}
         </div>
       )}

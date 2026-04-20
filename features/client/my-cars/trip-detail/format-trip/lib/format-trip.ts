@@ -54,3 +54,55 @@ export function formatMoney(amount: number | null | undefined): string {
   const withSpaces = abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   return `${sign}${withSpaces} ₸`;
 }
+
+/** `20:30` из ISO. Пустая строка, если значение невалидно. */
+export function formatTimeHM(value: string | null | undefined): string {
+  const d = parseIsoSafe(value);
+  if (!d) return "";
+  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+
+/**
+ * Длительность в «человеческом» виде:
+ *  - < 60 мин → `35 мин.`
+ *  - < 24 ч   → `1 час 35 мин.`  (часов без минут → `2 часа`)
+ *  - ≥ 24 ч   → `2 дн.`
+ * Nullish → пустая строка.
+ */
+export function formatDurationHuman(
+  minutes: number | null | undefined,
+): string {
+  if (minutes == null || !Number.isFinite(minutes)) return "";
+  const total = Math.max(0, Math.trunc(minutes));
+  if (total === 0) return "0 мин.";
+
+  if (total >= 24 * 60) {
+    const days = Math.floor(total / (24 * 60));
+    return `${days} дн.`;
+  }
+
+  const hours = Math.floor(total / 60);
+  const mins = total % 60;
+
+  const parts: string[] = [];
+  if (hours > 0) parts.push(`${hours} ${pluralHours(hours)}`);
+  if (mins > 0) parts.push(`${mins} мин.`);
+  return parts.join(" ");
+}
+
+function pluralHours(n: number): string {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return "час";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "часа";
+  return "часов";
+}
+
+/** `9 ноября 2025, 15:43` — для таймлайна. */
+export function formatTripDateTime(value: string | null | undefined): string {
+  const d = parseIsoSafe(value);
+  if (!d) return "";
+  return `${d.getDate()} ${MONTH_LABELS_RU[d.getMonth()]} ${d.getFullYear()}, ${pad2(
+    d.getHours(),
+  )}:${pad2(d.getMinutes())}`;
+}

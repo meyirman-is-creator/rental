@@ -3,4 +3,7 @@ export {
   formatTripTimeRange,
   formatMinutesCompact,
   formatMoney,
+  formatTimeHM,
+  formatDurationHuman,
+  formatTripDateTime,
 } from "./lib/format-trip";

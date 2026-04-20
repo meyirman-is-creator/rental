@@ -8,5 +8,57 @@
     "minutes": "Per minute",
     "hours": "Hourly",
     "days": "Daily"
+  },
+
+  "pageTitle": "Trip details",
+  "back": "Back",
+  "loading": "Loading…",
+  "error": "Failed to load trip",
+  "retry": "Retry",
+
+  "tripHistoryTitle": "Trip history",
+  "loadRoute": "Load route",
+  "routeLoading": "Loading route…",
+  "routeUnavailable": "Route unavailable",
+  "routeError": "Failed to load route",
+  "openFullscreen": "Open fullscreen",
+  "closeFullscreen": "Close",
+  "dayPrefix": "Day",
+  "routeByDays": "By day",
+  "noCoords": "Coordinates unavailable",
+
+  "routeSummary": {
+    "title": "Route map",
+    "duration": "Duration",
+    "daysCount": "Route days",
+    "pointsCount": "Total points",
+    "under24h": "Less than 24 hours"
+  },
+
+  "tripInfo": {
+    "title": "Trip information",
+    "date": "Date",
+    "tariff": "Tariff",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "duration": "Duration",
+    "earnings": "Earnings"
+  },
+
+  "actionsTitle": "Action history",
+  "actions": {
+    "open_vehicle": "Car unlocked",
+    "close_vehicle": "Car locked",
+    "give_key": "Key handed over",
+    "take_key": "Key returned",
+    "lock_engine": "Engine locked",
+    "unlock_engine": "Engine unlocked"
+  },
+
+  "photos": {
+    "clientBefore": "Client photos before the trip",
+    "clientAfter": "Client photos after the trip",
+    "mechanicAfter": "Mechanic photos after inspection",
+    "empty": "No photos"
   }
 }

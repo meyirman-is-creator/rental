@@ -1,0 +1,156 @@
+"use client";
+
+import React, { useLayoutEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { MdArrowBack } from "react-icons/md";
+import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import {
+  useTripDaySelector,
+  useTripMapViewer,
+} from "@/features/client/my-cars/trip-detail";
+import {
+  useTripDetail,
+  useTripRoute,
+} from "@/entities/client/my-car/trip-detail";
+import {
+  TripActionHistory,
+  TripInfoCard,
+  TripMapFullscreen,
+  TripMapPreview,
+  TripPhotoSection,
+  TripRouteSummary,
+  TripTimeline,
+  TripVehicleHeader,
+} from "@/widgets/client/my-cars/trip-detail";
+import styles from "./client-trip-detail-page.module.scss";
+
+interface ClientTripDetailPageProps {
+  carId: string;
+  tripId: string;
+}
+
+export function ClientTripDetailPage({
+  carId,
+  tripId,
+}: ClientTripDetailPageProps) {
+  const router = useRouter();
+  const t = useTranslations("clientMyCarTripDetail");
+  const { setHeader } = useClientAppHeader();
+
+  const mapboxAccessToken = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ?? "";
+
+  useLayoutEffect(() => {
+    setHeader({
+      title: t("pageTitle"),
+      left: (
+        <button
+          type="button"
+          className={styles.headerBackBtn}
+          onClick={() => router.back()}
+          aria-label={t("back")}
+        >
+          <MdArrowBack size={22} aria-hidden />
+        </button>
+      ),
+      right: null,
+    });
+    return () => setHeader({ title: null, left: null, right: null });
+  }, [t, setHeader, router]);
+
+  const {
+    data: trip,
+    loading: tripLoading,
+    error: tripError,
+    refetch: refetchTrip,
+  } = useTripDetail(carId, tripId);
+
+  const {
+    route,
+    loading: routeLoading,
+    error: routeError,
+    load: loadRoute,
+  } = useTripRoute(carId, tripId);
+
+  const daySelector = useTripDaySelector(route?.days ?? []);
+  const mapViewer = useTripMapViewer();
+
+  if (tripLoading && !trip) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.loading}>
+          <p>{t("loading")}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (tripError || !trip) {
+    return (
+      <div className={styles.container}>
+        <div className={styles.error}>
+          <p>{t("error")}</p>
+          <button
+            type="button"
+            className={styles.retryBtn}
+            onClick={refetchTrip}
+          >
+            {t("retry")}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.container}>
+      <div className={styles.scroll}>
+        <TripVehicleHeader vehicle={trip.vehicle} />
+
+        <TripMapPreview
+          preview={trip.route_preview}
+          route={route}
+          selectedDayIndex={daySelector.selectedIndex}
+          routeLoading={routeLoading}
+          routeError={routeError}
+          mapboxAccessToken={mapboxAccessToken}
+          onLoadRoute={loadRoute}
+          onOpenFullscreen={mapViewer.open}
+          onSelectDay={daySelector.selectIndex}
+        />
+
+        <TripTimeline trip={trip} />
+
+        <TripRouteSummary trip={trip} route={route} />
+
+        <TripInfoCard trip={trip} />
+
+        <TripActionHistory actions={trip.action_history} />
+
+        <TripPhotoSection
+          title={t("photos.clientBefore")}
+          photos={trip.photos.client_before.photos}
+        />
+        <TripPhotoSection
+          title={t("photos.clientAfter")}
+          photos={trip.photos.client_after.photos}
+        />
+        <TripPhotoSection
+          title={t("photos.mechanicAfter")}
+          photos={trip.photos.mechanic_after_inspection.photos}
+        />
+      </div>
+
+      {mapViewer.fullscreen && route?.available !== false && route && (
+        <TripMapFullscreen
+          preview={trip.route_preview}
+          route={route}
+          selectedDayIndex={daySelector.selectedIndex}
+          mapboxAccessToken={mapboxAccessToken}
+          onSelectDay={daySelector.selectIndex}
+          onClose={mapViewer.close}
+        />
+      )}
+    </div>
+  );
+}

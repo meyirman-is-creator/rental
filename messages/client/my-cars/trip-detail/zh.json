@@ -8,5 +8,57 @@
     "minutes": "按分钟",
     "hours": "按小时",
     "days": "按天"
+  },
+
+  "pageTitle": "行程详情",
+  "back": "返回",
+  "loading": "加载中…",
+  "error": "加载行程失败",
+  "retry": "重试",
+
+  "tripHistoryTitle": "行程历史",
+  "loadRoute": "加载路线",
+  "routeLoading": "正在加载路线…",
+  "routeUnavailable": "路线不可用",
+  "routeError": "加载路线失败",
+  "openFullscreen": "全屏打开",
+  "closeFullscreen": "关闭",
+  "dayPrefix": "第",
+  "routeByDays": "按天",
+  "noCoords": "坐标不可用",
+
+  "routeSummary": {
+    "title": "路线地图",
+    "duration": "时长",
+    "daysCount": "路线天数",
+    "pointsCount": "总点数",
+    "under24h": "不足 24 小时"
+  },
+
+  "tripInfo": {
+    "title": "行程信息",
+    "date": "日期",
+    "tariff": "资费",
+    "startTime": "开始时间",
+    "endTime": "结束时间",
+    "duration": "时长",
+    "earnings": "收益"
+  },
+
+  "actionsTitle": "操作历史",
+  "actions": {
+    "open_vehicle": "车辆已解锁",
+    "close_vehicle": "车辆已锁定",
+    "give_key": "已交付钥匙",
+    "take_key": "已归还钥匙",
+    "lock_engine": "发动机已锁定",
+    "unlock_engine": "发动机已解锁"
+  },
+
+  "photos": {
+    "clientBefore": "客户行程前照片",
+    "clientAfter": "客户行程后照片",
+    "mechanicAfter": "技师检查后照片",
+    "empty": "暂无照片"
   }
 }

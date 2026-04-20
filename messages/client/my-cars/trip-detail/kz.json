@@ -8,5 +8,57 @@
     "minutes": "Минөттік",
     "hours": "Сағаттық",
     "days": "Тәуліктік"
+  },
+
+  "pageTitle": "Сапар мәліметтері",
+  "back": "Артқа",
+  "loading": "Жүктелуде…",
+  "error": "Сапарды жүктеу мүмкін болмады",
+  "retry": "Қайталау",
+
+  "tripHistoryTitle": "Сапар тарихы",
+  "loadRoute": "Маршрутты жүктеу",
+  "routeLoading": "Маршрут жүктелуде…",
+  "routeUnavailable": "Маршрут қолжетімсіз",
+  "routeError": "Маршрутты жүктеу мүмкін болмады",
+  "openFullscreen": "Толық экранда ашу",
+  "closeFullscreen": "Жабу",
+  "dayPrefix": "Күн",
+  "routeByDays": "Күндер бойынша",
+  "noCoords": "Координаттар қолжетімсіз",
+
+  "routeSummary": {
+    "title": "Маршрут картасы",
+    "duration": "Ұзақтығы",
+    "daysCount": "Маршрут күндері",
+    "pointsCount": "Барлық нүктелер",
+    "under24h": "24 сағаттан аз"
+  },
+
+  "tripInfo": {
+    "title": "Сапар туралы ақпарат",
+    "date": "Күні",
+    "tariff": "Тариф",
+    "startTime": "Басталу уақыты",
+    "endTime": "Аяқталу уақыты",
+    "duration": "Ұзақтығы",
+    "earnings": "Табыс"
+  },
+
+  "actionsTitle": "Әрекеттер тарихы",
+  "actions": {
+    "open_vehicle": "Көлік ашылды",
+    "close_vehicle": "Көлік жабылды",
+    "give_key": "Кілт берілді",
+    "take_key": "Кілт қайтарылды",
+    "lock_engine": "Қозғалтқыш құлыпталды",
+    "unlock_engine": "Қозғалтқыш құлпы ашылды"
+  },
+
+  "photos": {
+    "clientBefore": "Клиенттің сапарға дейінгі фотолары",
+    "clientAfter": "Клиенттің сапардан кейінгі фотолары",
+    "mechanicAfter": "Механиктің тексеруден кейінгі фотолары",
+    "empty": "Фото жоқ"
   }
 }

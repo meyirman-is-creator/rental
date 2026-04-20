@@ -126,7 +126,7 @@ export function ClientMyCarDetailPage({ carId }: ClientMyCarDetailPageProps) {
         ) : (
           <>
             {selected && <StatsCard stats={selected} />}
-            <TripsList trips={trips} />
+            <TripsList trips={trips} carId={carId} />
           </>
         )}
       </div>

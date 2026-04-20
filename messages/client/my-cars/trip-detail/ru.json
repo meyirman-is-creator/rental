@@ -8,5 +8,57 @@
     "minutes": "Поминутный",
     "hours": "Почасовой",
     "days": "Посуточный"
+  },
+
+  "pageTitle": "Детали поездки",
+  "back": "Назад",
+  "loading": "Загрузка…",
+  "error": "Не удалось загрузить поездку",
+  "retry": "Повторить",
+
+  "tripHistoryTitle": "История поездки",
+  "loadRoute": "Загрузить маршрут",
+  "routeLoading": "Загружаем маршрут…",
+  "routeUnavailable": "Маршрут недоступен",
+  "routeError": "Не удалось загрузить маршрут",
+  "openFullscreen": "Открыть во весь экран",
+  "closeFullscreen": "Закрыть",
+  "dayPrefix": "День",
+  "routeByDays": "По дням",
+  "noCoords": "Координаты недоступны",
+
+  "routeSummary": {
+    "title": "Карта маршрута",
+    "duration": "Длительность",
+    "daysCount": "Дней маршрута",
+    "pointsCount": "Всего точек",
+    "under24h": "Менее 24 часа"
+  },
+
+  "tripInfo": {
+    "title": "Информация о поездке",
+    "date": "Дата",
+    "tariff": "Тариф",
+    "startTime": "Время начало",
+    "endTime": "Время окончания",
+    "duration": "Продолжительность",
+    "earnings": "Заработок"
+  },
+
+  "actionsTitle": "История действии",
+  "actions": {
+    "open_vehicle": "Машина открылась",
+    "close_vehicle": "Машина закрылась",
+    "give_key": "Ключи выданы",
+    "take_key": "Ключи возвращены",
+    "lock_engine": "Двигатель заблокирован",
+    "unlock_engine": "Двигатель разблокирован"
+  },
+
+  "photos": {
+    "clientBefore": "Фото от клиента до поездки",
+    "clientAfter": "Фото от клиента после поездки",
+    "mechanicAfter": "Фото от механика после осмотра",
+    "empty": "Нет фотографий"
   }
 }

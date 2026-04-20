@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { TripItem } from "@/entities/client/my-car/trip-detail";
 import {
@@ -12,11 +13,12 @@ import styles from "@/page-layers/client/my-cars/detail/ui/client-my-car-detail-
 
 interface TripCardProps {
   trip: TripItem;
+  carId?: string;
 }
 
 const KNOWN_RENTAL_KEYS = new Set(["minutes", "hours", "days"]);
 
-export function TripCard({ trip }: TripCardProps) {
+export function TripCard({ trip, carId }: TripCardProps) {
   const t = useTranslations("clientMyCarTripDetail");
 
   const rentalKey = KNOWN_RENTAL_KEYS.has(trip.rental_type)
@@ -31,12 +33,10 @@ export function TripCard({ trip }: TripCardProps) {
     trip.is_owner_trip &&
     ((trip.fuel_cost ?? 0) > 0 || (trip.delivery_cost ?? 0) > 0);
 
-  /** Показ даты/времени от бронирования; если нет — как раньше от start_time. */
-  const tripStartForDisplay =
-    trip.reservation_time ?? trip.start_time;
+  const tripStartForDisplay = trip.reservation_time ?? trip.start_time;
 
-  return (
-    <div className={classes.join(" ")}>
+  const content = (
+    <>
       {trip.is_owner_trip && (
         <span className={styles.tripOwnerBadge}>{t("yourTrip")}</span>
       )}
@@ -73,6 +73,20 @@ export function TripCard({ trip }: TripCardProps) {
           )}
         </div>
       )}
-    </div>
+    </>
   );
+
+  if (carId) {
+    return (
+      <Link
+        href={`/client/my-cars/${encodeURIComponent(carId)}/${encodeURIComponent(trip.id)}`}
+        className={classes.join(" ")}
+        prefetch={false}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return <div className={classes.join(" ")}>{content}</div>;
 }
