@@ -1,5 +1,41 @@
 {
   "title": "行程",
-  "placeholder": "您的行程记录将显示在这里。",
-  "back": "返回"
+  "back": "返回",
+  "loading": "加载中...",
+  "error": "数据加载失败",
+  "retry": "重试",
+  "yearSuffix": "年",
+  "heroTitle": "我的行程",
+  "heroSubtitle": "按月份查看租赁记录",
+  "sectionTitle": "本月行程",
+  "empty": "本月暂无已完成的行程",
+  "withDriver": "含司机",
+  "fuel": "燃油",
+  "months": {
+    "jan": "一月",
+    "feb": "二月",
+    "mar": "三月",
+    "apr": "四月",
+    "may": "五月",
+    "jun": "六月",
+    "jul": "七月",
+    "aug": "八月",
+    "sep": "九月",
+    "oct": "十月",
+    "nov": "十一月",
+    "dec": "十二月"
+  },
+  "calendar": {
+    "label": "日历"
+  },
+  "stats": {
+    "tripsCount": "行程数量",
+    "spentMinutes": "已用分钟",
+    "totalSpent": "本月合计"
+  },
+  "rentalType": {
+    "minutes": "按分钟",
+    "hours": "按小时",
+    "days": "按天"
+  }
 }

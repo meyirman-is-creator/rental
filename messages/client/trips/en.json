@@ -1,5 +1,41 @@
 {
   "title": "Trips",
-  "placeholder": "Your trip history will appear here.",
-  "back": "Back"
+  "back": "Back",
+  "loading": "Loading...",
+  "error": "Failed to load data",
+  "retry": "Retry",
+  "yearSuffix": "",
+  "heroTitle": "My trips",
+  "heroSubtitle": "Your rental history grouped by month",
+  "sectionTitle": "Trips for the month",
+  "empty": "No completed trips for this month",
+  "withDriver": "With driver",
+  "fuel": "Fuel",
+  "months": {
+    "jan": "January",
+    "feb": "February",
+    "mar": "March",
+    "apr": "April",
+    "may": "May",
+    "jun": "June",
+    "jul": "July",
+    "aug": "August",
+    "sep": "September",
+    "oct": "October",
+    "nov": "November",
+    "dec": "December"
+  },
+  "calendar": {
+    "label": "Calendar"
+  },
+  "stats": {
+    "tripsCount": "Trips count",
+    "spentMinutes": "Spent minutes",
+    "totalSpent": "Total for the month"
+  },
+  "rentalType": {
+    "minutes": "By minute",
+    "hours": "By hour",
+    "days": "By day"
+  }
 }

@@ -1,3 +1,12 @@
+/* ─── Container ────────────────────────────────────────── */
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+
 .headerBackBtn {
   width: 40px;
   height: 40px;
@@ -19,24 +28,406 @@
   }
 }
 
-.container {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: #f7f7f7;
-  overflow: hidden;
-}
-
 .scroll {
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 20px 16px 32px;
+  padding-bottom: 24px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.placeholder {
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  gap: 12px;
+
+  p {
+    color: #888;
+    font-size: 15px;
+    text-align: center;
+    margin: 0;
+  }
+}
+
+.retryBtn {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #222;
+  background: #fff;
+  color: #222;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: #f5f5f5;
+  }
+}
+
+/* ─── Hero ──────────────────────────────────────────────── */
+.hero {
+  background: #fff;
+  border-radius: 16px;
+  margin: 16px 16px 0;
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: #000;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+}
+
+.heroSubtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #777;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ─── Month picker ────────────────────────────────────── */
+.monthSection {
+  padding: 16px 16px 0;
+}
+
+.monthLabel {
+  margin: 0 4px 10px;
+  color: #999;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.monthList {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.monthChip {
+  flex-shrink: 0;
+  min-width: 88px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1.5px solid #e6e6e6;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.2s, background 0.2s, opacity 0.2s;
+
+  &:active {
+    background: #f5f5f5;
+  }
+}
+
+.monthChipMuted {
+  opacity: 0.55;
+}
+
+.monthChipActive {
+  border-color: #111;
+  border-width: 2px;
+  background: #fff;
+  opacity: 1;
+}
+
+.monthChipTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  line-height: 1.2;
+}
+
+.monthChipMuted .monthChipTitle {
+  color: #555;
+}
+
+.monthChipActive .monthChipTitle {
+  color: #000;
+}
+
+.monthChipYear {
+  font-size: 11px;
+  color: #999;
+  font-weight: 500;
+}
+
+/* ─── Stats card ──────────────────────────────────────── */
+.statsCard {
+  margin: 14px 16px 0;
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 16px;
+  padding: 8px 16px;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+  color: #111;
+
+  & + & {
+    border-top: 1px solid #f3f3f3;
+  }
+}
+
+.statsLabel {
+  color: #555;
+  font-weight: 500;
+}
+
+.statsValue {
+  color: #111;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.statsDivider {
+  border-top: 1px solid #ededed;
+  margin: 0;
+}
+
+.statsTotalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 12px;
+  font-size: 16px;
+}
+
+.statsTotalLabel {
+  color: #000;
+  font-weight: 700;
+}
+
+.statsTotalValue {
+  color: #000;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Trips list ──────────────────────────────────────── */
+.tripsSection {
+  margin: 18px 16px 0;
+}
+
+.tripsTitle {
+  margin: 0 4px 10px;
+  color: #999;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.tripsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tripCard {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  padding: 12px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+
+  &:active {
+    transform: scale(0.99);
+    background: #fafafa;
+  }
+}
+
+.tripPhotoWrap {
+  flex-shrink: 0;
+  width: 104px;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bbb;
+}
+
+.tripPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tripBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tripHeadRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tripCarName {
   margin: 0;
   font-size: 15px;
-  line-height: 1.5;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tripPrice {
+  font-size: 15px;
+  font-weight: 800;
+  color: #000;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tripPlate {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 2px 8px;
+  background: #f2f2f2;
+  border-radius: 6px;
+  color: #444;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+}
+
+.tripDate {
+  margin: 0;
+  font-size: 13px;
+  color: #333;
+  font-weight: 600;
+}
+
+.tripTime {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+  font-weight: 500;
+}
+
+.tripMetaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tripMetaChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  background: #f5f5f5;
+  border-radius: 999px;
+  color: #444;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tripMetaChipAccent {
+  background: #111;
+  color: #fff;
+}
+
+.tripFuelRow {
+  margin: 8px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px dashed #e3e3e3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
   color: #666;
+  font-weight: 500;
+}
+
+.tripFuelValue {
+  color: #333;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tripsEmpty {
+  padding: 28px 16px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+  background: #fff;
+  border: 1px dashed #e3e3e3;
+  border-radius: 14px;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (min-width: 768px) {
+  .hero,
+  .monthSection,
+  .statsCard,
+  .tripsSection {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .tripPhotoWrap {
+    width: 128px;
+  }
 }
