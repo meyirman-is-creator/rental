@@ -4,7 +4,7 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import type { ClientTripItem } from "@/entities/client/trip/list";
 import { ClientTripCard } from "@/widgets/client/trips/list/client-trip-card";
-import styles from "@/page-layers/client/trips/ui/client-trips-page.module.scss";
+import styles from "@/page-layers/client/trips/list/ui/client-trips-list-page.module.scss";
 
 interface ClientTripsListProps {
   trips: ClientTripItem[];

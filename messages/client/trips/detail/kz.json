@@ -1,0 +1,157 @@
+{
+  "pageTitle": "Сапар мәліметтері",
+  "back": "Артқа",
+  "loading": "Жүктелуде…",
+  "error": "Сапарды жүктеу мүмкін болмады",
+  "retry": "Қайталау",
+
+  "fuel": "Жанармай",
+  "delivery": "Жеткізу",
+
+  "rentalType": {
+    "minutes": "Минөттік",
+    "hours": "Сағаттық",
+    "days": "Тәуліктік"
+  },
+
+  "tripHistoryTitle": "Сапар тарихы",
+  "loadRoute": "Маршрутты жүктеу",
+  "routeLoading": "Маршрут жүктелуде…",
+  "routeUnavailable": "Маршрут қолжетімсіз",
+  "routeError": "Маршрутты жүктеу мүмкін болмады",
+  "openFullscreen": "Толық экранда ашу",
+  "closeFullscreen": "Жабу",
+  "dayPrefix": "Күн",
+  "routeByDays": "Күндер бойынша",
+  "noCoords": "Координаттар қолжетімсіз",
+
+  "routeSummary": {
+    "title": "Маршрут картасы",
+    "duration": "Ұзақтығы",
+    "daysCount": "Маршрут күндері",
+    "pointsCount": "Барлық нүктелер",
+    "under24h": "24 сағаттан аз"
+  },
+
+  "timing": {
+    "title": "Жалдау уақыты",
+    "reservation": "Брондау",
+    "start": "Басталуы",
+    "end": "Аяқталуы",
+    "durationMinutes": "Ұзақтығы",
+    "minutesValue": "{n} мин",
+    "baseTime": "Брондалған ұзақтық",
+    "bookedMinutes": "{n} мин",
+    "bookedHours": "{n} сағ",
+    "bookedDays": "{n} тәулік",
+    "actualDaysEquiv": "Нақты (тәулік)",
+    "actualDays": "{n} тәулік"
+  },
+
+  "tripInfo": {
+    "title": "Қысқаша",
+    "date": "Күні",
+    "tariff": "Тариф",
+    "startTime": "Басталу уақыты",
+    "endTime": "Аяқталу уақыты",
+    "duration": "Ұзақтығы",
+    "withDriver": "Жүргізушімен",
+    "yes": "Иә"
+  },
+
+  "pricing": {
+    "title": "Толық тарификация",
+    "subtotalWithoutFuel": "Аралық сома (жанармайсыз)",
+    "total": "Жалпы сома",
+    "alreadyPaid": "Төленді",
+    "lines": {
+      "base_price": "Негізгі құн",
+      "open_fee": "Ашу",
+      "delivery_fee": "Жеткізу",
+      "waiting_fee": "Күту",
+      "overtime_fee": "Үзақтықтан асып кету",
+      "distance_fee": "Қашықтық",
+      "driver_fee": "Жүргізуші",
+      "rebooking_fee": "Қайта брондау",
+      "delivery_penalty_fee": "Жеткізу айыпы",
+      "fuel_fee": "Жанармай"
+    }
+  },
+
+  "priceInfo": {
+    "title": "Сапар құны",
+    "totalPaid": "Барлығы төленді"
+  },
+
+  "fuelMileage": {
+    "title": "Жанармай және жол",
+    "fuelBefore": "Дейінгі деңгей",
+    "fuelAfter": "Кейінгі деңгей",
+    "fuelAfterMainTariff": "Кейін (негізгі тариф)",
+    "fuelFee": "Жанармай жинағы",
+    "litersSuffix": "л",
+    "mileageBefore": "Жол дейін",
+    "mileageAfter": "Жол кейін",
+    "drivenKm": "Жүрілді",
+    "kmValue": "{n} км"
+  },
+
+  "transactions": {
+    "title": "Транзакциялар",
+    "colDate": "Күні",
+    "colType": "Түрі",
+    "colDesc": "Сипаттама",
+    "colAmount": "Сома",
+    "colBalanceBefore": "Баланс дейін",
+    "colBalanceAfter": "Баланс кейін"
+  },
+
+  "txTypes": {
+    "deposit": "Толықтыру",
+    "promo_bonus": "Промо бонус",
+    "company_bonus": "Компания бонусы",
+    "refund": "Қайтару",
+    "support_bonus_granted": "Қолдау бонусы",
+    "support_bonus_applied": "Қолдау бонусы есептелді",
+    "referral_bonus": "Реферал бонус",
+    "rent_open_fee": "Ашу",
+    "rent_waiting_fee": "Күту",
+    "rent_minute_charge": "Минуттық төлем",
+    "rent_overtime_fee": "Үзақтықтан асып кету",
+    "rent_distance_fee": "Қашықтық",
+    "rent_base_charge": "Негізгі төлем",
+    "rent_fuel_fee": "Жанармай",
+    "delivery_fee": "Жеткізу",
+    "delivery_penalty": "Жеткізу айыпы",
+    "manual_adjustment": "Қолмен түзету",
+    "admin_deduction": "Әкімші есебі",
+    "damage_penalty": "Зиян",
+    "fine_penalty": "Айып",
+    "sanction_penalty": "Санкция",
+    "owner_waiting_fee_share": "Иесінің үлесі",
+    "reservation_rebooking_fee": "Қайта брондау",
+    "reservation_cancellation_fee": "Болдырмау",
+    "rent_driver_fee": "Жүргізуші"
+  },
+
+  "review": {
+    "title": "Сіздің пікіріңіз",
+    "noRating": "Баға қойылмаған"
+  },
+
+  "actionsTitle": "Әрекеттер тарихы",
+  "actions": {
+    "open_vehicle": "Көлік ашылды",
+    "close_vehicle": "Көлік жабылды",
+    "give_key": "Кілт берілді",
+    "take_key": "Кілт қайтарылды",
+    "lock_engine": "Қозғалтқыш құлыпталды",
+    "unlock_engine": "Қозғалтқыш құлпы ашылды"
+  },
+
+  "photos": {
+    "clientBefore": "Сапарға дейінгі фотолар",
+    "clientAfter": "Сапардан кейінгі фотолар",
+    "empty": "Фото жоқ"
+  }
+}

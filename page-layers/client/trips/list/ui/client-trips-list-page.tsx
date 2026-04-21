@@ -15,7 +15,7 @@ import {
   TripsMonthPicker,
   TripsMonthStats,
 } from "@/widgets/client/trips/list";
-import styles from "./client-trips-page.module.scss";
+import styles from "./client-trips-list-page.module.scss";
 
 export function ClientTripsPage() {
   const router = useRouter();
@@ -123,7 +123,10 @@ export function ClientTripsPage() {
         ) : (
           <>
             {selected && <TripsMonthStats stats={selected} />}
-            <ClientTripsList trips={trips} />
+            <ClientTripsList
+              trips={trips}
+              buildHref={(trip) => `/client/trips/${trip.id}`}
+            />
           </>
         )}
       </div>

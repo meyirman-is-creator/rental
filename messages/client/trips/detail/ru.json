@@ -1,0 +1,157 @@
+{
+  "pageTitle": "Детали поездки",
+  "back": "Назад",
+  "loading": "Загрузка…",
+  "error": "Не удалось загрузить поездку",
+  "retry": "Повторить",
+
+  "fuel": "Бензин",
+  "delivery": "Доставка",
+
+  "rentalType": {
+    "minutes": "Поминутный",
+    "hours": "Почасовой",
+    "days": "Посуточный"
+  },
+
+  "tripHistoryTitle": "История поездки",
+  "loadRoute": "Загрузить маршрут",
+  "routeLoading": "Загружаем маршрут…",
+  "routeUnavailable": "Маршрут недоступен",
+  "routeError": "Не удалось загрузить маршрут",
+  "openFullscreen": "Открыть во весь экран",
+  "closeFullscreen": "Закрыть",
+  "dayPrefix": "День",
+  "routeByDays": "По дням",
+  "noCoords": "Координаты недоступны",
+
+  "routeSummary": {
+    "title": "Карта маршрута",
+    "duration": "Длительность",
+    "daysCount": "Дней маршрута",
+    "pointsCount": "Всего точек",
+    "under24h": "Менее 24 часа"
+  },
+
+  "timing": {
+    "title": "Время аренды",
+    "reservation": "Время бронирования",
+    "start": "Время начала",
+    "end": "Время окончания",
+    "durationMinutes": "Длительность",
+    "minutesValue": "{n} мин",
+    "baseTime": "Базовое время",
+    "bookedMinutes": "{n} мин",
+    "bookedHours": "{n} ч",
+    "bookedDays": "{n} дн.",
+    "actualDaysEquiv": "Фактически (сутки)",
+    "actualDays": "{n} дн."
+  },
+
+  "tripInfo": {
+    "title": "Дополнительно",
+    "date": "Дата",
+    "tariff": "Тариф",
+    "startTime": "Время начало",
+    "endTime": "Время окончания",
+    "duration": "Продолжительность",
+    "withDriver": "С водителем",
+    "yes": "Да"
+  },
+
+  "pricing": {
+    "title": "Детальная тарификация",
+    "subtotalWithoutFuel": "Промежуточная сумма (без топлива)",
+    "total": "Итоговая сумма",
+    "alreadyPaid": "Уже оплачено",
+    "lines": {
+      "base_price": "Базовая стоимость",
+      "open_fee": "Открытие",
+      "delivery_fee": "Доставка",
+      "waiting_fee": "Ожидание",
+      "overtime_fee": "Сверхурочные",
+      "distance_fee": "Пробег / дистанция",
+      "driver_fee": "Водитель",
+      "rebooking_fee": "Перебронирование",
+      "delivery_penalty_fee": "Штраф за доставку",
+      "fuel_fee": "Топливо"
+    }
+  },
+
+  "priceInfo": {
+    "title": "Стоимость поездки",
+    "totalPaid": "Итого оплачено"
+  },
+
+  "fuelMileage": {
+    "title": "Топливо и пробег",
+    "fuelBefore": "Топливо до",
+    "fuelAfter": "Топливо после",
+    "fuelAfterMainTariff": "Топливо после (осн. тариф)",
+    "fuelFee": "Топливный сбор",
+    "litersSuffix": "л",
+    "mileageBefore": "Пробег до",
+    "mileageAfter": "Пробег после",
+    "drivenKm": "Пройдено",
+    "kmValue": "{n} км"
+  },
+
+  "transactions": {
+    "title": "Транзакции",
+    "colDate": "Дата",
+    "colType": "Тип",
+    "colDesc": "Описание",
+    "colAmount": "Сумма",
+    "colBalanceBefore": "Баланс до",
+    "colBalanceAfter": "Баланс после"
+  },
+
+  "txTypes": {
+    "deposit": "Пополнение",
+    "promo_bonus": "Промо-бонус",
+    "company_bonus": "Бонус компании",
+    "refund": "Возврат",
+    "support_bonus_granted": "Бонус поддержки",
+    "support_bonus_applied": "Списание бонуса поддержки",
+    "referral_bonus": "Реферальный бонус",
+    "rent_open_fee": "Открытие",
+    "rent_waiting_fee": "Ожидание",
+    "rent_minute_charge": "Поминутная оплата",
+    "rent_overtime_fee": "Сверхурочные",
+    "rent_distance_fee": "Дистанция",
+    "rent_base_charge": "Базовая стоимость",
+    "rent_fuel_fee": "Топливо",
+    "delivery_fee": "Доставка",
+    "delivery_penalty": "Штраф доставки",
+    "manual_adjustment": "Ручная корректировка",
+    "admin_deduction": "Списание админом",
+    "damage_penalty": "Ущерб",
+    "fine_penalty": "Штраф",
+    "sanction_penalty": "Санкционный штраф",
+    "owner_waiting_fee_share": "Доля владельца (ожидание)",
+    "reservation_rebooking_fee": "Перебронирование",
+    "reservation_cancellation_fee": "Отмена брони",
+    "rent_driver_fee": "Водитель"
+  },
+
+  "review": {
+    "title": "Ваш отзыв",
+    "noRating": "Оценка не выставлена"
+  },
+
+  "actionsTitle": "История действии",
+  "actions": {
+    "open_vehicle": "Машина открылась",
+    "close_vehicle": "Машина закрылась",
+    "give_key": "Ключи выданы",
+    "take_key": "Ключи возвращены",
+    "lock_engine": "Двигатель заблокирован",
+    "unlock_engine": "Двигатель разблокирован"
+  },
+
+  "photos": {
+    "clientBefore": "Фото до поездки",
+    "clientAfter": "Фото после поездки",
+    "empty": "Нет фотографий"
+  }
+}

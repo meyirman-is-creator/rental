@@ -12,7 +12,7 @@ import {
   formatTripTimeRange,
 } from "@/features/client/my-cars/trip-detail/format-trip";
 import { getImageUrl } from "@/shared/utils/imageUtils";
-import styles from "@/page-layers/client/trips/ui/client-trips-page.module.scss";
+import styles from "@/page-layers/client/trips/list/ui/client-trips-list-page.module.scss";
 
 interface ClientTripCardProps {
   trip: ClientTripItem;

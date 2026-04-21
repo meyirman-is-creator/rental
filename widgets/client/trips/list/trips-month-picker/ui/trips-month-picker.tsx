@@ -3,7 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import type { ClientMonthOption } from "@/entities/client/trip/list";
-import styles from "@/page-layers/client/trips/ui/client-trips-page.module.scss";
+import styles from "@/page-layers/client/trips/list/ui/client-trips-list-page.module.scss";
 
 interface TripsMonthPickerProps {
   months: ClientMonthOption[];

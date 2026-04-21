@@ -7,7 +7,7 @@ import {
   formatMinutesCompact,
   formatMoney,
 } from "@/features/client/my-cars/trip-detail/format-trip";
-import styles from "@/page-layers/client/trips/ui/client-trips-page.module.scss";
+import styles from "@/page-layers/client/trips/list/ui/client-trips-list-page.module.scss";
 
 interface TripsMonthStatsProps {
   stats: ClientMonthStats;

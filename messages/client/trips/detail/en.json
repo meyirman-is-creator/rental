@@ -1,0 +1,157 @@
+{
+  "pageTitle": "Trip details",
+  "back": "Back",
+  "loading": "Loading…",
+  "error": "Failed to load trip",
+  "retry": "Retry",
+
+  "fuel": "Fuel",
+  "delivery": "Delivery",
+
+  "rentalType": {
+    "minutes": "Per minute",
+    "hours": "Hourly",
+    "days": "Daily"
+  },
+
+  "tripHistoryTitle": "Trip history",
+  "loadRoute": "Load route",
+  "routeLoading": "Loading route…",
+  "routeUnavailable": "Route unavailable",
+  "routeError": "Failed to load route",
+  "openFullscreen": "Open fullscreen",
+  "closeFullscreen": "Close",
+  "dayPrefix": "Day",
+  "routeByDays": "By day",
+  "noCoords": "Coordinates unavailable",
+
+  "routeSummary": {
+    "title": "Route map",
+    "duration": "Duration",
+    "daysCount": "Route days",
+    "pointsCount": "Total points",
+    "under24h": "Less than 24 hours"
+  },
+
+  "timing": {
+    "title": "Rental time",
+    "reservation": "Reservation",
+    "start": "Start",
+    "end": "End",
+    "durationMinutes": "Duration",
+    "minutesValue": "{n} min",
+    "baseTime": "Booked duration",
+    "bookedMinutes": "{n} min",
+    "bookedHours": "{n} h",
+    "bookedDays": "{n} days",
+    "actualDaysEquiv": "Actual (days)",
+    "actualDays": "{n} days"
+  },
+
+  "tripInfo": {
+    "title": "Summary",
+    "date": "Date",
+    "tariff": "Tariff",
+    "startTime": "Start time",
+    "endTime": "End time",
+    "duration": "Duration",
+    "withDriver": "With driver",
+    "yes": "Yes"
+  },
+
+  "pricing": {
+    "title": "Detailed pricing",
+    "subtotalWithoutFuel": "Subtotal (excl. fuel)",
+    "total": "Total",
+    "alreadyPaid": "Already paid",
+    "lines": {
+      "base_price": "Base price",
+      "open_fee": "Unlock fee",
+      "delivery_fee": "Delivery",
+      "waiting_fee": "Waiting",
+      "overtime_fee": "Overtime",
+      "distance_fee": "Distance",
+      "driver_fee": "Driver",
+      "rebooking_fee": "Rebooking",
+      "delivery_penalty_fee": "Delivery penalty",
+      "fuel_fee": "Fuel charge"
+    }
+  },
+
+  "priceInfo": {
+    "title": "Trip cost",
+    "totalPaid": "Total paid"
+  },
+
+  "fuelMileage": {
+    "title": "Fuel & mileage",
+    "fuelBefore": "Fuel before",
+    "fuelAfter": "Fuel after",
+    "fuelAfterMainTariff": "Fuel after (main tariff)",
+    "fuelFee": "Fuel charge",
+    "litersSuffix": "L",
+    "mileageBefore": "Mileage before",
+    "mileageAfter": "Mileage after",
+    "drivenKm": "Distance driven",
+    "kmValue": "{n} km"
+  },
+
+  "transactions": {
+    "title": "Wallet transactions",
+    "colDate": "Date",
+    "colType": "Type",
+    "colDesc": "Description",
+    "colAmount": "Amount",
+    "colBalanceBefore": "Balance before",
+    "colBalanceAfter": "Balance after"
+  },
+
+  "txTypes": {
+    "deposit": "Deposit",
+    "promo_bonus": "Promo bonus",
+    "company_bonus": "Company bonus",
+    "refund": "Refund",
+    "support_bonus_granted": "Support bonus granted",
+    "support_bonus_applied": "Support bonus applied",
+    "referral_bonus": "Referral bonus",
+    "rent_open_fee": "Unlock fee",
+    "rent_waiting_fee": "Waiting fee",
+    "rent_minute_charge": "Per-minute charge",
+    "rent_overtime_fee": "Overtime",
+    "rent_distance_fee": "Distance",
+    "rent_base_charge": "Base rental charge",
+    "rent_fuel_fee": "Fuel",
+    "delivery_fee": "Delivery",
+    "delivery_penalty": "Delivery penalty",
+    "manual_adjustment": "Manual adjustment",
+    "admin_deduction": "Admin deduction",
+    "damage_penalty": "Damage penalty",
+    "fine_penalty": "Fine",
+    "sanction_penalty": "Sanction penalty",
+    "owner_waiting_fee_share": "Owner waiting share",
+    "reservation_rebooking_fee": "Rebooking fee",
+    "reservation_cancellation_fee": "Cancellation fee",
+    "rent_driver_fee": "Driver fee"
+  },
+
+  "review": {
+    "title": "Your review",
+    "noRating": "No rating provided"
+  },
+
+  "actionsTitle": "Action history",
+  "actions": {
+    "open_vehicle": "Car unlocked",
+    "close_vehicle": "Car locked",
+    "give_key": "Key handed over",
+    "take_key": "Key returned",
+    "lock_engine": "Engine locked",
+    "unlock_engine": "Engine unlocked"
+  },
+
+  "photos": {
+    "clientBefore": "Photos before the trip",
+    "clientAfter": "Photos after the trip",
+    "empty": "No photos"
+  }
+}

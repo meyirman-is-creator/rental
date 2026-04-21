@@ -1,0 +1,157 @@
+{
+  "pageTitle": "行程详情",
+  "back": "返回",
+  "loading": "加载中…",
+  "error": "加载行程失败",
+  "retry": "重试",
+
+  "fuel": "燃油",
+  "delivery": "送车",
+
+  "rentalType": {
+    "minutes": "按分钟",
+    "hours": "按小时",
+    "days": "按天"
+  },
+
+  "tripHistoryTitle": "行程历史",
+  "loadRoute": "加载路线",
+  "routeLoading": "正在加载路线…",
+  "routeUnavailable": "路线不可用",
+  "routeError": "加载路线失败",
+  "openFullscreen": "全屏打开",
+  "closeFullscreen": "关闭",
+  "dayPrefix": "第",
+  "routeByDays": "按天",
+  "noCoords": "坐标不可用",
+
+  "routeSummary": {
+    "title": "路线地图",
+    "duration": "时长",
+    "daysCount": "路线天数",
+    "pointsCount": "总点数",
+    "under24h": "不足 24 小时"
+  },
+
+  "timing": {
+    "title": "租期时间",
+    "reservation": "预约时间",
+    "start": "开始时间",
+    "end": "结束时间",
+    "durationMinutes": "时长",
+    "minutesValue": "{n} 分钟",
+    "baseTime": "约定租期",
+    "bookedMinutes": "{n} 分钟",
+    "bookedHours": "{n} 小时",
+    "bookedDays": "{n} 天",
+    "actualDaysEquiv": "实际（天）",
+    "actualDays": "{n} 天"
+  },
+
+  "tripInfo": {
+    "title": "摘要",
+    "date": "日期",
+    "tariff": "资费",
+    "startTime": "开始时间",
+    "endTime": "结束时间",
+    "duration": "时长",
+    "withDriver": "含司机",
+    "yes": "是"
+  },
+
+  "pricing": {
+    "title": "费用明细",
+    "subtotalWithoutFuel": "小计（不含燃油）",
+    "total": "合计",
+    "alreadyPaid": "已支付",
+    "lines": {
+      "base_price": "基础费用",
+      "open_fee": "解锁费",
+      "delivery_fee": "送车费",
+      "waiting_fee": "等待费",
+      "overtime_fee": "超时费",
+      "distance_fee": "里程费",
+      "driver_fee": "司机费",
+      "rebooking_fee": "改订费",
+      "delivery_penalty_fee": "送车违约金",
+      "fuel_fee": "燃油"
+    }
+  },
+
+  "priceInfo": {
+    "title": "行程费用",
+    "totalPaid": "实际支付"
+  },
+
+  "fuelMileage": {
+    "title": "燃油与里程",
+    "fuelBefore": "出发前油量",
+    "fuelAfter": "还车后油量",
+    "fuelAfterMainTariff": "还车后（主计价）",
+    "fuelFee": "燃油费用",
+    "litersSuffix": "升",
+    "mileageBefore": "出发前里程",
+    "mileageAfter": "还车后里程",
+    "drivenKm": "行驶里程",
+    "kmValue": "{n} 公里"
+  },
+
+  "transactions": {
+    "title": "钱包流水",
+    "colDate": "时间",
+    "colType": "类型",
+    "colDesc": "说明",
+    "colAmount": "金额",
+    "colBalanceBefore": "交易前余额",
+    "colBalanceAfter": "交易后余额"
+  },
+
+  "txTypes": {
+    "deposit": "充值",
+    "promo_bonus": "促销奖励",
+    "company_bonus": "公司奖励",
+    "refund": "退款",
+    "support_bonus_granted": "客服奖励发放",
+    "support_bonus_applied": "客服奖励抵扣",
+    "referral_bonus": "推荐奖励",
+    "rent_open_fee": "解锁费",
+    "rent_waiting_fee": "等待费",
+    "rent_minute_charge": "按分钟计费",
+    "rent_overtime_fee": "超时费",
+    "rent_distance_fee": "里程费",
+    "rent_base_charge": "基础租金",
+    "rent_fuel_fee": "燃油",
+    "delivery_fee": "送车",
+    "delivery_penalty": "送车违约",
+    "manual_adjustment": "人工调整",
+    "admin_deduction": "后台扣款",
+    "damage_penalty": "车损扣款",
+    "fine_penalty": "罚款",
+    "sanction_penalty": "制裁罚款",
+    "owner_waiting_fee_share": "车主等待分成",
+    "reservation_rebooking_fee": "改订费",
+    "reservation_cancellation_fee": "取消费",
+    "rent_driver_fee": "司机费"
+  },
+
+  "review": {
+    "title": "您的评价",
+    "noRating": "未评分"
+  },
+
+  "actionsTitle": "操作历史",
+  "actions": {
+    "open_vehicle": "车辆已解锁",
+    "close_vehicle": "车辆已锁定",
+    "give_key": "已交付钥匙",
+    "take_key": "已归还钥匙",
+    "lock_engine": "发动机已锁定",
+    "unlock_engine": "发动机已解锁"
+  },
+
+  "photos": {
+    "clientBefore": "行程前照片",
+    "clientAfter": "行程后照片",
+    "empty": "暂无照片"
+  }
+}
