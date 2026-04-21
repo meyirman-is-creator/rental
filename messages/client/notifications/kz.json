@@ -1,5 +1,41 @@
 {
-  "title": "Хабарландырулар",
-  "placeholder": "Хабарландырулар тізімі осында болады.",
-  "back": "Артқа"
+  "title": "Хабарламалар",
+  "back": "Артқа",
+  "unread": "Оқылмаған",
+  "today": "Бүгін",
+  "yesterday": "Кеше",
+  "showMore": "Тағы {count} көрсету",
+  "hide": "Жасыру",
+  "loadingMore": "Жүктелуде…",
+  "retry": "Қайталау",
+  "errorTitle": "Жүктеу мүмкін болмады",
+  "emptyTitle": "Әзірге бос",
+  "emptyText": "Жаңа хабарламалар осы бөлімде автоматты түрде пайда болады.",
+  "tab": {
+    "all": "Барлығы",
+    "unread": "Оқылмаған",
+    "important": "Маңызды",
+    "finance": "Қаржы",
+    "trip": "Сапар",
+    "promo": "Акциялар",
+    "booking": "Брондау",
+    "fuel": "Жанармай",
+    "rental": "Жалға алу",
+    "guarantor": "Кепілгерлер",
+    "application": "Өтініш",
+    "verification": "Тексеру",
+    "system": "Жүйе"
+  },
+  "category": {
+    "finance": "Қаржы",
+    "trip": "Сапар",
+    "promo": "Акция",
+    "booking": "Брондау",
+    "fuel": "Жанармай",
+    "rental": "Жалдау",
+    "guarantor": "Кепілгер",
+    "application": "Өтініш",
+    "verification": "Тексеру",
+    "system": "Жүйе"
+  }
 }

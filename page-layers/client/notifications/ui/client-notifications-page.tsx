@@ -1,16 +1,93 @@
 "use client";
 
-import React, { useLayoutEffect } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
-import { MdArrowBack } from "react-icons/md";
+import { useTranslations, useLocale } from "next-intl";
+import {
+  MdArrowBack,
+  MdAccountBalanceWallet,
+  MdDirectionsCar,
+  MdLocalGasStation,
+  MdReceiptLong,
+  MdCardGiftcard,
+  MdEventAvailable,
+  MdVerifiedUser,
+  MdAssignment,
+  MdGroup,
+  MdCelebration,
+  MdNotifications,
+  MdOutlineInbox,
+} from "react-icons/md";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { useAppDispatch } from "@/shared/lib/hooks";
+import { setUnreadNotifications } from "@/entities/auth/session";
+import {
+  groupNotificationsByDay,
+  useClientNotifications,
+  type NotificationCategory,
+  type NotificationItem,
+  type NotificationTabKey,
+} from "@/entities/client/notification/list";
+import {
+  NotificationsTabs,
+  NotificationGroup,
+  NotificationDaySection,
+} from "@/widgets/client/notifications";
 import styles from "./client-notifications-page.module.scss";
+
+const INTL_LOCALE: Record<string, string> = {
+  ru: "ru-RU",
+  en: "en-US",
+  kz: "kk-KZ",
+  zh: "zh-CN",
+};
+
+const CATEGORY_ICON: Record<NotificationCategory, React.ComponentType<{ size?: number }>> = {
+  finance: MdAccountBalanceWallet,
+  trip: MdDirectionsCar,
+  promo: MdCardGiftcard,
+  booking: MdEventAvailable,
+  fuel: MdLocalGasStation,
+  rental: MdDirectionsCar,
+  guarantor: MdGroup,
+  application: MdAssignment,
+  verification: MdVerifiedUser,
+  system: MdCelebration,
+};
+
+function useIntlLocale(): string {
+  const locale = useLocale();
+  return INTL_LOCALE[locale] ?? "ru-RU";
+}
 
 export function ClientNotificationsPage() {
   const router = useRouter();
   const t = useTranslations("clientNotifications");
   const { setHeader } = useClientAppHeader();
+  const intlLocale = useIntlLocale();
+  const dispatch = useAppDispatch();
+
+  const [activeTab, setActiveTab] = useState<NotificationTabKey>("all");
+
+  const { items, tabs, unreadCount, loading, loadingMore, hasMore, error, loadMore, refetch } =
+    useClientNotifications({ tab: activeTab });
+
+  useEffect(() => {
+    if (loading) return;
+    const unreadOnPage = items.reduce(
+      (acc, it) => acc + (it.isRead ? 0 : 1),
+      0,
+    );
+    const next = Math.max(0, unreadCount - unreadOnPage);
+    dispatch(setUnreadNotifications(next));
+  }, [dispatch, items, loading, unreadCount]);
 
   useLayoutEffect(() => {
     setHeader({
@@ -25,15 +102,191 @@ export function ClientNotificationsPage() {
           <MdArrowBack size={22} aria-hidden />
         </button>
       ),
-      right: null,
+      right:
+        unreadCount > 0 ? (
+          <span className={styles.headerBadge} aria-label={t("unread")}>
+            {unreadCount}
+          </span>
+        ) : null,
     });
     return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader, router]);
+  }, [t, setHeader, router, unreadCount]);
+
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el) return;
+    if (!hasMore) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          loadMore();
+        }
+      },
+      { rootMargin: "240px 0px" },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [hasMore, loadMore]);
+
+  const today = useMemo(() => new Date(), []);
+  const yesterday = useMemo(() => {
+    const d = new Date(today);
+    d.setDate(d.getDate() - 1);
+    return d;
+  }, [today]);
+
+  const formatDateLabel = useCallback(
+    (dateKey: string): string => {
+      const [y, m, d] = dateKey.split("-").map((x) => Number(x));
+      if (!y || !m || !d) return dateKey;
+      const date = new Date(y, m - 1, d);
+      const sameYMD = (a: Date, b: Date) =>
+        a.getFullYear() === b.getFullYear() &&
+        a.getMonth() === b.getMonth() &&
+        a.getDate() === b.getDate();
+      if (sameYMD(date, today)) return t("today");
+      if (sameYMD(date, yesterday)) return t("yesterday");
+      return new Intl.DateTimeFormat(intlLocale, {
+        day: "2-digit",
+        month: "long",
+        year:
+          date.getFullYear() === today.getFullYear() ? undefined : "numeric",
+      }).format(date);
+    },
+    [intlLocale, t, today, yesterday],
+  );
+
+  const formatTime = useCallback(
+    (iso: string): string => {
+      const date = new Date(iso);
+      if (Number.isNaN(date.getTime())) return "";
+      return new Intl.DateTimeFormat(intlLocale, {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(date);
+    },
+    [intlLocale],
+  );
+
+  const formatAmountChip = useCallback(
+    (item: NotificationItem): string | null => {
+      const amount = item.meta.amount;
+      if (typeof amount !== "number" || !Number.isFinite(amount)) return null;
+      const sign = item.meta.amountSign === "negative" ? "−" : "+";
+      const formatted = new Intl.NumberFormat(intlLocale, {
+        useGrouping: false,
+      }).format(Math.abs(amount));
+      return `${sign}${formatted}₸`;
+    },
+    [intlLocale],
+  );
+
+  const renderIcon = useCallback((item: NotificationItem) => {
+    const Icon = CATEGORY_ICON[item.category] ?? MdNotifications;
+    return <Icon size={22} />;
+  }, []);
+
+  const getCategoryLabel = useCallback(
+    (item: NotificationItem): string =>
+      t(`category.${item.category}` as never),
+    [t],
+  );
+
+  const labelForTab = useCallback(
+    (key: NotificationTabKey): string => t(`tab.${key}` as never),
+    [t],
+  );
+
+  const sections = useMemo(() => groupNotificationsByDay(items), [items]);
+
+  const moreLabel = useCallback(
+    (extra: number): string => t("showMore", { count: extra }),
+    [t],
+  );
+  const hideLabel = t("hide");
+
+  const isInitialLoading = loading && items.length === 0;
+  const isEmpty = !loading && !error && items.length === 0;
 
   return (
     <div className={styles.container}>
+      <div className={styles.tabsWrap}>
+        <NotificationsTabs
+          tabs={tabs}
+          activeKey={activeTab}
+          onChange={setActiveTab}
+          labelFor={labelForTab}
+        />
+      </div>
+
       <div className={styles.scroll}>
-        <p className={styles.placeholder}>{t("placeholder")}</p>
+        {error ? (
+          <div className={styles.state}>
+            <p className={styles.stateTitle}>{t("errorTitle")}</p>
+            <p className={styles.stateText}>{error}</p>
+            <button
+              type="button"
+              className={styles.retryBtn}
+              onClick={refetch}
+            >
+              {t("retry")}
+            </button>
+          </div>
+        ) : null}
+
+        {isInitialLoading ? (
+          <div className={styles.skeletonList}>
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className={styles.skeletonCard} />
+            ))}
+          </div>
+        ) : null}
+
+        {isEmpty ? (
+          <div className={styles.state}>
+            <div className={styles.emptyIcon} aria-hidden>
+              <MdOutlineInbox size={36} />
+            </div>
+            <p className={styles.stateTitle}>{t("emptyTitle")}</p>
+            <p className={styles.stateText}>{t("emptyText")}</p>
+          </div>
+        ) : null}
+
+        {sections.length > 0 ? (
+          <div className={styles.sections}>
+            {sections.map((section) => (
+              <NotificationDaySection
+                key={section.dateKey}
+                dateLabel={formatDateLabel(section.dateKey)}
+                count={section.count}
+              >
+                {section.groups.map((group) => (
+                  <NotificationGroup
+                    key={group.head.id}
+                    group={group}
+                    renderIcon={renderIcon}
+                    getCategoryLabel={getCategoryLabel}
+                    formatTime={formatTime}
+                    formatAmountChip={formatAmountChip}
+                    moreLabel={moreLabel}
+                    hideLabel={hideLabel}
+                  />
+                ))}
+              </NotificationDaySection>
+            ))}
+          </div>
+        ) : null}
+
+        {hasMore ? (
+          <div ref={sentinelRef} className={styles.sentinel}>
+            {loadingMore ? (
+              <span className={styles.loadingMore}>{t("loadingMore")}</span>
+            ) : null}
+          </div>
+        ) : null}
       </div>
     </div>
   );

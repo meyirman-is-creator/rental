@@ -47,6 +47,13 @@ const authSlice = createSlice({
       state.status = "idle";
       state.serverTimeOffsetMs = 0;
     },
+    setUnreadNotifications(state, action: PayloadAction<number>) {
+      if (!state.user) return;
+      state.user = {
+        ...state.user,
+        unreadNotificationsCount: Math.max(0, action.payload | 0),
+      };
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -65,5 +72,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { setUser, clearUser } = authSlice.actions;
+export const { setUser, clearUser, setUnreadNotifications } = authSlice.actions;
 export default authSlice.reducer;

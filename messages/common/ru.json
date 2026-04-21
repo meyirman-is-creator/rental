@@ -6,7 +6,8 @@
     "balance": "Баланс",
     "notifications": "Уведомления",
     "profile": "Профиль",
-    "support": "Поддержка"
+    "support": "Поддержка",
+    "menuUnreadHint": "есть непрочитанные уведомления"
   },
   "actions": {
     "close": "Закрыть",

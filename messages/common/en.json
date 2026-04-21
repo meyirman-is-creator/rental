@@ -6,7 +6,8 @@
     "balance": "Balance",
     "notifications": "Alerts",
     "profile": "Profile",
-    "support": "Support"
+    "support": "Support",
+    "menuUnreadHint": "unread notifications"
   },
   "actions": {
     "close": "Close",

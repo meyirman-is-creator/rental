@@ -6,7 +6,8 @@
     "balance": "余额",
     "notifications": "通知",
     "profile": "我的",
-    "support": "客服"
+    "support": "客服",
+    "menuUnreadHint": "有未读通知"
   },
   "actions": {
     "close": "关闭",

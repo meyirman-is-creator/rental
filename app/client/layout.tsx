@@ -11,6 +11,8 @@ import {
   MdHeadsetMic,
 } from "react-icons/md";
 import { useTranslations } from "next-intl";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
 import { useVehiclesSubscription } from "@/entities/client/vehicle";
 import {
   ClientAppHeaderProvider,
@@ -40,6 +42,9 @@ export default function ClientLayout({
 }) {
   const pathname = usePathname();
   const t = useTranslations("common");
+  const user = useAppSelector(selectUser);
+  const unreadNotificationsCount = user?.unreadNotificationsCount ?? 0;
+  const menuUnreadDot = unreadNotificationsCount > 0;
   useVehiclesSubscription();
 
   const [supportOpen, setSupportOpen] = useState(false);
@@ -54,7 +59,6 @@ export default function ClientLayout({
   const isListActive = pathname === "/client/list";
   const isMenuActive = pathname === "/client/menu";
   const isTopUpActive = pathname === "/client/top-up";
-  const isNotificationsActive = pathname === "/client/notifications";
 
   return (
     <div className={styles.layout}>
@@ -104,8 +108,18 @@ export default function ClientLayout({
               href="/client/menu"
               className={`${styles.navItem} ${isMenuActive ? styles.navItemActive : ""}`}
               aria-current={isMenuActive ? "page" : undefined}
+              aria-label={
+                menuUnreadDot
+                  ? `${t("nav.menu")}, ${t("nav.menuUnreadHint")}`
+                  : undefined
+              }
             >
-              <MdMenu size={24} aria-hidden />
+              <span className={styles.navItemIconWrap}>
+                <MdMenu size={24} aria-hidden />
+                {menuUnreadDot ? (
+                  <span className={styles.navUnreadDot} aria-hidden />
+                ) : null}
+              </span>
               <span>{t("nav.menu")}</span>
             </Link>
           </nav>

@@ -1,0 +1,152 @@
+.cluster {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.clusterWithUnreadShadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.unreadRail {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  background: #111;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.clusterTop {
+  /* горизонтальные отступы как в кластерном макете */
+}
+
+.clusterTopSingle {
+  padding: 14px 14px 14px 16px;
+}
+
+.clusterTopMulti {
+  padding: 14px 14px 0 16px;
+}
+
+.toggle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  margin-top: 10px;
+  padding: 10px 14px 14px 16px;
+  box-sizing: border-box;
+  border: none;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5c5c62;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s;
+
+  &:active {
+    background: rgba(0, 0, 0, 0.02);
+  }
+}
+
+.multi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #f1f2f4;
+  color: #111;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.toggleLabel {
+  color: #5c5c62;
+  font-weight: 500;
+  flex: 0 1 auto;
+}
+
+.toggleSpacer {
+  flex: 1 1 auto;
+  min-width: 4px;
+}
+
+.chev {
+  flex-shrink: 0;
+  color: #999;
+  transition: transform 0.2s ease;
+}
+
+.chevOpen {
+  transform: rotate(180deg);
+}
+
+.expanded {
+  background: #fafafa;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 4px 14px 8px 16px;
+}
+
+.compactRow {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: #3a3a3a;
+}
+
+.compactRowWithBorder {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+  align-self: flex-start;
+}
+
+.bulletRead {
+  background: #ccc;
+}
+
+.bulletUnread {
+  background: #e23b3b;
+}
+
+.compactBody {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #5c5c62;
+  line-height: 1.35;
+}
+
+.compactTime {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: #9a9a9a;
+  font-variant-numeric: tabular-nums;
+}

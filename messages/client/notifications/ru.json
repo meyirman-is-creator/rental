@@ -1,5 +1,41 @@
 {
   "title": "Уведомления",
-  "placeholder": "Список уведомлений — здесь.",
-  "back": "Назад"
+  "back": "Назад",
+  "unread": "Непрочитанные",
+  "today": "Сегодня",
+  "yesterday": "Вчера",
+  "showMore": "Показать ещё {count}",
+  "hide": "Скрыть",
+  "loadingMore": "Загружаем…",
+  "retry": "Повторить",
+  "errorTitle": "Не удалось загрузить",
+  "emptyTitle": "Здесь пока пусто",
+  "emptyText": "Новые уведомления появятся в этом разделе автоматически.",
+  "tab": {
+    "all": "Все",
+    "unread": "Непрочитанные",
+    "important": "Важное",
+    "finance": "Финансы",
+    "trip": "Поездки",
+    "promo": "Акции",
+    "booking": "Бронь",
+    "fuel": "Топливо",
+    "rental": "Аренда",
+    "guarantor": "Гаранты",
+    "application": "Заявка",
+    "verification": "Проверка",
+    "system": "Система"
+  },
+  "category": {
+    "finance": "Финансы",
+    "trip": "Поездка",
+    "promo": "Акция",
+    "booking": "Бронь",
+    "fuel": "Топливо",
+    "rental": "Аренда",
+    "guarantor": "Гарант",
+    "application": "Заявка",
+    "verification": "Проверка",
+    "system": "Система"
+  }
 }

@@ -6,7 +6,8 @@
     "balance": "Баланс",
     "notifications": "Хабарлар",
     "profile": "Профиль",
-    "support": "Қолдау"
+    "support": "Қолдау",
+    "menuUnreadHint": "оқылмаған хабарламалар бар"
   },
   "actions": {
     "close": "Жабу",

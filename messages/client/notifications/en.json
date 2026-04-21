@@ -1,5 +1,41 @@
 {
   "title": "Notifications",
-  "placeholder": "Your notifications will appear here.",
-  "back": "Back"
+  "back": "Back",
+  "unread": "Unread",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "showMore": "Show {count} more",
+  "hide": "Hide",
+  "loadingMore": "Loading…",
+  "retry": "Retry",
+  "errorTitle": "Failed to load",
+  "emptyTitle": "Nothing here yet",
+  "emptyText": "New notifications will appear in this section automatically.",
+  "tab": {
+    "all": "All",
+    "unread": "Unread",
+    "important": "Important",
+    "finance": "Finance",
+    "trip": "Trips",
+    "promo": "Promos",
+    "booking": "Booking",
+    "fuel": "Fuel",
+    "rental": "Rental",
+    "guarantor": "Guarantors",
+    "application": "Application",
+    "verification": "Verification",
+    "system": "System"
+  },
+  "category": {
+    "finance": "Finance",
+    "trip": "Trip",
+    "promo": "Promo",
+    "booking": "Booking",
+    "fuel": "Fuel",
+    "rental": "Rental",
+    "guarantor": "Guarantor",
+    "application": "Application",
+    "verification": "Verification",
+    "system": "System"
+  }
 }

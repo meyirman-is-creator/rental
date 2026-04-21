@@ -1,5 +1,41 @@
 {
   "title": "通知",
-  "placeholder": "通知列表将显示在此处。",
-  "back": "返回"
+  "back": "返回",
+  "unread": "未读",
+  "today": "今天",
+  "yesterday": "昨天",
+  "showMore": "再显示 {count} 条",
+  "hide": "隐藏",
+  "loadingMore": "加载中…",
+  "retry": "重试",
+  "errorTitle": "加载失败",
+  "emptyTitle": "暂时没有通知",
+  "emptyText": "新的通知将会自动出现在这里。",
+  "tab": {
+    "all": "全部",
+    "unread": "未读",
+    "important": "重要",
+    "finance": "财务",
+    "trip": "行程",
+    "promo": "活动",
+    "booking": "预订",
+    "fuel": "油量",
+    "rental": "租赁",
+    "guarantor": "担保人",
+    "application": "申请",
+    "verification": "验证",
+    "system": "系统"
+  },
+  "category": {
+    "finance": "财务",
+    "trip": "行程",
+    "promo": "活动",
+    "booking": "预订",
+    "fuel": "油量",
+    "rental": "租赁",
+    "guarantor": "担保人",
+    "application": "申请",
+    "verification": "验证",
+    "system": "系统"
+  }
 }
