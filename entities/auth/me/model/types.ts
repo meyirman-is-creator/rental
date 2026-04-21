@@ -44,6 +44,19 @@ export interface User {
   isInformationsFilled: boolean | null;
   isContractsSigned: boolean | null;
   isPhotosUploaded: boolean | null;
+  /** GET /api/v2/auth/user/me — балансы (тенге). */
+  walletBalance: number;
+  bonusBalance: number;
+  effectiveBalance: number;
+  ownedCarsCount: number;
+  completedTripsCount: number;
+  unreadNotificationsCount: number;
+  /** Активные гаранты, где пользователь — клиент. */
+  guarantorsForMeCount: number;
+  /** Активные гаранты, где пользователь — гарант для других. */
+  clientsIGuaranteeCount: number;
+  /** Заявка отклонена (финансист или МВД). */
+  applicationRejected: boolean;
 }
 
 /** Matches bff identity.py Application */

@@ -11,8 +11,8 @@
 .menuItem {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 12px;
+  gap: 12px;
+  padding: 14px 10px;
   text-decoration: none;
   color: #151515;
   font-size: 15px;
@@ -62,11 +62,21 @@
 }
 
 .menuLabel {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.menuTrailing {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: right;
+  white-space: nowrap;
+  margin-left: 8px;
 }
 
 .menuChevron {

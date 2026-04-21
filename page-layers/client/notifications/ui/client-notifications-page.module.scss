@@ -1,0 +1,42 @@
+.headerBackBtn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid #ededed;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.15s;
+  padding: 0;
+
+  &:active {
+    transform: scale(0.94);
+    background: #f3f3f3;
+  }
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px 16px 32px;
+}
+
+.placeholder {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #666;
+}

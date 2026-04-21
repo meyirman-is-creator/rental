@@ -14,6 +14,19 @@ function bool(v: unknown): boolean | null {
   return null;
 }
 
+function num(v: unknown, fallback = 0): number {
+  if (v == null) return fallback;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function applicationRejectedFromRaw(raw: Record<string, any>): boolean {
+  const app = raw.application ?? {};
+  const fin = String(app.financier_status ?? "").toUpperCase();
+  const mvd = String(app.mvd_status ?? "").toUpperCase();
+  return fin === "REJECTED" || mvd === "REJECTED";
+}
+
 /** Разбор sign_contracts (v2) или плоских полей legacy. */
 function resolveSignContracts(raw: Record<string, any>): {
   userAgreementSigned: boolean;
@@ -118,6 +131,27 @@ export function mapUserMePayload(raw: Record<string, any>): User {
     isInformationsFilled: inferInformationsFilled(raw),
     isContractsSigned: contracts.isContractsSigned,
     isPhotosUploaded: inferPhotosUploaded(docs),
+    walletBalance: num(raw.wallet_balance, 0),
+    bonusBalance: num(raw.bonus_balance, 0),
+    effectiveBalance: num(raw.effective_balance, 0),
+    ownedCarsCount: Math.max(0, Math.floor(num(raw.owned_cars_count, 0))),
+    completedTripsCount: Math.max(
+      0,
+      Math.floor(num(raw.completed_trips_count, 0)),
+    ),
+    unreadNotificationsCount: Math.max(
+      0,
+      Math.floor(num(raw.unread_notifications_count, 0)),
+    ),
+    guarantorsForMeCount: Math.max(
+      0,
+      Math.floor(num(raw.guarantors_for_me_count, 0)),
+    ),
+    clientsIGuaranteeCount: Math.max(
+      0,
+      Math.floor(num(raw.clients_i_guarantee_count, 0)),
+    ),
+    applicationRejected: applicationRejectedFromRaw(raw),
   };
 }
 
