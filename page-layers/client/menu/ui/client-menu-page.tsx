@@ -142,7 +142,7 @@ export function ClientMenuPage() {
       {
         label: t("sidebar.wallet"),
         icon: <MdAccountBalanceWallet size={22} />,
-        href: "/client/top-up",
+        href: "/client/wallet",
         trailing: (
           <span className={clsx(styles.menuStat, balanceClass)}>
             {formatTenge(effective, currentLocale)}

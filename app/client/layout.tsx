@@ -58,7 +58,7 @@ export default function ClientLayout({
   const isMapActive = pathname === "/client/map";
   const isListActive = pathname === "/client/list";
   const isMenuActive = pathname === "/client/menu";
-  const isTopUpActive = pathname === "/client/top-up";
+  const isWalletActive = pathname === "/client/wallet";
 
   return (
     <div className={styles.layout}>
@@ -86,9 +86,9 @@ export default function ClientLayout({
               <span>{t("nav.list")}</span>
             </Link>
             <Link
-              href="/client/top-up"
-              className={`${styles.navItem} ${isTopUpActive ? styles.navItemActive : ""}`}
-              aria-current={isTopUpActive ? "page" : undefined}
+              href="/client/wallet"
+              className={`${styles.navItem} ${isWalletActive ? styles.navItemActive : ""}`}
+              aria-current={isWalletActive ? "page" : undefined}
             >
               <span className={styles.balanceNavIcon}>
                 <MdAdd size={18} aria-hidden />

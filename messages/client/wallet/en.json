@@ -1,5 +1,58 @@
 {
   "title": "Wallet",
-  "placeholder": "Top-ups and balance activity will appear here.",
-  "back": "Back"
+  "back": "Back",
+  "loading": "Loading…",
+  "error": "Couldn't load data",
+  "retry": "Retry",
+  "hero": {
+    "mainLabel": "Main balance",
+    "bonusLabel": "Bonus balance",
+    "availableHint": "Ready to use for trips",
+    "negativeHint": "Top up to book a trip",
+    "bonusNote": "For each rental, bonuses cover up to 20% of the total. The rest is charged to your main balance."
+  },
+  "topup": {
+    "title": "Top up balance",
+    "subtitle": "Pick a preset or enter your own amount",
+    "customLabel": "Your amount",
+    "cta": "Top up",
+    "ctaWithAmount": "Top up by {amount}",
+    "card": "Kaspi / Card"
+  },
+  "promo": {
+    "title": "Promo code",
+    "subtitle": "Bonuses, discounts, welcome credits",
+    "placeholder": "Enter code",
+    "apply": "Apply",
+    "clear": "Clear",
+    "results": {
+      "bonus500": "+500 ₸ bonus",
+      "welcome2000": "+2,000 ₸ bonus",
+      "discount20": "−20% on rentals",
+      "generic": "Promo applied ({amount})"
+    },
+    "errors": {
+      "notFound": "Promo code not found or already used"
+    }
+  },
+  "filters": {
+    "aria": "Filter operations",
+    "all": "All",
+    "in": "Top-ups",
+    "out": "Charges",
+    "neu": "Adjustments"
+  },
+  "history": {
+    "title": "History",
+    "count": "{n} operations"
+  },
+  "date": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "absolute": ""
+  },
+  "empty": {
+    "title": "No operations",
+    "hint": "Change the filter to see more"
+  }
 }

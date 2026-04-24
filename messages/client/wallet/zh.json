@@ -1,5 +1,58 @@
 {
   "title": "钱包",
-  "placeholder": "充值与余额相关功能将显示在此处。",
-  "back": "返回"
+  "back": "返回",
+  "loading": "加载中…",
+  "error": "无法加载数据",
+  "retry": "重试",
+  "hero": {
+    "mainLabel": "主余额",
+    "bonusLabel": "奖励余额",
+    "availableHint": "可用于租车出行",
+    "negativeHint": "请先充值后再出行",
+    "bonusNote": "单次租车最多可用奖励支付总额的 20%，剩余金额从主余额扣除。"
+  },
+  "topup": {
+    "title": "充值余额",
+    "subtitle": "选择金额或自行输入",
+    "customLabel": "填写您的金额",
+    "cta": "充值",
+    "ctaWithAmount": "充值 {amount}",
+    "card": "Kaspi / 银行卡"
+  },
+  "promo": {
+    "title": "优惠码",
+    "subtitle": "奖励、折扣、欢迎金",
+    "placeholder": "输入代码",
+    "apply": "应用",
+    "clear": "清除",
+    "results": {
+      "bonus500": "+500 ₸ 奖励",
+      "welcome2000": "+2 000 ₸ 奖励",
+      "discount20": "租车 −20%",
+      "generic": "优惠码已应用（{amount}）"
+    },
+    "errors": {
+      "notFound": "优惠码不存在或已使用"
+    }
+  },
+  "filters": {
+    "aria": "筛选",
+    "all": "全部",
+    "in": "充值",
+    "out": "扣款",
+    "neu": "调整"
+  },
+  "history": {
+    "title": "记录",
+    "count": "{n} 笔操作"
+  },
+  "date": {
+    "today": "今天",
+    "yesterday": "昨天",
+    "absolute": ""
+  },
+  "empty": {
+    "title": "暂无操作",
+    "hint": "更改筛选以查看更多"
+  }
 }

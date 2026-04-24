@@ -1,10 +1,31 @@
 "use client";
 
-import React, { useLayoutEffect } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { MdArrowBack } from "react-icons/md";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import {
+  useWalletBalance,
+  useWalletTransactions,
+  type WalletTxKind,
+} from "@/entities/client/wallet";
+import {
+  PromoPanel,
+  TopupPanel,
+  TxFilterChips,
+  groupTransactionsByDay,
+} from "@/features/client/wallet";
+import {
+  BalanceHero,
+  TransactionsDayGroup,
+} from "@/widgets/client/wallet";
+import {
+  WalletHeroSkeleton,
+  WalletHistorySkeleton,
+  WalletPromoSkeleton,
+  WalletTopupSkeleton,
+} from "./client-wallet-skeleton";
 import styles from "./client-wallet-page.module.scss";
 
 export function ClientWalletPage() {
@@ -12,13 +33,29 @@ export function ClientWalletPage() {
   const t = useTranslations("clientWallet");
   const { setHeader } = useClientAppHeader();
 
+  const [kind, setKind] = useState<WalletTxKind>("all");
+
+  const {
+    balance,
+    loading: balanceLoading,
+    refetch: refetchBalance,
+  } = useWalletBalance();
+  const {
+    transactions,
+    counts,
+    total,
+    loading: txLoading,
+    error: txError,
+    refetch: refetchTransactions,
+  } = useWalletTransactions({ kind, limit: 1000 });
+
   useLayoutEffect(() => {
     setHeader({
       title: t("title"),
       left: (
         <button
           type="button"
-          className={styles.headerBackBtn}
+          className={styles.iconBtn}
           onClick={() => router.back()}
           aria-label={t("back")}
         >
@@ -30,10 +67,82 @@ export function ClientWalletPage() {
     return () => setHeader({ title: null, left: null, right: null });
   }, [t, setHeader, router]);
 
+  const handleRefreshAll = () => {
+    refetchBalance();
+    refetchTransactions();
+  };
+
+  const groups = groupTransactionsByDay(transactions);
+  const showEmpty = !txLoading && groups.length === 0;
+  const totalAll = counts.all;
+
+  const showTopSkeleton = balanceLoading && balance === null;
+  const showHistorySkeleton =
+    txLoading && transactions.length === 0 && !txError;
+  const loadingAria = t("loading");
+
   return (
-    <div className={styles.container}>
+    <div className={styles.page}>
       <div className={styles.scroll}>
-        <p className={styles.placeholder}>{t("placeholder")}</p>
+        <section className={styles.top}>
+          {showTopSkeleton ? (
+            <>
+              <WalletHeroSkeleton busyLabel={loadingAria} />
+              <WalletTopupSkeleton />
+              <WalletPromoSkeleton />
+            </>
+          ) : (
+            <>
+              <BalanceHero
+                balance={balance?.wallet_balance ?? 0}
+                bonus={balance?.bonus_balance ?? 0}
+              />
+              <TopupPanel onTopup={() => handleRefreshAll()} />
+              <PromoPanel onApplied={() => handleRefreshAll()} />
+            </>
+          )}
+        </section>
+
+        <section className={styles.history}>
+          {showHistorySkeleton ? (
+            <WalletHistorySkeleton busyLabel={loadingAria} />
+          ) : (
+            <>
+              <header className={styles.historyHead}>
+                <h2 className={styles.historyTitle}>{t("history.title")}</h2>
+                <span className={styles.historyCount}>
+                  {t("history.count", { n: total || totalAll })}
+                </span>
+              </header>
+
+              <TxFilterChips value={kind} onChange={setKind} counts={counts} />
+
+              {txError && (
+                <div className={styles.error}>
+                  <p>{t("error")}</p>
+                  <button
+                    type="button"
+                    className={styles.retryBtn}
+                    onClick={refetchTransactions}
+                  >
+                    {t("retry")}
+                  </button>
+                </div>
+              )}
+
+              {!txError && showEmpty && (
+                <div className={styles.empty}>
+                  <div className={styles.emptyTitle}>{t("empty.title")}</div>
+                  <div className={styles.emptyHint}>{t("empty.hint")}</div>
+                </div>
+              )}
+
+              {groups.map((group) => (
+                <TransactionsDayGroup key={group.key} group={group} />
+              ))}
+            </>
+          )}
+        </section>
       </div>
     </div>
   );

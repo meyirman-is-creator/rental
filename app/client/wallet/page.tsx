@@ -1,5 +1,5 @@
 import { ClientWalletPage } from "@/page-layers/client/wallet";
 
-export default function ClientTopUpRoute() {
+export default function ClientWalletRoute() {
   return <ClientWalletPage />;
 }

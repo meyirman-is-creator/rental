@@ -1,0 +1,129 @@
+.panel {
+  background: #fff;
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.iconWrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #f4efe8;
+  color: #8a6420;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f0f10;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #8a8a8a;
+  margin-top: 1px;
+}
+
+.inputBox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #f4f4f6;
+  border-radius: 12px;
+  padding: 6px 6px 6px 14px;
+  border: 1.5px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.inputBoxSuccess {
+  background: #e8f3ea;
+  border-color: #2e8140;
+}
+
+.inputBoxError {
+  background: #fdecec;
+  border-color: #e23b3b;
+}
+
+.input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111;
+  letter-spacing: 0.8px;
+  padding: 10px 0;
+  text-transform: uppercase;
+  min-width: 0;
+}
+
+.clearBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  border: none;
+  background: rgba(0, 0, 0, 0.06);
+  color: #666;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.applyBtn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: none;
+  background: #0f0f10;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.12s;
+
+  &:disabled {
+    background: #e5e5e8;
+    color: #999;
+    cursor: default;
+  }
+
+  &:not(:disabled):active {
+    transform: scale(0.97);
+  }
+}
+
+.message {
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.messageSuccess {
+  color: #1f5b2e;
+}
+
+.messageError {
+  color: #9a1c1c;
+}
