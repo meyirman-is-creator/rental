@@ -1,0 +1,21 @@
+.legalFooter {
+  margin-top: auto;
+  padding: 24px 12px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.companyLine,
+.copyright,
+.support {
+  font-size: 11px;
+  color: #9a9a9a;
+  line-height: 1.5;
+}
+
+.companyLine {
+  font-weight: 500;
+  color: #6c6c72;
+}

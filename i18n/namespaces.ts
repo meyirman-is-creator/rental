@@ -16,8 +16,8 @@ export const NAMESPACES: Record<string, string | string[]> = {
   clientMyCarTripDetail:          "client/my-cars/trip-detail",
   clientTrips:                    "client/trips/list",
   clientTripDetail:               "client/trips/detail",
-  clientSanctions:                "client/sanctions",
   clientWallet:                   "client/wallet",
+  clientTerms:                    "client/terms",
   clientNotifications:            "client/notifications",
   clientProfile:                  "client/profile",
   clientMap: [

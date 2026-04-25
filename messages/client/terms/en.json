@@ -1,0 +1,152 @@
+{
+  "title": "Terms & Policy",
+  "back": "Back",
+  "subtitle": "Contracts, policy and frequently asked questions",
+  "heroTitle": "AZV Motors documents",
+  "heroSubtitle": "Agreements, payments and support — all in one place",
+  "company": "AZV Motors LLP · BIN 250140017533",
+  "copyright": "© 2026 AZV Motors. All rights reserved.",
+  "supportNote": "If you have any questions, contact support",
+  "viewer": {
+    "close": "Close",
+    "understood": "Got it",
+    "loading": "Loading document…",
+    "loadingPdf": "Loading PDF…",
+    "error": "Couldn’t load the document",
+    "retry": "Retry",
+    "openInBrowser": "Open in browser"
+  },
+  "sections": {
+    "information": "Information",
+    "agreements": "Agreements",
+    "contracts": "Rental contracts"
+  },
+  "docs": {
+    "faqs": {
+      "title": "Frequently asked questions",
+      "subtitle": "Fuel, documents, payments, support"
+    },
+    "about": {
+      "title": "About the app",
+      "subtitle": "AZV Motors — a modern car rental service"
+    },
+    "personalAgreement": {
+      "title": "User agreement",
+      "subtitle": "Terms of use of the mobile app"
+    },
+    "personalData": {
+      "title": "Consent to personal data processing",
+      "subtitle": "How we store and protect your data"
+    },
+    "payment": {
+      "title": "Online payment terms",
+      "subtitle": "Secure Visa, MasterCard and 3D-Secure payments"
+    },
+    "mainContract": {
+      "title": "Adhesion contract",
+      "subtitle": "AZV Motors LLP — main rental contract"
+    },
+    "guarantee": {
+      "title": "Guarantee contract",
+      "subtitle": "Annex to the adhesion contract"
+    },
+    "acceptance": {
+      "title": "Vehicle handover act",
+      "subtitle": "Annex No. 7 (1) to the contract"
+    },
+    "returnAct": {
+      "title": "Vehicle return act",
+      "subtitle": "Annex No. 7 (2) to the contract"
+    }
+  },
+  "faqs": {
+    "description": "Find answers to the most common questions about our car rental service",
+    "searchPlaceholder": "Search questions…",
+    "clearSearch": "Clear search",
+    "popular": "Popular",
+    "categoriesAria": "Question categories",
+    "answer": "Answer",
+    "categories": {
+      "all": "All",
+      "technicalSupport": "Tech support",
+      "documents": "Documents",
+      "payment": "Payment"
+    },
+    "empty": {
+      "title": "Nothing found",
+      "hint": "Try changing your query"
+    },
+    "list": {
+      "header": "All questions",
+      "openQuestion": "Open question"
+    },
+    "questions": {
+      "1": {
+        "q": "Run out of fuel?",
+        "a": "If you unexpectedly run out of fuel on the road, please contact our support team. We will quickly send the nearest mobile crew with the necessary fuel so you can resume your trip as soon as possible.",
+        "category": "technicalSupport",
+        "popular": true
+      },
+      "2": {
+        "q": "Why wasn’t my account approved?",
+        "a": "Unfortunately, your account access has not been approved at the moment. This may be due to one or more security or data verification criteria not being met. Please make sure all documents are uploaded correctly and meet the requirements, and contact our support team if needed — we’ll gladly help you resubmit your application.",
+        "category": "documents",
+        "popular": false
+      },
+      "3": {
+        "q": "Can’t open or lock the car?",
+        "a": "Please first make sure your device has a stable internet connection and try again. If the issue persists — contact our support team. We’ll quickly check the situation and help you as soon as possible.",
+        "category": "technicalSupport",
+        "popular": true
+      },
+      "4": {
+        "q": "Can’t finish the rental?",
+        "a": "Please make sure that: the car is fully locked, all windows and doors are closed, parking mode is on, you have a stable internet connection. If everything looks fine but the rental still won’t finish — contact our support team.",
+        "category": "technicalSupport",
+        "popular": false
+      },
+      "5": {
+        "q": "Extra money was charged, what should I do?",
+        "a": "To investigate: 1) Check the selected tariff. 2) Compare the actual rental time and mileage. 3) Check for fines or extra services. If you still have questions — contact support.",
+        "category": "payment",
+        "popular": true
+      }
+    }
+  },
+  "about": {
+    "badge": "About AZV Motors",
+    "mainTitle": "A modern car rental service",
+    "description": "AZV Motors is a modern car rental service that makes the rental process as simple and convenient as possible.",
+    "stats": [
+      { "value": "1000+", "label": "Happy clients" },
+      { "value": "30+", "label": "Cars in the fleet" },
+      { "value": "24/7", "label": "Support" }
+    ],
+    "features": {
+      "title": "Why choose us",
+      "items": [
+        { "title": "Quick rental", "description": "It only takes a few minutes" },
+        { "title": "Flexible tariffs", "description": "Per minute, hour or day" },
+        { "title": "24/7 support", "description": "We’re always here to help" }
+      ]
+    },
+    "values": {
+      "title": "Our values",
+      "items": [
+        { "title": "Safety", "description": "All cars undergo regular maintenance" },
+        { "title": "Customer focus", "description": "We solve any questions" },
+        { "title": "Quality", "description": "Modern fleet" }
+      ]
+    }
+  },
+  "payment": {
+    "headline": "Online payment terms",
+    "paragraphs": [
+      "Payment for AZV Motors services is processed cashlessly via Visa and MasterCard bank cards and other methods available in the mobile app.",
+      "When paying by card, the transaction is processed on a secure payment gateway page. Card details are transmitted over a secure channel using SSL/TLS encryption and are not stored in the app.",
+      "To improve security, we use 3D-Secure (Verified by Visa, MasterCard SecureCode). Payment is confirmed with a one-time code from your card issuer.",
+      "Funds are charged automatically based on services rendered according to the selected tariff. A pre-authorization (hold) on the deposit may be applied during the rental.",
+      "If you disagree with a charge, you may contact support within 14 calendar days for a review and refund consideration."
+    ]
+  }
+}

@@ -6,7 +6,6 @@ import {
   MdVerifiedUser,
   MdGavel,
   MdHistory,
-  MdBlock,
   MdLogout,
   MdAccountBalanceWallet,
   MdNotifications,
@@ -135,11 +134,6 @@ export function ClientMenuPage() {
           ) : undefined,
       },
       {
-        label: t("sidebar.sanctions"),
-        icon: <MdBlock size={22} />,
-        href: "/client/sanctions",
-      },
-      {
         label: t("sidebar.wallet"),
         icon: <MdAccountBalanceWallet size={22} />,
         href: "/client/wallet",
@@ -176,7 +170,7 @@ export function ClientMenuPage() {
       {
         label: t("sidebar.rules"),
         icon: <MdGavel size={22} />,
-        href: "#",
+        href: "/client/terms",
       },
     );
 
