@@ -17,7 +17,8 @@
     "customLabel": "Өз сомаңызды көрсетіңіз",
     "cta": "Толтыру",
     "ctaWithAmount": "{amount} толтыру",
-    "card": "Kaspi / Карта"
+    "card": "Kaspi / Карта",
+    "paymentTerms": "Онлайн төлем шарттары"
   },
   "promo": {
     "title": "Промокод",

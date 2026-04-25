@@ -16,6 +16,7 @@ import {
   TxFilterChips,
   groupTransactionsByDay,
 } from "@/features/client/wallet";
+import { WalletOnlinePaymentPdfModal } from "@/features/client/wallet/shared";
 import {
   BalanceHero,
   TransactionsDayGroup,
@@ -34,6 +35,7 @@ export function ClientWalletPage() {
   const { setHeader } = useClientAppHeader();
 
   const [kind, setKind] = useState<WalletTxKind>("all");
+  const [paymentPdfOpen, setPaymentPdfOpen] = useState(false);
 
   const {
     balance,
@@ -97,7 +99,10 @@ export function ClientWalletPage() {
                 balance={balance?.wallet_balance ?? 0}
                 bonus={balance?.bonus_balance ?? 0}
               />
-              <TopupPanel onTopup={() => handleRefreshAll()} />
+              <TopupPanel
+                onTopup={() => handleRefreshAll()}
+                onOpenPaymentTerms={() => setPaymentPdfOpen(true)}
+              />
               <PromoPanel onApplied={() => handleRefreshAll()} />
             </>
           )}
@@ -144,6 +149,11 @@ export function ClientWalletPage() {
           )}
         </section>
       </div>
+
+      <WalletOnlinePaymentPdfModal
+        open={paymentPdfOpen}
+        onClose={() => setPaymentPdfOpen(false)}
+      />
     </div>
   );
 }

@@ -17,7 +17,8 @@
     "customLabel": "填写您的金额",
     "cta": "充值",
     "ctaWithAmount": "充值 {amount}",
-    "card": "Kaspi / 银行卡"
+    "card": "Kaspi / 银行卡",
+    "paymentTerms": "在线支付条款"
   },
   "promo": {
     "title": "优惠码",

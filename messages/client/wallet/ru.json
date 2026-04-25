@@ -17,7 +17,8 @@
     "customLabel": "Укажите свою",
     "cta": "Пополнить",
     "ctaWithAmount": "Пополнить на {amount}",
-    "card": "Kaspi / Карта"
+    "card": "Kaspi / Карта",
+    "paymentTerms": "Условия онлайн-оплаты"
   },
   "promo": {
     "title": "Промокод",

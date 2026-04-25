@@ -14,6 +14,11 @@ export {
 export { TopupPanel, useTopupAmount, TOPUP_QUICK_AMOUNTS } from "./topup";
 
 export {
+  WalletOnlinePaymentPdfModal,
+  type WalletOnlinePaymentPdfModalProps,
+} from "./shared";
+
+export {
   PromoPanel,
   usePromo,
   type PromoApplyKind,

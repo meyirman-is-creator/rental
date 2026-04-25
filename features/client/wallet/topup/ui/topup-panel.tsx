@@ -12,9 +12,10 @@ import styles from "./topup-panel.module.scss";
 
 interface TopupPanelProps {
   onTopup?: (amount: number) => void;
+  onOpenPaymentTerms?: () => void;
 }
 
-export function TopupPanel({ onTopup }: TopupPanelProps) {
+export function TopupPanel({ onTopup, onOpenPaymentTerms }: TopupPanelProps) {
   const t = useTranslations("clientWallet.topup");
   const {
     selected,
@@ -73,6 +74,16 @@ export function TopupPanel({ onTopup }: TopupPanelProps) {
         <MdCreditCard size={16} aria-hidden />
         <span>{t("card")}</span>
       </button>
+
+      {onOpenPaymentTerms ? (
+        <button
+          type="button"
+          className={styles.paymentTerms}
+          onClick={onOpenPaymentTerms}
+        >
+          {t("paymentTerms")}
+        </button>
+      ) : null}
     </div>
   );
 }

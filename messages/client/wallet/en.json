@@ -17,7 +17,8 @@
     "customLabel": "Your amount",
     "cta": "Top up",
     "ctaWithAmount": "Top up by {amount}",
-    "card": "Kaspi / Card"
+    "card": "Kaspi / Card",
+    "paymentTerms": "Online payment terms"
   },
   "promo": {
     "title": "Promo code",
