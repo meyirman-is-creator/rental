@@ -164,7 +164,10 @@ export function ClientMenuPage() {
       {
         label: guarantorLabel,
         icon: <MdVerifiedUser size={22} />,
-        href: "#",
+        href:
+          guarantorKey === "guarantorIam"
+            ? "/client/guarantor/my-clients"
+            : "/client/guarantor/my-guarantors",
         trailing: guarantorTrailing,
       },
       {

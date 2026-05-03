@@ -1,0 +1,30 @@
+{
+  "myClients": {
+    "title": "Guarantor",
+    "back": "Back",
+    "help": "Help",
+    "hero": {
+      "eyebrow": "Your obligations",
+      "primary": "{count, plural, =0 {No one is under your responsibility yet} one {# person under your responsibility} other {# people under your responsibility}}",
+      "secondaryEmpty": "No new requests",
+      "secondaryWithIncoming": "{count, plural, one {# new request awaiting your response} other {# new requests awaiting your response}}"
+    },
+    "incoming": {
+      "title": "Incoming requests",
+      "hint": "Awaiting your decision:"
+    },
+    "clients": {
+      "title": "Whom I'm responsible for",
+      "hint": "Active and signed clients:",
+      "empty": {
+        "title": "You're not responsible for anyone yet",
+        "hint": "People will appear here after you accept a request and sign the contracts."
+      }
+    }
+  },
+  "incoming": {
+    "badge": "New request",
+    "decline": "Decline",
+    "accept": "Accept and sign"
+  }
+}

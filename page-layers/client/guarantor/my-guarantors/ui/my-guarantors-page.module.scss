@@ -1,0 +1,109 @@
+.iconBtn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid #ededed;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.15s;
+  padding: 0;
+
+  &:active {
+    transform: scale(0.94);
+    background: #f3f3f3;
+  }
+}
+
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f4f4f6;
+  overflow: hidden;
+  font-family: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
+  color: #0f0f10;
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px 32px;
+}
+
+.heroSection {
+  margin-bottom: 14px;
+}
+
+.section {
+  padding-top: 4px;
+  padding-bottom: 14px;
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeletonCard {
+  height: 120px;
+  border-radius: 18px;
+  background: linear-gradient(
+    90deg,
+    #ececef 0%,
+    #f6f6f8 50%,
+    #ececef 100%
+  );
+  background-size: 200% 100%;
+  animation: skel 1.4s ease-in-out infinite;
+}
+
+@keyframes skel {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+.errorBox {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: #9a1c1c;
+  }
+}
+
+.retryBtn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: none;
+  background: #0f0f10;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}

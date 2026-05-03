@@ -1,0 +1,21 @@
+{
+  "myGuarantors": {
+    "title": "我的担保人",
+    "back": "返回",
+    "help": "帮助",
+    "hero": {
+      "eyebrow": "为您担保",
+      "primary": "{count, plural, =0 {您还没有担保人} other {# 位担保人为您担保}}",
+      "secondaryEmpty": "在申请页面邀请担保人",
+      "secondaryCount": "已签署两份合同：{signed} / {total}"
+    },
+    "list": {
+      "title": "我的担保人",
+      "hint": "已确认的担保人：",
+      "empty": {
+        "title": "暂无担保人",
+        "hint": "同意为您担保并签署合同的人会显示在这里。"
+      }
+    }
+  }
+}

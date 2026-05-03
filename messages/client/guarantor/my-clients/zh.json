@@ -1,0 +1,30 @@
+{
+  "myClients": {
+    "title": "担保人",
+    "back": "返回",
+    "help": "帮助",
+    "hero": {
+      "eyebrow": "您的责任",
+      "primary": "{count, plural, =0 {目前没有人由您担保} other {# 人在您的担保下}}",
+      "secondaryEmpty": "暂无新申请",
+      "secondaryWithIncoming": "{count, plural, other {# 个新申请等待您的回复}}"
+    },
+    "incoming": {
+      "title": "收到的申请",
+      "hint": "等待您的同意："
+    },
+    "clients": {
+      "title": "我担保的人",
+      "hint": "活跃且已签署的客户：",
+      "empty": {
+        "title": "您还没有担保任何人",
+        "hint": "接受申请并签署合同后，相关人员会显示在这里。"
+      }
+    }
+  },
+  "incoming": {
+    "badge": "新申请",
+    "decline": "拒绝",
+    "accept": "接受并签署"
+  }
+}

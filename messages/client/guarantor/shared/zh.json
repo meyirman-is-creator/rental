@@ -1,0 +1,64 @@
+{
+  "personCard": {
+    "iin": "身份证号",
+    "addedOn": "添加日期",
+    "guarantorContractSigned": "合同已签",
+    "guarantorContractMissing": "合同未签",
+    "mainContractSigned": "主合同已签",
+    "mainContractMissing": "主合同未签",
+    "inactive": "未激活"
+  },
+  "sign": {
+    "close": "关闭",
+    "openDocBtn": "打开合同文本",
+    "openDocHint": "签署前请阅读",
+    "submitNext": "签署并继续",
+    "submitFinal": "签署并完成",
+    "doc": {
+      "guarantorContract": {
+        "title": "担保合同",
+        "intro": "确认您作为担保人的义务。"
+      },
+      "guarantorMainContract": {
+        "title": "担保主合同",
+        "intro": "规定客户义务的连带责任。"
+      }
+    },
+    "step": {
+      "label": "第 {current} 步，共 {total} 步"
+    },
+    "done": {
+      "title": "您已成为担保人",
+      "text": "两份合同均已签署。您现在为 <name></name> 承担连带责任。",
+      "cta": "知道了"
+    }
+  },
+  "help": {
+    "title": "什么是担保人？",
+    "close": "关闭",
+    "definitionTitle": "定义",
+    "definitionLead": "担保人是为客户义务承担财务责任的人。",
+    "definitionItems": [
+      "担保人承担客户行为的物质责任",
+      "如发生事故或其他义务，担保人需付款",
+      "担保人必须签署担保合同和主合同",
+      "客户与担保人的关系由双方确认"
+    ],
+    "sectionsTitle": "页面分区",
+    "sections": [
+      {
+        "title": "我担保的人 —",
+        "text": "您担保的客户及其合同签署状态。"
+      },
+      {
+        "title": "我的担保人 —",
+        "text": "为您担保的人以及他们的合同签署状态。"
+      }
+    ],
+    "cta": "知道了"
+  },
+  "errors": {
+    "genericTitle": "加载失败",
+    "retry": "重试"
+  }
+}

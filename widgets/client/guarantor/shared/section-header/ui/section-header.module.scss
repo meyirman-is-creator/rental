@@ -1,0 +1,24 @@
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 4px 4px 10px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.hint {
+  font-size: 13px;
+  color: #5c5c62;
+  margin-top: 2px;
+}
+
+.count {
+  color: #0f0f10;
+}

@@ -1,0 +1,64 @@
+{
+  "personCard": {
+    "iin": "IIN",
+    "addedOn": "Added",
+    "guarantorContractSigned": "Contract signed",
+    "guarantorContractMissing": "Contract not signed",
+    "mainContractSigned": "Main contract signed",
+    "mainContractMissing": "Main contract not signed",
+    "inactive": "Inactive"
+  },
+  "sign": {
+    "close": "Close",
+    "openDocBtn": "Open contract text",
+    "openDocHint": "Read before signing",
+    "submitNext": "Sign and continue",
+    "submitFinal": "Sign and finish",
+    "doc": {
+      "guarantorContract": {
+        "title": "Guarantor contract",
+        "intro": "Confirms your obligations as a guarantor to the service."
+      },
+      "guarantorMainContract": {
+        "title": "Main guarantor contract",
+        "intro": "Sets out joint and several liability for the client's obligations."
+      }
+    },
+    "step": {
+      "label": "Step {current} of {total}"
+    },
+    "done": {
+      "title": "You are now a guarantor",
+      "text": "Both contracts signed. You now bear joint liability for <name></name>.",
+      "cta": "Got it"
+    }
+  },
+  "help": {
+    "title": "What is a guarantor?",
+    "close": "Close",
+    "definitionTitle": "Definition",
+    "definitionLead": "A guarantor is a person who bears financial responsibility for the client's obligations.",
+    "definitionItems": [
+      "Guarantor takes on material responsibility for the client's actions",
+      "In case of an accident or other obligations, the guarantor pays",
+      "Guarantor must sign both the guarantor contract and main contract",
+      "The link between client and guarantor is confirmed by both sides"
+    ],
+    "sectionsTitle": "Page sections",
+    "sections": [
+      {
+        "title": "Whom I'm responsible for —",
+        "text": "clients you have backed and the status of their signed contracts."
+      },
+      {
+        "title": "My guarantors —",
+        "text": "people who back you and their contract signing status."
+      }
+    ],
+    "cta": "Got it"
+  },
+  "errors": {
+    "genericTitle": "Failed to load",
+    "retry": "Retry"
+  }
+}

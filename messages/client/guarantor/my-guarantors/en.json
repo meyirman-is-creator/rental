@@ -1,0 +1,21 @@
+{
+  "myGuarantors": {
+    "title": "My guarantors",
+    "back": "Back",
+    "help": "Help",
+    "hero": {
+      "eyebrow": "Backing you",
+      "primary": "{count, plural, =0 {You don't have guarantors yet} one {# guarantor backs you} other {# guarantors back you}}",
+      "secondaryEmpty": "Invite a guarantor from the requests section",
+      "secondaryCount": "Both contracts signed: {signed} of {total}"
+    },
+    "list": {
+      "title": "My guarantors",
+      "hint": "Confirmed guarantors:",
+      "empty": {
+        "title": "No guarantors yet",
+        "hint": "People who agree to be your guarantor and sign contracts will appear here."
+      }
+    }
+  }
+}
