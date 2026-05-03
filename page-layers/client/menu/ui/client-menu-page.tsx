@@ -67,10 +67,9 @@ type GuarantorSidebarKey =
 function guarantorSidebarKey(user: User | null): GuarantorSidebarKey {
   const iGuarantee = user?.clientsIGuaranteeCount ?? 0;
   const forMe = user?.guarantorsForMeCount ?? 0;
-  const rejected = user?.applicationRejected ?? false;
   if (iGuarantee > 0) return "guarantorIam";
-  if (rejected && forMe === 1) return "guarantorMySingular";
-  if (rejected && forMe > 1) return "guarantorsMine";
+  if (forMe === 1) return "guarantorMySingular";
+  if (forMe > 1) return "guarantorsMine";
   return "guarantor";
 }
 
@@ -111,14 +110,51 @@ export function ClientMenuPage() {
             : t("sidebar.guarantor");
 
     const iGuarantee = u?.clientsIGuaranteeCount ?? 0;
+    const forMe = u?.guarantorsForMeCount ?? 0;
+    const pendingRequests = u?.pendingGuarantorRequestsCount ?? 0;
+    const incomingRequests = u?.incomingGuarantorRequestsCount ?? 0;
+    const appStatus = u?.applicationStatus ?? null;
+    const incomingBadge =
+      incomingRequests > 0 ? (
+        <span
+          key="incoming"
+          className={clsx(styles.menuStat, styles.menuStatNew)}
+        >
+          {t("sidebar.guarantorIncomingNew")} {incomingRequests}
+        </span>
+      ) : null;
     const guarantorTrailing =
       guarantorKey === "guarantorIam" && iGuarantee > 0 ? (
-        <span className={styles.menuStat}>{iGuarantee}</span>
+        <span className={styles.menuTrailingGroup}>
+          {incomingBadge}
+          <span className={styles.menuStat}>{iGuarantee}</span>
+        </span>
+      ) : forMe > 0 ? (
+        <span className={styles.menuTrailingGroup}>
+          {incomingBadge}
+          <span className={styles.menuStat}>{forMe}</span>
+        </span>
+      ) : incomingBadge ? (
+        incomingBadge
+      ) : pendingRequests > 0 ? (
+        <span className={clsx(styles.menuStat, styles.menuStatPending)}>
+          {t("sidebar.guarantorPending")}
+        </span>
+      ) : u?.role === "REJECTFIRST" ? (
+        <span className={styles.menuStat}>{t("sidebar.addGuarantor")}</span>
+      ) : appStatus === "PENDING" ? (
+        <span className={clsx(styles.menuStat, styles.menuStatPending)}>
+          {t("sidebar.guarantorPending")}
+        </span>
       ) : undefined;
 
     const unread = u?.unreadNotificationsCount ?? 0;
     const notificationsTrailing =
-      unread > 0 ? <span className={styles.menuStat}>{unread}</span> : undefined;
+      unread > 0 ? (
+        <span className={clsx(styles.menuStat, styles.menuStatNew)}>
+          {t("sidebar.notificationsNew")} {unread}
+        </span>
+      ) : undefined;
 
     const tripsCount = u?.completedTripsCount ?? 0;
     const ownedCars = u?.ownedCarsCount ?? 0;

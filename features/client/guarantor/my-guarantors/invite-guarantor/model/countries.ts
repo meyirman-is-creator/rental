@@ -270,4 +270,10 @@ const REST: CountryOption[] = [
 
 REST.sort((a, b) => a.name.localeCompare(b.name, "ru"));
 
-export const COUNTRIES: CountryOption[] = [...PRIORITY, ...REST];
+// Дедуп по ISO: PRIORITY имеет приоритет; страны, попавшие и сюда, и в REST
+// (например TJ), не должны рендериться дважды — иначе React ругается на ключи.
+const PRIORITY_ISO = new Set(PRIORITY.map((c) => c.iso));
+export const COUNTRIES: CountryOption[] = [
+  ...PRIORITY,
+  ...REST.filter((c) => !PRIORITY_ISO.has(c.iso)),
+];

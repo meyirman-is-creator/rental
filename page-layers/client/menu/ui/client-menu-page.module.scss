@@ -87,3 +87,25 @@
 .balanceNeu {
   color: #6b6b6b;
 }
+
+/** Янтарный пилл для состояний "на рассмотрении" / ожидание */
+.menuStatPending {
+  background: #fff4e0;
+  color: #b25b00;
+}
+
+/** Красный пилл для непрочитанных уведомлений */
+.menuStatNew {
+  background: #fdecec;
+  color: #c62828;
+  text-transform: lowercase;
+}
+
+/** Группировка нескольких пиллов в trailing-области одного пункта меню */
+.menuTrailingGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}

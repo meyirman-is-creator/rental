@@ -41,6 +41,7 @@ import {
   SectionHeader,
   PendingInviteCard,
 } from "@/widgets/client/guarantor";
+import { MyGuarantorsSkeleton } from "./my-guarantors-skeleton";
 import styles from "./my-guarantors-page.module.scss";
 
 interface DocViewerTarget {
@@ -175,99 +176,95 @@ export function MyGuarantorsPage() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.scroll}>
-        <section className={styles.heroSection}>
-          <GuarantorHero
-            eyebrow={t("hero.eyebrow")}
-            primary={heroPrimary}
-            secondary={heroSecondary}
-          />
-        </section>
+      {showSkeleton ? (
+        <MyGuarantorsSkeleton busyLabel={t("loading")} />
+      ) : (
+        <div className={styles.scroll}>
+          <section className={styles.heroSection}>
+            <GuarantorHero
+              eyebrow={t("hero.eyebrow")}
+              primary={heroPrimary}
+              secondary={heroSecondary}
+            />
+          </section>
 
-        {showSkeleton ? (
-          <div className={styles.skeletonList}>
-            <div className={styles.skeletonCard} />
-            <div className={styles.skeletonCard} />
-          </div>
-        ) : (
-          <>
-            {pendingItems.length > 0 && (
-              <section className={styles.section}>
-                <SectionHeader
-                  eyebrow={t("pending.title")}
-                  hint={t("pending.hint")}
-                  count={pendingItems.length}
-                />
-                <div className={styles.cardList}>
-                  {pendingItems.map((req) => (
-                    <PendingInviteCard
-                      key={req.id}
-                      request={req}
-                      pendingKind={
-                        inviteState.pendingId === req.id &&
-                        inviteState.pendingKind === "remind"
-                          ? "remind"
-                          : null
-                      }
-                      onRemind={() => handleRemind(req.id)}
-                    />
-                  ))}
-                </div>
-                {inviteState.error && (
-                  <p className={styles.error} role="alert">
-                    {tInviteModal(
-                      `errors.${inviteApiErrorToModalKey(inviteState.error)}`,
-                    )}
-                  </p>
-                )}
-              </section>
-            )}
-
+          {pendingItems.length > 0 && (
             <section className={styles.section}>
               <SectionHeader
-                eyebrow={t("list.title")}
-                hint={t("list.hint")}
-                count={guarantors.total}
+                eyebrow={t("pending.title")}
+                hint={t("pending.hint")}
+                count={pendingItems.length}
               />
-              {guarantors.error ? (
-                <ErrorState
-                  message={guarantors.error}
-                  onRetry={guarantors.refetch}
-                />
-              ) : guarantors.items.length === 0 ? (
-                <EmptyState
-                  icon={<MdPersonOutline size={24} />}
-                  title={t("list.empty.title")}
-                  hint={t("list.empty.hint")}
-                />
-              ) : (
-                <div className={styles.cardList}>
-                  {guarantors.items.map((g) => (
-                    <PersonCard
-                      key={g.id}
-                      person={g.guarantor}
-                      contract={g.contract}
-                      createdAt={g.created_at}
-                      onOpenDoc={(contractType) =>
-                        setViewing({
-                          contractType,
-                          injectData: buildInjectData(g),
-                        })
-                      }
-                    />
-                  ))}
-                </div>
+              <div className={styles.cardList}>
+                {pendingItems.map((req) => (
+                  <PendingInviteCard
+                    key={req.id}
+                    request={req}
+                    pendingKind={
+                      inviteState.pendingId === req.id &&
+                      inviteState.pendingKind === "remind"
+                        ? "remind"
+                        : null
+                    }
+                    onRemind={() => handleRemind(req.id)}
+                  />
+                ))}
+              </div>
+              {inviteState.error && (
+                <p className={styles.error} role="alert">
+                  {tInviteModal(
+                    `errors.${inviteApiErrorToModalKey(inviteState.error)}`,
+                  )}
+                </p>
               )}
             </section>
-          </>
-        )}
-      </div>
+          )}
+
+          <section className={styles.section}>
+            <SectionHeader
+              eyebrow={t("list.title")}
+              hint={t("list.hint")}
+              count={guarantors.total}
+            />
+            {guarantors.error ? (
+              <ErrorState
+                message={guarantors.error}
+                onRetry={guarantors.refetch}
+              />
+            ) : guarantors.items.length === 0 ? (
+              <EmptyState
+                icon={<MdPersonOutline size={24} />}
+                title={t("list.empty.title")}
+                hint={t("list.empty.hint")}
+              />
+            ) : (
+              <div className={styles.cardList}>
+                {guarantors.items.map((g) => (
+                  <PersonCard
+                    key={g.id}
+                    person={g.guarantor}
+                    contract={g.contract}
+                    createdAt={g.created_at}
+                    onOpenDoc={(contractType) =>
+                      setViewing({
+                        contractType,
+                        injectData: buildInjectData(g),
+                      })
+                    }
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+      )}
 
       <div className={styles.stickyCta}>
         <button
           type="button"
           className={styles.addBtn}
           onClick={() => setInviteOpen(true)}
+          disabled={showSkeleton}
         >
           <MdPersonAddAlt size={20} aria-hidden />
           <span>{t("addCta")}</span>

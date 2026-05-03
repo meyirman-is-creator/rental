@@ -55,8 +55,14 @@ export interface User {
   guarantorsForMeCount: number;
   /** Активные гаранты, где пользователь — гарант для других. */
   clientsIGuaranteeCount: number;
+  /** Отправленные пользователем заявки на гаранта в статусе PENDING. */
+  pendingGuarantorRequestsCount: number;
+  /** Входящие заявки на гаранта в статусе PENDING — где этого пользователя просят стать гарантом. */
+  incomingGuarantorRequestsCount: number;
   /** Заявка отклонена (финансист или МВД). */
   applicationRejected: boolean;
+  /** Статус заявки: APPROVED — оба одобрены, REJECTED — есть отклонение, PENDING — ещё на рассмотрении, null — заявки нет. */
+  applicationStatus: "APPROVED" | "REJECTED" | "PENDING" | null;
 }
 
 /** Matches bff identity.py Application */

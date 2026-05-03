@@ -27,6 +27,19 @@ function applicationRejectedFromRaw(raw: Record<string, any>): boolean {
   return fin === "REJECTED" || mvd === "REJECTED";
 }
 
+function applicationStatusFromRaw(
+  raw: Record<string, any>,
+): "APPROVED" | "REJECTED" | "PENDING" | null {
+  const app = raw.application;
+  if (app == null || typeof app !== "object") return null;
+  const fin = String(app.financier_status ?? "").toUpperCase();
+  const mvd = String(app.mvd_status ?? "").toUpperCase();
+  if (fin === "REJECTED" || mvd === "REJECTED") return "REJECTED";
+  if (fin === "APPROVED" && mvd === "APPROVED") return "APPROVED";
+  if (fin || mvd) return "PENDING";
+  return null;
+}
+
 /** Разбор sign_contracts (v2) или плоских полей legacy. */
 function resolveSignContracts(raw: Record<string, any>): {
   userAgreementSigned: boolean;
@@ -151,7 +164,16 @@ export function mapUserMePayload(raw: Record<string, any>): User {
       0,
       Math.floor(num(raw.clients_i_guarantee_count, 0)),
     ),
+    pendingGuarantorRequestsCount: Math.max(
+      0,
+      Math.floor(num(raw.pending_guarantor_requests_count, 0)),
+    ),
+    incomingGuarantorRequestsCount: Math.max(
+      0,
+      Math.floor(num(raw.incoming_guarantor_requests_count, 0)),
+    ),
     applicationRejected: applicationRejectedFromRaw(raw),
+    applicationStatus: applicationStatusFromRaw(raw),
   };
 }
 
