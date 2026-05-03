@@ -1,11 +1,16 @@
 "use client";
 
-import React, { useLayoutEffect, useState } from "react";
+import React, {
+  useCallback,
+  useLayoutEffect,
+  useState,
+} from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   MdArrowBack,
   MdHelpOutline,
+  MdPersonAddAlt,
   MdPersonOutline,
 } from "react-icons/md";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
@@ -14,7 +19,9 @@ import { selectUser } from "@/entities/auth/session";
 import {
   useGuarantorContracts,
   useMyGuarantors,
+  useSentGuarantorRequests,
   type GuarantorContractType,
+  type InviteGuarantorRequestDto,
   type MyGuarantorDto,
 } from "@/entities/client/guarantor";
 import {
@@ -23,11 +30,16 @@ import {
   type GuarantorContractInjectData,
 } from "@/features/client/guarantor/shared";
 import {
+  InviteGuarantorModal,
+  useInviteGuarantor,
+} from "@/features/client/guarantor/my-guarantors";
+import {
   EmptyState,
   GuarantorHero,
   PersonCard,
   SectionHeader,
-} from "@/widgets/client/guarantor/shared";
+  PendingInviteCard,
+} from "@/widgets/client/guarantor";
 import styles from "./my-guarantors-page.module.scss";
 
 interface DocViewerTarget {
@@ -42,10 +54,19 @@ export function MyGuarantorsPage() {
   const me = useAppSelector(selectUser);
 
   const guarantors = useMyGuarantors();
+  const sent = useSentGuarantorRequests();
   const { contracts } = useGuarantorContracts();
+  const inviteState = useInviteGuarantor();
 
   const [helpOpen, setHelpOpen] = useState(false);
+  const [inviteOpen, setInviteOpen] = useState(false);
   const [viewing, setViewing] = useState<DocViewerTarget | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast(null), 2400);
+  }, []);
 
   const myFullName =
     [me?.lastName, me?.firstName, me?.middleName]
@@ -64,7 +85,6 @@ export function MyGuarantorsPage() {
     return {
       full_name: guarantorFullName,
       login: g.guarantor.phone,
-      // Чужую цифровую подпись не показываем (privacy).
       digital_signature: "",
       guarantor_id: g.guarantor.id,
       guarantor_phone: g.guarantor.phone,
@@ -106,14 +126,50 @@ export function MyGuarantorsPage() {
     return () => setHeader({ title: null, left: null, right: null });
   }, [t, setHeader, router]);
 
-  const heroPrimary = t("hero.primary", { count: guarantors.total });
+  const pendingItems = sent.items.filter((i) => i.status === "pending");
+  const acceptedCount = guarantors.total;
   const fullySigned = guarantors.items.filter(
     (g) => g.contract.fully_signed,
   ).length;
+
+  const heroPrimary = t("hero.primary", { count: acceptedCount });
   const heroSecondary =
-    guarantors.total === 0
+    pendingItems.length > 0
+      ? t("hero.secondaryWithPending", { count: pendingItems.length })
+      : acceptedCount === 0
       ? t("hero.secondaryEmpty")
-      : t("hero.secondaryCount", { signed: fullySigned, total: guarantors.total });
+      : t("hero.secondaryCount", {
+          signed: fullySigned,
+          total: acceptedCount,
+        });
+
+  const handleInvite = useCallback(
+    async (payload: InviteGuarantorRequestDto) => {
+      const result = await inviteState.invite(payload);
+      if (!result) return;
+      setInviteOpen(false);
+      showToast(
+        result.user_exists
+          ? t("toast.invitedPush")
+          : t("toast.invitedSms"),
+      );
+      sent.refetch();
+      guarantors.refetch();
+    },
+    [inviteState, sent, guarantors, showToast, t],
+  );
+
+  const handleRemind = useCallback(
+    async (id: string) => {
+      const ok = await inviteState.remind(id);
+      if (ok) showToast(t("toast.reminded"));
+    },
+    [inviteState, showToast, t],
+  );
+
+  const showSkeleton =
+    (guarantors.loading && guarantors.items.length === 0) ||
+    (sent.loading && sent.items.length === 0);
 
   return (
     <div className={styles.page}>
@@ -126,50 +182,107 @@ export function MyGuarantorsPage() {
           />
         </section>
 
-        <section className={styles.section}>
-          <SectionHeader
-            eyebrow={t("list.title")}
-            hint={t("list.hint")}
-            count={guarantors.total}
-          />
-          {guarantors.loading && guarantors.items.length === 0 ? (
-            <div className={styles.skeletonList}>
-              <div className={styles.skeletonCard} />
-              <div className={styles.skeletonCard} />
-            </div>
-          ) : guarantors.error ? (
-            <ErrorState
-              message={guarantors.error}
-              onRetry={guarantors.refetch}
-            />
-          ) : guarantors.items.length === 0 ? (
-            <EmptyState
-              icon={<MdPersonOutline size={24} />}
-              title={t("list.empty.title")}
-              hint={t("list.empty.hint")}
-            />
-          ) : (
-            <div className={styles.cardList}>
-              {guarantors.items.map((g) => (
-                <PersonCard
-                  key={g.id}
-                  person={g.guarantor}
-                  contract={g.contract}
-                  createdAt={g.created_at}
-                  onOpenDoc={(contractType) =>
-                    setViewing({
-                      contractType,
-                      injectData: buildInjectData(g),
-                    })
-                  }
+        {showSkeleton ? (
+          <div className={styles.skeletonList}>
+            <div className={styles.skeletonCard} />
+            <div className={styles.skeletonCard} />
+          </div>
+        ) : (
+          <>
+            {pendingItems.length > 0 && (
+              <section className={styles.section}>
+                <SectionHeader
+                  eyebrow={t("pending.title")}
+                  hint={t("pending.hint")}
+                  count={pendingItems.length}
                 />
-              ))}
-            </div>
-          )}
-        </section>
+                <div className={styles.cardList}>
+                  {pendingItems.map((req) => (
+                    <PendingInviteCard
+                      key={req.id}
+                      request={req}
+                      pendingKind={
+                        inviteState.pendingId === req.id &&
+                        inviteState.pendingKind === "remind"
+                          ? "remind"
+                          : null
+                      }
+                      onRemind={() => handleRemind(req.id)}
+                    />
+                  ))}
+                </div>
+                {inviteState.error && (
+                  <p className={styles.error} role="alert">
+                    {inviteState.error}
+                  </p>
+                )}
+              </section>
+            )}
+
+            <section className={styles.section}>
+              <SectionHeader
+                eyebrow={t("list.title")}
+                hint={t("list.hint")}
+                count={guarantors.total}
+              />
+              {guarantors.error ? (
+                <ErrorState
+                  message={guarantors.error}
+                  onRetry={guarantors.refetch}
+                />
+              ) : guarantors.items.length === 0 ? (
+                <EmptyState
+                  icon={<MdPersonOutline size={24} />}
+                  title={t("list.empty.title")}
+                  hint={t("list.empty.hint")}
+                />
+              ) : (
+                <div className={styles.cardList}>
+                  {guarantors.items.map((g) => (
+                    <PersonCard
+                      key={g.id}
+                      person={g.guarantor}
+                      contract={g.contract}
+                      createdAt={g.created_at}
+                      onOpenDoc={(contractType) =>
+                        setViewing({
+                          contractType,
+                          injectData: buildInjectData(g),
+                        })
+                      }
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+          </>
+        )}
+      </div>
+
+      <div className={styles.stickyCta}>
+        <button
+          type="button"
+          className={styles.addBtn}
+          onClick={() => setInviteOpen(true)}
+        >
+          <MdPersonAddAlt size={20} aria-hidden />
+          <span>{t("addCta")}</span>
+        </button>
       </div>
 
       {helpOpen && <HelpModal onClose={() => setHelpOpen(false)} />}
+
+      {inviteOpen && (
+        <InviteGuarantorModal
+          busy={inviteState.inviting}
+          error={inviteState.error}
+          onClose={() => {
+            setInviteOpen(false);
+            inviteState.resetError();
+          }}
+          onSubmit={handleInvite}
+        />
+      )}
 
       {viewing && (
         <ViewSignedDoc
@@ -179,6 +292,8 @@ export function MyGuarantorsPage() {
           onClose={() => setViewing(null)}
         />
       )}
+
+      {toast && <div className={styles.toast}>{toast}</div>}
     </div>
   );
 }

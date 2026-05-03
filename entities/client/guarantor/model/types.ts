@@ -75,3 +75,35 @@ export interface GuarantorContractsResponseDto {
   guarantor_contract: GuarantorContractFileDto | null;
   guarantor_main_contract: GuarantorContractFileDto | null;
 }
+
+export type SentRequestStatus =
+  | "pending"
+  | "accepted"
+  | "rejected"
+  | "expired";
+
+export interface SentGuarantorRequestDto {
+  id: string;
+  guarantor: GuarantorPartyDto | null;
+  guarantor_phone: string;
+  status: SentRequestStatus;
+  reason: string | null;
+  created_at: string;
+  responded_at: string | null;
+}
+
+export interface SentGuarantorRequestsResponseDto {
+  total: number;
+  items: SentGuarantorRequestDto[];
+}
+
+export interface InviteGuarantorRequestDto {
+  phone: string;
+  reason?: string | null;
+}
+
+export interface InviteGuarantorResponseDto {
+  id: string;
+  user_exists: boolean;
+  message: string;
+}

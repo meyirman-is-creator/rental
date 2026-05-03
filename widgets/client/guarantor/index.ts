@@ -7,3 +7,4 @@ export {
 } from "./shared";
 
 export { IncomingCard } from "./my-clients";
+export { PendingInviteCard } from "./my-guarantors";
