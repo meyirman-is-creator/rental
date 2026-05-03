@@ -1,10 +1,22 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
-import { MdClose, MdPersonAddAlt } from "react-icons/md";
+import {
+  MdClose,
+  MdExpandMore,
+  MdPersonAddAlt,
+} from "react-icons/md";
 import type { InviteGuarantorRequestDto } from "@/entities/client/guarantor";
+import { inviteApiErrorToModalKey } from "../model/map-invite-api-error";
+import { COUNTRIES, type CountryOption } from "../model/countries";
 import styles from "./invite-guarantor-modal.module.scss";
 
 interface InviteGuarantorModalProps {
@@ -14,15 +26,19 @@ interface InviteGuarantorModalProps {
   onSubmit: (payload: InviteGuarantorRequestDto) => void;
 }
 
-function formatPhoneInput(raw: string): string {
-  const d = raw.replace(/\D/g, "").slice(0, 10);
-  if (d.length === 0) return "";
-  let out = `(${d.slice(0, 3)}`;
-  if (d.length >= 3) out += ") ";
-  if (d.length >= 4) out += d.slice(3, 6);
-  if (d.length >= 7) out += " - " + d.slice(6, 8);
-  if (d.length >= 9) out += " - " + d.slice(8, 10);
-  return out;
+/** Как в azv-front rent-interest: только цифры/пробел/дефис, без маски. */
+function sanitizeInvitePhoneInput(value: string, maxDigits: number): string {
+  const cleaned = value.replace(/[^\d\s-]/g, "");
+  let digitCount = 0;
+  let result = "";
+  for (const ch of cleaned) {
+    if (/\d/.test(ch)) {
+      if (digitCount >= maxDigits) continue;
+      digitCount += 1;
+    }
+    result += ch;
+  }
+  return result;
 }
 
 export function InviteGuarantorModal({
@@ -34,21 +50,78 @@ export function InviteGuarantorModal({
   const t = useTranslations("clientGuarantor.invite");
   const [phone, setPhone] = useState("");
   const [reason, setReason] = useState("");
+  const [country, setCountry] = useState<CountryOption>(COUNTRIES[0]);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const countrySearchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        if (pickerOpen) setPickerOpen(false);
+        else onClose();
+      }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [onClose]);
+  }, [onClose, pickerOpen]);
 
-  const digits = phone.replace(/\D/g, "");
-  const valid = digits.length === 10 && !busy;
+  useLayoutEffect(() => {
+    if (!pickerOpen) return;
+    const id = requestAnimationFrame(() => {
+      countrySearchRef.current?.focus();
+      countrySearchRef.current?.select?.();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [pickerOpen]);
+
+  // При закрытии пикера — сбрасываем поисковую строку.
+  useEffect(() => {
+    if (!pickerOpen) setSearch("");
+  }, [pickerOpen]);
+
+  const digits = useMemo(() => phone.replace(/\D/g, ""), [phone]);
+  const valid = digits.length === country.length && !busy;
+  const errorKey = error ? inviteApiErrorToModalKey(error) : null;
+
+  // Фолбэки на случай, если dev-сервер ещё не подгрузил новые ключи
+  // переводов — без них пользователь видит «clientGuarantor.invite…» в плейсхолдере.
+  const searchPlaceholder = t.has("countrySearchPlaceholder")
+    ? t("countrySearchPlaceholder")
+    : "Поиск страны или кода";
+  const countryEmptyText = t.has("countryEmpty")
+    ? t("countryEmpty")
+    : "Ничего не найдено";
+
+  const filteredCountries = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    if (!query) return COUNTRIES;
+    return COUNTRIES.filter((c) => {
+      if (c.name.toLowerCase().includes(query)) return true;
+      if (c.iso.toLowerCase().includes(query)) return true;
+      const dialQuery = query.replace(/^\+/, "");
+      if (dialQuery && c.dial.startsWith(dialQuery)) return true;
+      return false;
+    });
+  }, [search]);
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPhone(sanitizeInvitePhoneInput(e.target.value, country.length));
+  };
+
+  const handlePickCountry = (option: CountryOption) => {
+    setCountry(option);
+    setPickerOpen(false);
+    // Если в новом формате цифр стало больше допустимого — обрежем.
+    setPhone((prev) => sanitizeInvitePhoneInput(prev, option.length));
+  };
 
   const handleSubmit = () => {
     if (!valid) return;
-    onSubmit({ phone: `7${digits}`, reason: reason.trim() || null });
+    onSubmit({
+      phone: `${country.dial}${digits}`,
+      reason: reason.trim() || null,
+    });
   };
 
   const content = (
@@ -56,15 +129,24 @@ export function InviteGuarantorModal({
       className={styles.overlay}
       role="dialog"
       aria-modal="true"
-      aria-label={t("title")}
+      aria-labelledby="invite-guarantor-modal-title"
+      aria-describedby="invite-guarantor-modal-description"
       onClick={onClose}
     >
       <div className={styles.panel} onClick={(e) => e.stopPropagation()}>
+        <p
+          id="invite-guarantor-modal-description"
+          className={styles.visuallyHidden}
+        >
+          {t("dialogDescription")}
+        </p>
         <header className={styles.header}>
           <span className={styles.iconBox} aria-hidden>
             <MdPersonAddAlt size={20} />
           </span>
-          <h2 className={styles.title}>{t("title")}</h2>
+          <h2 id="invite-guarantor-modal-title" className={styles.title}>
+            {t("title")}
+          </h2>
           <button
             type="button"
             className={styles.closeBtn}
@@ -80,20 +162,45 @@ export function InviteGuarantorModal({
             {t("phoneLabel")} <span className={styles.req}>*</span>
           </label>
           <div className={styles.phoneRow}>
-            <span className={styles.cc}>+7</span>
+            <button
+              type="button"
+              className={styles.cc}
+              onClick={() => setPickerOpen((v) => !v)}
+              aria-haspopup="dialog"
+              aria-expanded={pickerOpen}
+              aria-controls="invite-country-sheet"
+              aria-label={`${t("countryCodeAria")}: ${country.name}, +${country.dial}`}
+              disabled={busy}
+            >
+              <span className={styles.ccFlag} aria-hidden>
+                {country.flag}
+              </span>
+              <span>+{country.dial}</span>
+              <span
+                className={`${styles.ccChevron} ${
+                  pickerOpen ? styles.ccChevronOpen : ""
+                }`}
+                aria-hidden
+              >
+                <MdExpandMore size={18} />
+              </span>
+            </button>
             <input
               id="invite-phone"
               type="tel"
-              inputMode="numeric"
+              inputMode="tel"
               autoComplete="tel"
-              maxLength={19}
-              value={formatPhoneInput(phone)}
-              onChange={(e) => setPhone(e.target.value)}
+              value={phone}
+              onChange={handlePhoneChange}
               placeholder={t("phonePlaceholder")}
+              aria-describedby="invite-phone-hint"
               className={styles.phoneInput}
               disabled={busy}
             />
           </div>
+          <p id="invite-phone-hint" className={styles.fieldHint}>
+            {t("phoneHint")}
+          </p>
         </div>
 
         <div className={styles.field}>
@@ -113,9 +220,9 @@ export function InviteGuarantorModal({
           />
         </div>
 
-        {error && (
+        {errorKey && (
           <p className={styles.error} role="alert">
-            {error}
+            {t(`errors.${errorKey}`)}
           </p>
         )}
 
@@ -133,9 +240,16 @@ export function InviteGuarantorModal({
             className={styles.submitBtn}
             onClick={handleSubmit}
             disabled={!valid}
+            aria-busy={busy}
+            aria-label={busy ? t("submitting") : undefined}
           >
             {busy ? (
-              <span className={styles.spinner} aria-hidden />
+              <>
+                <span className={styles.spinner} aria-hidden />
+                <span className={styles.visuallyHidden}>
+                  {t("submitting")}
+                </span>
+              </>
             ) : (
               t("submit")
             )}
@@ -145,7 +259,95 @@ export function InviteGuarantorModal({
     </div>
   );
 
-  return typeof document !== "undefined"
-    ? createPortal(content, document.body)
-    : null;
+  const countrySheetPortal =
+    pickerOpen && typeof document !== "undefined"
+      ? createPortal(
+          <div className={styles.countrySheetRoot} role="presentation">
+            <button
+              type="button"
+              className={styles.countrySheetBackdrop}
+              aria-label={t("countrySheetBackdropLabel")}
+              onClick={() => setPickerOpen(false)}
+            />
+            <div
+              id="invite-country-sheet"
+              className={styles.countrySheetPanel}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="invite-country-sheet-title"
+            >
+              <div className={styles.countrySheetToolbar}>
+                <h3
+                  id="invite-country-sheet-title"
+                  className={styles.countrySheetTitle}
+                >
+                  {t("countryPickerTitle")}
+                </h3>
+                <button
+                  type="button"
+                  className={styles.countrySheetCloseBtn}
+                  onClick={() => setPickerOpen(false)}
+                  aria-label={t("close")}
+                >
+                  <MdClose size={20} aria-hidden />
+                </button>
+              </div>
+              <div className={styles.countrySheetSearchWrap}>
+                <input
+                  ref={countrySearchRef}
+                  type="search"
+                  inputMode="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={searchPlaceholder}
+                  className={styles.countrySheetSearch}
+                  aria-label={searchPlaceholder}
+                  autoCapitalize="off"
+                  autoCorrect="off"
+                />
+              </div>
+              {filteredCountries.length === 0 ? (
+                <p className={styles.countrySheetEmpty}>{countryEmptyText}</p>
+              ) : (
+                <ul role="listbox" className={styles.countrySheetList}>
+                  {filteredCountries.map((option) => {
+                    const selected = option.iso === country.iso;
+                    return (
+                      <li key={option.iso}>
+                        <button
+                          type="button"
+                          role="option"
+                          aria-selected={selected}
+                          onClick={() => handlePickCountry(option)}
+                          className={`${styles.countrySheetItem} ${
+                            selected ? styles.countrySheetItemSelected : ""
+                          }`}
+                        >
+                          <span className={styles.countryItemFlag} aria-hidden>
+                            {option.flag}
+                          </span>
+                          <span className={styles.countryItemName}>
+                            {option.name}
+                          </span>
+                          <span className={styles.countryItemDial}>
+                            +{option.dial}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
+
+  return typeof document !== "undefined" ? (
+    <>
+      {createPortal(content, document.body)}
+      {countrySheetPortal}
+    </>
+  ) : null;
 }

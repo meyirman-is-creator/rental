@@ -42,12 +42,31 @@
   "invite": {
     "title": "Add guarantor",
     "close": "Close",
+    "dialogDescription": "Invite a guarantor by phone number. Enter a Kazakhstan subscriber number without the country code and optionally a message.",
+    "countryCodeAria": "Country code: Kazakhstan, plus seven",
+    "countryPickerTitle": "Country and dial code",
+    "countrySheetBackdropLabel": "Close country selection",
+    "countrySearchPlaceholder": "Search country or code",
+    "countryEmpty": "Nothing found",
     "phoneLabel": "Phone number",
-    "phonePlaceholder": "(747) 206 - 10 - 55",
+    "phonePlaceholder": "700 123 45 67",
+    "phoneHint": "10 subscriber digits without +7.",
     "reasonLabel": "Reason",
     "reasonOptional": "(optional)",
     "reasonPlaceholder": "Tell the guarantor why you're inviting them…",
     "cancel": "Cancel",
-    "submit": "Invite"
+    "submit": "Invite",
+    "submitting": "Sending invitation…",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "network": "Network error. Check your connection.",
+      "badPhoneFormat": "Invalid number: enter 11 digits starting with 7.",
+      "selfGuarantor": "You cannot make yourself the guarantor.",
+      "serviceUnavailable": "Guarantor service is not available for your account.",
+      "duplicatePending": "You already have a pending invitation for this number.",
+      "notUserRole": "This user cannot become a guarantor.",
+      "reciprocalGuarantor": "You are already this user's guarantor.",
+      "alreadyGuarantor": "This user is already your guarantor."
+    }
   }
 }

@@ -31,6 +31,7 @@ import {
 } from "@/features/client/guarantor/shared";
 import {
   InviteGuarantorModal,
+  inviteApiErrorToModalKey,
   useInviteGuarantor,
 } from "@/features/client/guarantor/my-guarantors";
 import {
@@ -50,6 +51,7 @@ interface DocViewerTarget {
 export function MyGuarantorsPage() {
   const router = useRouter();
   const t = useTranslations("clientGuarantor.myGuarantors");
+  const tInviteModal = useTranslations("clientGuarantor.invite");
   const { setHeader } = useClientAppHeader();
   const me = useAppSelector(selectUser);
 
@@ -213,7 +215,9 @@ export function MyGuarantorsPage() {
                 </div>
                 {inviteState.error && (
                   <p className={styles.error} role="alert">
-                    {inviteState.error}
+                    {tInviteModal(
+                      `errors.${inviteApiErrorToModalKey(inviteState.error)}`,
+                    )}
                   </p>
                 )}
               </section>

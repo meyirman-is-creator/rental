@@ -1,26 +1,42 @@
+$border: rgba(255, 255, 255, 0.12);
+$muted: rgba(255, 255, 255, 0.55);
+
 .overlay {
   position: fixed;
   inset: 0;
   z-index: 1100;
   background: rgba(15, 15, 16, 0.55);
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 12px 24px;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  padding: 0;
+  padding-top: env(safe-area-inset-top, 0px);
   -webkit-tap-highlight-color: transparent;
   animation: fadeIn 0.18s ease-out;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
 }
 
 .panel {
   width: 100%;
-  max-width: 520px;
+  box-sizing: border-box;
+  max-width: none;
   background: #1b1b1f;
   color: #fff;
-  border-radius: 22px;
-  padding: 18px;
+  border-radius: 22px 22px 0 0;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
   font-family: inherit;
-  animation: slideUp 0.22s ease-out;
+  flex-shrink: 0;
+  max-height: min(88vh, calc(100vh - env(safe-area-inset-top, 0px) - 8px));
+  max-height: min(88dvh, calc(100dvh - env(safe-area-inset-top, 0px) - 8px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: sheetSlideUp 0.28s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .header {
@@ -79,43 +95,292 @@
 }
 
 .optional {
-  color: rgba(255, 255, 255, 0.5);
+  color: $muted;
   font-weight: 400;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fieldHint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: $muted;
 }
 
 .phoneRow {
   display: flex;
   align-items: stretch;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  overflow: hidden;
+  gap: 0.5rem;
+  width: 100%;
 }
 
 .cc {
-  padding: 0 16px;
-  display: flex;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
   font-size: 15px;
   font-weight: 600;
   color: #fff;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  font-variant-numeric: tabular-nums;
+  border-radius: 12px;
+  border: 1px solid $border;
+  background: rgba(0, 0, 0, 0.35);
+  font-family: inherit;
+  cursor: pointer;
+  height: 48px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+
+  &:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.ccFlag {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ccChevron {
+  display: inline-flex;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.55);
+  transition: transform 0.18s;
+}
+
+.ccChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Выбор страны: отдельный bottom-sheet (портал), как на макете */
+.countrySheetRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.countrySheetBackdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  background: rgba(10, 10, 12, 0.52);
+  animation: fadeIn 0.18s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.countrySheetPanel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  max-height: min(88vh, calc(100vh - env(safe-area-inset-top, 0px) - 8px));
+  max-height: min(88dvh, calc(100dvh - env(safe-area-inset-top, 0px) - 8px));
+  background: #1b1b1f;
+  color: #fff;
+  border-radius: 22px 22px 0 0;
+  padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: countrySheetSlideUp 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.countrySheetToolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+
+.countrySheetTitle {
+  flex: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.countrySheetCloseBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.countrySheetSearchWrap {
+  flex-shrink: 0;
+  margin-bottom: 14px;
+}
+
+.countrySheetSearch {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid $border;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  letter-spacing: 0.02em;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  &:focus {
+    border-color: rgba(241, 124, 23, 0.65);
+  }
+}
+
+.countrySheetEmpty {
+  margin: 0;
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.countrySheetList {
+  list-style: none;
+  margin: 0;
+  padding: 0 2px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.countrySheetItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 2px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid $border;
+  border-radius: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s ease, border-color 0.12s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.32);
+  }
+
+  &:active {
+    background: rgba(0, 0, 0, 0.45);
+  }
+}
+
+.countrySheetItemSelected {
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.5);
+
+  .countryItemDial {
+    color: #f6994a;
+    font-weight: 600;
+  }
+
+  &:hover {
+    background: rgba(241, 124, 23, 0.22);
+  }
+}
+
+.countryItemFlag {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.countryItemName {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.countryItemDial {
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
 }
 
 .phoneInput {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   height: 48px;
+  box-sizing: border-box;
   padding: 0 14px;
-  background: transparent;
-  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid $border;
+  border-radius: 12px;
   outline: none;
   color: #fff;
   font-size: 15px;
   font-family: inherit;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  &:focus {
+    border-color: rgba(241, 124, 23, 0.65);
   }
 
   &:disabled {
@@ -221,10 +486,21 @@
   }
 }
 
-@keyframes slideUp {
+@keyframes sheetSlideUp {
   from {
-    transform: translateY(16px);
-    opacity: 0;
+    transform: translateY(100%);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes countrySheetSlideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0.96;
   }
   to {
     transform: translateY(0);

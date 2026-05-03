@@ -42,12 +42,31 @@
   "invite": {
     "title": "添加担保人",
     "close": "关闭",
+    "dialogDescription": "通过电话邀请担保人。请输入不含国家代码的哈萨克斯坦本地号码，并可填写说明。",
+    "countryCodeAria": "国家代码：哈萨克斯坦，加七",
+    "countryPickerTitle": "国家与区号",
+    "countrySheetBackdropLabel": "关闭国家选择",
+    "countrySearchPlaceholder": "搜索国家或代码",
+    "countryEmpty": "未找到结果",
     "phoneLabel": "手机号码",
-    "phonePlaceholder": "(747) 206 - 10 - 55",
+    "phonePlaceholder": "700 123 45 67",
+    "phoneHint": "不含 +7 的 10 位本地号码。",
     "reasonLabel": "原因",
     "reasonOptional": "(可选)",
     "reasonPlaceholder": "请说明邀请担保人的原因…",
     "cancel": "取消",
-    "submit": "邀请"
+    "submit": "邀请",
+    "submitting": "正在发送邀请…",
+    "errors": {
+      "generic": "操作失败，请重试。",
+      "network": "网络异常，请检查连接。",
+      "badPhoneFormat": "号码无效：请输入以 7 开头的 11 位数字。",
+      "selfGuarantor": "您不能将自己设为担保人。",
+      "serviceUnavailable": "您的账户暂时无法使用该担保服务。",
+      "duplicatePending": "该号码已有待处理的邀请。",
+      "notUserRole": "该用户无法成为担保人。",
+      "reciprocalGuarantor": "您已是该用户的担保人。",
+      "alreadyGuarantor": "该用户已是您的担保人。"
+    }
   }
 }
