@@ -1,0 +1,260 @@
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.bone {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #ececee 0%,
+    #f7f7f8 45%,
+    #ececee 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+.boneSolid {
+  border-radius: 50%;
+  background: #d6d6d8;
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 32px;
+
+  &::-webkit-scrollbar { display: none; }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sectionTitle {
+  margin: 18px 20px 10px;
+  height: 12px;
+  width: 35%;
+  max-width: 160px;
+  border-radius: 5px;
+}
+
+/* ─── Vehicle header ─────────────────────────────────── */
+.vehicleHeader {
+  background: #fff;
+  border-radius: 16px;
+  margin: 16px 16px 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vehiclePhoto {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+}
+
+.vehicleBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px;
+}
+
+.vehicleName {
+  height: 18px;
+  width: 60%;
+  max-width: 220px;
+  border-radius: 6px;
+}
+
+.vehiclePlate {
+  height: 22px;
+  width: 80px;
+  border-radius: 6px;
+}
+
+/* ─── Map ─────────────────────────────────────────────── */
+.mapSection {
+  margin-top: 8px;
+}
+
+.mapCard {
+  margin: 0 16px;
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 16px;
+  padding: 8px;
+}
+
+.mapCanvas {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+}
+
+/* ─── Timeline ───────────────────────────────────────── */
+.timelineSection {
+  margin: 14px 16px 0;
+}
+
+.timelineCard {
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.timelineDotWrap {
+  position: relative;
+  width: 14px;
+  min-height: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timelineDot {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.timelineLine {
+  position: absolute;
+  top: 16px;
+  bottom: -24px;
+  left: 50%;
+  width: 1.5px;
+  background: #d6d6d8;
+  transform: translateX(-50%);
+}
+
+.timelineBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.timelineDate {
+  height: 11px;
+  width: 38%;
+  max-width: 160px;
+  border-radius: 5px;
+}
+
+.timelineLocation {
+  height: 14px;
+  width: 80%;
+  max-width: 320px;
+  border-radius: 5px;
+}
+
+/* ─── Generic info card with rows ────────────────────── */
+.cardSection {
+  margin-top: 0;
+}
+
+.card {
+  margin: 0 16px;
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 16px;
+  padding: 6px 18px 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+
+  & + .row {
+    border-top: 1px solid #f5f5f5;
+  }
+}
+
+.rowLabel {
+  height: 13px;
+  width: 35%;
+  max-width: 140px;
+  border-radius: 5px;
+}
+
+.rowValue {
+  height: 13px;
+  width: 28%;
+  max-width: 110px;
+  border-radius: 5px;
+}
+
+.totalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 4px;
+  border-top: 1.5px solid #ededed;
+  margin-top: 4px;
+}
+
+.totalLabel {
+  height: 17px;
+  width: 30%;
+  max-width: 130px;
+  border-radius: 6px;
+}
+
+.totalValue {
+  height: 18px;
+  width: 32%;
+  max-width: 140px;
+  border-radius: 6px;
+}
+
+/* ─── Photo section ──────────────────────────────────── */
+.photoSection {
+  margin: 18px 16px 0;
+}
+
+.photoTitle {
+  margin: 0 4px 10px;
+  height: 15px;
+  width: 50%;
+  max-width: 220px;
+  border-radius: 6px;
+}
+
+.photoCard {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  border-radius: 16px;
+}
+
+@media (min-width: 768px) {
+  .vehicleHeader,
+  .mapCard,
+  .timelineSection,
+  .card,
+  .photoSection {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+}

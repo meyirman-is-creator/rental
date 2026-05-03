@@ -28,6 +28,7 @@ import {
   ClientTripVehicleHeader,
   ClientTripWalletTransactions,
 } from "@/widgets/client/trips/detail";
+import { ClientTripDetailSkeleton } from "./client-trip-detail-skeleton";
 import styles from "./client-trip-detail-page.module.scss";
 
 interface ClientTripDetailPageProps {
@@ -79,9 +80,7 @@ export function ClientTripDetailPage({ tripId }: ClientTripDetailPageProps) {
   if (tripLoading && !trip) {
     return (
       <div className={styles.container}>
-        <div className={styles.loading}>
-          <p>{t("loading")}</p>
-        </div>
+        <ClientTripDetailSkeleton busyLabel={t("loading")} />
       </div>
     );
   }

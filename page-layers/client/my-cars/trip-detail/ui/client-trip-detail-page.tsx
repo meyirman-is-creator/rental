@@ -23,6 +23,7 @@ import {
   TripTimeline,
   TripVehicleHeader,
 } from "@/widgets/client/my-cars/trip-detail";
+import { ClientMyCarTripDetailSkeleton } from "./client-my-car-trip-detail-skeleton";
 import styles from "./client-trip-detail-page.module.scss";
 
 interface ClientTripDetailPageProps {
@@ -78,9 +79,7 @@ export function ClientTripDetailPage({
   if (tripLoading && !trip) {
     return (
       <div className={styles.container}>
-        <div className={styles.loading}>
-          <p>{t("loading")}</p>
-        </div>
+        <ClientMyCarTripDetailSkeleton busyLabel={t("loading")} />
       </div>
     );
   }

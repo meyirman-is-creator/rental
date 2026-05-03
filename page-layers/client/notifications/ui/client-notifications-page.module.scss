@@ -127,30 +127,3 @@
   }
 }
 
-.skeletonList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.skeletonCard {
-  height: 96px;
-  border-radius: 18px;
-  background: linear-gradient(
-    90deg,
-    #f1f1f1 0%,
-    #eaeaea 50%,
-    #f1f1f1 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}

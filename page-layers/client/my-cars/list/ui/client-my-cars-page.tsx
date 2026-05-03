@@ -12,6 +12,7 @@ import {
   MyCarsFilterBar,
   MyCarsList,
 } from "@/widgets/client/my-cars";
+import { ClientMyCarsSkeleton } from "./client-my-cars-skeleton";
 import styles from "./client-my-cars-page.module.scss";
 
 export function ClientMyCarsPage() {
@@ -44,9 +45,7 @@ export function ClientMyCarsPage() {
   if (loading) {
     return (
       <div className={styles.container}>
-        <div className={styles.loading}>
-          <p>{t("loading")}</p>
-        </div>
+        <ClientMyCarsSkeleton busyLabel={t("loading")} />
       </div>
     );
   }

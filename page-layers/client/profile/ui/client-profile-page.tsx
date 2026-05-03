@@ -19,6 +19,7 @@ import {
   ProfileAvatar,
 } from "@/widgets/client/profile";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { ClientProfileSkeleton } from "./client-profile-skeleton";
 import styles from "./client-profile-page.module.scss";
 
 export function ClientProfilePage() {
@@ -72,9 +73,7 @@ export function ClientProfilePage() {
   if (!user && status === "loading") {
     return (
       <div className={styles.container}>
-        <div className={styles.loadingWrapper}>
-          <div className={styles.spinner} />
-        </div>
+        <ClientProfileSkeleton busyLabel={t("title")} />
       </div>
     );
   }

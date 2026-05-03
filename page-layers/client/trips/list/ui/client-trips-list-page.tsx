@@ -15,6 +15,7 @@ import {
   TripsMonthPicker,
   TripsMonthStats,
 } from "@/widgets/client/trips/list";
+import { ClientTripsListSkeleton } from "./client-trips-list-skeleton";
 import styles from "./client-trips-list-page.module.scss";
 
 export function ClientTripsPage() {
@@ -65,9 +66,7 @@ export function ClientTripsPage() {
   if (monthsLoading && months.length === 0) {
     return (
       <div className={styles.container}>
-        <div className={styles.loading}>
-          <p>{t("loading")}</p>
-        </div>
+        <ClientTripsListSkeleton busyLabel={t("loading")} />
       </div>
     );
   }
@@ -117,9 +116,11 @@ export function ClientTripsPage() {
             </button>
           </div>
         ) : listLoading && !selected ? (
-          <div className={styles.loading}>
-            <p>{t("loading")}</p>
-          </div>
+          <ClientTripsListSkeleton
+            busyLabel={t("loading")}
+            withHero={false}
+            withMonthPicker={false}
+          />
         ) : (
           <>
             {selected && <TripsMonthStats stats={selected} />}

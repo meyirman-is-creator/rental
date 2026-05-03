@@ -40,6 +40,7 @@ import {
   NotificationGroup,
   NotificationDaySection,
 } from "@/widgets/client/notifications";
+import { ClientNotificationsSkeleton } from "./client-notifications-skeleton";
 import styles from "./client-notifications-page.module.scss";
 
 const INTL_LOCALE: Record<string, string> = {
@@ -238,11 +239,7 @@ export function ClientNotificationsPage() {
         ) : null}
 
         {isInitialLoading ? (
-          <div className={styles.skeletonList}>
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className={styles.skeletonCard} />
-            ))}
-          </div>
+          <ClientNotificationsSkeleton busyLabel={t("title")} />
         ) : null}
 
         {isEmpty ? (

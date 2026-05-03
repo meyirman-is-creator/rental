@@ -13,6 +13,7 @@ import {
   TripsList,
   VehicleHeader,
 } from "@/widgets/client/my-cars/detail";
+import { ClientMyCarDetailSkeleton } from "./client-my-car-detail-skeleton";
 import styles from "./client-my-car-detail-page.module.scss";
 
 interface ClientMyCarDetailPageProps {
@@ -71,9 +72,7 @@ export function ClientMyCarDetailPage({ carId }: ClientMyCarDetailPageProps) {
   if (monthsLoading && !vehicle) {
     return (
       <div className={styles.container}>
-        <div className={styles.loading}>
-          <p>{t("loading")}</p>
-        </div>
+        <ClientMyCarDetailSkeleton busyLabel={t("loading")} />
       </div>
     );
   }
@@ -120,9 +119,11 @@ export function ClientMyCarDetailPage({ carId }: ClientMyCarDetailPageProps) {
             </button>
           </div>
         ) : detailLoading && !selected ? (
-          <div className={styles.loading}>
-            <p>{t("loading")}</p>
-          </div>
+          <ClientMyCarDetailSkeleton
+            busyLabel={t("loading")}
+            withVehicle={false}
+            withMonthPicker={false}
+          />
         ) : (
           <>
             {selected && <StatsCard stats={selected} />}

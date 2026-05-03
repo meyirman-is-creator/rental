@@ -1,0 +1,139 @@
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.bone {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #ececee 0%,
+    #f7f7f8 45%,
+    #ececee 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+.boneAccent {
+  background: linear-gradient(
+    90deg,
+    rgba(198, 40, 40, 0.18) 0%,
+    rgba(198, 40, 40, 0.32) 45%,
+    rgba(198, 40, 40, 0.18) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.35s ease-in-out infinite;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dayHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.dayLabel {
+  height: 13px;
+  width: 35%;
+  max-width: 140px;
+  border-radius: 5px;
+}
+
+.dayCount {
+  height: 11px;
+  width: 28px;
+  border-radius: 999px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 18px;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.title {
+  height: 14px;
+  width: 70%;
+  max-width: 240px;
+  border-radius: 5px;
+}
+
+.subtitle {
+  height: 12px;
+  width: 90%;
+  max-width: 320px;
+  border-radius: 5px;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.amountChip {
+  height: 22px;
+  width: 80px;
+  border-radius: 999px;
+}
+
+.timeCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.time {
+  height: 11px;
+  width: 38px;
+  border-radius: 4px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
