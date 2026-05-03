@@ -3,6 +3,7 @@
     "title": "Guarantor",
     "back": "Back",
     "help": "Help",
+    "loading": "Loading…",
     "hero": {
       "eyebrow": "Your obligations",
       "primary": "{count, plural, =0 {No one is under your responsibility yet} one {# person under your responsibility} other {# people under your responsibility}}",

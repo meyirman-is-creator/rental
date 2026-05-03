@@ -3,6 +3,7 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import {
+  MdArrowForward,
   MdBadge,
   MdCalendarToday,
   MdCheck,
@@ -25,6 +26,12 @@ interface PersonCardProps {
   createdAt: string;
   inactive?: boolean;
   onOpenDoc?: (contractType: GuarantorContractType) => void;
+  /**
+   * Если задан и contract.fully_signed=false — снизу появляется CTA «Подписать
+   * договоры». Используется только на странице my-clients (где текущий
+   * пользователь сам выступает гарантом и может подписывать).
+   */
+  onSign?: () => void;
 }
 
 export function PersonCard({
@@ -33,6 +40,7 @@ export function PersonCard({
   createdAt,
   inactive,
   onOpenDoc,
+  onSign,
 }: PersonCardProps) {
   const t = useTranslations("clientGuarantor.personCard");
   const fullName =
@@ -76,9 +84,7 @@ export function PersonCard({
           okText={t("guarantorContractSigned")}
           missingText={t("guarantorContractMissing")}
           onClick={
-            contract.guarantor_contract_signed && onOpenDoc
-              ? () => onOpenDoc("guarantor_contract")
-              : undefined
+            onOpenDoc ? () => onOpenDoc("guarantor_contract") : undefined
           }
         />
         <ContractChip
@@ -86,12 +92,17 @@ export function PersonCard({
           okText={t("mainContractSigned")}
           missingText={t("mainContractMissing")}
           onClick={
-            contract.main_contract_signed && onOpenDoc
-              ? () => onOpenDoc("guarantor_main_contract")
-              : undefined
+            onOpenDoc ? () => onOpenDoc("guarantor_main_contract") : undefined
           }
         />
       </div>
+
+      {onSign && !contract.fully_signed && !inactive && (
+        <button type="button" className={styles.signCta} onClick={onSign}>
+          <span>{t("signCta")}</span>
+          <MdArrowForward size={16} aria-hidden />
+        </button>
+      )}
     </div>
   );
 }
@@ -133,7 +144,8 @@ interface ContractChipProps {
 
 function ContractChip({ ok, okText, missingText, onClick }: ContractChipProps) {
   const text = ok ? okText : missingText;
-  const interactive = ok && !!onClick;
+  /** Превью HTML с подстановкой данных доступно до подписи. */
+  const interactive = !!onClick;
   return (
     <Chip
       icon={

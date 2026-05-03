@@ -2,26 +2,31 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { AuthDocViewer } from "@/features/auth/shared/doc-viewer";
+import {
+  GuarantorDocViewer,
+  resolveGuarantorDocViewUrl,
+  type GuarantorContractInjectData,
+} from "../../contract-inject";
 import type {
   GuarantorContractType,
   GuarantorContractsResponseDto,
 } from "@/entities/client/guarantor";
 
-const FALLBACK: Record<GuarantorContractType, string> = {
-  guarantor_contract: "/docs/html/warranty_agreement_new.html",
-  guarantor_main_contract: "/docs/html/main_contract_for_guarantee.html",
-};
-
 interface ViewSignedDocProps {
   contractType: GuarantorContractType;
   contracts: GuarantorContractsResponseDto | null;
+  /**
+   * Если задано — HTML фетчится и заполняется реальными данными
+   * (ФИО гаранта, ИИН, ID связи и т.д.). Иначе показываем шаблон во iframe.
+   */
+  injectData?: GuarantorContractInjectData | null;
   onClose: () => void;
 }
 
 export function ViewSignedDoc({
   contractType,
   contracts,
+  injectData,
   onClose,
 }: ViewSignedDocProps) {
   const t = useTranslations("clientGuarantor.sign");
@@ -35,10 +40,16 @@ export function ViewSignedDoc({
       ? t("doc.guarantorContract.title")
       : t("doc.guarantorMainContract.title");
 
+  const { url, useInject } = resolveGuarantorDocViewUrl(
+    file?.file_url,
+    contractType,
+  );
+
   return (
-    <AuthDocViewer
-      url={file?.file_url ?? FALLBACK[contractType]}
+    <GuarantorDocViewer
+      url={url}
       title={title}
+      injectData={useInject ? injectData ?? null : null}
       onClose={onClose}
     />
   );

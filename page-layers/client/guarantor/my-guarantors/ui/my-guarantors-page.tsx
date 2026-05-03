@@ -9,12 +9,19 @@ import {
   MdPersonOutline,
 } from "react-icons/md";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
 import {
   useGuarantorContracts,
   useMyGuarantors,
   type GuarantorContractType,
+  type MyGuarantorDto,
 } from "@/entities/client/guarantor";
-import { HelpModal, ViewSignedDoc } from "@/features/client/guarantor/shared";
+import {
+  HelpModal,
+  ViewSignedDoc,
+  type GuarantorContractInjectData,
+} from "@/features/client/guarantor/shared";
 import {
   EmptyState,
   GuarantorHero,
@@ -25,18 +32,52 @@ import styles from "./my-guarantors-page.module.scss";
 
 interface DocViewerTarget {
   contractType: GuarantorContractType;
+  injectData: GuarantorContractInjectData;
 }
 
 export function MyGuarantorsPage() {
   const router = useRouter();
   const t = useTranslations("clientGuarantor.myGuarantors");
   const { setHeader } = useClientAppHeader();
+  const me = useAppSelector(selectUser);
 
   const guarantors = useMyGuarantors();
   const { contracts } = useGuarantorContracts();
 
   const [helpOpen, setHelpOpen] = useState(false);
   const [viewing, setViewing] = useState<DocViewerTarget | null>(null);
+
+  const myFullName =
+    [me?.lastName, me?.firstName, me?.middleName]
+      .filter(Boolean)
+      .join(" ") ||
+    me?.phone ||
+    "";
+
+  const buildInjectData = (g: MyGuarantorDto): GuarantorContractInjectData => {
+    const guarantorFullName =
+      g.guarantor.full_name ||
+      [g.guarantor.last_name, g.guarantor.first_name, g.guarantor.middle_name]
+        .filter(Boolean)
+        .join(" ") ||
+      g.guarantor.phone;
+    return {
+      full_name: guarantorFullName,
+      login: g.guarantor.phone,
+      // Чужую цифровую подпись не показываем (privacy).
+      digital_signature: "",
+      guarantor_id: g.guarantor.id,
+      guarantor_phone: g.guarantor.phone,
+      guarantor_iin: g.guarantor.iin ?? "",
+      guarantor_email: "",
+      renter: myFullName,
+      client_id: me?.id ?? "",
+      client_phone: me?.phone ?? "",
+      client_iin: me?.iin ?? "",
+      client_email: me?.email ?? "",
+      guarantee_id: g.id,
+    };
+  };
 
   useLayoutEffect(() => {
     setHeader({
@@ -115,7 +156,12 @@ export function MyGuarantorsPage() {
                   person={g.guarantor}
                   contract={g.contract}
                   createdAt={g.created_at}
-                  onOpenDoc={(contractType) => setViewing({ contractType })}
+                  onOpenDoc={(contractType) =>
+                    setViewing({
+                      contractType,
+                      injectData: buildInjectData(g),
+                    })
+                  }
                 />
               ))}
             </div>
@@ -129,6 +175,7 @@ export function MyGuarantorsPage() {
         <ViewSignedDoc
           contractType={viewing.contractType}
           contracts={contracts}
+          injectData={viewing.injectData}
           onClose={() => setViewing(null)}
         />
       )}

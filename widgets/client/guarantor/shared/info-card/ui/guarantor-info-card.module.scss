@@ -1,0 +1,105 @@
+.card {
+  background: #fff;
+  border: 1px solid rgba(15, 15, 16, 0.06);
+  border-radius: 18px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  padding: 12px 0;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  & + & {
+    border-top: 1px solid rgba(15, 15, 16, 0.05);
+  }
+}
+
+.labelLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.label {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8a8a8a;
+  letter-spacing: 0.1px;
+}
+
+.copyBtn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: #f4f4f6;
+  color: #5c5c62;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover:not(:disabled) {
+    background: #ececef;
+    color: #0f0f10;
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.value {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f0f10;
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.valueMonospace {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #0f0f10;
+  word-break: break-all;
+  line-height: 1.45;
+  font-family: ui-monospace, "SF Mono", Menlo, Monaco, "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}

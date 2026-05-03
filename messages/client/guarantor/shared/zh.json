@@ -6,31 +6,33 @@
     "guarantorContractMissing": "合同未签",
     "mainContractSigned": "主合同已签",
     "mainContractMissing": "主合同未签",
-    "inactive": "未激活"
+    "inactive": "未激活",
+    "signCta": "签署合同"
   },
   "sign": {
-    "close": "关闭",
-    "openDocBtn": "打开合同文本",
-    "openDocHint": "签署前请阅读",
-    "submitNext": "签署并继续",
-    "submitFinal": "签署并完成",
+    "modalTitle": "签署合同",
+    "subhead": "确认客户信息并签署两份合同，成为其担保人。",
+    "signing": "签署中…",
+    "submitPending": "请签署两份合同",
+    "submitDone": "完成",
+    "checkLabel": "我已阅读并签署 <link>{docTitle}</link>",
+    "card": {
+      "guarantorTitle": "您的信息",
+      "clientTitle": "您担保的客户",
+      "clientFullName": "客户姓名",
+      "clientLogin": "客户登录",
+      "clientId": "客户 ID",
+      "guarantorFullName": "担保人姓名",
+      "signature": "电子签名",
+      "guarantorRelationshipId": "担保人 ID"
+    },
     "doc": {
       "guarantorContract": {
-        "title": "担保合同",
-        "intro": "确认您作为担保人的义务。"
+        "title": "担保合同"
       },
       "guarantorMainContract": {
-        "title": "担保主合同",
-        "intro": "规定客户义务的连带责任。"
+        "title": "担保主合同"
       }
-    },
-    "step": {
-      "label": "第 {current} 步，共 {total} 步"
-    },
-    "done": {
-      "title": "您已成为担保人",
-      "text": "两份合同均已签署。您现在为 <name></name> 承担连带责任。",
-      "cta": "知道了"
     }
   },
   "help": {
@@ -60,5 +62,10 @@
   "errors": {
     "genericTitle": "加载失败",
     "retry": "重试"
+  },
+  "docViewer": {
+    "loading": "正在加载合同…",
+    "loadError": "无法加载合同",
+    "close": "知道了"
   }
 }

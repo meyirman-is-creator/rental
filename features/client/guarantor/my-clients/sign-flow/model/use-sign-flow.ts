@@ -1,19 +1,21 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   signGuarantorContract,
   type GuarantorContractFileDto,
+  type GuarantorContractStatusDto,
   type GuarantorContractType,
   type GuarantorContractsResponseDto,
 } from "@/entities/client/guarantor";
+import { GUARANTOR_CONTRACT_HTML_FALLBACK } from "../../../shared/contract-inject/resolve-guarantor-doc-view-url";
 
 export interface SignFlowDocTitles {
   guarantorContract: string;
   guarantorMainContract: string;
 }
 
-export interface SignFlowStep {
+export interface SignFlowRow {
   contractType: GuarantorContractType;
   title: string;
   /** Прямой URL шаблона договора (с бэкенда). */
@@ -22,44 +24,55 @@ export interface SignFlowStep {
   file: GuarantorContractFileDto | null;
 }
 
-export type SignFlowState = "idle" | "signing" | "done";
-
 interface UseSignFlowParams {
   guarantorRelationshipId: string;
   contracts: GuarantorContractsResponseDto | null;
+  initialContract: GuarantorContractStatusDto;
   titles: SignFlowDocTitles;
   /** HTML-шаблон в /public/docs/html/. Используется если бэкенд URL недоступен. */
   fallbackUrls?: Partial<Record<GuarantorContractType, string>>;
+  /** Колбэк после успешной подписи каждого договора — для рефетча данных. */
+  onSigned?: (contractType: GuarantorContractType) => void;
 }
 
 interface UseSignFlowReturn {
-  steps: SignFlowStep[];
-  currentIndex: number;
-  state: SignFlowState;
+  rows: SignFlowRow[];
+  /** [guarantor_contract_signed, main_contract_signed] */
+  checks: [boolean, boolean];
+  /** Index текущей подписываемой строки или null. */
+  signingIndex: number | null;
   error: string | null;
-  /** Текущий шаг (если ещё есть). */
-  currentStep: SignFlowStep | null;
-  signCurrent: () => Promise<void>;
-  reset: () => void;
+  allChecked: boolean;
+  signRow: (index: number) => Promise<void>;
 }
-
-const DEFAULT_FALLBACK: Record<GuarantorContractType, string> = {
-  guarantor_contract: "/docs/html/warranty_agreement_new.html",
-  guarantor_main_contract: "/docs/html/main_contract_for_guarantee.html",
-};
 
 export function useSignFlow({
   guarantorRelationshipId,
   contracts,
+  initialContract,
   titles,
   fallbackUrls,
+  onSigned,
 }: UseSignFlowParams): UseSignFlowReturn {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [state, setState] = useState<SignFlowState>("idle");
+  const [checks, setChecks] = useState<[boolean, boolean]>([
+    initialContract.guarantor_contract_signed,
+    initialContract.main_contract_signed,
+  ]);
+  const [signingIndex, setSigningIndex] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const steps = useMemo<SignFlowStep[]>(() => {
-    const fallback = { ...DEFAULT_FALLBACK, ...fallbackUrls };
+  useEffect(() => {
+    setChecks([
+      initialContract.guarantor_contract_signed,
+      initialContract.main_contract_signed,
+    ]);
+  }, [
+    initialContract.guarantor_contract_signed,
+    initialContract.main_contract_signed,
+  ]);
+
+  const rows = useMemo<SignFlowRow[]>(() => {
+    const fallback = { ...GUARANTOR_CONTRACT_HTML_FALLBACK, ...fallbackUrls };
     return [
       {
         contractType: "guarantor_contract",
@@ -76,45 +89,40 @@ export function useSignFlow({
     ];
   }, [contracts, titles, fallbackUrls]);
 
-  const signCurrent = useCallback(async () => {
-    const step = steps[currentIndex];
-    if (!step || state === "signing") return;
-    setError(null);
-    setState("signing");
-    try {
-      await signGuarantorContract({
-        guarantorRelationshipId,
-        contractType: step.contractType,
-      });
-      const next = currentIndex + 1;
-      if (next >= steps.length) {
-        setState("done");
-      } else {
-        setCurrentIndex(next);
-        setState("idle");
+  const signRow = useCallback(
+    async (index: number) => {
+      if (signingIndex !== null) return;
+      if (checks[index]) return;
+      const row = rows[index];
+      if (!row) return;
+      setError(null);
+      setSigningIndex(index);
+      try {
+        await signGuarantorContract({
+          guarantorRelationshipId,
+          contractType: row.contractType,
+        });
+        setChecks((prev) => {
+          const next: [boolean, boolean] = [...prev];
+          next[index] = true;
+          return next;
+        });
+        onSigned?.(row.contractType);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setSigningIndex(null);
       }
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-      setState("idle");
-    }
-  }, [steps, currentIndex, state, guarantorRelationshipId]);
-
-  const reset = useCallback(() => {
-    setCurrentIndex(0);
-    setState("idle");
-    setError(null);
-  }, []);
-
-  const currentStep =
-    state === "done" ? null : steps[currentIndex] ?? null;
+    },
+    [signingIndex, checks, rows, guarantorRelationshipId, onSigned],
+  );
 
   return {
-    steps,
-    currentIndex,
-    state,
+    rows,
+    checks,
+    signingIndex,
     error,
-    currentStep,
-    signCurrent,
-    reset,
+    allChecked: checks.every(Boolean),
+    signRow,
   };
 }

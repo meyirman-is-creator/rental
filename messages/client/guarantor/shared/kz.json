@@ -6,31 +6,33 @@
     "guarantorContractMissing": "Шарт қол қойылмаған",
     "mainContractSigned": "Негізгі шарт қол қойылды",
     "mainContractMissing": "Негізгі шарт қол қойылмаған",
-    "inactive": "Белсенді емес"
+    "inactive": "Белсенді емес",
+    "signCta": "Шарттарға қол қою"
   },
   "sign": {
-    "close": "Жабу",
-    "openDocBtn": "Шарт мәтінін ашу",
-    "openDocHint": "Қол қоймас бұрын оқыңыз",
-    "submitNext": "Қол қойып жалғастыру",
-    "submitFinal": "Қол қойып аяқтау",
+    "modalTitle": "Шарттарға қол қою",
+    "subhead": "Клиент туралы мәліметтерді тексеріп, кепілгер болу үшін екі шартқа қол қойыңыз.",
+    "signing": "Қол қойылуда…",
+    "submitPending": "Екі шартқа қол қойыңыз",
+    "submitDone": "Дайын",
+    "checkLabel": "<link>{docTitle}</link> танысып, қол қойдым",
+    "card": {
+      "guarantorTitle": "Сіздің деректеріңіз",
+      "clientTitle": "Кімге кепіл боласыз",
+      "clientFullName": "Клиенттің ТАӘ",
+      "clientLogin": "Клиент логині",
+      "clientId": "Клиент ID",
+      "guarantorFullName": "Кепілгердің ТАӘ",
+      "signature": "Электрондық қолтаңба",
+      "guarantorRelationshipId": "Кепілгер ID"
+    },
     "doc": {
       "guarantorContract": {
-        "title": "Кепілгер шарты",
-        "intro": "Кепілгер ретіндегі міндеттемелеріңізді растайды."
+        "title": "Кепілгер шарты"
       },
       "guarantorMainContract": {
-        "title": "Кепілгердің негізгі шарты",
-        "intro": "Клиенттің міндеттемелері бойынша ортақ жауапкершілікті реттейді."
+        "title": "Кепілгердің негізгі шарты"
       }
-    },
-    "step": {
-      "label": "{current}/{total} қадам"
-    },
-    "done": {
-      "title": "Сіз кепілгер болдыңыз",
-      "text": "Екі шартқа қол қойылды. Енді сіз <name></name> үшін ортақ жауапкершілік аласыз.",
-      "cta": "Түсінікті"
     }
   },
   "help": {
@@ -60,5 +62,10 @@
   "errors": {
     "genericTitle": "Жүктеу мүмкін болмады",
     "retry": "Қайта көру"
+  },
+  "docViewer": {
+    "loading": "Шарт жүктелуде…",
+    "loadError": "Шартты жүктеу мүмкін болмады",
+    "close": "Түсінікті"
   }
 }

@@ -51,34 +51,6 @@
   gap: 12px;
 }
 
-.skeletonList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.skeletonCard {
-  height: 120px;
-  border-radius: 18px;
-  background: linear-gradient(
-    90deg,
-    #ececef 0%,
-    #f6f6f8 50%,
-    #ececef 100%
-  );
-  background-size: 200% 100%;
-  animation: skel 1.4s ease-in-out infinite;
-}
-
-@keyframes skel {
-  0% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0 50%;
-  }
-}
-
 .error {
   margin-top: 8px;
   font-size: 13px;

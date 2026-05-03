@@ -3,6 +3,7 @@
     "title": "担保人",
     "back": "返回",
     "help": "帮助",
+    "loading": "加载中…",
     "hero": {
       "eyebrow": "您的责任",
       "primary": "{count, plural, =0 {目前没有人由您担保} other {# 人在您的担保下}}",

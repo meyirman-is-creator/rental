@@ -3,13 +3,28 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
-import { MdArrowForward, MdCheck, MdClose, MdShield } from "react-icons/md";
-import { AuthDocViewer } from "@/features/auth/shared/doc-viewer";
+import {
+  MdArrowBack,
+  MdCheckCircle,
+  MdRadioButtonUnchecked,
+} from "react-icons/md";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
+import {
+  GuarantorInfoCard,
+  type GuarantorInfoRow,
+} from "@/widgets/client/guarantor/shared";
+import {
+  GuarantorDocViewer,
+  resolveGuarantorDocViewUrl,
+  type GuarantorContractInjectData,
+} from "@/features/client/guarantor/shared";
 import {
   useSignFlow,
   type SignFlowDocTitles,
 } from "../model/use-sign-flow";
 import type {
+  GuarantorContractStatusDto,
   GuarantorContractsResponseDto,
   GuarantorPartyDto,
 } from "@/entities/client/guarantor";
@@ -18,21 +33,29 @@ import styles from "./sign-flow-modal.module.scss";
 interface SignFlowModalProps {
   guarantorRelationshipId: string;
   client: GuarantorPartyDto;
+  initialContract: GuarantorContractStatusDto;
   contracts: GuarantorContractsResponseDto | null;
   contractsLoading: boolean;
   onClose: () => void;
   onCompleted: () => void;
+  /** Вызывается после каждой успешной подписи — для рефетча списков. */
+  onSigned?: () => void;
 }
 
 export function SignFlowModal({
   guarantorRelationshipId,
   client,
+  initialContract,
   contracts,
   contractsLoading,
   onClose,
   onCompleted,
+  onSigned,
 }: SignFlowModalProps) {
   const t = useTranslations("clientGuarantor.sign");
+  const tCommon = useTranslations("common.actions");
+  const me = useAppSelector(selectUser);
+
   const titles: SignFlowDocTitles = {
     guarantorContract: t("doc.guarantorContract.title"),
     guarantorMainContract: t("doc.guarantorMainContract.title"),
@@ -40,25 +63,80 @@ export function SignFlowModal({
   const flow = useSignFlow({
     guarantorRelationshipId,
     contracts,
+    initialContract,
     titles,
+    onSigned: () => onSigned?.(),
   });
 
-  const [docOpen, setDocOpen] = useState(false);
+  const [docIndex, setDocIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !docOpen) onClose();
+      if (e.key === "Escape" && docIndex === null) onClose();
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [docOpen, onClose]);
+  }, [docIndex, onClose]);
 
-  const isDone = flow.state === "done";
-  const isSigning = flow.state === "signing";
-  const fullName =
+  const clientFullName =
     client.full_name ||
-    [client.last_name, client.first_name].filter(Boolean).join(" ") ||
+    [client.last_name, client.first_name, client.middle_name]
+      .filter(Boolean)
+      .join(" ") ||
     client.phone;
+
+  const guarantorFullName =
+    [me?.lastName, me?.firstName, me?.middleName]
+      .filter(Boolean)
+      .join(" ") ||
+    me?.phone ||
+    "";
+
+  const injectData: GuarantorContractInjectData = {
+    full_name: guarantorFullName,
+    login: me?.phone ?? "",
+    digital_signature: me?.digitalSignature ?? "",
+    guarantor_id: me?.id ?? "",
+    guarantor_phone: me?.phone ?? "",
+    guarantor_iin: me?.iin ?? "",
+    guarantor_email: me?.email ?? "",
+    renter: clientFullName,
+    client_id: client.id,
+    client_phone: client.phone,
+    client_iin: client.iin ?? "",
+    client_email: "",
+    guarantee_id: guarantorRelationshipId,
+  };
+
+  const guarantorRows: GuarantorInfoRow[] = [
+    { label: t("card.guarantorFullName"), value: guarantorFullName },
+    {
+      label: t("card.signature"),
+      value: me?.digitalSignature ?? "",
+      monospace: true,
+    },
+  ];
+
+  const clientRows: GuarantorInfoRow[] = [
+    { label: t("card.clientFullName"), value: clientFullName },
+    { label: t("card.clientLogin"), value: client.phone },
+    { label: t("card.clientId"), value: client.id, monospace: true },
+  ];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!flow.allChecked) return;
+    onCompleted();
+  };
+
+  const handleSignRow = (index: number) => {
+    flow.signRow(index);
+  };
+
+  const docRow = docIndex != null ? flow.rows[docIndex] : null;
+  const docResolved = docRow
+    ? resolveGuarantorDocViewUrl(docRow.file?.file_url, docRow.contractType)
+    : null;
 
   const content = (
     <div
@@ -69,45 +147,115 @@ export function SignFlowModal({
     >
       <div className={styles.panel} onClick={(e) => e.stopPropagation()}>
         <header className={styles.header}>
-          <span className={styles.headerSpacer} aria-hidden />
-          <h2 className={styles.title}>
-            {isDone
-              ? t("done.title")
-              : t("step.label", {
-                  current: flow.currentIndex + 1,
-                  total: flow.steps.length,
-                })}
-          </h2>
           <button
             type="button"
             className={styles.closeBtn}
             onClick={onClose}
-            aria-label={t("close")}
+            aria-label={tCommon("back")}
           >
-            <MdClose size={20} aria-hidden />
+            <MdArrowBack size={22} aria-hidden />
           </button>
+          <h2 className={styles.title}>{t("modalTitle")}</h2>
+          <span className={styles.headerSpacer} aria-hidden />
         </header>
 
-        <div className={styles.body}>
-          {isDone ? (
-            <DoneState fullName={fullName} t={t} onClose={onCompleted} />
-          ) : (
-            <ActiveStep
-              t={t}
-              loadingContracts={contractsLoading}
-              flow={flow}
-              onOpenDoc={() => setDocOpen(true)}
-              isSigning={isSigning}
-            />
+        <form className={styles.body} onSubmit={handleSubmit}>
+          <p className={styles.subhead}>{t("subhead")}</p>
+
+          <GuarantorInfoCard
+            title={t("card.guarantorTitle")}
+            rows={guarantorRows}
+            copyLabel={tCommon("copy")}
+          />
+
+          <GuarantorInfoCard
+            title={t("card.clientTitle")}
+            rows={clientRows}
+            copyLabel={tCommon("copy")}
+          />
+
+          {flow.error && (
+            <p className={styles.error} role="alert">
+              {flow.error}
+            </p>
           )}
-        </div>
+
+          <div className={styles.checkList}>
+            {flow.rows.map((row, index) => (
+              <button
+                key={row.contractType}
+                type="button"
+                className={styles.checkRow}
+                onClick={() => handleSignRow(index)}
+                aria-pressed={flow.checks[index]}
+                disabled={flow.signingIndex !== null || flow.checks[index]}
+              >
+                {flow.checks[index] ? (
+                  <MdCheckCircle
+                    size={24}
+                    aria-hidden
+                    className={styles.checkIconActive}
+                  />
+                ) : flow.signingIndex === index ? (
+                  <span className={styles.checkSpinner} aria-hidden />
+                ) : (
+                  <MdRadioButtonUnchecked
+                    size={24}
+                    aria-hidden
+                    className={styles.checkIcon}
+                  />
+                )}
+                <span className={styles.checkLabel}>
+                  {t.rich("checkLabel", {
+                    docTitle: row.title,
+                    link: (chunks) => (
+                      <span
+                        className={styles.checkLink}
+                        role="button"
+                        tabIndex={0}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setDocIndex(index);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setDocIndex(index);
+                          }
+                        }}
+                      >
+                        {chunks}
+                      </span>
+                    ),
+                  })}
+                  {flow.signingIndex === index && (
+                    <span className={styles.checkSigning}>
+                      {" "}
+                      · {t("signing")}
+                    </span>
+                  )}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="submit"
+            className={styles.submitBtn}
+            disabled={!flow.allChecked || contractsLoading}
+          >
+            {flow.allChecked ? t("submitDone") : t("submitPending")}
+          </button>
+        </form>
       </div>
 
-      {docOpen && flow.currentStep && (
-        <AuthDocViewer
-          url={flow.currentStep.file?.file_url ?? flow.currentStep.fallbackUrl}
-          title={flow.currentStep.title}
-          onClose={() => setDocOpen(false)}
+      {docRow && docResolved && (
+        <GuarantorDocViewer
+          url={docResolved.url}
+          title={docRow.title}
+          injectData={docResolved.useInject ? injectData : null}
+          onClose={() => setDocIndex(null)}
         />
       )}
     </div>
@@ -116,123 +264,4 @@ export function SignFlowModal({
   return typeof document !== "undefined"
     ? createPortal(content, document.body)
     : null;
-}
-
-interface ActiveStepProps {
-  t: ReturnType<typeof useTranslations>;
-  loadingContracts: boolean;
-  flow: ReturnType<typeof useSignFlow>;
-  onOpenDoc: () => void;
-  isSigning: boolean;
-}
-
-function ActiveStep({
-  t,
-  loadingContracts,
-  flow,
-  onOpenDoc,
-  isSigning,
-}: ActiveStepProps) {
-  const step = flow.currentStep;
-  if (!step) return null;
-
-  return (
-    <div className={styles.stepContainer}>
-      <div className={styles.stepper} aria-hidden>
-        {flow.steps.map((s, i) => (
-          <span
-            key={s.contractType}
-            className={`${styles.stepperBar} ${
-              i <= flow.currentIndex ? styles.stepperBarActive : ""
-            }`}
-          />
-        ))}
-      </div>
-
-      <div className={styles.stepHeading}>{step.title}</div>
-      <div className={styles.stepIntro}>
-        {t(`doc.${camelCaseFor(step.contractType)}.intro` as never)}
-      </div>
-
-      <button
-        type="button"
-        className={styles.docPreviewBtn}
-        onClick={onOpenDoc}
-        disabled={loadingContracts}
-      >
-        <span className={styles.docPreviewIcon} aria-hidden>
-          <MdShield size={20} />
-        </span>
-        <span className={styles.docPreviewBody}>
-          <span className={styles.docPreviewTitle}>
-            {t("openDocBtn")}
-          </span>
-          <span className={styles.docPreviewHint}>
-            {t("openDocHint")}
-          </span>
-        </span>
-      </button>
-
-      {flow.error && (
-        <p className={styles.error} role="alert">
-          {flow.error}
-        </p>
-      )}
-
-      <button
-        type="button"
-        className={styles.primaryBtn}
-        onClick={flow.signCurrent}
-        disabled={isSigning || loadingContracts}
-      >
-        {isSigning ? (
-          <span className={styles.spinner} aria-hidden />
-        ) : (
-          <>
-            <span>
-              {flow.currentIndex === flow.steps.length - 1
-                ? t("submitFinal")
-                : t("submitNext")}
-            </span>
-            <MdArrowForward size={18} aria-hidden />
-          </>
-        )}
-      </button>
-    </div>
-  );
-}
-
-interface DoneStateProps {
-  fullName: string;
-  t: ReturnType<typeof useTranslations>;
-  onClose: () => void;
-}
-
-function DoneState({ fullName, t, onClose }: DoneStateProps) {
-  return (
-    <div className={styles.doneContainer}>
-      <div className={styles.doneCheck} aria-hidden>
-        <MdCheck size={32} />
-      </div>
-      <div className={styles.doneTitle}>{t("done.title")}</div>
-      <p className={styles.doneText}>
-        {t.rich("done.text", {
-          name: () => <strong>{fullName}</strong>,
-        })}
-      </p>
-      <button
-        type="button"
-        className={styles.primaryBtn}
-        onClick={onClose}
-      >
-        {t("done.cta")}
-      </button>
-    </div>
-  );
-}
-
-function camelCaseFor(t: "guarantor_contract" | "guarantor_main_contract") {
-  return t === "guarantor_contract"
-    ? "guarantorContract"
-    : "guarantorMainContract";
 }
