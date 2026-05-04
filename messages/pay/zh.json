@@ -23,6 +23,9 @@
     }
   },
   "success": {
+    "receiptTitle": "交易凭证",
+    "verifyHint": "正在向服务器确认支付状态…",
+    "backToApp": "返回应用",
     "title": "支付成功",
     "amountPaid": "充值金额",
     "bonusReceived": "已获得奖励",

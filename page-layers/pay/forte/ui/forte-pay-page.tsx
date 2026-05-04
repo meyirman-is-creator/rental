@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Script from "next/script";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -97,10 +98,24 @@ export function FortePayPage() {
   const cancelledRef = useRef(false);
   const trackingRef = useRef<string | null>(null);
   const retryCounterRef = useRef(0);
+  /** Сохраняем до replaceState — иначе return_url пропадает из адресной строки */
+  const returnUrlRef = useRef<string | null>(null);
 
   const { initiatePayment } = useFortePayment({ fromWebview: false });
 
   const goBack = useCallback(() => {
+    router.replace("/client/wallet");
+  }, [router]);
+
+  const returnToAppOrWallet = useCallback(() => {
+    const raw = returnUrlRef.current?.trim();
+    if (
+      raw &&
+      (/^https?:\/\//i.test(raw) || /^[a-z][a-z0-9+.-]*:/i.test(raw))
+    ) {
+      window.location.href = raw;
+      return;
+    }
     router.replace("/client/wallet");
   }, [router]);
 
@@ -243,6 +258,8 @@ export function FortePayPage() {
     if (startedRef.current) return;
     startedRef.current = true;
 
+    returnUrlRef.current = searchParams.get("return_url");
+
     if (!accessToken) {
       fail("topup.errors.missingToken");
       return;
@@ -274,7 +291,7 @@ export function FortePayPage() {
     return () => {
       cancelledRef.current = true;
     };
-  }, [accessToken, amount, fail, launchPayment, refreshToken]);
+  }, [accessToken, amount, fail, launchPayment, refreshToken, searchParams]);
 
   const handleRetry = useCallback(() => {
     if (retryCounterRef.current >= 3) {
@@ -328,18 +345,14 @@ export function FortePayPage() {
       <header className={styles.header}>
         <div className={styles.brand} aria-label="AZV Motors">
           <span className={styles.brandBadge} aria-hidden>
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 3 4 21h3.4l1.5-3.6h6.2L16.6 21H20L12 3Zm-1.9 11.6L12 9.4l1.9 5.2h-3.8Z"
-                fill="currentColor"
-              />
-            </svg>
+            <Image
+              src="/logo-nbg.png"
+              alt=""
+              width={36}
+              height={36}
+              className={styles.brandLogo}
+              priority
+            />
           </span>
           <span className={styles.brandText}>
             <span className={styles.brandName}>AZV Motors</span>
@@ -367,6 +380,9 @@ export function FortePayPage() {
             <div className={styles.statusBlock}>
               <span className={styles.spinner} aria-hidden />
               <p className={styles.statusTitle}>{stageLabel}</p>
+              {stage === "verifying" && (
+                <p className={styles.statusHint}>{t("success.verifyHint")}</p>
+              )}
               {!sdkReady && stage === "waitingSdk" && (
                 <p className={styles.statusHint}>{t("topup.preparing")}</p>
               )}
@@ -375,6 +391,7 @@ export function FortePayPage() {
 
           {isSuccess && successInfo && (
             <div className={styles.successBlock}>
+              <p className={styles.receiptTitle}>{t("success.receiptTitle")}</p>
               <span className={styles.successBadge} aria-hidden>
                 <MdCheck size={44} />
               </span>
@@ -446,6 +463,13 @@ export function FortePayPage() {
               <p className={styles.returnNote}>
                 {t("success.returnToMobileApp")}
               </p>
+              <button
+                type="button"
+                className={styles.cta}
+                onClick={returnToAppOrWallet}
+              >
+                {t("success.backToApp")}
+              </button>
             </div>
           )}
 

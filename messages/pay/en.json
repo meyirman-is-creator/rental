@@ -23,6 +23,9 @@
     }
   },
   "success": {
+    "receiptTitle": "Payment receipt",
+    "verifyHint": "Checking payment status with the server…",
+    "backToApp": "Back to app",
     "title": "Payment successful",
     "amountPaid": "Amount paid",
     "bonusReceived": "Bonus received",
