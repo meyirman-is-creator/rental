@@ -1,0 +1,35 @@
+{
+  "back": "返回",
+  "topup": {
+    "title": "充值",
+    "amountLabel": "支付金额",
+    "preparing": "正在准备支付表单…",
+    "openingWidget": "正在打开支付表单…",
+    "secureNote": "支付由 ForteBank 处理,受 3-D Secure 保护",
+    "errors": {
+      "missingToken": "缺少授权令牌",
+      "missingAmount": "未指定充值金额",
+      "amountTooSmall": "最低金额为 100 ₸",
+      "amountTooLarge": "最高金额为 500 000 ₸",
+      "createFailed": "无法创建支付",
+      "widgetFailed": "无法打开支付表单",
+      "checkFailed": "无法验证支付状态",
+      "paymentFailed": "银行拒绝了支付",
+      "paymentCancelled": "支付已取消"
+    },
+    "actions": {
+      "retry": "重试",
+      "back": "返回"
+    }
+  },
+  "success": {
+    "title": "支付成功",
+    "amountPaid": "充值金额",
+    "bonusReceived": "已获得奖励",
+    "newBalance": "新余额",
+    "transactionId": "交易 ID",
+    "back": "返回",
+    "verifying": "正在验证支付…",
+    "stillProcessing": "支付仍在处理中。余额将自动更新。"
+  }
+}

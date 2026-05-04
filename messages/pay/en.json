@@ -1,0 +1,35 @@
+{
+  "back": "Back",
+  "topup": {
+    "title": "Top up balance",
+    "amountLabel": "Amount to pay",
+    "preparing": "Preparing payment form…",
+    "openingWidget": "Opening payment form…",
+    "secureNote": "Payment is processed by ForteBank, secured by 3-D Secure",
+    "errors": {
+      "missingToken": "Authorization token is missing",
+      "missingAmount": "Amount is missing",
+      "amountTooSmall": "Minimum amount is 100 ₸",
+      "amountTooLarge": "Maximum amount is 500 000 ₸",
+      "createFailed": "Failed to create payment",
+      "widgetFailed": "Failed to open payment form",
+      "checkFailed": "Failed to verify payment status",
+      "paymentFailed": "Payment was declined by the bank",
+      "paymentCancelled": "Payment was cancelled"
+    },
+    "actions": {
+      "retry": "Retry",
+      "back": "Go back"
+    }
+  },
+  "success": {
+    "title": "Payment successful",
+    "amountPaid": "Amount paid",
+    "bonusReceived": "Bonus received",
+    "newBalance": "New balance",
+    "transactionId": "Transaction ID",
+    "back": "Go back",
+    "verifying": "Verifying payment…",
+    "stillProcessing": "Payment is still being processed. Your balance will update automatically."
+  }
+}

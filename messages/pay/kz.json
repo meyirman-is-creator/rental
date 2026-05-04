@@ -1,0 +1,35 @@
+{
+  "back": "Артқа",
+  "topup": {
+    "title": "Балансты толтыру",
+    "amountLabel": "Төлем сомасы",
+    "preparing": "Төлем нысаны дайындалуда…",
+    "openingWidget": "Төлем нысаны ашылуда…",
+    "secureNote": "Төлем ForteBank арқылы жүзеге асады, 3-D Secure қорғалған",
+    "errors": {
+      "missingToken": "Авторизация токені берілмеген",
+      "missingAmount": "Толтыру сомасы көрсетілмеген",
+      "amountTooSmall": "Ең аз сома 100 ₸",
+      "amountTooLarge": "Ең көп сома 500 000 ₸",
+      "createFailed": "Төлемді құру мүмкін болмады",
+      "widgetFailed": "Төлем нысанын ашу мүмкін болмады",
+      "checkFailed": "Төлем мәртебесін тексеру мүмкін болмады",
+      "paymentFailed": "Төлем банк тарапынан қабылданбады",
+      "paymentCancelled": "Төлем тоқтатылды"
+    },
+    "actions": {
+      "retry": "Қайталау",
+      "back": "Қайту"
+    }
+  },
+  "success": {
+    "title": "Төлем сәтті орындалды",
+    "amountPaid": "Толтыру сомасы",
+    "bonusReceived": "Бонус қосылды",
+    "newBalance": "Жаңа баланс",
+    "transactionId": "Транзакция ID",
+    "back": "Қайту",
+    "verifying": "Төлем расталуда…",
+    "stillProcessing": "Төлем әлі өңделуде. Баланс автоматты жаңарады."
+  }
+}

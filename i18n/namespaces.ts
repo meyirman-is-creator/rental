@@ -31,4 +31,5 @@ export const NAMESPACES: Record<string, string | string[]> = {
     "client/map/user-agreement",
     "client/map/photo-slider",
   ],
+  pay:                            "pay",
 };
