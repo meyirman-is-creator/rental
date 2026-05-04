@@ -30,6 +30,8 @@
     "transactionId": "Transaction ID",
     "back": "Go back",
     "verifying": "Verifying payment…",
-    "stillProcessing": "Payment is still being processed. Your balance will update automatically."
+    "stillProcessing": "Payment is still being processed. Your balance will update automatically.",
+    "topupSuccess": "Your amount has been topped up successfully",
+    "returnToMobileApp": "You can return to the mobile app"
   }
 }

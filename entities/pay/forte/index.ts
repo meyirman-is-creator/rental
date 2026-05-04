@@ -1,11 +1,11 @@
-export {
-  createTopup,
-  type CreateTopupRequest,
-  type CreateTopupResponse,
-} from "./api/create-topup";
+export { createTopup } from "./api/create-topup";
+export { checkPayment } from "./api/check-payment";
 
-export {
-  checkPayment,
-  type CheckPaymentResponse,
-  type CheckPaymentStatus,
-} from "./api/check-payment";
+export type {
+  CreateTopupRequest,
+  CreateTopupResponse,
+} from "./model/create-topup";
+export type {
+  CheckPaymentResponse,
+  CheckPaymentStatus,
+} from "./model/check-payment";

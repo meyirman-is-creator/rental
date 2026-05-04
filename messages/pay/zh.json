@@ -30,6 +30,8 @@
     "transactionId": "交易 ID",
     "back": "返回",
     "verifying": "正在验证支付…",
-    "stillProcessing": "支付仍在处理中。余额将自动更新。"
+    "stillProcessing": "支付仍在处理中。余额将自动更新。",
+    "topupSuccess": "您的金额已成功充值",
+    "returnToMobileApp": "您可以返回移动应用"
   }
 }

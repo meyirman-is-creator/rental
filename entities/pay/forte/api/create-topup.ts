@@ -1,18 +1,9 @@
 import { authPostJson } from "@/entities/auth/session";
 import { getRestApiOrigin } from "@/shared/network";
-
-export interface CreateTopupRequest {
-  amount: number;
-  promo_code?: string | null;
-}
-
-export interface CreateTopupResponse {
-  error: boolean;
-  message?: string;
-  payment_token?: string;
-  redirect_url?: string;
-  tracking_id?: string;
-}
+import type {
+  CreateTopupRequest,
+  CreateTopupResponse,
+} from "../model/create-topup";
 
 export function createTopup(
   body: CreateTopupRequest,

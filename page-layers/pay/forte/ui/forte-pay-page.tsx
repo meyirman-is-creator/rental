@@ -1,10 +1,14 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Script from "next/script";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdArrowBack, MdErrorOutline } from "react-icons/md";
+import {
+  MdAccountBalanceWallet,
+  MdCheck,
+  MdErrorOutline,
+} from "react-icons/md";
 import { saveTokens } from "@/entities/auth/session";
 import { checkPayment, createTopup } from "@/entities/pay/forte";
 import { formatTenge } from "@/features/client/wallet";
@@ -24,6 +28,7 @@ type Stage =
   | "openingWidget"
   | "iframeOpen"
   | "verifying"
+  | "success"
   | "stillProcessing"
   | "error";
 
@@ -33,40 +38,40 @@ const SDK_WAIT_TIMEOUT_MS = 8_000;
 
 type Lang = "ru" | "kz" | "en";
 
+interface SuccessInfo {
+  amount: number;
+  balance: number | null;
+  bonus: number;
+  trackingId: string;
+  processing: boolean;
+}
+
 function pickLang(value: string | null): Lang {
   if (value === "ru" || value === "kz" || value === "en") return value;
   return "ru";
 }
 
-function navigateBack(returnUrl: string | null, fallback: () => void): void {
-  if (returnUrl && /^https?:\/\//i.test(returnUrl)) {
-    window.location.href = returnUrl;
-    return;
+function formatTimestamp(locale: string): string {
+  try {
+    const tag =
+      locale === "kz" ? "kk-KZ" : locale === "en" ? "en-US" : "ru-RU";
+    return new Intl.DateTimeFormat(tag, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date());
+  } catch {
+    return new Date().toLocaleString();
   }
-  if (returnUrl) {
-    window.location.href = returnUrl;
-    return;
-  }
-  fallback();
 }
 
-function buildSuccessUrl(opts: {
-  amount: number;
-  balance: number | null;
-  bonus: number | null;
-  trackingId: string;
-  returnUrl: string | null;
-  lang: Lang;
-}): string {
-  const params = new URLSearchParams();
-  params.set("amount", String(opts.amount));
-  if (opts.balance != null) params.set("balance", String(opts.balance));
-  if (opts.bonus != null && opts.bonus > 0)
-    params.set("bonus", String(opts.bonus));
-  params.set("tracking_id", opts.trackingId);
-  if (opts.returnUrl) params.set("return_url", opts.returnUrl);
-  params.set("lang", opts.lang);
-  return `/pay/success?${params.toString()}`;
+function shortenTrackingId(trackingId: string | null): string | null {
+  if (!trackingId) return null;
+  const cleaned = trackingId.replace(/[^a-zA-Z0-9]/g, "");
+  const tail = cleaned.slice(-6).toUpperCase();
+  return tail ? `#${tail}` : null;
 }
 
 export function FortePayPage() {
@@ -86,6 +91,7 @@ export function FortePayPage() {
   const [stage, setStage] = useState<Stage>("validating");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sdkReady, setSdkReady] = useState(false);
+  const [successInfo, setSuccessInfo] = useState<SuccessInfo | null>(null);
 
   const startedRef = useRef(false);
   const cancelledRef = useRef(false);
@@ -95,8 +101,8 @@ export function FortePayPage() {
   const { initiatePayment } = useFortePayment({ fromWebview: false });
 
   const goBack = useCallback(() => {
-    navigateBack(returnUrl, () => router.replace("/client/wallet"));
-  }, [returnUrl, router]);
+    router.replace("/client/wallet");
+  }, [router]);
 
   const fail = useCallback(
     (key: string) => {
@@ -117,15 +123,14 @@ export function FortePayPage() {
             // Сетевая/серверная ошибка — попробуем ещё раз.
           } else if (result.status === "completed") {
             clearPendingTopup();
-            const url = buildSuccessUrl({
+            setSuccessInfo({
               amount: result.amount ?? amount,
               balance: result.balance ?? null,
               bonus: result.bonus ?? 0,
               trackingId,
-              returnUrl,
-              lang,
+              processing: false,
             });
-            router.replace(url);
+            setStage("success");
             return;
           } else if (result.status === "failed") {
             clearPendingTopup();
@@ -140,17 +145,16 @@ export function FortePayPage() {
         );
       }
       // Достигли лимита — платёж всё ещё в обработке: показываем чек с заметкой.
-      const url = buildSuccessUrl({
+      setSuccessInfo({
         amount,
         balance: null,
         bonus: 0,
         trackingId,
-        returnUrl,
-        lang,
+        processing: true,
       });
-      router.replace(`${url}&processing=1`);
+      setStage("success");
     },
-    [amount, fail, lang, returnUrl, router],
+    [amount, fail],
   );
 
   const launchPayment = useCallback(async () => {
@@ -205,9 +209,7 @@ export function FortePayPage() {
       description: `Top-up ${amount}₸`,
       trackingId,
       language: lang,
-      returnUrl: returnUrl && /^https?:\/\//i.test(returnUrl)
-        ? returnUrl
-        : undefined,
+      returnUrl: undefined,
       onSuccess: () => {
         if (cancelledRef.current) return;
         setStage("verifying");
@@ -261,9 +263,10 @@ export function FortePayPage() {
     saveTokens(accessToken, refreshToken || accessToken);
 
     // Прячем токены из адресной строки, чтобы они не светились при копировании
-    // ссылки, в истории браузера и в Referer на Forte.
+    // ссылки, в истории браузера и в Referer на Forte. Сумму оставляем — она
+    // видна пользователю в самом URL.
     if (typeof window !== "undefined" && window.history?.replaceState) {
-      window.history.replaceState({}, "", "/pay/forte");
+      window.history.replaceState({}, "", `/pay/forte?amount=${amount}`);
     }
 
     void launchPayment();
@@ -305,6 +308,14 @@ export function FortePayPage() {
     }
   })();
 
+  const successTimestamp = useMemo(() => formatTimestamp(lang), [lang]);
+  const successShortTracking = useMemo(
+    () => shortenTrackingId(successInfo?.trackingId ?? null),
+    [successInfo?.trackingId],
+  );
+
+  const isSuccess = stage === "success" && successInfo !== null;
+
   return (
     <div className={styles.page}>
       <Script
@@ -315,25 +326,42 @@ export function FortePayPage() {
       />
 
       <header className={styles.header}>
-        <button
-          type="button"
-          className={styles.iconBtn}
-          onClick={goBack}
-          aria-label={t("back")}
-        >
-          <MdArrowBack size={22} aria-hidden />
-        </button>
-        <h1 className={styles.headerTitle}>{t("topup.title")}</h1>
+        <div className={styles.brand} aria-label="AZV Motors">
+          <span className={styles.brandBadge} aria-hidden>
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 3 4 21h3.4l1.5-3.6h6.2L16.6 21H20L12 3Zm-1.9 11.6L12 9.4l1.9 5.2h-3.8Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <span className={styles.brandText}>
+            <span className={styles.brandName}>AZV Motors</span>
+            <span className={styles.brandSubtitle}>
+              {isSuccess ? t("success.title") : t("topup.title")}
+            </span>
+          </span>
+        </div>
       </header>
 
       <div className={styles.scroll}>
         <section className={styles.card}>
-          <div className={styles.amountBlock}>
-            <span className={styles.amountLabel}>{t("topup.amountLabel")}</span>
-            <span className={styles.amountValue}>
-              {amount > 0 ? formatTenge(amount) : "—"}
-            </span>
-          </div>
+          {!isSuccess && (
+            <div className={styles.amountBlock}>
+              <span className={styles.amountLabel}>
+                {t("topup.amountLabel")}
+              </span>
+              <span className={styles.amountValue}>
+                {amount > 0 ? formatTenge(amount) : "—"}
+              </span>
+            </div>
+          )}
 
           {showSpinner && (
             <div className={styles.statusBlock}>
@@ -342,6 +370,82 @@ export function FortePayPage() {
               {!sdkReady && stage === "waitingSdk" && (
                 <p className={styles.statusHint}>{t("topup.preparing")}</p>
               )}
+            </div>
+          )}
+
+          {isSuccess && successInfo && (
+            <div className={styles.successBlock}>
+              <span className={styles.successBadge} aria-hidden>
+                <MdCheck size={44} />
+              </span>
+              <p className={styles.successHeadline}>
+                {t("success.topupSuccess")}
+              </p>
+              <p className={styles.successTimestamp}>{successTimestamp}</p>
+
+              <div className={styles.successTiles}>
+                {successInfo.amount > 0 && (
+                  <div className={styles.successTile}>
+                    <span className={styles.successTileLabel}>
+                      {t("success.amountPaid")}
+                    </span>
+                    <span className={styles.successTileValue}>
+                      {formatTenge(successInfo.amount)}
+                    </span>
+                  </div>
+                )}
+
+                {successInfo.bonus > 0 && (
+                  <div className={styles.bonusTile}>
+                    <span className={styles.bonusIcon} aria-hidden>
+                      🎁
+                    </span>
+                    <div className={styles.bonusContent}>
+                      <span className={styles.bonusLabel}>
+                        {t("success.bonusReceived")}
+                      </span>
+                      <span className={styles.bonusValue}>
+                        +{formatTenge(successInfo.bonus)}
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {successInfo.balance != null && (
+                  <div className={styles.balanceTile}>
+                    <div className={styles.balanceTextWrap}>
+                      <span className={styles.balanceLabel}>
+                        {t("success.newBalance")}
+                      </span>
+                      <span className={styles.balanceValue}>
+                        {formatTenge(successInfo.balance)}
+                      </span>
+                    </div>
+                    <span className={styles.balanceIcon} aria-hidden>
+                      <MdAccountBalanceWallet size={22} />
+                    </span>
+                  </div>
+                )}
+
+                {successShortTracking && (
+                  <div className={styles.txRow}>
+                    <span>{t("success.transactionId")}</span>
+                    <span className={styles.txRowValue}>
+                      {successShortTracking}
+                    </span>
+                  </div>
+                )}
+
+                {successInfo.processing && (
+                  <div className={styles.processingNote}>
+                    {t("success.stillProcessing")}
+                  </div>
+                )}
+              </div>
+
+              <p className={styles.returnNote}>
+                {t("success.returnToMobileApp")}
+              </p>
             </div>
           )}
 
@@ -375,7 +479,9 @@ export function FortePayPage() {
             </div>
           )}
 
-          <p className={styles.secureNote}>{t("topup.secureNote")}</p>
+          {!isSuccess && (
+            <p className={styles.secureNote}>{t("topup.secureNote")}</p>
+          )}
         </section>
       </div>
     </div>
