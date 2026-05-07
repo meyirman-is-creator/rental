@@ -1,0 +1,80 @@
+.sectionCard {
+  background: #ffffff;
+  border: 1px solid #efefef;
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.sectionHeader {
+  padding: 2px 4px 10px;
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9a9a9a;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.langGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.langChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border: 1px solid #ededed;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #333333;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:hover {
+    border-color: #d9d9d9;
+    background: #fafafa;
+  }
+}
+
+.langChipCode {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #111111;
+}
+
+.langChipName {
+  font-size: 11px;
+  color: #8a8a8a;
+  font-weight: 500;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.langChipActive {
+  border-color: #f17c17;
+  background: #f17c17;
+
+  .langChipCode {
+    color: #ffffff;
+  }
+
+  .langChipName {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}

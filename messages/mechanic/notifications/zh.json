@@ -1,0 +1,8 @@
+{
+  "title": "通知",
+  "empty": "暂无通知",
+  "loading": "加载中…",
+  "error": "加载失败",
+  "retry": "重试",
+  "markAllRead": "全部标为已读"
+}

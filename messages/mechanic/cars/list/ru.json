@@ -1,0 +1,16 @@
+{
+  "title": "Машины",
+  "empty": "Нет машин",
+  "loading": "Загрузка…",
+  "error": "Не удалось загрузить список",
+  "retry": "Повторить",
+  "filter": {
+    "all": "Все",
+    "needsInspection": "Нужен осмотр",
+    "ready": "Готовы"
+  },
+  "card": {
+    "needsInspection": "Нужен осмотр",
+    "lastInspection": "Последний осмотр: {date}"
+  }
+}

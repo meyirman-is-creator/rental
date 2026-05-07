@@ -1,0 +1,156 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import {
+  PiXBold,
+  PiCopyDuotone,
+  PiShieldStarDuotone,
+  PiAmbulanceDuotone,
+  PiPhoneDuotone,
+  PiTelegramLogoDuotone,
+  PiEnvelopeDuotone,
+  PiCaretRightBold,
+} from "react-icons/pi";
+import styles from "./mechanic-support.module.scss";
+
+const EMAIL = "team@azvmotors.kz";
+
+interface SupportItem {
+  label: string;
+  href: string;
+  icon: React.ReactNode;
+}
+
+interface MechanicSupportProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
+  const t = useTranslations("common.mechanic.support");
+  const tActions = useTranslations("common.actions");
+  const [copied, setCopied] = useState(false);
+
+  if (!open) return null;
+
+  const items: SupportItem[] = [
+    {
+      label: t("police"),
+      href: "tel:102",
+      icon: <PiShieldStarDuotone size={22} />,
+    },
+    {
+      label: t("ambulance"),
+      href: "tel:103",
+      icon: <PiAmbulanceDuotone size={22} />,
+    },
+    {
+      label: t("techSupport"),
+      href: "tel:+77066070006",
+      icon: <PiPhoneDuotone size={22} />,
+    },
+  ];
+
+  const telegram: SupportItem = {
+    label: t("telegram"),
+    href: "https://t.me/azvmotorsbot",
+    icon: <PiTelegramLogoDuotone size={22} />,
+  };
+
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    navigator.clipboard.writeText(EMAIL).then(() => {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1500);
+    });
+  };
+
+  return (
+    <div className={styles.backdrop} onClick={onClose}>
+      <div
+        className={styles.sheet}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+      >
+        <div className={styles.header}>
+          <h2 className={styles.title}>{t("title")}</h2>
+          <button
+            type="button"
+            className={styles.closeBtn}
+            onClick={onClose}
+            aria-label={tActions("close")}
+          >
+            <PiXBold size={20} />
+          </button>
+        </div>
+
+        <div className={styles.body}>
+          {items.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={styles.item}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel={
+                item.href.startsWith("http")
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+            >
+              <span className={styles.itemIcon}>{item.icon}</span>
+              <span className={styles.itemLabel}>{item.label}</span>
+              <PiCaretRightBold
+                size={16}
+                className={styles.itemArrow}
+                aria-hidden
+              />
+            </a>
+          ))}
+
+          <div className={styles.item}>
+            <span className={styles.itemIcon}>
+              <PiEnvelopeDuotone size={22} />
+            </span>
+            <a href={`mailto:${EMAIL}`} className={styles.itemLabelLink}>
+              {t("email")}
+            </a>
+            <button
+              type="button"
+              className={styles.copyBtn}
+              onClick={handleCopyEmail}
+              aria-label={t("copyEmail")}
+              title={t("copyEmail")}
+            >
+              <PiCopyDuotone size={20} />
+              {copied ? (
+                <span className={styles.copyHint}>{t("copied")}</span>
+              ) : null}
+            </button>
+          </div>
+
+          <a
+            href={telegram.href}
+            className={styles.item}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className={styles.itemIcon}>{telegram.icon}</span>
+            <span className={styles.itemLabel}>{telegram.label}</span>
+            <PiCaretRightBold
+              size={16}
+              className={styles.itemArrow}
+              aria-hidden
+            />
+          </a>
+        </div>
+
+        <button type="button" className={styles.doneBtn} onClick={onClose}>
+          {t("understand")}
+        </button>
+      </div>
+    </div>
+  );
+}

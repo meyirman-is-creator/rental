@@ -71,5 +71,36 @@
       "reviewDocuments": "Проверка загрузок",
       "awaitingModeration": "Проверка"
     }
+  },
+  "mechanic": {
+    "nav": {
+      "delivery": "Доставка",
+      "cars": "Машины",
+      "map": "Карта",
+      "support": "Поддержка",
+      "menu": "Меню",
+      "deliveryDot": "есть машины для доставки",
+      "carsDot": "есть машины для осмотра"
+    },
+    "menu": {
+      "myProfile": "Мой профиль",
+      "inspections": "Осмотры",
+      "notifications": "Уведомления",
+      "rules": "Правила",
+      "language": "Язык",
+      "logout": "Выйти",
+      "notificationsNew": "новых"
+    },
+    "support": {
+      "title": "Поддержка",
+      "police": "Полиция",
+      "ambulance": "Скорая помощь",
+      "techSupport": "Техподдержка",
+      "telegram": "Telegram",
+      "email": "team@azvmotors.kz",
+      "copyEmail": "Скопировать e-mail",
+      "copied": "Скопировано",
+      "understand": "Понятно"
+    }
   }
 }

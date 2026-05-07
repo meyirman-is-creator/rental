@@ -1,0 +1,18 @@
+{
+  "title": "车辆详情",
+  "actions": {
+    "startInspection": "开始检查",
+    "openOnMap": "在地图上查看"
+  },
+  "fields": {
+    "plate": "车牌",
+    "model": "型号",
+    "vin": "VIN",
+    "lastInspection": "上次检查",
+    "fuelLevel": "燃油",
+    "mileage": "里程"
+  },
+  "loading": "加载中…",
+  "error": "加载失败",
+  "retry": "重试"
+}

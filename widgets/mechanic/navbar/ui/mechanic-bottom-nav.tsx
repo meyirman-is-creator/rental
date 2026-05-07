@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import {
+  PiTruckDuotone,
+  PiCarProfileDuotone,
+  PiMapTrifoldDuotone,
+  PiHeadsetDuotone,
+  PiListDuotone,
+} from "react-icons/pi";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
+import { selectDeliveryHasItems } from "@/entities/mechanic/delivery";
+import { selectMechanicCarsHasInspectionPending } from "@/entities/mechanic/car";
+import styles from "./mechanic-bottom-nav.module.scss";
+
+interface MechanicBottomNavProps {
+  onSupportClick: () => void;
+}
+
+export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
+  const pathname = usePathname();
+  const t = useTranslations("common");
+  const hasDelivery = useAppSelector(selectDeliveryHasItems);
+  const hasInspection = useAppSelector(selectMechanicCarsHasInspectionPending);
+  const user = useAppSelector(selectUser);
+  const hasUnreadNotifications = (user?.unreadNotificationsCount ?? 0) > 0;
+
+  const isActive = (path: string) => pathname === path;
+  const startsWith = (prefix: string) => pathname.startsWith(prefix);
+
+  return (
+    <nav className={styles.bottomNav}>
+      <Link
+        href="/mechanic/delivery"
+        className={`${styles.navItem} ${startsWith("/mechanic/delivery") ? styles.navItemActive : ""}`}
+        aria-current={startsWith("/mechanic/delivery") ? "page" : undefined}
+        aria-label={
+          hasDelivery
+            ? `${t("mechanic.nav.delivery")}, ${t("mechanic.nav.deliveryDot")}`
+            : undefined
+        }
+      >
+        <span className={styles.navItemIconWrap}>
+          <PiTruckDuotone size={26} aria-hidden />
+          {hasDelivery ? (
+            <span className={styles.navUnreadDot} aria-hidden />
+          ) : null}
+        </span>
+        <span>{t("mechanic.nav.delivery")}</span>
+      </Link>
+
+      <Link
+        href="/mechanic/cars"
+        className={`${styles.navItem} ${startsWith("/mechanic/cars") ? styles.navItemActive : ""}`}
+        aria-current={startsWith("/mechanic/cars") ? "page" : undefined}
+        aria-label={
+          hasInspection
+            ? `${t("mechanic.nav.cars")}, ${t("mechanic.nav.carsDot")}`
+            : undefined
+        }
+      >
+        <span className={styles.navItemIconWrap}>
+          <PiCarProfileDuotone size={26} aria-hidden />
+          {hasInspection ? (
+            <span className={styles.navUnreadDot} aria-hidden />
+          ) : null}
+        </span>
+        <span>{t("mechanic.nav.cars")}</span>
+      </Link>
+
+      <Link
+        href="/mechanic/map"
+        className={`${styles.navItem} ${isActive("/mechanic/map") ? styles.navItemActive : ""}`}
+        aria-current={isActive("/mechanic/map") ? "page" : undefined}
+      >
+        <PiMapTrifoldDuotone size={26} aria-hidden />
+        <span>{t("mechanic.nav.map")}</span>
+      </Link>
+
+      <button
+        type="button"
+        className={styles.navItem}
+        onClick={onSupportClick}
+        aria-label={t("mechanic.nav.support")}
+      >
+        <PiHeadsetDuotone size={26} aria-hidden />
+        <span>{t("mechanic.nav.support")}</span>
+      </button>
+
+      <Link
+        href="/mechanic/menu"
+        className={`${styles.navItem} ${isActive("/mechanic/menu") ? styles.navItemActive : ""}`}
+        aria-current={isActive("/mechanic/menu") ? "page" : undefined}
+      >
+        <span className={styles.navItemIconWrap}>
+          <PiListDuotone size={26} aria-hidden />
+          {hasUnreadNotifications ? (
+            <span className={styles.navUnreadDot} aria-hidden />
+          ) : null}
+        </span>
+        <span>{t("mechanic.nav.menu")}</span>
+      </Link>
+    </nav>
+  );
+}

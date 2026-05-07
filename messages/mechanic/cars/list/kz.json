@@ -1,0 +1,16 @@
+{
+  "title": "Көліктер",
+  "empty": "Көлік жоқ",
+  "loading": "Жүктелуде…",
+  "error": "Тізімді жүктеу мүмкін болмады",
+  "retry": "Қайталау",
+  "filter": {
+    "all": "Барлығы",
+    "needsInspection": "Тексеру керек",
+    "ready": "Дайын"
+  },
+  "card": {
+    "needsInspection": "Тексеру керек",
+    "lastInspection": "Соңғы тексеру: {date}"
+  }
+}

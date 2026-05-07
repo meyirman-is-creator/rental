@@ -1,0 +1,14 @@
+{
+  "title": "Inspection",
+  "fields": {
+    "car": "Car",
+    "started": "Started",
+    "finished": "Finished",
+    "status": "Status",
+    "comment": "Comment",
+    "photos": "Photos"
+  },
+  "loading": "Loading…",
+  "error": "Failed to load",
+  "retry": "Retry"
+}

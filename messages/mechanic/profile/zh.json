@@ -1,0 +1,24 @@
+{
+  "title": "个人资料",
+  "fields": {
+    "fullName": "姓名",
+    "phone": "电话",
+    "email": "邮箱",
+    "iin": "IIN",
+    "birthDate": "出生日期",
+    "autoClass": "驾照类别",
+    "documentsVerified": "证件已核验"
+  },
+  "documents": {
+    "title": "证件",
+    "idCard": "身份证",
+    "driversLicense": "驾驶证",
+    "psychCertificate": "精神神经科证明",
+    "pensionCertificate": "养老金缴纳证明",
+    "selfie": "自拍",
+    "selfieWithLicense": "持驾照自拍"
+  },
+  "loading": "加载中…",
+  "error": "加载个人资料失败",
+  "retry": "重试"
+}

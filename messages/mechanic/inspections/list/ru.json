@@ -1,0 +1,21 @@
+{
+  "title": "Осмотры",
+  "empty": "Осмотров ещё нет",
+  "loading": "Загрузка…",
+  "error": "Не удалось загрузить",
+  "retry": "Повторить",
+  "filter": {
+    "all": "Все",
+    "completed": "Завершённые",
+    "inProgress": "В процессе"
+  },
+  "card": {
+    "started": "Начат: {date}",
+    "finished": "Завершён: {date}",
+    "status": {
+      "PENDING": "Ожидает",
+      "IN_PROGRESS": "В процессе",
+      "COMPLETED": "Завершён"
+    }
+  }
+}

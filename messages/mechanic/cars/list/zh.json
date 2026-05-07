@@ -1,0 +1,16 @@
+{
+  "title": "车辆",
+  "empty": "暂无车辆",
+  "loading": "加载中…",
+  "error": "加载列表失败",
+  "retry": "重试",
+  "filter": {
+    "all": "全部",
+    "needsInspection": "需要检查",
+    "ready": "已就绪"
+  },
+  "card": {
+    "needsInspection": "需要检查",
+    "lastInspection": "上次检查：{date}"
+  }
+}

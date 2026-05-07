@@ -1,0 +1,23 @@
+{
+  "title": "配送",
+  "empty": "暂无需配送的车辆",
+  "loading": "加载中…",
+  "error": "加载列表失败",
+  "retry": "重试",
+  "actions": {
+    "accept": "接受",
+    "markDelivered": "标记为已送达",
+    "openOnMap": "在地图上查看"
+  },
+  "card": {
+    "from": "起点",
+    "to": "终点",
+    "distance": "{value} 公里",
+    "eta": "≈ {value} 分钟"
+  },
+  "status": {
+    "PENDING": "等待中",
+    "IN_PROGRESS": "运送中",
+    "DELIVERED": "已送达"
+  }
+}

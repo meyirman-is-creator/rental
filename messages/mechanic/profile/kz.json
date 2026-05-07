@@ -1,0 +1,24 @@
+{
+  "title": "Профиль",
+  "fields": {
+    "fullName": "Аты-жөні",
+    "phone": "Телефон",
+    "email": "Email",
+    "iin": "ЖСН",
+    "birthDate": "Туған күні",
+    "autoClass": "Санаттар",
+    "documentsVerified": "Құжаттар тексерілген"
+  },
+  "documents": {
+    "title": "Құжаттар",
+    "idCard": "Жеке куәлік",
+    "driversLicense": "Жүргізуші куәлігі",
+    "psychCertificate": "Психоневрологиядан анықтама",
+    "pensionCertificate": "Зейнетақы аударымдары туралы анықтама",
+    "selfie": "Селфи",
+    "selfieWithLicense": "Куәлікпен селфи"
+  },
+  "loading": "Жүктелуде…",
+  "error": "Профильді жүктеу мүмкін болмады",
+  "retry": "Қайталау"
+}

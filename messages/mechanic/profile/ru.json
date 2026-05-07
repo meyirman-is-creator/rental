@@ -1,0 +1,24 @@
+{
+  "title": "Профиль",
+  "fields": {
+    "fullName": "ФИО",
+    "phone": "Телефон",
+    "email": "Email",
+    "iin": "ИИН",
+    "birthDate": "Дата рождения",
+    "autoClass": "Категории",
+    "documentsVerified": "Документы проверены"
+  },
+  "documents": {
+    "title": "Документы",
+    "idCard": "Удостоверение личности",
+    "driversLicense": "Водительское удостоверение",
+    "psychCertificate": "Справка от психоневролога",
+    "pensionCertificate": "Справка о пенсионных отчислениях",
+    "selfie": "Селфи",
+    "selfieWithLicense": "Селфи с правами"
+  },
+  "loading": "Загрузка…",
+  "error": "Не удалось загрузить профиль",
+  "retry": "Повторить"
+}

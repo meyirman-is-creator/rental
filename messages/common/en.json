@@ -71,5 +71,36 @@
       "reviewDocuments": "Review uploads",
       "awaitingModeration": "Review"
     }
+  },
+  "mechanic": {
+    "nav": {
+      "delivery": "Delivery",
+      "cars": "Cars",
+      "map": "Map",
+      "support": "Support",
+      "menu": "Menu",
+      "deliveryDot": "you have cars for delivery",
+      "carsDot": "you have cars for inspection"
+    },
+    "menu": {
+      "myProfile": "My profile",
+      "inspections": "Inspections",
+      "notifications": "Notifications",
+      "rules": "Rules",
+      "language": "Language",
+      "logout": "Log out",
+      "notificationsNew": "new"
+    },
+    "support": {
+      "title": "Support",
+      "police": "Police",
+      "ambulance": "Ambulance",
+      "techSupport": "Tech support",
+      "telegram": "Telegram",
+      "email": "team@azvmotors.kz",
+      "copyEmail": "Copy e-mail",
+      "copied": "Copied",
+      "understand": "Got it"
+    }
   }
 }

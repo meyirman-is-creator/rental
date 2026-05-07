@@ -1,0 +1,18 @@
+{
+  "title": "Car details",
+  "actions": {
+    "startInspection": "Start inspection",
+    "openOnMap": "Open on map"
+  },
+  "fields": {
+    "plate": "Plate",
+    "model": "Model",
+    "vin": "VIN",
+    "lastInspection": "Last inspection",
+    "fuelLevel": "Fuel",
+    "mileage": "Mileage"
+  },
+  "loading": "Loading…",
+  "error": "Failed to load",
+  "retry": "Retry"
+}

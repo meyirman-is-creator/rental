@@ -153,9 +153,14 @@ function makeResponse(
 function isProtectedAuthPath(pathname: string): boolean {
   return (
     pathname.startsWith("/client") ||
+    pathname.startsWith("/mechanic") ||
     pathname.startsWith("/auth/upload-document") ||
     pathname.startsWith("/auth/registration/finish")
   );
+}
+
+function isMechanicRole(role: string | null): boolean {
+  return (role ?? "").toLowerCase() === "mechanic";
 }
 
 export async function middleware(request: NextRequest) {
@@ -256,9 +261,19 @@ export async function middleware(request: NextRequest) {
     return makeResponse(request, url, meForCookie);
   }
 
+  if (isMechanicRole(me.role)) {
+    if (pathname === "/" || pathname.startsWith("/client")) {
+      return makeResponse(request, "/mechanic/map", meForCookie);
+    }
+  } else {
+    if (pathname.startsWith("/mechanic")) {
+      return makeResponse(request, "/client/map", meForCookie);
+    }
+  }
+
   return makeResponse(request, null, meForCookie);
 }
 
 export const config = {
-  matcher: ["/client/:path*", "/auth/:path*"],
+  matcher: ["/client/:path*", "/mechanic/:path*", "/auth/:path*"],
 };

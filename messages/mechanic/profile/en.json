@@ -1,0 +1,24 @@
+{
+  "title": "Profile",
+  "fields": {
+    "fullName": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "iin": "IIN",
+    "birthDate": "Date of birth",
+    "autoClass": "Categories",
+    "documentsVerified": "Documents verified"
+  },
+  "documents": {
+    "title": "Documents",
+    "idCard": "ID card",
+    "driversLicense": "Driver's license",
+    "psychCertificate": "Psych-neurology certificate",
+    "pensionCertificate": "Pension contributions certificate",
+    "selfie": "Selfie",
+    "selfieWithLicense": "Selfie with license"
+  },
+  "loading": "Loading…",
+  "error": "Failed to load profile",
+  "retry": "Retry"
+}

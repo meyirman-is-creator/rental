@@ -1,0 +1,14 @@
+{
+  "title": "检查记录",
+  "fields": {
+    "car": "车辆",
+    "started": "开始",
+    "finished": "结束",
+    "status": "状态",
+    "comment": "备注",
+    "photos": "照片"
+  },
+  "loading": "加载中…",
+  "error": "加载失败",
+  "retry": "重试"
+}

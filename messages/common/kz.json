@@ -71,5 +71,36 @@
       "reviewDocuments": "Жүктеулерді тексеру",
       "awaitingModeration": "Тексеру"
     }
+  },
+  "mechanic": {
+    "nav": {
+      "delivery": "Жеткізу",
+      "cars": "Көліктер",
+      "map": "Карта",
+      "support": "Қолдау",
+      "menu": "Мәзір",
+      "deliveryDot": "жеткізетін көліктер бар",
+      "carsDot": "тексеретін көліктер бар"
+    },
+    "menu": {
+      "myProfile": "Менің профилім",
+      "inspections": "Тексерулер",
+      "notifications": "Хабарландырулар",
+      "rules": "Ережелер",
+      "language": "Тіл",
+      "logout": "Шығу",
+      "notificationsNew": "жаңа"
+    },
+    "support": {
+      "title": "Қолдау",
+      "police": "Полиция",
+      "ambulance": "Жедел жәрдем",
+      "techSupport": "Техникалық қолдау",
+      "telegram": "Telegram",
+      "email": "team@azvmotors.kz",
+      "copyEmail": "E-mail көшіру",
+      "copied": "Көшірілді",
+      "understand": "Түсінікті"
+    }
   }
 }

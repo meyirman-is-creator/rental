@@ -1,0 +1,10 @@
+{
+  "title": "Map",
+  "loading": "Loading map…",
+  "error": "Failed to load the map",
+  "legend": {
+    "needsInspection": "Needs inspection",
+    "delivery": "Delivery",
+    "ready": "Ready"
+  }
+}

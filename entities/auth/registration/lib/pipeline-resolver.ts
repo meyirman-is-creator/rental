@@ -90,7 +90,11 @@ export function getFirstIncompleteStep(
 export function getRedirectAfterLogin(user: User): string {
   const ctx = deriveContext(user);
   const step = getFirstIncompleteStep(user, ctx);
-  if (!step) return "/client/map";
+  if (!step) {
+    return (user.role ?? "").toLowerCase() === "mechanic"
+      ? "/mechanic/map"
+      : "/client/map";
+  }
   return STEP_ROUTE_MAP[step.step](user);
 }
 

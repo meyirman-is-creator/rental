@@ -1,0 +1,21 @@
+{
+  "title": "Inspections",
+  "empty": "No inspections yet",
+  "loading": "Loading…",
+  "error": "Failed to load",
+  "retry": "Retry",
+  "filter": {
+    "all": "All",
+    "completed": "Completed",
+    "inProgress": "In progress"
+  },
+  "card": {
+    "started": "Started: {date}",
+    "finished": "Finished: {date}",
+    "status": {
+      "PENDING": "Pending",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed"
+    }
+  }
+}

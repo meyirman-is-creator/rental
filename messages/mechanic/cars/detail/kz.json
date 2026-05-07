@@ -1,0 +1,18 @@
+{
+  "title": "Көлік картасы",
+  "actions": {
+    "startInspection": "Тексеруді бастау",
+    "openOnMap": "Картадан ашу"
+  },
+  "fields": {
+    "plate": "Нөмір",
+    "model": "Модель",
+    "vin": "VIN",
+    "lastInspection": "Соңғы тексеру",
+    "fuelLevel": "Жанармай",
+    "mileage": "Жүрген жолы"
+  },
+  "loading": "Жүктелуде…",
+  "error": "Жүктеу мүмкін болмады",
+  "retry": "Қайталау"
+}

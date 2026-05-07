@@ -1,0 +1,21 @@
+{
+  "title": "Тексерулер",
+  "empty": "Тексерулер әлі жоқ",
+  "loading": "Жүктелуде…",
+  "error": "Жүктеу мүмкін болмады",
+  "retry": "Қайталау",
+  "filter": {
+    "all": "Барлығы",
+    "completed": "Аяқталған",
+    "inProgress": "Жүруде"
+  },
+  "card": {
+    "started": "Басталды: {date}",
+    "finished": "Аяқталды: {date}",
+    "status": {
+      "PENDING": "Күтілуде",
+      "IN_PROGRESS": "Жүруде",
+      "COMPLETED": "Аяқталды"
+    }
+  }
+}

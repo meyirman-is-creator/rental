@@ -71,5 +71,36 @@
       "reviewDocuments": "核对上传",
       "awaitingModeration": "审核"
     }
+  },
+  "mechanic": {
+    "nav": {
+      "delivery": "配送",
+      "cars": "车辆",
+      "map": "地图",
+      "support": "客服",
+      "menu": "菜单",
+      "deliveryDot": "有需要配送的车辆",
+      "carsDot": "有需要检查的车辆"
+    },
+    "menu": {
+      "myProfile": "我的资料",
+      "inspections": "检查",
+      "notifications": "通知",
+      "rules": "规则",
+      "language": "语言",
+      "logout": "退出",
+      "notificationsNew": "新"
+    },
+    "support": {
+      "title": "客服",
+      "police": "警察",
+      "ambulance": "救护车",
+      "techSupport": "技术支持",
+      "telegram": "Telegram",
+      "email": "team@azvmotors.kz",
+      "copyEmail": "复制邮箱",
+      "copied": "已复制",
+      "understand": "明白"
+    }
   }
 }

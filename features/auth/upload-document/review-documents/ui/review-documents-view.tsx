@@ -224,7 +224,13 @@ export function ReviewDocumentsView() {
           <button
             type="button"
             className={styles.viewCarsBtn}
-            onClick={() => router.push("/client/map")}
+            onClick={() =>
+              router.push(
+                (user?.role ?? "").toLowerCase() === "mechanic"
+                  ? "/mechanic/map"
+                  : "/client/map",
+              )
+            }
           >
             {t("claimBonusTenge")}
           </button>
