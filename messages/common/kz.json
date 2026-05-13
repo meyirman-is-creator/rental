@@ -12,7 +12,11 @@
   "actions": {
     "close": "Жабу",
     "back": "Артқа",
-    "copy": "Көшіру"
+    "copy": "Көшіру",
+    "themeToggle": "Тақырыпты ауыстыру",
+    "themeLight": "Ашық тақырып",
+    "themeDark": "Қараңғы тақырып",
+    "themeAuto": "Авто (күн/түн)"
   },
   "bodyTypes": {
     "SEDAN": "Седан",
@@ -37,6 +41,18 @@
   },
   "metadata": {
     "description": "Каршеринг — Алматыда автокөлік жалдау"
+  },
+  "menuStats": {
+    "walletEyebrow": "Баланс",
+    "tripsEyebrow": "Сапарлар",
+    "tripsAllCaption": "барлығы",
+    "lastTopup": "толықтыру",
+    "lastDebit": "шығыс",
+    "noTxHint": "Сапарды бастау үшін балансты толтырыңыз",
+    "lastTripPrefix": "соңғы",
+    "noTripsHint": "Алғашқы сапарыңызды жасаңыз",
+    "topupBalance": "Толтыру",
+    "startFirstTrip": "Жүру"
   },
   "sidebar": {
     "myProfile": "Менің профилім",

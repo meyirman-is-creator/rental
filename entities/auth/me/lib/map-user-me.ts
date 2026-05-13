@@ -1,4 +1,10 @@
-import type { Application, RegistrationInfo, User } from "../model/types";
+import type {
+  Application,
+  RegistrationInfo,
+  User,
+  UserLastTransaction,
+  UserLastTrip,
+} from "../model/types";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -174,6 +180,41 @@ export function mapUserMePayload(raw: Record<string, any>): User {
     ),
     applicationRejected: applicationRejectedFromRaw(raw),
     applicationStatus: applicationStatusFromRaw(raw),
+    lastTransaction: mapLastTransaction(raw.last_transaction),
+    lastTripEndAt: str(raw.last_trip_end_at),
+    lastTrip: mapLastTrip(raw.last_trip),
+  };
+}
+
+function mapLastTransaction(raw: unknown): UserLastTransaction | null {
+  if (raw == null || typeof raw !== "object") return null;
+  const r = raw as Record<string, any>;
+  const id = str(r.id);
+  if (!id) return null;
+  const direction = r.direction === "credit" ? "credit" : "debit";
+  return {
+    id,
+    amount: num(r.amount, 0),
+    direction,
+    transactionType: str(r.transaction_type) ?? "",
+    description: str(r.description),
+    createdAt: str(r.created_at),
+  };
+}
+
+function mapLastTrip(raw: unknown): UserLastTrip | null {
+  if (raw == null || typeof raw !== "object") return null;
+  const r = raw as Record<string, any>;
+  const id = str(r.id);
+  if (!id) return null;
+  return {
+    id,
+    endTime: str(r.end_time),
+    startTime: str(r.start_time),
+    totalPrice:
+      r.total_price != null && Number.isFinite(Number(r.total_price))
+        ? Number(r.total_price)
+        : null,
   };
 }
 

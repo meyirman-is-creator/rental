@@ -63,6 +63,28 @@ export interface User {
   applicationRejected: boolean;
   /** Статус заявки: APPROVED — оба одобрены, REJECTED — есть отклонение, PENDING — ещё на рассмотрении, null — заявки нет. */
   applicationStatus: "APPROVED" | "REJECTED" | "PENDING" | null;
+  /** Последняя транзакция кошелька (для виджета баланса в меню). */
+  lastTransaction: UserLastTransaction | null;
+  /** ISO-время окончания последней завершённой аренды. */
+  lastTripEndAt: string | null;
+  /** Краткая сводка по последней завершённой аренде. */
+  lastTrip: UserLastTrip | null;
+}
+
+export interface UserLastTransaction {
+  id: string;
+  amount: number;
+  direction: "credit" | "debit";
+  transactionType: string;
+  description: string | null;
+  createdAt: string | null;
+}
+
+export interface UserLastTrip {
+  id: string;
+  endTime: string | null;
+  startTime: string | null;
+  totalPrice: number | null;
 }
 
 /** Matches bff identity.py Application */

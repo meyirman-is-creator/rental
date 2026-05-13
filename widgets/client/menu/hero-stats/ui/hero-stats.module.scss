@@ -1,0 +1,240 @@
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.card {
+  position: relative;
+  min-height: 108px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  color: var(--text-1);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+  overflow: hidden;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-2);
+  }
+
+  &:active {
+    transform: scale(0.995);
+  }
+}
+
+.cardAccent {
+  background:
+    radial-gradient(120% 130% at 100% 110%, var(--accent-tint) 0%, transparent 55%),
+    var(--surface);
+}
+
+:global([data-theme="dark"]) .card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+:global([data-theme="dark"]) .cardAccent {
+  background:
+    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.28) 0%, transparent 55%),
+    rgba(255, 255, 255, 0.03);
+}
+
+.icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  color: var(--text-1);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+
+:global([data-theme="dark"]) .icon {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.iconAccent {
+  background: var(--accent-tint);
+  color: var(--accent);
+  border-color: rgba(241, 124, 23, 0.22);
+  box-shadow: 0 0 24px rgba(241, 124, 23, 0.18);
+}
+
+:global([data-theme="dark"]) .iconAccent {
+  background: rgba(241, 124, 23, 0.18);
+  border-color: rgba(241, 124, 23, 0.32);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+:global([data-theme="dark"]) .eyebrow {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.012em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+:global([data-theme="dark"]) .amount {
+  color: #fff;
+}
+
+.amtPositive {
+  color: var(--text-1);
+}
+
+.amtZero {
+  color: var(--text-3);
+}
+
+.amtNegative {
+  color: var(--danger-2);
+}
+
+.unit {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+:global([data-theme="dark"]) .unit {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.sub {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 14px;
+  flex-wrap: wrap;
+}
+
+:global([data-theme="dark"]) .sub {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.subMuted {
+  color: var(--text-3);
+}
+
+:global([data-theme="dark"]) .subMuted {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.subSep {
+  color: var(--disabled);
+}
+
+.deltaPositive {
+  color: #16a34a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+:global([data-theme="dark"]) .deltaPositive {
+  color: #3dd68c;
+}
+
+.deltaNegative {
+  color: var(--danger-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.subHook {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.3;
+}
+
+.hookDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: relative;
+  flex-shrink: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    animation: heroPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes heroPing {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  80% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.cta {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(241, 124, 23, 0.35);
+}

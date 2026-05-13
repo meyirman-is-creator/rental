@@ -30,11 +30,11 @@ export function MenuProfileCard({
           <Image
             src={selfieSrc}
             alt=""
-            width={56}
-            height={56}
+            width={60}
+            height={60}
             className={styles.avatar}
             unoptimized
-            sizes="56px"
+            sizes="60px"
             decoding="async"
           />
         ) : (
@@ -48,7 +48,9 @@ export function MenuProfileCard({
         <span className={styles.name}>{displayName}</span>
         <span className={styles.subtitle}>{subtitle}</span>
       </div>
-      <MdChevronRight size={22} className={styles.chevron} aria-hidden />
+      <span className={styles.chevron} aria-hidden>
+        <MdChevronRight size={18} />
+      </span>
     </Link>
   );
 }

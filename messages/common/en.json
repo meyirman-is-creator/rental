@@ -12,7 +12,11 @@
   "actions": {
     "close": "Close",
     "back": "Back",
-    "copy": "Copy"
+    "copy": "Copy",
+    "themeToggle": "Toggle theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme",
+    "themeAuto": "Auto (day/night)"
   },
   "bodyTypes": {
     "SEDAN": "Sedan",
@@ -37,6 +41,18 @@
   },
   "metadata": {
     "description": "Car sharing — car rental in Almaty"
+  },
+  "menuStats": {
+    "walletEyebrow": "Balance",
+    "tripsEyebrow": "Trips",
+    "tripsAllCaption": "total",
+    "lastTopup": "top-up",
+    "lastDebit": "charge",
+    "noTxHint": "Top up your balance to start a trip",
+    "lastTripPrefix": "last",
+    "noTripsHint": "Take your first trip",
+    "topupBalance": "Top up",
+    "startFirstTrip": "Drive"
   },
   "sidebar": {
     "myProfile": "My Profile",

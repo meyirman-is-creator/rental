@@ -5,24 +5,22 @@ import {
   MdDirectionsCar,
   MdVerifiedUser,
   MdGavel,
-  MdHistory,
   MdLogout,
-  MdAccountBalanceWallet,
   MdNotifications,
 } from "react-icons/md";
 import clsx from "clsx";
-import { useTranslations, useLocale } from "next-intl";
-import { locales, type Locale } from "@/i18n/config";
-import { setLocale } from "@/shared/lib/locale";
+import { useTranslations } from "next-intl";
 import { useLogout } from "@/features/auth/logout";
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
 import type { User } from "@/entities/auth/me";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
+import { HeaderLangSwitcher } from "@/widgets/shared/header-lang-switcher";
 import {
   MenuProfileCard,
-  MenuLanguageSwitcher,
   MenuList,
+  MenuHeroStats,
   type MenuListItem,
 } from "@/widgets/client/menu";
 import styles from "./client-menu-page.module.scss";
@@ -43,21 +41,6 @@ function getInitials(user: User | null): string {
   return `${first}${last}`.toUpperCase();
 }
 
-function intlLocaleForApp(locale: string): string {
-  if (locale === "kz") return "kk-KZ";
-  if (locale === "zh") return "zh-CN";
-  if (locale === "en") return "en-US";
-  return "ru-KZ";
-}
-
-function formatTenge(amount: number, locale: string): string {
-  const formatted = new Intl.NumberFormat(intlLocaleForApp(locale), {
-    maximumFractionDigits: 0,
-    useGrouping: false,
-  }).format(amount);
-  return `${formatted}₸`;
-}
-
 type GuarantorSidebarKey =
   | "guarantorIam"
   | "guarantorMySingular"
@@ -75,30 +58,26 @@ function guarantorSidebarKey(user: User | null): GuarantorSidebarKey {
 
 export function ClientMenuPage() {
   const t = useTranslations("common");
-  const currentLocale = useLocale() as Locale;
   const logout = useLogout();
   const user = useAppSelector(selectUser);
   const { setHeader } = useClientAppHeader();
 
   useLayoutEffect(() => {
-    setHeader({ title: t("nav.menu"), left: null, right: null });
+    setHeader({
+      title: t("nav.menu"),
+      left: null,
+      right: (
+        <>
+          <HeaderLangSwitcher ariaLabel={t("sidebar.language")} />
+          <ThemeToggle ariaLabel={t("actions.themeToggle")} />
+        </>
+      ),
+    });
     return () => setHeader({ title: null, left: null, right: null });
   }, [t, setHeader]);
 
-  const handleLocaleChange = (locale: Locale) => {
-    if (locale !== currentLocale) setLocale(locale);
-  };
-
   const menuItems = useMemo((): MenuListItem[] => {
     const u = user;
-    const effective = u?.effectiveBalance ?? 0;
-    const balanceClass =
-      effective < 0
-        ? styles.balanceNeg
-        : effective > 0
-          ? styles.balancePos
-          : styles.balanceNeu;
-
     const guarantorKey = guarantorSidebarKey(u);
     const guarantorLabel =
       guarantorKey === "guarantorIam"
@@ -156,30 +135,9 @@ export function ClientMenuPage() {
         </span>
       ) : undefined;
 
-    const tripsCount = u?.completedTripsCount ?? 0;
     const ownedCars = u?.ownedCarsCount ?? 0;
 
-    const items: MenuListItem[] = [
-      {
-        label: t("sidebar.tripsOnly"),
-        icon: <MdHistory size={22} />,
-        href: "/client/trips",
-        trailing:
-          tripsCount > 0 ? (
-            <span className={styles.menuStat}>{tripsCount}</span>
-          ) : undefined,
-      },
-      {
-        label: t("sidebar.wallet"),
-        icon: <MdAccountBalanceWallet size={22} />,
-        href: "/client/wallet",
-        trailing: (
-          <span className={clsx(styles.menuStat, balanceClass)}>
-            {formatTenge(effective, currentLocale)}
-          </span>
-        ),
-      },
-    ];
+    const items: MenuListItem[] = [];
 
     if (ownedCars > 0) {
       items.push({
@@ -214,37 +172,37 @@ export function ClientMenuPage() {
     );
 
     return items;
-  }, [user, t, currentLocale]);
+  }, [user, t]);
 
   const initials = getInitials(user);
-  const subtitle =
-    user?.phone || user?.email || t("sidebar.myProfile");
+  const subtitle = user?.phone || user?.email || t("sidebar.myProfile");
 
   return (
     <div className={styles.wrapper}>
       <div className={styles.scroll}>
         <div className={styles.inner}>
-          <MenuProfileCard
-            href="/client/profile"
-            profileLabel={t("sidebar.myProfile")}
-            displayName={displayUserName(user)}
-            subtitle={subtitle}
-            initials={initials}
-            selfieUrl={user?.selfieUrl}
-          />
+          <div className={`${styles.rise} ${styles.d1}`}>
+            <MenuProfileCard
+              href="/client/profile"
+              profileLabel={t("sidebar.myProfile")}
+              displayName={displayUserName(user)}
+              subtitle={subtitle}
+              initials={initials}
+              selfieUrl={user?.selfieUrl}
+            />
+          </div>
 
-          <MenuLanguageSwitcher
-            locales={locales}
-            currentLocale={currentLocale}
-            sectionTitle={t("sidebar.language")}
-            onLocaleChange={handleLocaleChange}
-          />
+          <div className={`${styles.rise} ${styles.d2}`}>
+            <MenuHeroStats user={user} />
+          </div>
 
-          <MenuList items={menuItems} />
+          <div className={`${styles.rise} ${styles.d3}`}>
+            <MenuList items={menuItems} />
+          </div>
 
           <button
             type="button"
-            className={styles.logoutBtn}
+            className={`${styles.logoutBtn} ${styles.rise} ${styles.d4}`}
             onClick={() => logout()}
           >
             <MdLogout size={20} />

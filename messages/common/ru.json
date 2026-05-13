@@ -12,7 +12,11 @@
   "actions": {
     "close": "Закрыть",
     "back": "Назад",
-    "copy": "Копировать"
+    "copy": "Копировать",
+    "themeToggle": "Сменить тему",
+    "themeLight": "Светлая тема",
+    "themeDark": "Тёмная тема",
+    "themeAuto": "Авто (день/ночь)"
   },
   "bodyTypes": {
     "SEDAN": "Седан",
@@ -37,6 +41,18 @@
   },
   "metadata": {
     "description": "Каршеринг — аренда автомобилей в Алматы"
+  },
+  "menuStats": {
+    "walletEyebrow": "Баланс",
+    "tripsEyebrow": "Поездки",
+    "tripsAllCaption": "всего",
+    "lastTopup": "пополнение",
+    "lastDebit": "списание",
+    "noTxHint": "Пополните баланс, чтобы начать поездку",
+    "lastTripPrefix": "последняя",
+    "noTripsHint": "Совершите первую поездку",
+    "topupBalance": "Пополнить",
+    "startFirstTrip": "Поехать"
   },
   "sidebar": {
     "myProfile": "Мой профиль",

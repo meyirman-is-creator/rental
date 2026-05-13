@@ -12,7 +12,11 @@
   "actions": {
     "close": "关闭",
     "back": "返回",
-    "copy": "复制"
+    "copy": "复制",
+    "themeToggle": "切换主题",
+    "themeLight": "浅色主题",
+    "themeDark": "深色主题",
+    "themeAuto": "自动（昼/夜）"
   },
   "bodyTypes": {
     "SEDAN": "轿车",
@@ -37,6 +41,18 @@
   },
   "metadata": {
     "description": "共享汽车 — 阿拉木图汽车租赁"
+  },
+  "menuStats": {
+    "walletEyebrow": "余额",
+    "tripsEyebrow": "行程",
+    "tripsAllCaption": "总计",
+    "lastTopup": "充值",
+    "lastDebit": "扣款",
+    "noTxHint": "请先充值以开始行程",
+    "lastTripPrefix": "最近",
+    "noTripsHint": "完成你的第一次行程",
+    "topupBalance": "充值",
+    "startFirstTrip": "出发"
   },
   "sidebar": {
     "myProfile": "我的资料",

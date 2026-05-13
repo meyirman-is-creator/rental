@@ -7,7 +7,7 @@ import styles from "./language-switcher.module.scss";
 
 const LOCALE_SHORT: Record<Locale, string> = {
   ru: "RU",
-  kz: "ҚЗ",
+  kz: "KZ",
   en: "EN",
   zh: "ZH",
 };
@@ -24,7 +24,7 @@ export function MenuLanguageSwitcher({
   onLocaleChange: (locale: Locale) => void;
 }) {
   return (
-    <section className={styles.sectionCard}>
+    <section className={styles.wrapper}>
       <div className={styles.sectionHeader}>
         <span className={styles.sectionTitle}>{sectionTitle}</span>
       </div>

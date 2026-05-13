@@ -1,25 +1,30 @@
 .menuCard {
   display: flex;
   flex-direction: column;
-  background: #fff;
-  border: 1px solid #efefef;
-  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 4px;
   overflow: hidden;
+}
+
+:global([data-theme="dark"]) .menuCard {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .menuItem {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 10px;
+  padding: 10px 10px;
   text-decoration: none;
-  color: #151515;
+  color: var(--text-1);
   font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  border-radius: 14px;
-  transition: background 0.15s;
+  letter-spacing: -0.005em;
+  border-radius: var(--r-lg);
+  transition: background 0.15s, transform 0.12s;
   -webkit-tap-highlight-color: transparent;
   position: relative;
 
@@ -27,20 +32,42 @@
     &::before {
       content: "";
       position: absolute;
-      top: 0;
+      top: -1px;
       left: 54px;
-      right: 12px;
+      right: 10px;
       height: 1px;
-      background: #f0f0f0;
+      background: var(--line);
     }
   }
 
   &:hover {
-    background: #fafafa;
+    background: var(--surface-2);
+
+    .menuChevron {
+      color: var(--text-2);
+      transform: translateX(2px);
+    }
   }
 
   &:active {
-    background: #f3f3f3;
+    background: var(--surface-3);
+    transform: scale(0.995);
+  }
+}
+
+:global([data-theme="dark"]) .menuItem {
+  color: #fff;
+
+  & + &::before {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.07);
   }
 }
 
@@ -48,16 +75,16 @@
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: #f3f3f3;
-  color: #222;
+  background: var(--accent-tint);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 }
 
@@ -77,9 +104,17 @@
   text-align: right;
   white-space: nowrap;
   margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .menuChevron {
-  color: #c5c5c5;
+  color: var(--disabled);
   flex-shrink: 0;
+  transition: transform 0.2s, color 0.15s;
+}
+
+:global([data-theme="dark"]) .menuChevron {
+  color: rgba(255, 255, 255, 0.4);
 }
