@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { MdSearch, MdClose, MdKeyboardArrowRight } from "react-icons/md";
+import { Search, X, ChevronRight } from "lucide-react";
 import clsx from "clsx";
 import {
   FAQ_CATEGORY_KEYS,
@@ -39,7 +39,7 @@ export function FaqList() {
       <p className={styles.description}>{t("faqs.description")}</p>
 
       <div className={styles.searchRow}>
-        <MdSearch size={20} className={styles.searchIcon} aria-hidden />
+        <Search size={18} strokeWidth={1.8} className={styles.searchIcon} aria-hidden />
         <input
           className={styles.input}
           value={query}
@@ -55,7 +55,7 @@ export function FaqList() {
             onClick={() => setQuery("")}
             aria-label={t("faqs.clearSearch")}
           >
-            <MdClose size={16} aria-hidden />
+            <X size={16} strokeWidth={1.8} aria-hidden />
           </button>
         ) : null}
       </div>
@@ -113,7 +113,7 @@ export function FaqList() {
                     className={clsx(styles.chevWrap, open && styles.chevOpen)}
                     aria-hidden
                   >
-                    <MdKeyboardArrowRight size={22} />
+                    <ChevronRight size={18} strokeWidth={1.8} />
                   </span>
                 </button>
                 {open ? (

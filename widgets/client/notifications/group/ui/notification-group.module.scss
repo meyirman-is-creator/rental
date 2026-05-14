@@ -1,22 +1,28 @@
 .cluster {
   position: relative;
-  background: #fff;
-  border-radius: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
   overflow: hidden;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+:global([data-theme="dark"]) .cluster {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .clusterWithUnreadShadow {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--elevation-1);
 }
 
 .unreadRail {
   position: absolute;
   left: 0;
-  top: 10px;
-  bottom: 10px;
+  top: 12px;
+  bottom: 12px;
   width: 3px;
-  background: #111;
+  background: var(--accent);
   border-radius: 2px;
   pointer-events: none;
   z-index: 1;
@@ -45,18 +51,38 @@
   padding: 10px 14px 14px 16px;
   box-sizing: border-box;
   border: none;
-  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  border-top: 1px dashed var(--line-2);
   background: transparent;
+  font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
-  color: #5c5c62;
+  color: var(--text-2);
   text-align: left;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.15s, color 0.15s;
 
+  &:hover {
+    background: var(--surface-2);
+    color: var(--text-1);
+  }
+
   &:active {
-    background: rgba(0, 0, 0, 0.02);
+    background: var(--surface-3);
+  }
+}
+
+:global([data-theme="dark"]) .toggle {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.65);
+
+  &:hover {
+    background: #1c1c1c;
+    color: #fafafa;
+  }
+
+  &:active {
+    background: #242424;
   }
 }
 
@@ -65,20 +91,29 @@
   align-items: center;
   justify-content: center;
   min-width: 28px;
-  height: 24px;
+  height: 22px;
   padding: 2px 8px;
-  border-radius: 6px;
-  background: #f1f2f4;
-  color: #111;
-  font-size: 12px;
-  font-weight: 600;
+  border-radius: var(--r-sm);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+:global([data-theme="dark"]) .multi {
+  background: rgba(241, 124, 23, 0.16);
 }
 
 .toggleLabel {
-  color: #5c5c62;
+  color: var(--text-2);
   font-weight: 500;
   flex: 0 1 auto;
+}
+
+:global([data-theme="dark"]) .toggleLabel {
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .toggleSpacer {
@@ -88,8 +123,12 @@
 
 .chev {
   flex-shrink: 0;
-  color: #999;
-  transition: transform 0.2s ease;
+  color: var(--muted);
+  transition: transform 0.2s ease, color 0.15s;
+}
+
+:global([data-theme="dark"]) .chev {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .chevOpen {
@@ -97,9 +136,14 @@
 }
 
 .expanded {
-  background: #fafafa;
-  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
   padding: 4px 14px 8px 16px;
+}
+
+:global([data-theme="dark"]) .expanded {
+  background: #181818;
+  border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 .compactRow {
@@ -109,11 +153,19 @@
   gap: 10px;
   padding: 10px 0;
   font-size: 13px;
-  color: #3a3a3a;
+  color: var(--text-2);
+}
+
+:global([data-theme="dark"]) .compactRow {
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .compactRowWithBorder {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .compactRowWithBorder {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
 }
 
 .bullet {
@@ -126,11 +178,15 @@
 }
 
 .bulletRead {
-  background: #ccc;
+  background: var(--disabled);
+}
+
+:global([data-theme="dark"]) .bulletRead {
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .bulletUnread {
-  background: #e23b3b;
+  background: var(--accent);
 }
 
 .compactBody {
@@ -140,13 +196,21 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #5c5c62;
-  line-height: 1.35;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+:global([data-theme="dark"]) .compactBody {
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .compactTime {
   flex-shrink: 0;
-  font-size: 11.5px;
-  color: #9a9a9a;
+  font-size: 11px;
+  color: var(--text-3);
   font-variant-numeric: tabular-nums;
+}
+
+:global([data-theme="dark"]) .compactTime {
+  color: rgba(255, 255, 255, 0.45);
 }

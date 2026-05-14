@@ -2,7 +2,7 @@
 
 import React, { type ReactNode } from "react";
 import Link from "next/link";
-import { MdChevronRight } from "react-icons/md";
+import { ChevronRight } from "lucide-react";
 import styles from "./doc-row.module.scss";
 
 interface BaseProps {
@@ -46,7 +46,7 @@ export function TermsDocRow({
         </span>
         <span className={styles.subtitle}>{subtitle}</span>
       </span>
-      <MdChevronRight size={22} className={styles.chev} aria-hidden />
+      <ChevronRight size={18} strokeWidth={1.8} className={styles.chev} aria-hidden />
     </>
   );
 

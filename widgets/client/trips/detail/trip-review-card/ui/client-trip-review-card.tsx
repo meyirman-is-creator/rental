@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MdStar, MdStarBorder } from "react-icons/md";
+import { Star } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ClientTripDetail } from "@/entities/client/trip/detail";
 import styles from "@/page-layers/client/trips/detail/ui/client-trip-detail-page.module.scss";
@@ -32,13 +32,14 @@ export function ClientTripReviewCard({ trip }: ClientTripReviewCardProps) {
         {rating > 0 ? (
           <div className={styles.reviewRating}>
             <span className={styles.reviewStars} aria-hidden>
-              {Array.from({ length: MAX_STARS }).map((_, i) =>
-                i < rating ? (
-                  <MdStar key={i} size={18} />
-                ) : (
-                  <MdStarBorder key={i} size={18} />
-                ),
-              )}
+              {Array.from({ length: MAX_STARS }).map((_, i) => (
+                <Star
+                  key={i}
+                  size={16}
+                  strokeWidth={1.8}
+                  fill={i < rating ? "currentColor" : "none"}
+                />
+              ))}
             </span>
             <span>
               {rating}/{MAX_STARS}

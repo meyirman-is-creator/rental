@@ -4,19 +4,20 @@ import React, { useLayoutEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
-  MdArrowBack,
-  MdHelpOutline,
-  MdInfoOutline,
-  MdLockOutline,
-  MdOutlinePolicy,
-  MdCreditCard,
-  MdHandshake,
-  MdAssignment,
-  MdOutlineInventory2,
-  MdReply,
-  MdMenuBook,
-} from "react-icons/md";
+  ArrowLeft,
+  HelpCircle,
+  Info,
+  Lock,
+  ShieldCheck,
+  CreditCard,
+  Handshake,
+  FileText,
+  Package,
+  Undo2,
+  BookOpen,
+} from "lucide-react";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import {
   TermsDocHero,
   TermsDocRow,
@@ -38,6 +39,7 @@ import styles from "./client-terms-page.module.scss";
 export function ClientTermsPage() {
   const router = useRouter();
   const t = useTranslations("clientTerms");
+  const tCommon = useTranslations("common");
   const { setHeader } = useClientAppHeader();
   const faqQuestions = useFaqQuestions();
 
@@ -54,13 +56,13 @@ export function ClientTermsPage() {
           onClick={() => router.back()}
           aria-label={t("back")}
         >
-          <MdArrowBack size={22} aria-hidden />
+          <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
         </button>
       ),
-      right: null,
+      right: <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />,
     });
     return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader, router]);
+  }, [t, tCommon, setHeader, router]);
 
   const openLegalTitle = useMemo(() => {
     if (!openLegal) return "";
@@ -71,25 +73,25 @@ export function ClientTermsPage() {
     <div className={shellStyles.page}>
       <div className={shellStyles.scroll}>
         <TermsDocHero
-          icon={<MdMenuBook size={22} aria-hidden />}
+          icon={<BookOpen size={22} strokeWidth={1.8} aria-hidden />}
           title={t("heroTitle")}
           subtitle={t("heroSubtitle")}
         />
 
         <TermsSectionGroup label={t("sections.information")}>
           <TermsDocRow
-            icon={<MdHelpOutline size={20} aria-hidden />}
-            iconBg="#E8F3EA"
-            iconFg="#1F5B2E"
+            icon={<HelpCircle size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.faqs.title")}
             subtitle={t("docs.faqs.subtitle")}
             badge={String(faqQuestions.length)}
             href="/client/terms/faqs"
           />
           <TermsDocRow
-            icon={<MdInfoOutline size={20} aria-hidden />}
-            iconBg="#F1F2F4"
-            iconFg="#1A1A1A"
+            icon={<Info size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.about.title")}
             subtitle={t("docs.about.subtitle")}
             href="/client/terms/about"
@@ -98,25 +100,25 @@ export function ClientTermsPage() {
 
         <TermsSectionGroup label={t("sections.agreements")}>
           <TermsDocRow
-            icon={<MdOutlinePolicy size={20} aria-hidden />}
-            iconBg="#E7EBF2"
-            iconFg="#2B3A55"
+            icon={<ShieldCheck size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.personalAgreement.title")}
             subtitle={t("docs.personalAgreement.subtitle")}
             onClick={() => setOpenLegal("personalAgreement")}
           />
           <TermsDocRow
-            icon={<MdLockOutline size={20} aria-hidden />}
-            iconBg="#EFE9F4"
-            iconFg="#5B3A86"
+            icon={<Lock size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.personalData.title")}
             subtitle={t("docs.personalData.subtitle")}
             onClick={() => setOpenLegal("personalData")}
           />
           <TermsDocRow
-            icon={<MdCreditCard size={20} aria-hidden />}
-            iconBg="#F1F2F4"
-            iconFg="#0F0F10"
+            icon={<CreditCard size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.payment.title")}
             subtitle={t("docs.payment.subtitle")}
             onClick={() => setOpenPaymentPdf(true)}
@@ -125,33 +127,33 @@ export function ClientTermsPage() {
 
         <TermsSectionGroup label={t("sections.contracts")}>
           <TermsDocRow
-            icon={<MdAssignment size={20} aria-hidden />}
-            iconBg="#F1F2F4"
-            iconFg="#0F0F10"
+            icon={<FileText size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.mainContract.title")}
             subtitle={t("docs.mainContract.subtitle")}
             onClick={() => setOpenLegal("mainContract")}
           />
           <TermsDocRow
-            icon={<MdHandshake size={20} aria-hidden />}
-            iconBg="#FDECEC"
-            iconFg="#9A1C1C"
+            icon={<Handshake size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.guarantee.title")}
             subtitle={t("docs.guarantee.subtitle")}
             onClick={() => setOpenLegal("guarantee")}
           />
           <TermsDocRow
-            icon={<MdOutlineInventory2 size={20} aria-hidden />}
-            iconBg="#E8F3EA"
-            iconFg="#1F5B2E"
+            icon={<Package size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.acceptance.title")}
             subtitle={t("docs.acceptance.subtitle")}
             onClick={() => setOpenLegal("acceptance")}
           />
           <TermsDocRow
-            icon={<MdReply size={20} aria-hidden />}
-            iconBg="#FFF3E0"
-            iconFg="#7A4A00"
+            icon={<Undo2 size={18} strokeWidth={1.8} aria-hidden />}
+            iconBg="var(--accent-tint)"
+            iconFg="var(--accent)"
             title={t("docs.returnAct.title")}
             subtitle={t("docs.returnAct.subtitle")}
             onClick={() => setOpenLegal("returnAct")}

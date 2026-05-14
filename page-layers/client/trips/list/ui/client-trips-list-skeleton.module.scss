@@ -1,54 +1,83 @@
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .bone {
   border-radius: 8px;
   background: linear-gradient(
     90deg,
-    #ececee 0%,
-    #f7f7f8 45%,
-    #ececee 100%
+    var(--surface-2) 0%,
+    var(--surface) 45%,
+    var(--surface-2) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.35s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .bone {
+  background: linear-gradient(
+    90deg,
+    #1c1c1c 0%,
+    #242424 45%,
+    #1c1c1c 100%
+  );
+  background-size: 200% 100%;
 }
 
 .scroll {
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 24px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
 
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
 /* ─── Hero ───────────────────────────────────────────── */
 .hero {
-  background: #fff;
-  border-radius: 16px;
-  margin: 16px 16px 0;
-  padding: 18px 18px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 130% at 100% 110%, var(--accent-tint) 0%, transparent 55%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  margin: 14px 16px 0;
+  padding: 16px 18px 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
+:global([data-theme="dark"]) .hero {
+  background:
+    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.3) 0%, rgba(241, 124, 23, 0) 55%),
+    linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--elevation-2);
+}
+
 .heroTitle {
-  height: 22px;
+  height: 24px;
   width: 60%;
   max-width: 240px;
   border-radius: 6px;
 }
 
 .heroSubtitle {
-  height: 13px;
+  height: 12px;
   width: 80%;
   max-width: 320px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 /* ─── Month picker ──────────────────────────────────── */
@@ -58,10 +87,10 @@
 
 .monthLabel {
   margin: 0 4px 10px;
-  height: 12px;
+  height: 11px;
   width: 38%;
   max-width: 140px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .monthList {
@@ -71,7 +100,9 @@
   overflow-x: auto;
   padding: 2px 2px 8px;
 
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -80,34 +111,44 @@
   flex-shrink: 0;
   min-width: 88px;
   padding: 10px 14px;
-  background: #fff;
-  border: 1.5px solid #e6e6e6;
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
 }
 
+:global([data-theme="dark"]) .monthChip {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
 .monthChipTitle {
-  height: 14px;
+  height: 13px;
   width: 50px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .monthChipYear {
-  height: 11px;
-  width: 36px;
+  height: 10px;
+  width: 32px;
   border-radius: 4px;
 }
 
 /* ─── Stats card ───────────────────────────────────── */
 .statsCard {
-  margin: 14px 16px 0;
-  background: #fff;
-  border: 1px solid #ededed;
-  border-radius: 16px;
-  padding: 8px 16px;
+  margin: 12px 16px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 4px 16px;
+}
+
+:global([data-theme="dark"]) .statsCard {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .statsRow {
@@ -118,22 +159,26 @@
   padding: 12px 0;
 
   & + & {
-    border-top: 1px solid #f3f3f3;
+    border-top: 1px solid var(--line);
   }
 }
 
+:global([data-theme="dark"]) .statsRow + .statsRow {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
 .statsLabel {
-  height: 13px;
+  height: 12px;
   width: 35%;
   max-width: 140px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .statsValue {
-  height: 13px;
-  width: 28%;
-  max-width: 110px;
-  border-radius: 5px;
+  height: 12px;
+  width: 26%;
+  max-width: 100px;
+  border-radius: 6px;
 }
 
 .statsTotalRow {
@@ -141,22 +186,29 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 0 12px;
-  border-top: 1px solid #ededed;
-  margin-top: 4px;
+  padding: 12px;
+  margin: 8px -4px 4px;
+  border-radius: var(--r-md);
+  background: var(--accent-tint);
+  border: 1px solid rgba(241, 124, 23, 0.18);
+}
+
+:global([data-theme="dark"]) .statsTotalRow {
+  background: rgba(241, 124, 23, 0.1);
+  border-color: rgba(241, 124, 23, 0.22);
 }
 
 .statsTotalLabel {
-  height: 16px;
+  height: 14px;
   width: 30%;
-  max-width: 120px;
+  max-width: 110px;
   border-radius: 6px;
 }
 
 .statsTotalValue {
-  height: 18px;
-  width: 32%;
-  max-width: 130px;
+  height: 16px;
+  width: 30%;
+  max-width: 120px;
   border-radius: 6px;
 }
 
@@ -167,10 +219,10 @@
 
 .tripsTitle {
   margin: 0 4px 10px;
-  height: 12px;
+  height: 11px;
   width: 30%;
   max-width: 120px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .tripsList {
@@ -182,17 +234,22 @@
 .tripCard {
   display: flex;
   gap: 12px;
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 12px;
+}
+
+:global([data-theme="dark"]) .tripCard {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .tripPhoto {
   flex-shrink: 0;
   width: 104px;
   aspect-ratio: 4 / 3;
-  border-radius: 10px;
+  border-radius: var(--r-md);
 }
 
 .tripBody {
@@ -211,30 +268,30 @@
 }
 
 .tripCarName {
-  height: 15px;
+  height: 14px;
   width: 50%;
-  max-width: 170px;
-  border-radius: 5px;
+  max-width: 160px;
+  border-radius: 6px;
 }
 
 .tripPrice {
-  height: 15px;
-  width: 28%;
+  height: 14px;
+  width: 26%;
   max-width: 90px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .tripPlate {
   height: 16px;
-  width: 56px;
-  border-radius: 6px;
+  width: 52px;
+  border-radius: 4px;
 }
 
 .tripDate {
-  height: 12px;
+  height: 11px;
   width: 38%;
-  max-width: 150px;
-  border-radius: 5px;
+  max-width: 140px;
+  border-radius: 6px;
 }
 
 .tripMetaRow {
@@ -245,13 +302,19 @@
 }
 
 .tripMetaChip {
-  height: 22px;
-  width: 70px;
-  border-radius: 999px;
+  height: 20px;
+  width: 64px;
+  border-radius: var(--r-pill);
 }
 
 .tripMetaChipWide {
-  width: 110px;
+  width: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+  }
 }
 
 @media (min-width: 768px) {

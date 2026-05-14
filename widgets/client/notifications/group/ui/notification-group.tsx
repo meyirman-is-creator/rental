@@ -2,7 +2,7 @@
 
 import React, { useState, type ReactNode } from "react";
 import clsx from "clsx";
-import { MdExpandMore } from "react-icons/md";
+import { ChevronDown } from "lucide-react";
 import type {
   NotificationGroup as NotificationGroupType,
   NotificationItem,
@@ -74,8 +74,9 @@ export function NotificationGroup({
             {open ? hideLabel : moreLabel(extra)}
           </span>
           <div className={styles.toggleSpacer} />
-          <MdExpandMore
-            size={20}
+          <ChevronDown
+            size={18}
+            strokeWidth={1.8}
             className={clsx(styles.chev, open && styles.chevOpen)}
             aria-hidden
           />

@@ -13,10 +13,14 @@
 
 .title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: #0f0f10;
-  letter-spacing: -0.3px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+}
+
+:global([data-theme="dark"]) .title {
+  color: #fafafa;
 }
 
 .highlightsRow {
@@ -26,43 +30,63 @@
 }
 
 .highlight {
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
   padding: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+:global([data-theme="dark"]) .highlight {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 .highlightIcon {
   width: 38px;
   height: 38px;
-  border-radius: 11px;
-  background: #f1f2f4;
-  color: #0f0f10;
+  border-radius: var(--r-md);
+  background: var(--accent-tint);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid rgba(241, 124, 23, 0.22);
+}
+
+:global([data-theme="dark"]) .highlightIcon {
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.32);
 }
 
 .body {
-  background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
+:global([data-theme="dark"]) .body {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 .paragraph {
   margin: 0;
   font-size: 14.5px;
   line-height: 1.65;
-  color: #1a1a1a;
+  color: var(--text-1);
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
   text-wrap: pretty;
+}
+
+:global([data-theme="dark"]) .paragraph {
+  color: rgba(255, 255, 255, 0.85);
 }

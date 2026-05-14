@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { MdClose } from "react-icons/md";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTermsDocumentHtml } from "../../model/use-terms-document-html";
 import { termsDocUrl } from "../../model/types";
@@ -96,7 +96,7 @@ export function TermsDocumentViewer({
             onClick={onClose}
             aria-label={t("viewer.close")}
           >
-            <MdClose size={24} aria-hidden />
+            <X size={20} strokeWidth={1.8} aria-hidden />
           </button>
         </header>
         <div className={styles.body}>{body}</div>

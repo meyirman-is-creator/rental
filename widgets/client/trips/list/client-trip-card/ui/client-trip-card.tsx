@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { IoCarSportOutline } from "react-icons/io5";
+import { Car } from "lucide-react";
 import type { ClientTripItem } from "@/entities/client/trip/list";
 import {
   formatDurationHuman,
@@ -47,7 +47,7 @@ export function ClientTripCard({ trip, href }: ClientTripCardProps) {
             className={styles.tripPhoto}
           />
         ) : (
-          <IoCarSportOutline size={32} aria-hidden />
+          <Car size={28} strokeWidth={1.6} aria-hidden />
         )}
       </div>
 

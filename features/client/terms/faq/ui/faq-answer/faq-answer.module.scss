@@ -1,17 +1,22 @@
 .article {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .head {
-  background: #fff;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 18px 18px 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+:global([data-theme="dark"]) .head {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .metaRow {
@@ -24,61 +29,84 @@
 .category {
   display: inline-flex;
   align-items: center;
-  height: 24px;
+  height: 22px;
   padding: 0 10px;
-  border-radius: 12px;
-  background: #f4f4f6;
-  color: #3a3a3a;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:global([data-theme="dark"]) .category {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .popular {
   display: inline-block;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8a6420;
-  background: #f4efe8;
+  color: var(--accent);
+  background: var(--accent-tint);
   padding: 4px 8px;
-  border-radius: 5px;
+  border-radius: var(--r-xs);
+}
+
+:global([data-theme="dark"]) .popular {
+  background: rgba(241, 124, 23, 0.16);
 }
 
 .q {
   margin: 0;
   font-size: 22px;
-  font-weight: 700;
-  color: #0f0f10;
+  font-weight: 800;
+  color: var(--text-1);
   line-height: 1.25;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
+:global([data-theme="dark"]) .q {
+  color: #fafafa;
+}
+
 .answerBlock {
-  background: #fff;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 18px 20px 22px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
+:global([data-theme="dark"]) .answerBlock {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 .answerLabel {
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #9a9a9a;
+  color: var(--accent);
 }
 
 .answerText {
   margin: 0;
   font-size: 15px;
   line-height: 1.65;
-  color: #1a1a1a;
+  color: var(--text-1);
   text-wrap: pretty;
   white-space: pre-line;
+}
+
+:global([data-theme="dark"]) .answerText {
+  color: #fafafa;
 }

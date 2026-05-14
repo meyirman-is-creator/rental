@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { MdImageNotSupported, MdVisibility } from "react-icons/md";
+import { ImageOff, Eye } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   useClientLightboxState,
@@ -38,7 +38,7 @@ export function ClientTripPhotoSection({
 
       {total === 0 ? (
         <div className={styles.photoEmpty}>
-          <MdImageNotSupported size={22} aria-hidden />
+          <ImageOff size={20} strokeWidth={1.6} aria-hidden />
           <span>{t("photos.empty")}</span>
         </div>
       ) : (
@@ -64,7 +64,7 @@ export function ClientTripPhotoSection({
                   aria-hidden
                   title={t("openFullscreen")}
                 >
-                  <MdVisibility size={18} />
+                  <Eye size={16} strokeWidth={1.8} />
                 </span>
               </button>
             ))}

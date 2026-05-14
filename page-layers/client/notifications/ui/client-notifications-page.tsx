@@ -11,21 +11,22 @@ import React, {
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import {
-  MdArrowBack,
-  MdAccountBalanceWallet,
-  MdDirectionsCar,
-  MdLocalGasStation,
-  MdReceiptLong,
-  MdCardGiftcard,
-  MdEventAvailable,
-  MdVerifiedUser,
-  MdAssignment,
-  MdGroup,
-  MdCelebration,
-  MdNotifications,
-  MdOutlineInbox,
-} from "react-icons/md";
+  ArrowLeft,
+  Wallet,
+  Car,
+  Fuel,
+  Gift,
+  CalendarCheck,
+  ShieldCheck,
+  FileText,
+  Users,
+  PartyPopper,
+  Bell,
+  Inbox,
+  type LucideIcon,
+} from "lucide-react";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { setUnreadNotifications } from "@/entities/auth/session";
 import {
@@ -50,17 +51,17 @@ const INTL_LOCALE: Record<string, string> = {
   zh: "zh-CN",
 };
 
-const CATEGORY_ICON: Record<NotificationCategory, React.ComponentType<{ size?: number }>> = {
-  finance: MdAccountBalanceWallet,
-  trip: MdDirectionsCar,
-  promo: MdCardGiftcard,
-  booking: MdEventAvailable,
-  fuel: MdLocalGasStation,
-  rental: MdDirectionsCar,
-  guarantor: MdGroup,
-  application: MdAssignment,
-  verification: MdVerifiedUser,
-  system: MdCelebration,
+const CATEGORY_ICON: Record<NotificationCategory, LucideIcon> = {
+  finance: Wallet,
+  trip: Car,
+  promo: Gift,
+  booking: CalendarCheck,
+  fuel: Fuel,
+  rental: Car,
+  guarantor: Users,
+  application: FileText,
+  verification: ShieldCheck,
+  system: PartyPopper,
 };
 
 function useIntlLocale(): string {
@@ -71,6 +72,7 @@ function useIntlLocale(): string {
 export function ClientNotificationsPage() {
   const router = useRouter();
   const t = useTranslations("clientNotifications");
+  const tCommon = useTranslations("common");
   const { setHeader } = useClientAppHeader();
   const intlLocale = useIntlLocale();
   const dispatch = useAppDispatch();
@@ -100,18 +102,22 @@ export function ClientNotificationsPage() {
           onClick={() => router.back()}
           aria-label={t("back")}
         >
-          <MdArrowBack size={22} aria-hidden />
+          <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
         </button>
       ),
-      right:
-        unreadCount > 0 ? (
-          <span className={styles.headerBadge} aria-label={t("unread")}>
-            {unreadCount}
-          </span>
-        ) : null,
+      right: (
+        <>
+          {unreadCount > 0 ? (
+            <span className={styles.headerBadge} aria-label={t("unread")}>
+              {unreadCount}
+            </span>
+          ) : null}
+          <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />
+        </>
+      ),
     });
     return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader, router, unreadCount]);
+  }, [t, tCommon, setHeader, router, unreadCount]);
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -186,8 +192,8 @@ export function ClientNotificationsPage() {
   );
 
   const renderIcon = useCallback((item: NotificationItem) => {
-    const Icon = CATEGORY_ICON[item.category] ?? MdNotifications;
-    return <Icon size={22} />;
+    const Icon = CATEGORY_ICON[item.category] ?? Bell;
+    return <Icon size={20} strokeWidth={1.8} aria-hidden />;
   }, []);
 
   const getCategoryLabel = useCallback(
@@ -245,7 +251,7 @@ export function ClientNotificationsPage() {
         {isEmpty ? (
           <div className={styles.state}>
             <div className={styles.emptyIcon} aria-hidden>
-              <MdOutlineInbox size={36} />
+              <Inbox size={32} strokeWidth={1.6} />
             </div>
             <p className={styles.stateTitle}>{t("emptyTitle")}</p>
             <p className={styles.stateText}>{t("emptyText")}</p>

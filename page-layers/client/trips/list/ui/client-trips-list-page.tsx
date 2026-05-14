@@ -3,8 +3,9 @@
 import React, { useLayoutEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdArrowBack } from "react-icons/md";
+import { ArrowLeft } from "lucide-react";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import {
   useClientTripsList,
   useClientTripsMonths,
@@ -21,6 +22,7 @@ import styles from "./client-trips-list-page.module.scss";
 export function ClientTripsPage() {
   const router = useRouter();
   const t = useTranslations("clientTrips");
+  const tCommon = useTranslations("common");
   const { setHeader } = useClientAppHeader();
 
   useLayoutEffect(() => {
@@ -33,13 +35,13 @@ export function ClientTripsPage() {
           onClick={() => router.back()}
           aria-label={t("back")}
         >
-          <MdArrowBack size={22} aria-hidden />
+          <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
         </button>
       ),
-      right: null,
+      right: <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />,
     });
     return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader, router]);
+  }, [t, tCommon, setHeader, router]);
 
   const {
     months,
@@ -91,17 +93,20 @@ export function ClientTripsPage() {
   return (
     <div className={styles.container}>
       <div className={styles.scroll}>
-        <div className={styles.hero}>
+        <div className={`${styles.hero} ${styles.rise} ${styles.d1}`}>
+          <span className={styles.heroEyebrow}>{t("title")}</span>
           <h2 className={styles.heroTitle}>{t("heroTitle")}</h2>
           <p className={styles.heroSubtitle}>{t("heroSubtitle")}</p>
         </div>
 
         {months.length > 0 && (
-          <TripsMonthPicker
-            months={months}
-            isSelected={isSelected}
-            onSelect={selectOption}
-          />
+          <div className={`${styles.rise} ${styles.d2}`}>
+            <TripsMonthPicker
+              months={months}
+              isSelected={isSelected}
+              onSelect={selectOption}
+            />
+          </div>
         )}
 
         {listError ? (
@@ -123,11 +128,17 @@ export function ClientTripsPage() {
           />
         ) : (
           <>
-            {selected && <TripsMonthStats stats={selected} />}
-            <ClientTripsList
-              trips={trips}
-              buildHref={(trip) => `/client/trips/${trip.id}`}
-            />
+            {selected && (
+              <div className={`${styles.rise} ${styles.d3}`}>
+                <TripsMonthStats stats={selected} />
+              </div>
+            )}
+            <div className={`${styles.rise} ${styles.d4}`}>
+              <ClientTripsList
+                trips={trips}
+                buildHref={(trip) => `/client/trips/${trip.id}`}
+              />
+            </div>
           </>
         )}
       </div>

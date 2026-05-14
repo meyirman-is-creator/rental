@@ -9,17 +9,63 @@ export interface NotificationCategoryMeta {
   chipColor: string;
 }
 
+/**
+ * Палитра категорий — на CSS-переменных дизайн-системы.
+ * Автоматически адаптируется к light/dark темам.
+ *  - finance / guarantor / application / verification → success-зелёный
+ *  - promo / booking / trip / fuel / rental / system  → brand-orange accent
+ */
 const CATEGORY_META: Record<NotificationCategory, NotificationCategoryMeta> = {
-  finance: { bg: "#e8f5ec", fg: "#1b8732", chipColor: "#1b8732" },
-  trip: { bg: "#eef2f7", fg: "#1f2937", chipColor: "#1f2937" },
-  promo: { bg: "#fff3e6", fg: "#b25600", chipColor: "#b25600" },
-  booking: { bg: "#f4eee6", fg: "#8a6a3d", chipColor: "#8a6a3d" },
-  fuel: { bg: "#eef2f7", fg: "#1f2937", chipColor: "#1f2937" },
-  rental: { bg: "#eef2f7", fg: "#1f2937", chipColor: "#1f2937" },
-  guarantor: { bg: "#e8f5ec", fg: "#1b8732", chipColor: "#1b8732" },
-  application: { bg: "#e8f5ec", fg: "#1b8732", chipColor: "#1b8732" },
-  verification: { bg: "#e8f5ec", fg: "#1b8732", chipColor: "#1b8732" },
-  system: { bg: "#eef2f7", fg: "#1f2937", chipColor: "#1f2937" },
+  finance: {
+    bg: "var(--success-soft)",
+    fg: "var(--success)",
+    chipColor: "var(--success)",
+  },
+  trip: {
+    bg: "var(--accent-tint)",
+    fg: "var(--accent)",
+    chipColor: "var(--accent)",
+  },
+  promo: {
+    bg: "var(--accent-tint)",
+    fg: "var(--accent)",
+    chipColor: "var(--accent)",
+  },
+  booking: {
+    bg: "var(--accent-tint)",
+    fg: "var(--accent)",
+    chipColor: "var(--accent)",
+  },
+  fuel: {
+    bg: "var(--surface-2)",
+    fg: "var(--text-2)",
+    chipColor: "var(--text-2)",
+  },
+  rental: {
+    bg: "var(--accent-tint)",
+    fg: "var(--accent)",
+    chipColor: "var(--accent)",
+  },
+  guarantor: {
+    bg: "var(--success-soft)",
+    fg: "var(--success)",
+    chipColor: "var(--success)",
+  },
+  application: {
+    bg: "var(--success-soft)",
+    fg: "var(--success)",
+    chipColor: "var(--success)",
+  },
+  verification: {
+    bg: "var(--success-soft)",
+    fg: "var(--success)",
+    chipColor: "var(--success)",
+  },
+  system: {
+    bg: "var(--surface-2)",
+    fg: "var(--text-2)",
+    chipColor: "var(--text-2)",
+  },
 };
 
 export function getCategoryMeta(

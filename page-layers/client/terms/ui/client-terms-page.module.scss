@@ -11,11 +11,21 @@
 .copyright,
 .support {
   font-size: 11px;
-  color: #9a9a9a;
+  color: var(--muted);
   line-height: 1.5;
 }
 
+:global([data-theme="dark"]) .companyLine,
+:global([data-theme="dark"]) .copyright,
+:global([data-theme="dark"]) .support {
+  color: rgba(255, 255, 255, 0.4);
+}
+
 .companyLine {
-  font-weight: 500;
-  color: #6c6c72;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+:global([data-theme="dark"]) .companyLine {
+  color: rgba(255, 255, 255, 0.55);
 }

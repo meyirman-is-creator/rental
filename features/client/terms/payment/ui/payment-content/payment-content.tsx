@@ -2,10 +2,10 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdShield, MdCreditCard, MdLockOutline } from "react-icons/md";
+import { ShieldCheck, CreditCard, Lock } from "lucide-react";
 import styles from "./payment-content.module.scss";
 
-const HIGHLIGHTS_ICONS = [MdShield, MdCreditCard, MdLockOutline];
+const HIGHLIGHTS_ICONS = [ShieldCheck, CreditCard, Lock];
 
 export function PaymentContent() {
   const t = useTranslations("clientTerms");
@@ -21,7 +21,7 @@ export function PaymentContent() {
         {HIGHLIGHTS_ICONS.map((Icon, idx) => (
           <div key={idx} className={styles.highlight}>
             <span className={styles.highlightIcon} aria-hidden>
-              <Icon size={18} />
+              <Icon size={18} strokeWidth={1.8} />
             </span>
           </div>
         ))}

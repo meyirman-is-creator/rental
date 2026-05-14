@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
-import { MdClose } from "react-icons/md";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import styles from "./terms-pdf-viewer.module.scss";
 
@@ -73,7 +73,7 @@ export function TermsPdfViewer({ open, title, src, onClose }: TermsPdfViewerProp
             onClick={onClose}
             aria-label={t("viewer.close")}
           >
-            <MdClose size={24} aria-hidden />
+            <X size={20} strokeWidth={1.8} aria-hidden />
           </button>
         </header>
         <div className={styles.body}>
