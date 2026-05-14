@@ -3,8 +3,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdArrowBack, MdHelpOutline, MdPersonOutline } from "react-icons/md";
+import { ArrowLeft, HelpCircle, UserRound } from "lucide-react";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
 import { fetchMe, selectUser } from "@/entities/auth/session";
 import {
@@ -56,6 +57,7 @@ const NEW_REQUEST_CONTRACT: GuarantorContractStatusDto = {
 export function MyClientsPage() {
   const router = useRouter();
   const t = useTranslations("clientGuarantor.myClients");
+  const tCommon = useTranslations("common");
   const { setHeader } = useClientAppHeader();
   const dispatch = useAppDispatch();
 
@@ -119,22 +121,25 @@ export function MyClientsPage() {
           onClick={() => router.back()}
           aria-label={t("back")}
         >
-          <MdArrowBack size={22} aria-hidden />
+          <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
         </button>
       ),
       right: (
-        <button
-          type="button"
-          className={styles.iconBtn}
-          onClick={() => setHelpOpen(true)}
-          aria-label={t("help")}
-        >
-          <MdHelpOutline size={22} aria-hidden />
-        </button>
+        <>
+          <button
+            type="button"
+            className={styles.iconBtn}
+            onClick={() => setHelpOpen(true)}
+            aria-label={t("help")}
+          >
+            <HelpCircle size={20} strokeWidth={1.8} aria-hidden />
+          </button>
+          <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />
+        </>
       ),
     });
     return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader, router]);
+  }, [t, tCommon, setHeader, router]);
 
   const handleAccept = useCallback(
     async (request: IncomingRequestDto) => {
@@ -231,7 +236,7 @@ export function MyClientsPage() {
             <ErrorState message={clients.error} onRetry={clients.refetch} />
           ) : clients.items.length === 0 ? (
             <EmptyState
-              icon={<MdPersonOutline size={24} />}
+              icon={<UserRound size={22} strokeWidth={1.6} />}
               title={t("clients.empty.title")}
               hint={t("clients.empty.hint")}
             />

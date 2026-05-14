@@ -2,20 +2,23 @@
   position: fixed;
   inset: 0;
   z-index: 10001;
-  background: rgba(15, 15, 16, 0.45);
+  background: rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: stretch;
   justify-content: center;
-  font-family: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif;
 }
 
 .panel {
   width: 100%;
-  background: #f4f4f6;
-  color: #0f0f10;
+  background: var(--bg);
+  color: var(--text-1);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+:global([data-theme="dark"]) .panel {
+  background: #0a0a0a;
 }
 
 .header {
@@ -25,8 +28,13 @@
   justify-content: space-between;
   gap: 12px;
   padding: max(14px, env(safe-area-inset-top)) 18px 14px;
-  background: #f4f4f6;
-  border-bottom: 1px solid rgba(15, 15, 16, 0.06);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .header {
+  background: #0a0a0a;
+  border-bottom-color: rgba(255, 255, 255, 0.06);
 }
 
 .title {
@@ -34,34 +42,53 @@
   margin: 0;
   font-size: 17px;
   font-weight: 700;
-  color: #0f0f10;
+  color: var(--text-1);
+  letter-spacing: -0.015em;
   text-align: center;
 }
 
+:global([data-theme="dark"]) .title {
+  color: #fafafa;
+}
+
 .closeBtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  border: 1px solid rgba(15, 15, 16, 0.08);
-  background: #fff;
-  color: #0f0f10;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s, transform 0.15s;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
 
   &:active {
     transform: scale(0.94);
-    background: #f4f4f6;
   }
 }
 
-/* Невидимый спейсер слева, чтобы заголовок оставался по центру. */
+:global([data-theme="dark"]) .closeBtn {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+
+  &:hover {
+    background: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
 .headerSpacer {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
 }
 
@@ -78,27 +105,43 @@
 .subhead {
   margin: 0;
   font-size: 13px;
-  line-height: 1.5;
-  color: #5c5c62;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+:global([data-theme="dark"]) .subhead {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .error {
   margin: 0;
   padding: 10px 12px;
   font-size: 13px;
-  color: #9a1c1c;
-  background: rgba(154, 28, 28, 0.08);
-  border-radius: 10px;
+  color: var(--danger-2);
+  background: var(--danger-soft);
+  border: 1px solid rgba(176, 0, 32, 0.18);
+  border-radius: var(--r-md);
+}
+
+:global([data-theme="dark"]) .error {
+  color: var(--danger);
+  background: rgba(255, 107, 128, 0.14);
+  border-color: rgba(255, 107, 128, 0.28);
 }
 
 .checkList {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  background: #fff;
-  border: 1px solid rgba(15, 15, 16, 0.06);
-  border-radius: 18px;
-  padding: 14px 16px;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 6px 16px;
+}
+
+:global([data-theme="dark"]) .checkList {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .checkRow {
@@ -107,14 +150,14 @@
   gap: 12px;
   background: none;
   border: none;
-  padding: 8px 0;
+  padding: 12px 0;
   cursor: pointer;
   text-align: left;
   font-family: inherit;
   -webkit-tap-highlight-color: transparent;
 
   & + & {
-    border-top: 1px solid rgba(15, 15, 16, 0.05);
+    border-top: 1px solid var(--line);
   }
 
   &:active:not(:disabled) {
@@ -126,14 +169,18 @@
   }
 }
 
+:global([data-theme="dark"]) .checkRow + .checkRow {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
 .checkSpinner {
   flex-shrink: 0;
   display: inline-block;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   margin-top: 1px;
-  border: 2px solid rgba(15, 15, 16, 0.12);
-  border-top-color: #0f0f10;
+  border: 2px solid var(--line-2);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: checkSpinner 0.7s linear infinite;
 }
@@ -146,59 +193,78 @@
 
 .checkIcon {
   flex-shrink: 0;
-  color: #b3b3b6;
+  color: var(--disabled);
   margin-top: 1px;
+}
+
+:global([data-theme="dark"]) .checkIcon {
+  color: rgba(255, 255, 255, 0.35);
 }
 
 .checkIconActive {
   flex-shrink: 0;
-  color: #1f5b2e;
+  color: var(--success);
   margin-top: 1px;
+}
+
+:global([data-theme="dark"]) .checkIconActive {
+  color: #3ddc84;
 }
 
 .checkLabel {
   font-size: 14px;
   font-weight: 500;
-  line-height: 1.45;
-  color: #3a3a3a;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+:global([data-theme="dark"]) .checkLabel {
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .checkLink {
-  color: #0f0f10;
+  color: var(--accent);
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: rgba(15, 15, 16, 0.4);
+  text-decoration-color: rgba(241, 124, 23, 0.4);
   text-underline-offset: 3px;
   cursor: pointer;
 
   &:hover {
-    text-decoration-color: #0f0f10;
+    text-decoration-color: var(--accent);
   }
 }
 
 .checkSigning {
-  color: #8a8a8a;
+  color: var(--text-3);
   font-size: 12.5px;
   font-weight: 500;
 }
 
+:global([data-theme="dark"]) .checkSigning {
+  color: rgba(255, 255, 255, 0.55);
+}
+
 .submitBtn {
   width: 100%;
-  min-height: 52px;
+  min-height: 48px;
   margin-top: 4px;
   border: none;
-  border-radius: 14px;
-  background: #0f0f10;
+  border-radius: var(--r-md);
+  background: var(--accent);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: -0.005em;
   font-family: inherit;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.18s, transform 0.15s;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px var(--accent-glow);
 
   &:not(:disabled):hover {
-    background: #1c1c1d;
+    background: var(--accent-pressed);
+    box-shadow: 0 6px 18px var(--accent-glow);
   }
 
   &:not(:disabled):active {
@@ -206,10 +272,16 @@
   }
 
   &:disabled {
-    background: #c4c4c8;
-    color: #fff;
+    background: var(--surface-2);
+    color: var(--disabled);
     cursor: not-allowed;
+    box-shadow: none;
   }
+}
+
+:global([data-theme="dark"]) .submitBtn:disabled {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.3);
 }
 
 @media (min-width: 600px) {
@@ -220,7 +292,7 @@
 
   .panel {
     max-width: 520px;
-    border-radius: 22px;
+    border-radius: var(--r-2xl);
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   }
 

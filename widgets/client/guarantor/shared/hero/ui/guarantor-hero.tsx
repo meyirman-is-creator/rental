@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MdShield } from "react-icons/md";
+import { ShieldCheck } from "lucide-react";
 import styles from "./guarantor-hero.module.scss";
 
 interface GuarantorHeroProps {
@@ -15,7 +15,7 @@ export function GuarantorHero({ eyebrow, primary, secondary }: GuarantorHeroProp
     <div className={styles.card}>
       <div className={styles.glow} aria-hidden />
       <span className={styles.iconBox} aria-hidden>
-        <MdShield size={22} />
+        <ShieldCheck size={20} strokeWidth={1.8} />
       </span>
       <div className={styles.body}>
         <div className={styles.eyebrow}>{eyebrow}</div>

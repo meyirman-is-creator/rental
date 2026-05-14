@@ -212,55 +212,24 @@
   line-height: 1.3;
 }
 
-.hookDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  position: relative;
-  flex-shrink: 0;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    border: 1px solid var(--accent);
-    animation: heroPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-}
-
-@keyframes heroPing {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.9;
-  }
-  80% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.6);
-    opacity: 0;
-  }
-}
-
 .cta {
   position: absolute;
-  bottom: 12px;
+  top: 12px;
   right: 12px;
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: var(--r-sm);
   background: var(--accent);
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 16px var(--accent-glow), 0 0 0 4px var(--bg);
-  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px var(--accent-glow);
+  transition: transform 0.15s, box-shadow 0.2s, background 0.15s;
+  z-index: 1;
 
   .card:hover & {
-    transform: scale(1.05);
-    box-shadow: 0 8px 22px var(--accent-glow), 0 0 0 4px var(--bg);
+    transform: scale(1.06);
+    background: var(--accent-pressed);
+    box-shadow: 0 6px 18px var(--accent-glow);
   }
 }

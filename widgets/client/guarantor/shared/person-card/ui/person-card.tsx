@@ -3,13 +3,13 @@
 import React from "react";
 import { useTranslations } from "next-intl";
 import {
-  MdArrowForward,
-  MdBadge,
-  MdCalendarToday,
-  MdCheck,
-  MdDescription,
-  MdPhone,
-} from "react-icons/md";
+  ArrowRight,
+  IdCard,
+  Calendar,
+  Check,
+  FileText,
+  Phone,
+} from "lucide-react";
 import { formatDateDisplay } from "@/shared/lib/format-date";
 import { formatPhoneDisplay } from "@/shared/lib/format-phone";
 import type {
@@ -60,14 +60,14 @@ export function PersonCard({
           <div className={styles.name}>{fullName}</div>
           {person.iin && (
             <div className={styles.metaRow}>
-              <MdBadge size={14} aria-hidden />
+              <IdCard size={13} strokeWidth={1.8} aria-hidden />
               <span className={styles.tabular}>
                 {t("iin")}: {person.iin}
               </span>
             </div>
           )}
           <div className={styles.metaRow}>
-            <MdPhone size={14} aria-hidden />
+            <Phone size={13} strokeWidth={1.8} aria-hidden />
             <span>{formatPhoneDisplay(person.phone)}</span>
           </div>
         </div>
@@ -76,7 +76,7 @@ export function PersonCard({
 
       <div className={styles.chips}>
         <Chip
-          icon={<MdCalendarToday size={14} aria-hidden />}
+          icon={<Calendar size={13} strokeWidth={1.8} aria-hidden />}
           text={`${t("addedOn")}: ${formatDateDisplay(createdAt)}`}
         />
         <ContractChip
@@ -100,7 +100,7 @@ export function PersonCard({
       {onSign && !contract.fully_signed && !inactive && (
         <button type="button" className={styles.signCta} onClick={onSign}>
           <span>{t("signCta")}</span>
-          <MdArrowForward size={16} aria-hidden />
+          <ArrowRight size={14} strokeWidth={1.8} aria-hidden />
         </button>
       )}
     </div>
@@ -149,8 +149,9 @@ function ContractChip({ ok, okText, missingText, onClick }: ContractChipProps) {
   return (
     <Chip
       icon={
-        <MdDescription
-          size={14}
+        <FileText
+          size={13}
+          strokeWidth={1.8}
           aria-hidden
           className={ok ? styles.iconOk : styles.iconMissing}
         />
@@ -170,7 +171,7 @@ interface OkBadgeProps {
 export function OkBadge({ label }: OkBadgeProps) {
   return (
     <span className={styles.okBadge} aria-label={label}>
-      <MdCheck size={12} aria-hidden />
+      <Check size={12} strokeWidth={2.4} aria-hidden />
     </span>
   );
 }

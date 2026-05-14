@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
-import { MdClose } from "react-icons/md";
+import { X } from "lucide-react";
 import styles from "./help-modal.module.scss";
 
 interface HelpModalProps {
@@ -42,7 +42,7 @@ export function HelpModal({ onClose }: HelpModalProps) {
             onClick={onClose}
             aria-label={t("close")}
           >
-            <MdClose size={20} aria-hidden />
+            <X size={18} strokeWidth={1.8} aria-hidden />
           </button>
         </header>
 

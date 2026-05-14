@@ -2,12 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import {
-  MdAccessTime,
-  MdCalendarToday,
-  MdNotificationsActive,
-  MdRefresh,
-} from "react-icons/md";
+import { Clock, Calendar, BellRing, RotateCw } from "lucide-react";
 import { formatDateDisplay } from "@/shared/lib/format-date";
 import { formatPhoneDisplay } from "@/shared/lib/format-phone";
 import type { SentGuarantorRequestDto } from "@/entities/client/guarantor";
@@ -55,7 +50,7 @@ export function PendingInviteCard({
           <div className={styles.phone}>{formatPhoneDisplay(phone)}</div>
           {!request.guarantor && (
             <div className={styles.unregistered}>
-              <MdAccessTime size={12} aria-hidden /> {t("unregisteredHint")}
+              <Clock size={11} strokeWidth={1.8} aria-hidden /> {t("unregisteredHint")}
             </div>
           )}
         </div>
@@ -63,15 +58,16 @@ export function PendingInviteCard({
 
       <div className={styles.metaRow}>
         <span className={styles.metaChip}>
-          <MdCalendarToday size={12} aria-hidden />
+          <Calendar size={11} strokeWidth={1.8} aria-hidden />
           {t("sentOn")}: {formatDateDisplay(request.created_at)}
         </span>
       </div>
 
       {request.reason && (
         <p className={styles.reason}>
-          <MdNotificationsActive
-            size={14}
+          <BellRing
+            size={13}
+            strokeWidth={1.8}
             aria-hidden
             className={styles.reasonIcon}
           />
@@ -90,7 +86,7 @@ export function PendingInviteCard({
             <span className={styles.spinner} aria-hidden />
           ) : (
             <>
-              <MdRefresh size={16} aria-hidden />
+              <RotateCw size={14} strokeWidth={1.8} aria-hidden />
               <span>{t("remind")}</span>
             </>
           )}

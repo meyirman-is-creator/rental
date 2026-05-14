@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useState } from "react";
-import { MdCheck, MdContentCopy } from "react-icons/md";
+import { Check, Copy } from "lucide-react";
 import styles from "./guarantor-info-card.module.scss";
 
 export interface GuarantorInfoRow {
@@ -53,9 +53,9 @@ export function GuarantorInfoCard({
                 disabled={!row.value}
               >
                 {copiedIndex === index ? (
-                  <MdCheck size={16} aria-hidden />
+                  <Check size={14} strokeWidth={2} aria-hidden />
                 ) : (
-                  <MdContentCopy size={16} aria-hidden />
+                  <Copy size={14} strokeWidth={1.8} aria-hidden />
                 )}
               </button>
             </div>

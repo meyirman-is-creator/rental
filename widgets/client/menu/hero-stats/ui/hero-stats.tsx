@@ -87,9 +87,15 @@ export function MenuHeroStats({ user }: { user: User | null }) {
         href="/client/wallet"
         className={`${styles.card} ${styles.cardAccent}`}
       >
-        <div className={`${styles.icon} ${styles.iconAccent}`}>
-          <Wallet size={15} strokeWidth={1.8} aria-hidden />
-        </div>
+        {balance <= 0 ? (
+          <span className={styles.cta} aria-hidden>
+            <Plus size={16} strokeWidth={2.4} />
+          </span>
+        ) : (
+          <div className={`${styles.icon} ${styles.iconAccent}`}>
+            <Wallet size={15} strokeWidth={1.8} aria-hidden />
+          </div>
+        )}
         <div className={styles.body}>
           <div className={styles.eyebrow}>{t("walletEyebrow")}</div>
           <div className={`${styles.amount} ${balanceClassName}`}>
@@ -98,8 +104,7 @@ export function MenuHeroStats({ user }: { user: User | null }) {
           </div>
           {balance <= 0 ? (
             <div className={styles.subHook}>
-              <span className={styles.hookDot} aria-hidden />
-              {t("noTxHint")}
+{t("noTxHint")}
             </div>
           ) : lastTx ? (
             <div className={styles.sub}>
@@ -121,16 +126,10 @@ export function MenuHeroStats({ user }: { user: User | null }) {
             </div>
           ) : (
             <div className={styles.subHook}>
-              <span className={styles.hookDot} aria-hidden />
-              {t("noTxHint")}
+{t("noTxHint")}
             </div>
           )}
         </div>
-        {balance <= 0 ? (
-          <span className={styles.cta} aria-hidden>
-            <Plus size={14} strokeWidth={2.2} />
-          </span>
-        ) : null}
       </Link>
 
       <Link href="/client/trips" className={styles.card}>
@@ -151,8 +150,7 @@ export function MenuHeroStats({ user }: { user: User | null }) {
             </div>
           ) : (
             <div className={styles.subHook}>
-              <span className={styles.hookDot} aria-hidden />
-              {t("noTripsHint")}
+{t("noTripsHint")}
             </div>
           )}
         </div>

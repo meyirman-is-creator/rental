@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdArrowForward, MdNotifications } from "react-icons/md";
+import { ArrowRight, Bell } from "lucide-react";
 import { formatPhoneDisplay } from "@/shared/lib/format-phone";
 import type { IncomingRequestDto } from "@/entities/client/guarantor";
 import { PartyAvatar } from "../../../shared/party-avatar";
@@ -35,7 +35,7 @@ export function IncomingCard({
   return (
     <article className={styles.card}>
       <span className={styles.badge}>
-        <MdNotifications size={12} aria-hidden /> {t("badge")}
+        <Bell size={11} strokeWidth={2} aria-hidden /> {t("badge")}
       </span>
 
       <div className={styles.head}>
@@ -78,7 +78,7 @@ export function IncomingCard({
           ) : (
             <>
               <span>{t("accept")}</span>
-              <MdArrowForward size={16} aria-hidden />
+              <ArrowRight size={14} strokeWidth={2} aria-hidden />
             </>
           )}
         </button>

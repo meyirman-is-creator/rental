@@ -3,11 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
-import {
-  MdArrowBack,
-  MdCheckCircle,
-  MdRadioButtonUnchecked,
-} from "react-icons/md";
+import { ArrowLeft, CheckCircle2, Circle } from "lucide-react";
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
 import {
@@ -153,7 +149,7 @@ export function SignFlowModal({
             onClick={onClose}
             aria-label={tCommon("back")}
           >
-            <MdArrowBack size={22} aria-hidden />
+            <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
           </button>
           <h2 className={styles.title}>{t("modalTitle")}</h2>
           <span className={styles.headerSpacer} aria-hidden />
@@ -191,16 +187,18 @@ export function SignFlowModal({
                 disabled={flow.signingIndex !== null || flow.checks[index]}
               >
                 {flow.checks[index] ? (
-                  <MdCheckCircle
-                    size={24}
+                  <CheckCircle2
+                    size={22}
+                    strokeWidth={1.8}
                     aria-hidden
                     className={styles.checkIconActive}
                   />
                 ) : flow.signingIndex === index ? (
                   <span className={styles.checkSpinner} aria-hidden />
                 ) : (
-                  <MdRadioButtonUnchecked
-                    size={24}
+                  <Circle
+                    size={22}
+                    strokeWidth={1.8}
                     aria-hidden
                     className={styles.checkIcon}
                   />

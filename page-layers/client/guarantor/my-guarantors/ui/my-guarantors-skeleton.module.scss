@@ -11,31 +11,50 @@
   border-radius: 8px;
   background: linear-gradient(
     90deg,
-    #ececee 0%,
-    #f7f7f8 45%,
-    #ececee 100%
+    var(--surface-2) 0%,
+    var(--surface) 45%,
+    var(--surface-2) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.35s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .bone {
+  background: linear-gradient(
+    90deg,
+    #1c1c1c 0%,
+    #242424 45%,
+    #1c1c1c 100%
+  );
+  background-size: 200% 100%;
 }
 
 .boneDark {
   border-radius: 8px;
   background: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(255, 255, 255, 0.16) 45%,
-    rgba(255, 255, 255, 0.06) 100%
+    var(--accent-tint) 0%,
+    rgba(241, 124, 23, 0.26) 45%,
+    var(--accent-tint) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.35s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .boneDark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.14) 45%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  background-size: 200% 100%;
 }
 
 .scroll {
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  /* Снизу — место под sticky-кнопку «Добавить гаранта» (≈110px). */
   padding: 14px 16px 110px;
 }
 
@@ -51,19 +70,30 @@
 .cardList {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-/* ─── Hero (тёмная карточка как GuarantorHero) ─── */
+/* ─── Hero (premium accent-tint card) ─── */
 .heroCard {
-  background: #0f0f10;
-  border-radius: 20px;
-  padding: 16px 18px;
   position: relative;
   overflow: hidden;
+  background:
+    radial-gradient(120% 130% at 100% 110%, var(--accent-tint) 0%, transparent 55%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 16px 18px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+}
+
+:global([data-theme="dark"]) .heroCard {
+  background:
+    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.3) 0%, rgba(241, 124, 23, 0) 55%),
+    linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--elevation-2);
 }
 
 .heroGlow {
@@ -75,18 +105,20 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.06),
+    rgba(241, 124, 23, 0.16),
     transparent 70%
   );
   pointer-events: none;
 }
 
 .heroIcon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-md);
   flex-shrink: 0;
   position: relative;
+  background: var(--accent);
+  opacity: 0.6;
 }
 
 .heroBody {
@@ -99,27 +131,27 @@
 }
 
 .heroEyebrow {
-  height: 11px;
+  height: 10px;
   width: 42%;
   max-width: 140px;
   border-radius: 4px;
 }
 
 .heroPrimary {
-  height: 16px;
+  height: 15px;
   width: 80%;
   max-width: 240px;
   border-radius: 6px;
 }
 
 .heroSecondary {
-  height: 12px;
+  height: 11px;
   width: 60%;
   max-width: 180px;
   border-radius: 5px;
 }
 
-/* ─── Section header (eyebrow + hint) ─── */
+/* ─── Section header ─── */
 .sectionHeader {
   padding: 4px 4px 10px;
   display: flex;
@@ -128,30 +160,34 @@
 }
 
 .sectionEyebrow {
-  height: 11px;
+  height: 10px;
   width: 38%;
   max-width: 140px;
 }
 
 .sectionHint {
-  height: 13px;
+  height: 12px;
   width: 56%;
   max-width: 200px;
 }
 
-/* ─── Person card (PersonCard без CTA подписания) ─── */
+/* ─── Person card ─── */
 .personCard {
-  background: #fff;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 14px;
+}
+
+:global([data-theme="dark"]) .personCard {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .cardHead {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin-top: 4px;
 }
 
 .avatar {
@@ -171,7 +207,7 @@
 }
 
 .headName {
-  height: 15px;
+  height: 14px;
   width: 70%;
   max-width: 200px;
   border-radius: 6px;
@@ -194,7 +230,7 @@
 .chip {
   height: 26px;
   width: 110px;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
 }
 
 .chipWide {
@@ -205,19 +241,24 @@
   width: 170px;
 }
 
-/* ─── Pending invite card (status pill + одна Remind-кнопка) ─── */
+/* ─── Pending invite card ─── */
 .pendingCard {
-  background: #fff;
-  border-radius: 18px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 16px 14px 14px;
   position: relative;
+}
+
+:global([data-theme="dark"]) .pendingCard {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .statusPill {
   height: 22px;
   width: 92px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   margin-bottom: 6px;
 }
 
@@ -230,7 +271,24 @@
 
 .remindBtn {
   margin-top: 12px;
-  height: 40px;
+  height: 44px;
   width: 100%;
-  border-radius: 12px;
+  border-radius: var(--r-md);
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    var(--accent-pressed) 45%,
+    var(--accent) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.35s ease-in-out infinite;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone,
+  .boneDark,
+  .remindBtn {
+    animation: none;
+  }
 }

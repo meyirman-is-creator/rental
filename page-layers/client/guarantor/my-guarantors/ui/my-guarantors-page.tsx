@@ -8,12 +8,13 @@ import React, {
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
-  MdArrowBack,
-  MdHelpOutline,
-  MdPersonAddAlt,
-  MdPersonOutline,
-} from "react-icons/md";
+  ArrowLeft,
+  HelpCircle,
+  UserPlus,
+  UserRound,
+} from "lucide-react";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
 import {
@@ -53,6 +54,7 @@ export function MyGuarantorsPage() {
   const router = useRouter();
   const t = useTranslations("clientGuarantor.myGuarantors");
   const tInviteModal = useTranslations("clientGuarantor.invite");
+  const tCommon = useTranslations("common");
   const { setHeader } = useClientAppHeader();
   const me = useAppSelector(selectUser);
 
@@ -112,22 +114,25 @@ export function MyGuarantorsPage() {
           onClick={() => router.back()}
           aria-label={t("back")}
         >
-          <MdArrowBack size={22} aria-hidden />
+          <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
         </button>
       ),
       right: (
-        <button
-          type="button"
-          className={styles.iconBtn}
-          onClick={() => setHelpOpen(true)}
-          aria-label={t("help")}
-        >
-          <MdHelpOutline size={22} aria-hidden />
-        </button>
+        <>
+          <button
+            type="button"
+            className={styles.iconBtn}
+            onClick={() => setHelpOpen(true)}
+            aria-label={t("help")}
+          >
+            <HelpCircle size={20} strokeWidth={1.8} aria-hidden />
+          </button>
+          <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />
+        </>
       ),
     });
     return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader, router]);
+  }, [t, tCommon, setHeader, router]);
 
   const pendingItems = sent.items.filter((i) => i.status === "pending");
   const acceptedCount = guarantors.total;
@@ -233,7 +238,7 @@ export function MyGuarantorsPage() {
               />
             ) : guarantors.items.length === 0 ? (
               <EmptyState
-                icon={<MdPersonOutline size={24} />}
+                icon={<UserRound size={22} strokeWidth={1.6} />}
                 title={t("list.empty.title")}
                 hint={t("list.empty.hint")}
               />
@@ -266,7 +271,7 @@ export function MyGuarantorsPage() {
           onClick={() => setInviteOpen(true)}
           disabled={showSkeleton}
         >
-          <MdPersonAddAlt size={20} aria-hidden />
+          <UserPlus size={18} strokeWidth={1.8} aria-hidden />
           <span>{t("addCta")}</span>
         </button>
       </div>

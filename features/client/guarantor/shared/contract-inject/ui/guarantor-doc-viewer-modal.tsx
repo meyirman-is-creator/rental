@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
-import { MdClose, MdDescription } from "react-icons/md";
+import { X, FileText } from "lucide-react";
 import styles from "./guarantor-doc-viewer-modal.module.scss";
 
 interface GuarantorDocViewerModalProps {
@@ -53,7 +53,7 @@ export function GuarantorDocViewerModal({
         <header className={styles.header}>
           <div className={styles.headerLeft}>
             <span className={styles.iconCircle} aria-hidden>
-              <MdDescription size={18} />
+              <FileText size={16} strokeWidth={1.8} />
             </span>
             <h2 className={styles.title}>{title}</h2>
           </div>
@@ -63,7 +63,7 @@ export function GuarantorDocViewerModal({
             onClick={onClose}
             aria-label={tCommon("close")}
           >
-            <MdClose size={24} aria-hidden />
+            <X size={20} strokeWidth={1.8} aria-hidden />
           </button>
         </header>
 

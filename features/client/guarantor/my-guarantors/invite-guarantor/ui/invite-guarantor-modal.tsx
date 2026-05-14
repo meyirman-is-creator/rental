@@ -9,11 +9,7 @@ import React, {
 } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
-import {
-  MdClose,
-  MdExpandMore,
-  MdPersonAddAlt,
-} from "react-icons/md";
+import { X, ChevronDown, UserPlus } from "lucide-react";
 import type { InviteGuarantorRequestDto } from "@/entities/client/guarantor";
 import { inviteApiErrorToModalKey } from "../model/map-invite-api-error";
 import { COUNTRIES, type CountryOption } from "../model/countries";
@@ -142,7 +138,7 @@ export function InviteGuarantorModal({
         </p>
         <header className={styles.header}>
           <span className={styles.iconBox} aria-hidden>
-            <MdPersonAddAlt size={20} />
+            <UserPlus size={18} strokeWidth={1.8} />
           </span>
           <h2 id="invite-guarantor-modal-title" className={styles.title}>
             {t("title")}
@@ -153,7 +149,7 @@ export function InviteGuarantorModal({
             onClick={onClose}
             aria-label={t("close")}
           >
-            <MdClose size={20} aria-hidden />
+            <X size={18} strokeWidth={1.8} aria-hidden />
           </button>
         </header>
 
@@ -182,7 +178,7 @@ export function InviteGuarantorModal({
                 }`}
                 aria-hidden
               >
-                <MdExpandMore size={18} />
+                <ChevronDown size={16} strokeWidth={1.8} />
               </span>
             </button>
             <input
@@ -289,7 +285,7 @@ export function InviteGuarantorModal({
                   onClick={() => setPickerOpen(false)}
                   aria-label={t("close")}
                 >
-                  <MdClose size={20} aria-hidden />
+                  <X size={18} strokeWidth={1.8} aria-hidden />
                 </button>
               </div>
               <div className={styles.countrySheetSearchWrap}>
