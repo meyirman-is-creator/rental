@@ -6,10 +6,29 @@ export interface TxKindStyle {
   amount: string;
 }
 
+/**
+ * Стили для типов транзакций.
+ * Используют CSS-переменные дизайн-системы — автоматически переключаются между light/dark.
+ *  - in (пополнение)   → success-зелёный
+ *  - out (списание)    → orange-accent
+ *  - neu (нейтральные) → нейтральные surface-цвета
+ */
 const STYLES: Record<WalletTxKindFiltered, TxKindStyle> = {
-  in: { bg: "#E8F3EA", fg: "#1F5B2E", amount: "#1F5B2E" },
-  out: { bg: "#FDECEC", fg: "#9A1C1C", amount: "#0F0F10" },
-  neu: { bg: "#F1F2F4", fg: "#3A3A3A", amount: "#6B6B6B" },
+  in: {
+    bg: "var(--success-soft)",
+    fg: "var(--success)",
+    amount: "var(--success)",
+  },
+  out: {
+    bg: "var(--accent-tint)",
+    fg: "var(--accent)",
+    amount: "var(--text-1)",
+  },
+  neu: {
+    bg: "var(--surface-2)",
+    fg: "var(--text-2)",
+    amount: "var(--text-3)",
+  },
 };
 
 export function getTxKindStyle(kind: WalletTxKindFiltered): TxKindStyle {

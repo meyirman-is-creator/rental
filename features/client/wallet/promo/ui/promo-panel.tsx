@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdCardGiftcard, MdCheck, MdClose } from "react-icons/md";
+import { Gift, Check, X } from "lucide-react";
 import { usePromo, type PromoApplyResult } from "../model/use-promo";
 import styles from "./promo-panel.module.scss";
 
@@ -29,7 +29,7 @@ export function PromoPanel({ onApplied }: PromoPanelProps) {
     <div className={styles.panel}>
       <div className={styles.header}>
         <span className={styles.iconWrap}>
-          <MdCardGiftcard size={20} aria-hidden />
+          <Gift size={18} strokeWidth={1.8} aria-hidden />
         </span>
         <div>
           <div className={styles.title}>{t("title")}</div>
@@ -51,7 +51,7 @@ export function PromoPanel({ onApplied }: PromoPanelProps) {
             onClick={reset}
             aria-label={t("clear")}
           >
-            <MdClose size={14} aria-hidden />
+            <X size={14} strokeWidth={1.8} aria-hidden />
           </button>
         )}
         <button
@@ -66,7 +66,7 @@ export function PromoPanel({ onApplied }: PromoPanelProps) {
 
       {isSuccess && (
         <div className={`${styles.message} ${styles.messageSuccess}`}>
-          <MdCheck size={14} aria-hidden />
+          <Check size={14} strokeWidth={2} aria-hidden />
           <span>
             {state.result.labelKey
               ? t(state.result.labelKey, { amount: state.result.amount })
@@ -77,7 +77,7 @@ export function PromoPanel({ onApplied }: PromoPanelProps) {
 
       {isError && (
         <div className={`${styles.message} ${styles.messageError}`}>
-          <MdClose size={14} aria-hidden />
+          <X size={14} strokeWidth={2} aria-hidden />
           <span>{t(state.messageKey)}</span>
         </div>
       )}

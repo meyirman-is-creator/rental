@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdCreditCard } from "react-icons/md";
+import { CreditCard } from "lucide-react";
 import { formatTenge } from "../../filter-transactions";
 import {
   TOPUP_QUICK_AMOUNTS,
@@ -71,7 +71,7 @@ export function TopupPanel({ onTopup, onOpenPaymentTerms }: TopupPanelProps) {
       </button>
 
       <button type="button" className={styles.payBtn}>
-        <MdCreditCard size={16} aria-hidden />
+        <CreditCard size={14} strokeWidth={1.8} aria-hidden />
         <span>{t("card")}</span>
       </button>
 

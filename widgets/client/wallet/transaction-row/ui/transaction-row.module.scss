@@ -3,7 +3,20 @@
   gap: 12px;
   align-items: flex-start;
   padding: 12px 14px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+
+  &:hover {
+    background: var(--surface-2);
+  }
+}
+
+:global([data-theme="dark"]) .row {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+
+  &:hover {
+    background: #1c1c1c;
+  }
 }
 
 .rowLast {
@@ -11,14 +24,15 @@
 }
 
 .iconBox {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-top: 2px;
+  border: 1px solid transparent;
 }
 
 .body {
@@ -26,31 +40,46 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .label {
   font-size: 14px;
   font-weight: 600;
-  color: #0f0f10;
+  color: var(--text-1);
   word-break: break-word;
   overflow-wrap: anywhere;
   line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+:global([data-theme="dark"]) .label {
+  color: #fafafa;
 }
 
 .time {
-  font-size: 12px;
-  color: #8a8a8a;
+  font-size: 11.5px;
+  color: var(--muted);
   line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+:global([data-theme="dark"]) .time {
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .detail {
   font-size: 12px;
-  color: #6b6b6b;
+  color: var(--text-3);
   line-height: 1.45;
   word-break: break-word;
   overflow-wrap: anywhere;
   white-space: normal;
+  margin-top: 2px;
+}
+
+:global([data-theme="dark"]) .detail {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .amounts {
@@ -64,12 +93,16 @@
   font-size: 15px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.2px;
+  letter-spacing: -0.012em;
 }
 
 .balanceAfter {
   font-size: 11px;
-  color: #b0b0b0;
-  margin-top: 1px;
+  color: var(--muted-2);
+  margin-top: 2px;
   font-variant-numeric: tabular-nums;
+}
+
+:global([data-theme="dark"]) .balanceAfter {
+  color: rgba(255, 255, 255, 0.4);
 }

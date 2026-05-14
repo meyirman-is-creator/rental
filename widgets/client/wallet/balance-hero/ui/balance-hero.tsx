@@ -2,11 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import {
-  MdAccountBalanceWallet,
-  MdAutoAwesome,
-  MdInfoOutline,
-} from "react-icons/md";
+import { Wallet, Sparkles, Info } from "lucide-react";
 import { formatTenge } from "@/features/client/wallet";
 import styles from "./balance-hero.module.scss";
 
@@ -27,7 +23,7 @@ export function BalanceHero({ balance, bonus }: BalanceHeroProps) {
       <div className={styles.section}>
         <div className={styles.row}>
           <span className={styles.iconBox}>
-            <MdAccountBalanceWallet size={18} aria-hidden />
+            <Wallet size={16} strokeWidth={1.8} aria-hidden />
           </span>
           <span className={styles.label}>{t("mainLabel")}</span>
         </div>
@@ -47,7 +43,7 @@ export function BalanceHero({ balance, bonus }: BalanceHeroProps) {
         <div className={styles.bonusRow}>
           <div className={styles.row}>
             <span className={`${styles.iconBox} ${styles.iconBoxBonus}`}>
-              <MdAutoAwesome size={16} aria-hidden />
+              <Sparkles size={14} strokeWidth={1.8} aria-hidden />
             </span>
             <span className={styles.label}>{t("bonusLabel")}</span>
           </div>
@@ -58,7 +54,7 @@ export function BalanceHero({ balance, bonus }: BalanceHeroProps) {
           </div>
         </div>
         <div className={styles.note}>
-          <MdInfoOutline size={13} aria-hidden className={styles.noteIcon} />
+          <Info size={13} strokeWidth={1.8} aria-hidden className={styles.noteIcon} />
           <span>{t("bonusNote")}</span>
         </div>
       </div>

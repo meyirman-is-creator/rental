@@ -1,20 +1,36 @@
 .panel {
-  background: #fff;
-  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 16px;
+  color: var(--text-1);
+}
+
+:global([data-theme="dark"]) .panel {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .title {
   font-size: 15px;
   font-weight: 700;
   margin-bottom: 4px;
-  color: #0f0f10;
+  color: var(--text-1);
+  letter-spacing: -0.005em;
+}
+
+:global([data-theme="dark"]) .title {
+  color: #fafafa;
 }
 
 .subtitle {
   font-size: 12px;
-  color: #8a8a8a;
+  color: var(--text-3);
   margin-bottom: 14px;
+}
+
+:global([data-theme="dark"]) .subtitle {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .grid {
@@ -25,48 +41,95 @@
 }
 
 .preset {
-  height: 48px;
-  border-radius: 12px;
-  border: none;
+  height: 46px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
   cursor: pointer;
-  background: #f4f4f6;
-  color: #111;
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  transition: background 0.12s, color 0.12s, transform 0.12s;
+  transition: background 0.12s, color 0.12s, border-color 0.12s, transform 0.12s;
   -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
 
   &:active {
     transform: scale(0.97);
   }
 }
 
+:global([data-theme="dark"]) .preset {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+
+  &:hover {
+    background: #242424;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+}
+
 .presetActive {
-  background: #0f0f10;
+  background: var(--accent);
   color: #fff;
+  border-color: var(--accent);
+
+  &:hover {
+    background: var(--accent-pressed);
+    border-color: var(--accent-pressed);
+  }
+}
+
+:global([data-theme="dark"]) .presetActive {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+
+  &:hover {
+    background: var(--accent-pressed);
+    border-color: var(--accent-pressed);
+  }
 }
 
 .custom {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #f4f4f6;
-  border-radius: 12px;
+  background: var(--bg);
+  border: 1.5px solid var(--line-2);
+  border-radius: var(--r-md);
   padding: 12px 14px;
   margin-bottom: 14px;
-  border: 1.5px solid transparent;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+:global([data-theme="dark"]) .custom {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .customActive {
-  border-color: #0f0f10;
+  border-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+:global([data-theme="dark"]) .customActive {
+  background: rgba(241, 124, 23, 0.1);
+  border-color: var(--accent);
 }
 
 .customLabel {
-  font-size: 12px;
-  color: #8a8a8a;
-  font-weight: 600;
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   line-height: 1.25;
   word-break: break-word;
 }
@@ -76,28 +139,38 @@
   border: none;
   background: transparent;
   outline: none;
+  font-family: inherit;
   font-size: 16px;
-  font-weight: 600;
-  color: #111;
+  font-weight: 700;
+  color: var(--text-1);
   text-align: right;
   font-variant-numeric: tabular-nums;
   min-width: 0;
 }
 
+:global([data-theme="dark"]) .customInput {
+  color: #fafafa;
+}
+
 .customCurrency {
   font-size: 16px;
-  font-weight: 600;
-  color: #111;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+:global([data-theme="dark"]) .customCurrency {
+  color: #fafafa;
 }
 
 .cta {
   width: 100%;
-  height: 52px;
-  border-radius: 14px;
+  height: 48px;
+  border-radius: var(--r-md);
   border: none;
-  background: #0f0f10;
+  background: var(--accent);
   color: #fff;
-  font-size: 15px;
+  font-family: inherit;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   margin-bottom: 8px;
@@ -106,12 +179,20 @@
   justify-content: center;
   gap: 8px;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s, transform 0.12s;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.2s;
+  box-shadow: 0 4px 14px var(--accent-glow);
+  letter-spacing: -0.005em;
 
   &:disabled {
-    background: #e5e5e8;
-    color: #999;
+    background: var(--surface-2);
+    color: var(--disabled);
     cursor: default;
+    box-shadow: none;
+  }
+
+  &:not(:disabled):hover {
+    background: var(--accent-pressed);
+    box-shadow: 0 6px 18px var(--accent-glow);
   }
 
   &:not(:disabled):active {
@@ -119,13 +200,19 @@
   }
 }
 
+:global([data-theme="dark"]) .cta:disabled {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.3);
+}
+
 .payBtn {
   width: 100%;
   height: 42px;
-  border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: #fff;
-  color: #111;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: inherit;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -134,10 +221,27 @@
   justify-content: center;
   gap: 6px;
   -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
 
   &:active {
-    background: #f3f3f3;
+    background: var(--surface-3);
     transform: scale(0.98);
+  }
+}
+
+:global([data-theme="dark"]) .payBtn {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+
+  &:hover {
+    background: #242424;
+    border-color: rgba(255, 255, 255, 0.14);
   }
 }
 
@@ -149,7 +253,7 @@
   background: none;
   font-size: 12.5px;
   font-weight: 600;
-  color: #5c5c62;
+  color: var(--text-3);
   text-align: center;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -157,8 +261,17 @@
   -webkit-tap-highlight-color: transparent;
   font-family: inherit;
   line-height: 1.35;
+  transition: color 0.15s;
 
-  &:active {
-    color: #0f0f10;
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+:global([data-theme="dark"]) .paymentTerms {
+  color: rgba(255, 255, 255, 0.5);
+
+  &:hover {
+    color: var(--accent);
   }
 }

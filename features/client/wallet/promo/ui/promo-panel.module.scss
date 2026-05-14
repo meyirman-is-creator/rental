@@ -1,7 +1,14 @@
 .panel {
-  background: #fff;
-  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 16px;
+  color: var(--text-1);
+}
+
+:global([data-theme="dark"]) .panel {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .header {
@@ -14,45 +21,76 @@
 .iconWrap {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
-  background: #f4efe8;
-  color: #8a6420;
+  border-radius: var(--r-sm);
+  background: var(--accent-tint);
+  color: var(--accent);
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 1px solid rgba(241, 124, 23, 0.22);
+  flex-shrink: 0;
+}
+
+:global([data-theme="dark"]) .iconWrap {
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.32);
 }
 
 .title {
   font-size: 15px;
   font-weight: 700;
-  color: #0f0f10;
+  color: var(--text-1);
+  letter-spacing: -0.005em;
+}
+
+:global([data-theme="dark"]) .title {
+  color: #fafafa;
 }
 
 .subtitle {
   font-size: 12px;
-  color: #8a8a8a;
+  color: var(--text-3);
   margin-top: 1px;
+}
+
+:global([data-theme="dark"]) .subtitle {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .inputBox {
   display: flex;
   gap: 8px;
   align-items: center;
-  background: #f4f4f6;
-  border-radius: 12px;
+  background: var(--bg);
+  border-radius: var(--r-md);
   padding: 6px 6px 6px 14px;
-  border: 1.5px solid transparent;
+  border: 1.5px solid var(--line-2);
   transition: background 0.15s, border-color 0.15s;
 }
 
+:global([data-theme="dark"]) .inputBox {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
 .inputBoxSuccess {
-  background: #e8f3ea;
-  border-color: #2e8140;
+  background: var(--success-soft);
+  border-color: var(--success);
+}
+
+:global([data-theme="dark"]) .inputBoxSuccess {
+  background: rgba(61, 220, 132, 0.1);
+  border-color: #3ddc84;
 }
 
 .inputBoxError {
-  background: #fdecec;
-  border-color: #e23b3b;
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+:global([data-theme="dark"]) .inputBoxError {
+  background: rgba(255, 107, 128, 0.1);
+  border-color: var(--danger);
 }
 
 .input {
@@ -60,40 +98,70 @@
   border: none;
   background: transparent;
   outline: none;
+  font-family: inherit;
   font-size: 15px;
-  font-weight: 600;
-  color: #111;
-  letter-spacing: 0.8px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: 0.06em;
   padding: 10px 0;
   text-transform: uppercase;
   min-width: 0;
 }
 
+:global([data-theme="dark"]) .input {
+  color: #fafafa;
+}
+
+.input::placeholder {
+  color: var(--muted-2);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+:global([data-theme="dark"]) .input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
 .clearBtn {
   width: 28px;
   height: 28px;
-  border-radius: 14px;
+  border-radius: 50%;
   border: none;
-  background: rgba(0, 0, 0, 0.06);
-  color: #666;
+  background: var(--surface-2);
+  color: var(--text-2);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.12s;
+
+  &:hover {
+    background: var(--surface-3);
+  }
 
   &:active {
     transform: scale(0.95);
   }
 }
 
+:global([data-theme="dark"]) .clearBtn {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
 .applyBtn {
   height: 36px;
   padding: 0 16px;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   border: none;
-  background: #0f0f10;
+  background: var(--accent);
   color: #fff;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -101,9 +169,13 @@
   transition: background 0.15s, transform 0.12s;
 
   &:disabled {
-    background: #e5e5e8;
-    color: #999;
+    background: var(--surface-2);
+    color: var(--disabled);
     cursor: default;
+  }
+
+  &:not(:disabled):hover {
+    background: var(--accent-pressed);
   }
 
   &:not(:disabled):active {
@@ -111,19 +183,32 @@
   }
 }
 
+:global([data-theme="dark"]) .applyBtn:disabled {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.3);
+}
+
 .message {
   margin-top: 10px;
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .messageSuccess {
-  color: #1f5b2e;
+  color: var(--success);
+}
+
+:global([data-theme="dark"]) .messageSuccess {
+  color: #3ddc84;
 }
 
 .messageError {
-  color: #9a1c1c;
+  color: var(--danger-2);
+}
+
+:global([data-theme="dark"]) .messageError {
+  color: var(--danger);
 }
