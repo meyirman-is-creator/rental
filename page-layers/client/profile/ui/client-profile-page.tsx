@@ -3,7 +3,8 @@
 import React, { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdArrowBack } from "react-icons/md";
+import { ArrowLeft } from "lucide-react";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import { useLogout } from "@/features/auth/logout";
 import {
   FullscreenPhoto,
@@ -25,6 +26,7 @@ import styles from "./client-profile-page.module.scss";
 export function ClientProfilePage() {
   const router = useRouter();
   const t = useTranslations("clientProfile");
+  const tCommon = useTranslations("common");
   const { user, status, application } = useProfileData();
   const { viewer, openPhoto, closePhoto } = useProfilePhotoViewer();
   const logout = useLogout();
@@ -62,13 +64,13 @@ export function ClientProfilePage() {
           onClick={() => router.back()}
           aria-label={t("back")}
         >
-          <MdArrowBack size={22} aria-hidden />
+          <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
         </button>
       ),
-      right: null,
+      right: <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />,
     });
     return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader]);
+  }, [t, tCommon, setHeader, router]);
 
   if (!user && status === "loading") {
     return (
@@ -89,28 +91,36 @@ export function ClientProfilePage() {
   return (
     <div className={styles.container}>
       <div className={styles.scroll}>
-        <ProfileAvatar
-          user={user}
-          onOpenSelfie={
-            user.selfieUrl
-              ? () => openPhoto(user.selfieUrl!, t("photoTitleSelfie"))
-              : undefined
-          }
-          openPhotoAriaLabel={t("viewer.openPhoto")}
-        />
+        <div className={`${styles.rise} ${styles.d1}`}>
+          <ProfileAvatar
+            user={user}
+            onOpenSelfie={
+              user.selfieUrl
+                ? () => openPhoto(user.selfieUrl!, t("photoTitleSelfie"))
+                : undefined
+            }
+            openPhotoAriaLabel={t("viewer.openPhoto")}
+          />
+        </div>
 
-        <PersonalInfo user={user} fullName={fullName} />
+        <div className={`${styles.rise} ${styles.d2}`}>
+          <PersonalInfo user={user} fullName={fullName} />
+        </div>
 
-        <DocumentsSection
-          user={user}
-          application={application}
-          onOpenPhoto={openPhoto}
-        />
+        <div className={`${styles.rise} ${styles.d3}`}>
+          <DocumentsSection
+            user={user}
+            application={application}
+            onOpenPhoto={openPhoto}
+          />
+        </div>
 
-        <AccountActions
-          onLogoutClick={() => setLogoutOpen(true)}
-          onDeleteClick={() => setDeleteOpen(true)}
-        />
+        <div className={`${styles.rise} ${styles.d4}`}>
+          <AccountActions
+            onLogoutClick={() => setLogoutOpen(true)}
+            onDeleteClick={() => setDeleteOpen(true)}
+          />
+        </div>
       </div>
 
       <FullscreenPhoto

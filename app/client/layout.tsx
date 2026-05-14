@@ -4,12 +4,12 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import {
-  MdMap,
-  MdList,
-  MdMenu,
-  MdAdd,
-  MdHeadsetMic,
-} from "react-icons/md";
+  Map as MapIcon,
+  List as ListIcon,
+  Menu as MenuIcon,
+  Plus,
+  Headphones,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
@@ -74,7 +74,7 @@ export default function ClientLayout({
               className={`${styles.navItem} ${isMapActive ? styles.navItemActive : ""}`}
               aria-current={isMapActive ? "page" : undefined}
             >
-              <MdMap size={24} aria-hidden />
+              <MapIcon size={22} strokeWidth={1.8} aria-hidden />
               <span>{t("nav.map")}</span>
             </Link>
             <Link
@@ -82,7 +82,7 @@ export default function ClientLayout({
               className={`${styles.navItem} ${isListActive ? styles.navItemActive : ""}`}
               aria-current={isListActive ? "page" : undefined}
             >
-              <MdList size={24} aria-hidden />
+              <ListIcon size={22} strokeWidth={1.8} aria-hidden />
               <span>{t("nav.list")}</span>
             </Link>
             <Link
@@ -91,7 +91,7 @@ export default function ClientLayout({
               aria-current={isWalletActive ? "page" : undefined}
             >
               <span className={styles.balanceNavIcon}>
-                <MdAdd size={18} aria-hidden />
+                <Plus size={16} strokeWidth={2.4} aria-hidden />
               </span>
               <span>{t("nav.balance")}</span>
             </Link>
@@ -101,7 +101,7 @@ export default function ClientLayout({
               onClick={() => setSupportOpen(true)}
               aria-label={t("nav.support")}
             >
-              <MdHeadsetMic size={24} aria-hidden />
+              <Headphones size={22} strokeWidth={1.8} aria-hidden />
               <span>{t("nav.support")}</span>
             </button>
             <Link
@@ -115,7 +115,7 @@ export default function ClientLayout({
               }
             >
               <span className={styles.navItemIconWrap}>
-                <MdMenu size={24} aria-hidden />
+                <MenuIcon size={22} strokeWidth={1.8} aria-hidden />
                 {menuUnreadDot ? (
                   <span className={styles.navUnreadDot} aria-hidden />
                 ) : null}

@@ -2,12 +2,12 @@
 
 import React, { useLayoutEffect, useMemo } from "react";
 import {
-  MdDirectionsCar,
-  MdVerifiedUser,
-  MdGavel,
-  MdLogout,
-  MdNotifications,
-} from "react-icons/md";
+  Car,
+  ShieldCheck,
+  ScrollText,
+  LogOut,
+  Bell,
+} from "lucide-react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
 import { useLogout } from "@/features/auth/logout";
@@ -142,7 +142,7 @@ export function ClientMenuPage() {
     if (ownedCars > 0) {
       items.push({
         label: t("sidebar.myCars"),
-        icon: <MdDirectionsCar size={22} />,
+        icon: <Car size={20} strokeWidth={1.8} />,
         href: "/client/my-cars",
         trailing: <span className={styles.menuStat}>{ownedCars}</span>,
       });
@@ -151,13 +151,13 @@ export function ClientMenuPage() {
     items.push(
       {
         label: t("sidebar.notifications"),
-        icon: <MdNotifications size={22} />,
+        icon: <Bell size={20} strokeWidth={1.8} />,
         href: "/client/notifications",
         trailing: notificationsTrailing,
       },
       {
         label: guarantorLabel,
-        icon: <MdVerifiedUser size={22} />,
+        icon: <ShieldCheck size={20} strokeWidth={1.8} />,
         href:
           guarantorKey === "guarantorIam"
             ? "/client/guarantor/my-clients"
@@ -166,7 +166,7 @@ export function ClientMenuPage() {
       },
       {
         label: t("sidebar.rules"),
-        icon: <MdGavel size={22} />,
+        icon: <ScrollText size={20} strokeWidth={1.8} />,
         href: "/client/terms",
       },
     );
@@ -205,7 +205,7 @@ export function ClientMenuPage() {
             className={`${styles.logoutBtn} ${styles.rise} ${styles.d4}`}
             onClick={() => logout()}
           >
-            <MdLogout size={20} />
+            <LogOut size={18} strokeWidth={1.8} />
             <span>{t("sidebar.logout")}</span>
           </button>
         </div>

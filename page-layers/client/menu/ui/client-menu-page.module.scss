@@ -111,15 +111,15 @@
 
 :global([data-theme="dark"]) .logoutBtn {
   background: transparent;
-  color: #ff6b8a;
-  border-color: rgba(255, 107, 138, 0.45);
+  color: var(--danger);
+  border-color: rgba(255, 107, 128, 0.4);
 
   svg {
-    color: #ff6b8a;
+    color: var(--danger);
   }
 
   &:hover {
-    background: rgba(255, 107, 138, 0.12);
+    background: var(--danger-soft);
   }
 }
 

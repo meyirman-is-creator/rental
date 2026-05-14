@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdErrorOutline } from "react-icons/md";
+import { AlertCircle } from "lucide-react";
 import type { Application, User } from "@/entities/auth/me";
 import { formatDateDisplay, isDatePassed } from "@/shared/lib/format-date";
 import { DocThumb } from "./doc-thumb";
@@ -30,7 +30,7 @@ export function DocumentsSection({ user, application, onOpenPhoto }: DocumentsSe
   const idTotal = user.isCitizenKz === false ? 1 : 2;
 
   return (
-    <>
+    <div className={styles.stack}>
       <h2 className={styles.sectionTitle}>{t("documents.sectionTitle")}</h2>
 
       <section className={styles.docCard}>
@@ -83,7 +83,7 @@ export function DocumentsSection({ user, application, onOpenPhoto }: DocumentsSe
               isDatePassed(idCardExpiry) ? styles.expiryRowDanger : ""
             }`}
           >
-            <MdErrorOutline size={16} />
+            <AlertCircle size={14} strokeWidth={1.8} />
             <span>
               {isDatePassed(idCardExpiry)
                 ? t("documents.expired", { date: formatDateDisplay(idCardExpiry) })
@@ -117,7 +117,7 @@ export function DocumentsSection({ user, application, onOpenPhoto }: DocumentsSe
               isDatePassed(licenseExpiry) ? styles.expiryRowDanger : ""
             }`}
           >
-            <MdErrorOutline size={16} />
+            <AlertCircle size={14} strokeWidth={1.8} />
             <span>
               {isDatePassed(licenseExpiry)
                 ? t("documents.expired", { date: formatDateDisplay(licenseExpiry) })
@@ -147,6 +147,6 @@ export function DocumentsSection({ user, application, onOpenPhoto }: DocumentsSe
           />
         </div>
       </section>
-    </>
+    </div>
   );
 }

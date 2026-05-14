@@ -90,12 +90,12 @@
 }
 
 :global([data-theme="dark"]) .appHeaderIconBtn {
-  background: rgba(255, 255, 255, 0.04);
+  background: #141414;
   border-color: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  color: #fafafa;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: #1c1c1c;
     border-color: rgba(255, 255, 255, 0.12);
   }
 }
@@ -153,8 +153,8 @@
   }
 
   svg {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
     transition: transform 0.2s;
   }
@@ -217,7 +217,7 @@
 
 :global([data-theme="dark"]) .navItemActive {
   color: var(--accent);
-  background: rgba(241, 124, 23, 0.16);
+  background: rgba(241, 124, 23, 0.14);
 
   svg {
     color: var(--accent);
@@ -225,6 +225,7 @@
 
   &:hover {
     color: var(--accent);
+    background: rgba(241, 124, 23, 0.18);
   }
 }
 

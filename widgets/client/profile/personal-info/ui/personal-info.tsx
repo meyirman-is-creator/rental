@@ -16,7 +16,7 @@ export function PersonalInfo({ user, fullName }: PersonalInfoProps) {
   const t = useTranslations("clientProfile");
 
   return (
-    <>
+    <div className={styles.stack}>
       <section className={styles.card}>
         <div className={styles.field}>
           <span className={styles.fieldLabel}>{t("fields.fullName")}</span>
@@ -54,6 +54,6 @@ export function PersonalInfo({ user, fullName }: PersonalInfoProps) {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }

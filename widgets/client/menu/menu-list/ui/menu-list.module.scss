@@ -9,7 +9,7 @@
 }
 
 :global([data-theme="dark"]) .menuCard {
-  background: rgba(255, 255, 255, 0.03);
+  background: #141414;
   border-color: rgba(255, 255, 255, 0.06);
 }
 
@@ -56,18 +56,18 @@
 }
 
 :global([data-theme="dark"]) .menuItem {
-  color: #fff;
+  color: #fafafa;
 
   & + &::before {
     background: rgba(255, 255, 255, 0.06);
   }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: #1c1c1c;
   }
 
   &:active {
-    background: rgba(255, 255, 255, 0.07);
+    background: #242424;
   }
 }
 

@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MdChevronRight, MdPerson } from "react-icons/md";
+import { ChevronRight, User as UserIcon } from "lucide-react";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./profile-card.module.scss";
 
@@ -39,7 +39,7 @@ export function MenuProfileCard({
           />
         ) : (
           <span className={styles.avatarFallback}>
-            {initials || <MdPerson size={26} aria-hidden />}
+            {initials || <UserIcon size={26} strokeWidth={1.6} aria-hidden />}
           </span>
         )}
       </div>
@@ -49,7 +49,7 @@ export function MenuProfileCard({
         <span className={styles.subtitle}>{subtitle}</span>
       </div>
       <span className={styles.chevron} aria-hidden>
-        <MdChevronRight size={18} />
+        <ChevronRight size={16} strokeWidth={1.8} />
       </span>
     </Link>
   );

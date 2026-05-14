@@ -38,14 +38,25 @@
 }
 
 :global([data-theme="dark"]) .card {
-  background: rgba(255, 255, 255, 0.03);
+  background: #141414;
   border-color: rgba(255, 255, 255, 0.06);
+
+  &:hover {
+    background: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
 }
 
 :global([data-theme="dark"]) .cardAccent {
   background:
-    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.28) 0%, transparent 55%),
-    rgba(255, 255, 255, 0.03);
+    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.3) 0%, transparent 55%),
+    #141414;
+
+  &:hover {
+    background:
+      radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.36) 0%, transparent 55%),
+      #1c1c1c;
+  }
 }
 
 .icon {
@@ -109,6 +120,15 @@
   margin-top: 4px;
   display: inline-flex;
   align-items: baseline;
+  gap: 0;
+}
+
+.amount .unit {
+  margin-left: 1px;
+}
+
+/* для счётчика "11 всего" — оставляем небольшой отступ */
+.amount.amountWithGap {
   gap: 4px;
 }
 
@@ -229,12 +249,18 @@
   position: absolute;
   bottom: 12px;
   right: 12px;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: var(--accent);
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(241, 124, 23, 0.35);
+  box-shadow: 0 6px 16px var(--accent-glow), 0 0 0 4px var(--bg);
+  transition: transform 0.15s, box-shadow 0.2s;
+
+  .card:hover & {
+    transform: scale(1.05);
+    box-shadow: 0 8px 22px var(--accent-glow), 0 0 0 4px var(--bg);
+  }
 }

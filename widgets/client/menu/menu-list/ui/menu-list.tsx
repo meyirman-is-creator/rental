@@ -2,7 +2,7 @@
 
 import React, { type ReactNode } from "react";
 import Link from "next/link";
-import { MdChevronRight } from "react-icons/md";
+import { ChevronRight } from "lucide-react";
 import styles from "./menu-list.module.scss";
 
 export type MenuListItem = {
@@ -27,8 +27,9 @@ export function MenuList({ items }: { items: MenuListItem[] }) {
           {item.trailing != null ? (
             <span className={styles.menuTrailing}>{item.trailing}</span>
           ) : null}
-          <MdChevronRight
-            size={20}
+          <ChevronRight
+            size={18}
+            strokeWidth={1.8}
             className={styles.menuChevron}
             aria-hidden
           />

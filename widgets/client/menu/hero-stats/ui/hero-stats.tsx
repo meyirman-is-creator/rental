@@ -3,11 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useTranslations, useLocale } from "next-intl";
-import {
-  MdAccountBalanceWallet,
-  MdDirectionsCar,
-  MdAdd,
-} from "react-icons/md";
+import { Wallet, Car, Plus } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { User } from "@/entities/auth/me";
 import styles from "./hero-stats.module.scss";
@@ -22,7 +18,7 @@ function intlLocaleForApp(locale: string): string {
 function formatTenge(amount: number, locale: string): string {
   const formatted = new Intl.NumberFormat(intlLocaleForApp(locale), {
     maximumFractionDigits: 0,
-    useGrouping: true,
+    useGrouping: false,
   }).format(Math.abs(amount));
   const sign = amount < 0 ? "−" : "";
   return `${sign}${formatted}`;
@@ -92,7 +88,7 @@ export function MenuHeroStats({ user }: { user: User | null }) {
         className={`${styles.card} ${styles.cardAccent}`}
       >
         <div className={`${styles.icon} ${styles.iconAccent}`}>
-          <MdAccountBalanceWallet size={16} aria-hidden />
+          <Wallet size={15} strokeWidth={1.8} aria-hidden />
         </div>
         <div className={styles.body}>
           <div className={styles.eyebrow}>{t("walletEyebrow")}</div>
@@ -132,18 +128,18 @@ export function MenuHeroStats({ user }: { user: User | null }) {
         </div>
         {balance <= 0 ? (
           <span className={styles.cta} aria-hidden>
-            <MdAdd size={14} />
+            <Plus size={14} strokeWidth={2.2} />
           </span>
         ) : null}
       </Link>
 
       <Link href="/client/trips" className={styles.card}>
         <div className={styles.icon}>
-          <MdDirectionsCar size={16} aria-hidden />
+          <Car size={15} strokeWidth={1.8} aria-hidden />
         </div>
         <div className={styles.body}>
           <div className={styles.eyebrow}>{t("tripsEyebrow")}</div>
-          <div className={styles.amount}>
+          <div className={`${styles.amount} ${styles.amountWithGap}`}>
             {tripsCount}
             <span className={styles.unit}>{t("tripsAllCaption")}</span>
           </div>

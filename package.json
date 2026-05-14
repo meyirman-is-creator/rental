@@ -10,11 +10,13 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@icons-pack/react-simple-icons": "^13.13.0",
     "@reduxjs/toolkit": "^2.11.2",
     "@vis.gl/react-google-maps": "^1.7.1",
     "browser-image-compression": "^2.0.2",
     "clsx": "^2.1.1",
     "framer-motion": "^12.34.0",
+    "lucide-react": "^1.14.0",
     "mapbox-gl": "^3.18.1",
     "next": "16.1.6",
     "next-intl": "^4.8.2",

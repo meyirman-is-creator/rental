@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdDeleteOutline, MdLogout } from "react-icons/md";
+import { Trash2, LogOut } from "lucide-react";
 import styles from "./account-actions.module.scss";
 
 export interface AccountActionsProps {
@@ -20,7 +20,7 @@ export function AccountActions({ onLogoutClick, onDeleteClick }: AccountActionsP
         className={styles.logoutBtn}
         onClick={onLogoutClick}
       >
-        <MdLogout size={18} />
+        <LogOut size={16} strokeWidth={1.8} />
         <span>{t("actions.logout")}</span>
       </button>
       <button
@@ -28,7 +28,7 @@ export function AccountActions({ onLogoutClick, onDeleteClick }: AccountActionsP
         className={styles.deleteBtn}
         onClick={onDeleteClick}
       >
-        <MdDeleteOutline size={18} />
+        <Trash2 size={14} strokeWidth={1.8} />
         <span>{t("actions.deleteAccount")}</span>
       </button>
     </div>

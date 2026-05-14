@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { MdCheckCircle, MdVisibility } from "react-icons/md";
+import { CheckCircle2, Eye } from "lucide-react";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./doc-thumb.module.scss";
 
@@ -37,12 +37,12 @@ export function DocThumb({
           }}
           aria-label={openPhotoAriaLabel ?? "Open photo"}
         >
-          <MdVisibility size={small ? 15 : 18} aria-hidden />
+          <Eye size={small ? 14 : 16} strokeWidth={1.8} aria-hidden />
         </button>
       )}
       {url && (
         <span className={styles.thumbCheck} aria-hidden>
-          <MdCheckCircle size={small ? 16 : 18} />
+          <CheckCircle2 size={small ? 14 : 16} strokeWidth={1.8} />
         </span>
       )}
     </div>

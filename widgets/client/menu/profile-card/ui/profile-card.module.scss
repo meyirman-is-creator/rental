@@ -30,8 +30,9 @@
 :global([data-theme="dark"]) .card {
   background:
     radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.32) 0%, rgba(241, 124, 23, 0) 55%),
-    linear-gradient(180deg, #1f2127 0%, #0f1015 100%);
+    linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
   border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--elevation-2);
 }
 
 .avatarWrap {
@@ -67,7 +68,7 @@
   border-color: rgba(255, 255, 255, 0.08);
 
   &::after {
-    border-color: #0f1015;
+    border-color: #0a0a0a;
   }
 }
 
@@ -171,7 +172,7 @@
 }
 
 :global([data-theme="dark"]) .chevron {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.06);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
 }

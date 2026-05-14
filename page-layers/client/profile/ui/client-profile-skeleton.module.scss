@@ -7,21 +7,31 @@
   border-radius: 8px;
   background: linear-gradient(
     90deg,
-    #ececee 0%,
-    #f7f7f8 45%,
-    #ececee 100%
+    var(--surface-2) 0%,
+    var(--surface) 45%,
+    var(--surface-2) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.35s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .bone {
+  background: linear-gradient(
+    90deg,
+    #1c1c1c 0%,
+    #242424 45%,
+    #1c1c1c 100%
+  );
+  background-size: 200% 100%;
 }
 
 .boneDanger {
   border-radius: 12px;
   background: linear-gradient(
     90deg,
-    rgba(176, 0, 32, 0.08) 0%,
-    rgba(176, 0, 32, 0.16) 45%,
-    rgba(176, 0, 32, 0.08) 100%
+    var(--danger-soft) 0%,
+    rgba(176, 0, 32, 0.18) 45%,
+    var(--danger-soft) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.35s ease-in-out infinite;
@@ -69,14 +79,19 @@
 
 /* ─── Generic card ─────────────────────────────────────── */
 .card {
-  background: #fff;
-  border-radius: 16px;
+  background: var(--surface);
+  border-radius: var(--r-xl);
   padding: 16px;
-  margin-top: 14px;
+  margin-top: 12px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  border: 1px solid #ededed;
+  border: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .cardTitle {

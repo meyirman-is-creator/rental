@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { MdEdit, MdPerson, MdVisibility } from "react-icons/md";
+import { Pencil, User as UserIcon, Eye } from "lucide-react";
 import type { User } from "@/entities/auth/me";
 import { getUserInitials } from "@/shared/lib/user-initials";
 import { getImageUrl } from "@/shared/utils/imageUtils";
@@ -46,7 +46,7 @@ export function ProfileAvatar({
           />
         ) : (
           <span className={styles.avatarFallback}>
-            {initials || <MdPerson size={36} aria-hidden />}
+            {initials || <UserIcon size={36} strokeWidth={1.6} aria-hidden />}
           </span>
         )}
         <span className={styles.avatarDot} aria-hidden />
@@ -60,7 +60,7 @@ export function ProfileAvatar({
             }}
             aria-label={openPhotoAriaLabel ?? "Open photo"}
           >
-            <MdVisibility size={16} aria-hidden />
+            <Eye size={16} strokeWidth={1.8} aria-hidden />
           </button>
         )}
         {onEditPhoto && (
@@ -70,7 +70,7 @@ export function ProfileAvatar({
             onClick={onEditPhoto}
             aria-label={editPhotoAriaLabel ?? "Edit photo"}
           >
-            <MdEdit size={14} />
+            <Pencil size={14} strokeWidth={1.8} />
           </button>
         )}
       </div>

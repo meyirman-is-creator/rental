@@ -52,34 +52,39 @@
   --font-gotham: "Gotham", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
-  /* AZV Client — Design System tokens (light theme) */
+  /* AZV Client — Premium design tokens (light)
+     Pure neutral grayscale + orange accent.
+     bg / surface / surface-2 / surface-3 — постепенная градация без холодного подтона.
+  */
   --bg: #ffffff;
   --surface: #fafafa;
-  --surface-2: #f3f3f3;
-  --surface-3: #f5f5f5;
-  --line: #ededed;
-  --line-2: #e8e8e8;
-  --line-3: #d6d6d8;
+  --surface-2: #f4f4f5;
+  --surface-3: #ededee;
+  --line: #ebebec;
+  --line-2: #e2e2e3;
+  --line-3: #d3d3d4;
 
-  --text-1: #111111;
-  --text-2: #555555;
-  --text-3: #777777;
-  --muted: #8a8a8a;
-  --muted-2: #9a9a9a;
-  --disabled: #bbbbbb;
-  --disabled-2: #c5c5c5;
+  --text-1: #0a0a0a;
+  --text-2: #3f3f42;
+  --text-3: #6a6a6e;
+  --muted: #8a8a8e;
+  --muted-2: #9a9a9e;
+  --disabled: #bcbcc0;
+  --disabled-2: #cdcdd0;
 
-  --success: #15803d;
-  --success-soft: #dcfce7;
-  --danger: #b00020;
-  --danger-2: #b91c1c;
-  --danger-soft: #fee2e2;
-  --warning-soft: #fff4e0;
-  --warning-text: #9a4d00;
+  --success: #117a3a;
+  --success-soft: #e5f6ec;
+  --danger: #a10024;
+  --danger-2: #b71c1c;
+  --danger-soft: #fdecec;
+  --warning-soft: #fef0dd;
+  --warning-text: #8a4400;
 
+  /* Brand orange — единственный акцент */
   --accent: #f17c17;
-  --accent-pressed: #d96a0c;
-  --accent-tint: #fef3e7;
+  --accent-pressed: #d56708;
+  --accent-tint: #fdf0e1;
+  --accent-glow: rgba(241, 124, 23, 0.22);
 
   --r-xs: 6px;
   --r-sm: 10px;
@@ -89,6 +94,10 @@
   --r-2xl: 20px;
   --r-pill: 999px;
 
+  --elevation-1: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --elevation-2: 0 8px 20px -8px rgba(10, 10, 10, 0.1);
+  --elevation-3: 0 18px 40px -20px rgba(10, 10, 10, 0.16);
+
   /* legacy aliases */
   --color-bg: var(--bg);
   --color-fg: var(--text-1);
@@ -97,26 +106,38 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0e0f12;
-  --surface: #16181d;
-  --surface-2: #1c1f26;
-  --surface-3: #20242c;
-  --line: #23272f;
-  --line-2: #2a2f39;
-  --line-3: #353b47;
+  /* Premium dark — true-black scale, без синего подтона. */
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --surface-2: #1c1c1c;
+  --surface-3: #242424;
+  --line: #232323;
+  --line-2: #2e2e2e;
+  --line-3: #3a3a3a;
 
-  --text-1: #ffffff;
-  --text-2: #c4c8d0;
-  --text-3: #a1a5ae;
-  --muted: #7e8390;
-  --muted-2: #686d78;
-  --disabled: #555a65;
-  --disabled-2: #4a4f58;
+  --text-1: #fafafa;
+  --text-2: #cfcfcf;
+  --text-3: #a3a3a3;
+  --muted: #7a7a7a;
+  --muted-2: #5e5e5e;
+  --disabled: #4a4a4a;
+  --disabled-2: #3a3a3a;
 
-  --success-soft: rgba(21, 128, 61, 0.18);
-  --danger-soft: rgba(176, 0, 32, 0.22);
-  --warning-soft: rgba(241, 124, 23, 0.16);
+  --success: #3ddc84;
+  --success-soft: rgba(61, 220, 132, 0.14);
+  --danger: #ff6b80;
+  --danger-2: #ff7e8e;
+  --danger-soft: rgba(255, 107, 128, 0.16);
+  --warning-soft: rgba(241, 124, 23, 0.14);
+
+  --accent: #f78f30;
+  --accent-pressed: #e07512;
   --accent-tint: rgba(241, 124, 23, 0.16);
+  --accent-glow: rgba(241, 124, 23, 0.32);
+
+  --elevation-1: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --elevation-2: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --elevation-3: 0 18px 50px rgba(0, 0, 0, 0.7);
 
   color-scheme: dark;
 }

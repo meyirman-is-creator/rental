@@ -2,15 +2,21 @@
   position: relative;
   width: calc(50% - 5px);
   aspect-ratio: 16 / 11;
-  border-radius: 12px;
-  background: #e8e8e8;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
   overflow: hidden;
+}
+
+:global([data-theme="dark"]) .thumb {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .thumbSmall {
   width: 64px;
   aspect-ratio: 1 / 1;
-  border-radius: 12px;
+  border-radius: var(--r-md);
 }
 
 .thumbImg {
@@ -26,12 +32,23 @@
   display: block;
   background: repeating-linear-gradient(
     45deg,
-    #eaeaea,
-    #eaeaea 10px,
-    #e0e0e0 10px,
-    #e0e0e0 20px
+    var(--surface-2),
+    var(--surface-2) 10px,
+    var(--surface-3) 10px,
+    var(--surface-3) 20px
   );
   opacity: 0.6;
+}
+
+:global([data-theme="dark"]) .thumbPlaceholder {
+  background: repeating-linear-gradient(
+    45deg,
+    #1c1c1c,
+    #1c1c1c 10px,
+    #242424 10px,
+    #242424 20px
+  );
+  opacity: 0.7;
 }
 
 .thumbOpen {
@@ -41,22 +58,39 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: none;
-  background: #fff;
-  color: #111;
+  border: 1px solid var(--line-2);
+  background: var(--bg);
+  color: var(--text-1);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 2;
   padding: 0;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--elevation-2);
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s, background 0.15s;
+  transition: transform 0.15s, background 0.15s, color 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: var(--accent-tint);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
 
   &:active {
     transform: scale(0.94);
-    background: #f2f2f2;
+  }
+}
+
+:global([data-theme="dark"]) .thumbOpen {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #fafafa;
+
+  &:hover {
+    background: rgba(241, 124, 23, 0.14);
+    color: var(--accent);
+    border-color: rgba(241, 124, 23, 0.32);
   }
 }
 
@@ -74,11 +108,11 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #111;
+  background: var(--accent);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 12px var(--accent-glow);
   z-index: 1;
 }

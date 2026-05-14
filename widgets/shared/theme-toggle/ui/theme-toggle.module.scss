@@ -61,13 +61,13 @@
 
 /* dark → показываем moon, прячем sun */
 .toggle[data-resolved="dark"] {
-  background: rgba(255, 255, 255, 0.04);
+  background: #141414;
   border-color: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  color: #fafafa;
 
   &:hover {
-    background: rgba(241, 124, 23, 0.18);
-    border-color: rgba(241, 124, 23, 0.35);
+    background: rgba(241, 124, 23, 0.14);
+    border-color: rgba(241, 124, 23, 0.32);
     color: var(--accent);
   }
 
