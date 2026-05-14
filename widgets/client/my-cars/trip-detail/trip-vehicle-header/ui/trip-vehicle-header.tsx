@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo } from "react";
-import { IoCarSportOutline } from "react-icons/io5";
+import { Car } from "lucide-react";
 import type { TripVehicle } from "@/entities/client/my-car/trip-detail";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "@/page-layers/client/my-cars/trip-detail/ui/client-trip-detail-page.module.scss";
@@ -27,7 +27,7 @@ export function TripVehicleHeader({ vehicle }: TripVehicleHeaderProps) {
           />
         ) : (
           <div className={styles.vehiclePhotoPlaceholder}>
-            <IoCarSportOutline size={44} aria-hidden />
+            <Car size={40} strokeWidth={1.6} aria-hidden />
           </div>
         )}
       </div>

@@ -3,7 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { MdFullscreen, MdMap, MdRoute } from "react-icons/md";
+import { Maximize2, MapPin, Route } from "lucide-react";
 import type {
   TripRoute,
   TripRoutePreview,
@@ -84,7 +84,7 @@ export function TripMapPreview({
               onClick={onOpenFullscreen}
               aria-label={t("openFullscreen")}
             >
-              <MdFullscreen size={22} aria-hidden />
+              <Maximize2 size={18} strokeWidth={1.8} aria-hidden />
             </button>
           )}
 
@@ -95,7 +95,7 @@ export function TripMapPreview({
                 className={styles.mapLoadBtn}
                 onClick={onLoadRoute}
               >
-                <MdRoute size={18} aria-hidden />
+                <Route size={16} strokeWidth={1.8} aria-hidden />
                 <span>{t("loadRoute")}</span>
               </button>
               {routeError && (
@@ -116,7 +116,7 @@ export function TripMapPreview({
           {showUnavailable && (
             <div className={styles.mapOverlay}>
               <div className={styles.mapUnavailable}>
-                <MdMap size={22} aria-hidden />
+                <MapPin size={18} strokeWidth={1.8} aria-hidden />
                 <span>{t("routeUnavailable")}</span>
               </div>
             </div>

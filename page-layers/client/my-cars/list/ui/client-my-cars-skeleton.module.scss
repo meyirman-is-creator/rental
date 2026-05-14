@@ -1,18 +1,32 @@
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .bone {
   border-radius: 8px;
   background: linear-gradient(
     90deg,
-    #ececee 0%,
-    #f7f7f8 45%,
-    #ececee 100%
+    var(--surface-2) 0%,
+    var(--surface) 45%,
+    var(--surface-2) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.35s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .bone {
+  background: linear-gradient(
+    90deg,
+    #1c1c1c 0%,
+    #242424 45%,
+    #1c1c1c 100%
+  );
+  background-size: 200% 100%;
 }
 
 .root {
@@ -22,27 +36,33 @@
   min-height: 0;
 }
 
-/* ─── Filter bar (поверх скролла) ────────────────────── */
+/* ─── Filter bar ─────────────────────────────────────── */
 .filterBar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 20px 14px;
+  padding: 10px 16px 12px;
   flex-shrink: 0;
   overflow-x: auto;
-  background: #fff;
-  border-bottom: 1px solid #f0f0f0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+:global([data-theme="dark"]) .filterBar {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
 }
 
 .filterPill {
   flex-shrink: 0;
   width: 96px;
-  height: 38px;
-  border-radius: 12px;
+  height: 36px;
+  border-radius: var(--r-pill);
 }
 
 .scroll {
@@ -50,27 +70,42 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
-/* ─── Info card ──────────────────────────────────────── */
+/* ─── Info card (premium accent-tint hero) ───────────── */
 .infoCard {
+  position: relative;
+  overflow: hidden;
   display: flex;
   gap: 12px;
-  margin: 16px 16px 4px;
-  padding: 16px 16px 14px;
-  border-radius: 16px;
-  background: #fff;
-  border: 1px solid #ededed;
+  margin: 14px 16px 4px;
+  padding: 16px;
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(120% 130% at 100% 110%, var(--accent-tint) 0%, transparent 55%),
+    var(--surface);
+  border: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .infoCard {
+  background:
+    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.26) 0%, rgba(241, 124, 23, 0) 55%),
+    #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .infoIcon {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  opacity: 0.7;
 }
 
 .infoBody {
@@ -82,17 +117,17 @@
 }
 
 .infoTitle {
-  height: 14px;
+  height: 13px;
   width: 55%;
   max-width: 200px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .infoDescription {
-  height: 12px;
+  height: 11px;
   width: 90%;
   max-width: 320px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .infoLegend {
@@ -103,7 +138,7 @@
 }
 
 .infoLegendItem {
-  height: 11px;
+  height: 10px;
   width: 65%;
   max-width: 240px;
   border-radius: 4px;
@@ -112,7 +147,7 @@
 /* ─── Cars count ─────────────────────────────────────── */
 .carCount {
   margin: 14px 20px 0;
-  height: 14px;
+  height: 10px;
   width: 30%;
   max-width: 120px;
   border-radius: 5px;
@@ -121,19 +156,27 @@
 /* ─── Cards list ─────────────────────────────────────── */
 .list {
   padding: 10px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .card {
-  margin-bottom: 20px;
-  background: #fff;
-  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 12px;
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .cardPhoto {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 16px;
+  border-radius: var(--r-lg);
 }
 
 .cardBottom {
@@ -141,7 +184,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 2px 0;
+  padding: 12px 2px 0;
 }
 
 .cardBottomLeft {
@@ -153,7 +196,7 @@
 }
 
 .cardName {
-  height: 18px;
+  height: 16px;
   width: 60%;
   max-width: 220px;
   border-radius: 6px;
@@ -169,13 +212,13 @@
 .cardMetaChip {
   height: 18px;
   width: 60px;
-  border-radius: 6px;
+  border-radius: var(--r-xs);
 }
 
 .cardPlate {
   height: 22px;
-  width: 80px;
-  border-radius: 6px;
+  width: 76px;
+  border-radius: 4px;
   flex-shrink: 0;
 }
 
@@ -184,8 +227,12 @@
   align-items: center;
   gap: 0;
   padding: 10px 2px 2px;
-  margin-top: 4px;
-  border-top: 1px solid #f0f0f0;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .cardPrices {
+  border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 .cardPriceItem {
@@ -214,25 +261,40 @@
 .cardPriceDivider {
   width: 1px;
   height: 28px;
-  background: #e8e8e8;
+  background: var(--line);
   flex-shrink: 0;
   align-self: center;
   margin-top: 8px;
 }
 
+:global([data-theme="dark"]) .cardPriceDivider {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+  }
+}
+
 @media (min-width: 768px) {
-  .filterBar { padding: 10px 24px 14px; }
-  .infoCard { margin: 20px 24px 6px; }
-  .carCount { margin-left: 24px; margin-right: 24px; }
+  .filterBar {
+    padding: 10px 24px 12px;
+  }
+  .infoCard {
+    margin: 16px 24px 6px;
+  }
+  .carCount {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
 
   .list {
     padding: 10px 24px 28px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: 16px;
   }
-
-  .card { margin-bottom: 0; }
 }
 
 @media (min-width: 1024px) {

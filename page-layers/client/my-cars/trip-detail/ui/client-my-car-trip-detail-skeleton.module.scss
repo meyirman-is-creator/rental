@@ -1,59 +1,82 @@
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .bone {
   border-radius: 8px;
   background: linear-gradient(
     90deg,
-    #ececee 0%,
-    #f7f7f8 45%,
-    #ececee 100%
+    var(--surface-2) 0%,
+    var(--surface) 45%,
+    var(--surface-2) 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.35s ease-in-out infinite;
 }
 
+:global([data-theme="dark"]) .bone {
+  background: linear-gradient(
+    90deg,
+    #1c1c1c 0%,
+    #242424 45%,
+    #1c1c1c 100%
+  );
+  background-size: 200% 100%;
+}
+
 .boneSolid {
   border-radius: 50%;
-  background: #d6d6d8;
+  background: var(--accent);
+  opacity: 0.6;
 }
 
 .scroll {
   flex: 1;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 32px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
 
-  &::-webkit-scrollbar { display: none; }
+  &::-webkit-scrollbar {
+    display: none;
+  }
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
 
 .sectionTitle {
-  margin: 18px 20px 10px;
-  height: 12px;
+  margin: 18px 20px 8px;
+  height: 11px;
   width: 35%;
   max-width: 160px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
-/* ─── Vehicle header ─────────────────────────────── */
+/* ─── Vehicle header ─────────────────────────────────── */
 .vehicleHeader {
-  background: #fff;
-  border-radius: 16px;
-  margin: 16px 16px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  margin: 14px 16px 0;
   padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
+:global([data-theme="dark"]) .vehicleHeader {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 .vehiclePhoto {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 14px;
+  border-radius: var(--r-lg);
 }
 
 .vehicleBottom {
@@ -65,7 +88,7 @@
 }
 
 .vehicleName {
-  height: 18px;
+  height: 16px;
   width: 60%;
   max-width: 220px;
   border-radius: 6px;
@@ -73,42 +96,52 @@
 
 .vehiclePlate {
   height: 22px;
-  width: 80px;
-  border-radius: 6px;
+  width: 76px;
+  border-radius: 4px;
 }
 
-/* ─── Map ─────────────────────────────────────────── */
+/* ─── Map ─────────────────────────────────────────────── */
 .mapSection {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .mapCard {
   margin: 0 16px;
-  background: #fff;
-  border: 1px solid #ededed;
-  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 8px;
+}
+
+:global([data-theme="dark"]) .mapCard {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .mapCanvas {
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
+  border-radius: var(--r-md);
 }
 
-/* ─── Timeline ───────────────────────────────────── */
+/* ─── Timeline ───────────────────────────────────────── */
 .timelineSection {
   margin: 14px 16px 0;
 }
 
 .timelineCard {
-  background: #fff;
-  border: 1px solid #ededed;
-  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+:global([data-theme="dark"]) .timelineCard {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .timelineItem {
@@ -139,7 +172,8 @@
   bottom: -24px;
   left: 50%;
   width: 1.5px;
-  background: #d6d6d8;
+  background: var(--accent);
+  opacity: 0.35;
   transform: translateX(-50%);
 }
 
@@ -156,27 +190,32 @@
   height: 11px;
   width: 38%;
   max-width: 160px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .timelineLocation {
-  height: 14px;
+  height: 13px;
   width: 80%;
   max-width: 320px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
-/* ─── Generic info card with rows ──────────────── */
+/* ─── Generic info card with rows ────────────────────── */
 .cardSection {
   margin-top: 0;
 }
 
 .card {
   margin: 0 16px;
-  background: #fff;
-  border: 1px solid #ededed;
-  border-radius: 16px;
-  padding: 6px 18px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 4px 16px 12px;
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .row {
@@ -187,32 +226,67 @@
   padding: 12px 0;
 
   & + .row {
-    border-top: 1px solid #f5f5f5;
+    border-top: 1px solid var(--line);
   }
 }
 
+:global([data-theme="dark"]) .row + .row {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
 .rowLabel {
-  height: 13px;
+  height: 12px;
   width: 35%;
   max-width: 140px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .rowValue {
-  height: 13px;
+  height: 12px;
   width: 28%;
   max-width: 110px;
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
-/* ─── Photo section ──────────────────────────────── */
+.earningsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  margin: 8px -4px 0;
+  border-radius: var(--r-md);
+  background: var(--accent-tint);
+  border: 1px solid rgba(241, 124, 23, 0.18);
+}
+
+:global([data-theme="dark"]) .earningsRow {
+  background: rgba(241, 124, 23, 0.1);
+  border-color: rgba(241, 124, 23, 0.22);
+}
+
+.earningsLabel {
+  height: 14px;
+  width: 30%;
+  max-width: 130px;
+  border-radius: 6px;
+}
+
+.earningsValue {
+  height: 16px;
+  width: 32%;
+  max-width: 140px;
+  border-radius: 6px;
+}
+
+/* ─── Photo section ──────────────────────────────────── */
 .photoSection {
-  margin: 18px 16px 0;
+  margin: 14px 16px 0;
 }
 
 .photoTitle {
   margin: 0 4px 10px;
-  height: 15px;
+  height: 14px;
   width: 50%;
   max-width: 220px;
   border-radius: 6px;
@@ -221,7 +295,13 @@
 .photoCard {
   width: 100%;
   aspect-ratio: 16 / 11;
-  border-radius: 16px;
+  border-radius: var(--r-xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+  }
 }
 
 @media (min-width: 768px) {

@@ -3,7 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { MdArrowBack } from "react-icons/md";
+import { ArrowLeft } from "lucide-react";
 import type {
   TripRoute,
   TripRoutePreview,
@@ -52,7 +52,7 @@ export function TripMapFullscreen({
           onClick={onClose}
           aria-label={t("closeFullscreen")}
         >
-          <MdArrowBack size={22} aria-hidden />
+          <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
         </button>
         <h2 className={styles.fullscreenTitle}>{t("routeSummary.title")}</h2>
         <span className={styles.fullscreenSpacer} aria-hidden />

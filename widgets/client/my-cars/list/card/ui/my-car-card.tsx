@@ -3,8 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { IoCarSportOutline } from "react-icons/io5";
-import { MdChevronLeft, MdChevronRight } from "react-icons/md";
+import { Car, ChevronLeft, ChevronRight } from "lucide-react";
 import type { MyCar } from "@/entities/client/my-car/list";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { formatPrice } from "@/shared/lib/utils";
@@ -31,7 +30,7 @@ function MyCarPhotoSlider({
     return (
       <div className={styles.cardPhotoWrap}>
         <div className={styles.cardPhotoPlaceholder}>
-          <IoCarSportOutline size={40} />
+          <Car size={36} strokeWidth={1.6} />
         </div>
         {children}
       </div>
@@ -61,7 +60,7 @@ function MyCarPhotoSlider({
             }}
             aria-label={t("prevPhoto")}
           >
-            <MdChevronLeft size={22} />
+            <ChevronLeft size={20} strokeWidth={1.8} />
           </button>
           <button
             type="button"
@@ -73,7 +72,7 @@ function MyCarPhotoSlider({
             }}
             aria-label={t("nextPhoto")}
           >
-            <MdChevronRight size={22} />
+            <ChevronRight size={20} strokeWidth={1.8} />
           </button>
           <div className={styles.cardPhotoDots}>
             {urls.map((_, i) => (

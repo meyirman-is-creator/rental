@@ -3,8 +3,9 @@
 import React, { useLayoutEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdArrowBack } from "react-icons/md";
+import { ArrowLeft } from "lucide-react";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import { useMyCarDetail, useMyCarMonths } from "@/entities/client/my-car/detail";
 import { useMonthSelector } from "@/features/client/my-cars/detail/month-selector";
 import {
@@ -23,6 +24,7 @@ interface ClientMyCarDetailPageProps {
 export function ClientMyCarDetailPage({ carId }: ClientMyCarDetailPageProps) {
   const router = useRouter();
   const t = useTranslations("clientMyCarDetail");
+  const tCommon = useTranslations("common");
   const { setHeader } = useClientAppHeader();
 
   useLayoutEffect(() => {
@@ -35,13 +37,13 @@ export function ClientMyCarDetailPage({ carId }: ClientMyCarDetailPageProps) {
           onClick={() => router.back()}
           aria-label={t("back")}
         >
-          <MdArrowBack size={22} aria-hidden />
+          <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
         </button>
       ),
-      right: null,
+      right: <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />,
     });
     return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader, router]);
+  }, [t, tCommon, setHeader, router]);
 
   const {
     vehicle: monthsVehicle,

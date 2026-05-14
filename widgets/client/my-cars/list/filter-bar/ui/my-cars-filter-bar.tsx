@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MdKeyboardArrowDown } from "react-icons/md";
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { MyCarsBottomSheet } from "@/widgets/client/my-cars/list/bottom-sheet";
 import type { MyCarsFilters } from "@/entities/client/my-car/list";
@@ -38,7 +38,7 @@ export function MyCarsFilterBar({
       {count > 0 ? (
         <span className={styles.filterBadge}>{count}</span>
       ) : (
-        <MdKeyboardArrowDown size={18} />
+        <ChevronDown size={16} strokeWidth={1.8} />
       )}
     </button>
   );

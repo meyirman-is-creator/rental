@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdInfoOutline } from "react-icons/md";
+import { Info } from "lucide-react";
 import {
   REQUIRED_DAYS_PER_MONTH,
   REQUIRED_MINUTES_PER_MONTH,
@@ -16,7 +16,7 @@ export function AvailabilityInfoCard() {
   return (
     <section className={styles.infoCard} aria-label={t("title")}>
       <div className={styles.infoCardIcon}>
-        <MdInfoOutline size={22} aria-hidden />
+        <Info size={18} strokeWidth={1.8} aria-hidden />
       </div>
 
       <div className={styles.infoCardBody}>

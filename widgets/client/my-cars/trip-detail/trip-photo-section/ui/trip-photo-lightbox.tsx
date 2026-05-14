@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { MdChevronLeft, MdChevronRight, MdClose } from "react-icons/md";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import styles from "@/page-layers/client/my-cars/trip-detail/ui/client-trip-detail-page.module.scss";
 
 interface TripPhotoLightboxProps {
@@ -50,7 +50,7 @@ export function TripPhotoLightbox({
         onClick={onClose}
         aria-label={t("closeFullscreen")}
       >
-        <MdClose size={22} aria-hidden />
+        <X size={20} strokeWidth={1.8} aria-hidden />
       </button>
 
       <span className={styles.lightboxCounter}>
@@ -74,7 +74,7 @@ export function TripPhotoLightbox({
             aria-label="prev"
             disabled={openIndex === 0}
           >
-            <MdChevronLeft size={28} aria-hidden />
+            <ChevronLeft size={24} strokeWidth={1.8} aria-hidden />
           </button>
           <button
             type="button"
@@ -83,7 +83,7 @@ export function TripPhotoLightbox({
             aria-label="next"
             disabled={openIndex === photos.length - 1}
           >
-            <MdChevronRight size={28} aria-hidden />
+            <ChevronRight size={24} strokeWidth={1.8} aria-hidden />
           </button>
         </>
       )}
