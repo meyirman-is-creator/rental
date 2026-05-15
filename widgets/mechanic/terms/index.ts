@@ -1,1 +1,6 @@
-export { MechanicTermsView } from "./ui/mechanic-terms-view";
+export { MechanicTermsDocHero } from "./doc-hero";
+export {
+  MechanicTermsDocRow,
+  type MechanicTermsDocRowProps,
+} from "./doc-row";
+export { MechanicTermsSectionGroup } from "./section-group";

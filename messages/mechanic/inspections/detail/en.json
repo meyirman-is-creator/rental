@@ -1,14 +1,49 @@
 {
   "title": "Inspection",
-  "fields": {
-    "car": "Car",
-    "started": "Started",
-    "finished": "Finished",
-    "status": "Status",
-    "comment": "Comment",
-    "photos": "Photos"
-  },
+  "back": "Back",
   "loading": "Loading…",
   "error": "Failed to load",
-  "retry": "Retry"
+  "retry": "Retry",
+  "eyebrow": "Inspection",
+  "unknownCar": "Unknown car",
+  "timing": {
+    "title": "Timing",
+    "date": "Date",
+    "range": "Time",
+    "duration": "Duration"
+  },
+  "route": {
+    "title": "Route",
+    "load": "Load route",
+    "loading": "Loading…",
+    "hint": "Click \"Load route\" to view the GPS path.",
+    "unavailable": "GPS route is not available for this inspection.",
+    "errorMessage": "Failed to load route. Try again later.",
+    "day": "Day {index}"
+  },
+  "photos": {
+    "before": "Photos before",
+    "after": "Photos after",
+    "empty": "No photos"
+  },
+  "comment": {
+    "title": "Mechanic comment"
+  },
+  "contracts": {
+    "title": "Mechanic contracts",
+    "signed": "Signed",
+    "unsigned": "Not signed",
+    "view": "View",
+    "download": "Download",
+    "downloading": "Downloading…",
+    "downloadError": "Download failed",
+    "openAria": "Open contract",
+    "tapToView": "Tap to view",
+    "unavailable": "Unavailable yet"
+  },
+  "client": {
+    "title": "Client",
+    "name": "Name",
+    "phone": "Phone"
+  }
 }

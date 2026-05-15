@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { ArrowLeft } from "lucide-react";
 import {
   useMechanicInspectionsList,
   useMechanicInspectionsMonths,
@@ -9,6 +11,7 @@ import {
 } from "@/entities/mechanic/inspection/list";
 import { useMechanicInspectionsMonthSelector } from "@/features/mechanic/inspections/list/month-selector";
 import { useMechanicHeaderTitle } from "@/features/mechanic/shared";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import {
   MechanicInspectionsFilters,
   MechanicInspectionsList,
@@ -35,8 +38,30 @@ function filterInspections(
 }
 
 export function MechanicInspectionsListPage() {
+  const router = useRouter();
   const t = useTranslations("mechanicInspections");
-  useMechanicHeaderTitle(t("title"));
+  const tCommon = useTranslations("common");
+  const headerLeft = useMemo(
+    () => (
+      <button
+        type="button"
+        className={styles.headerBackBtn}
+        onClick={() => router.back()}
+        aria-label={t("back")}
+      >
+        <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
+      </button>
+    ),
+    [router, t],
+  );
+  const headerRight = useMemo(
+    () => <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />,
+    [tCommon],
+  );
+  useMechanicHeaderTitle(t("title"), {
+    left: headerLeft,
+    right: headerRight,
+  });
 
   const [filter, setFilter] = useState<MechanicInspectionsListFilter>("all");
 

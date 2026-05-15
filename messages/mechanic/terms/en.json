@@ -1,6 +1,48 @@
 {
   "title": "Rules",
+  "back": "Back",
   "loading": "Loading…",
   "error": "Failed to load",
-  "retry": "Retry"
+  "retry": "Retry",
+  "heroTitle": "AZV Motors documents",
+  "heroSubtitle": "Mechanic agreements, acts and policies — all in one place",
+  "company": "AZV Motors LLP · BIN 250140017533",
+  "copyright": "© 2026 AZV Motors. All rights reserved.",
+  "supportNote": "If you have any questions, contact support",
+  "sections": {
+    "agreements": "Agreements",
+    "contracts": "Inspection acts"
+  },
+  "docs": {
+    "personalAgreement": {
+      "title": "User agreement",
+      "subtitle": "Terms of use of the mobile app"
+    },
+    "personalData": {
+      "title": "Consent to personal data processing",
+      "subtitle": "How we store and protect your data"
+    },
+    "mainContract": {
+      "title": "Adhesion contract",
+      "subtitle": "AZV Motors LLP — main contract"
+    },
+    "guarantee": {
+      "title": "Guarantee contract",
+      "subtitle": "Annex to the adhesion contract"
+    },
+    "acceptance": {
+      "title": "Vehicle handover act",
+      "subtitle": "Annex No. 7 (1) to the contract"
+    },
+    "returnAct": {
+      "title": "Vehicle return act",
+      "subtitle": "Annex No. 7 (2) to the contract"
+    }
+  },
+  "viewer": {
+    "close": "Close",
+    "loading": "Loading document…",
+    "error": "Couldn’t load the document",
+    "retry": "Retry"
+  }
 }

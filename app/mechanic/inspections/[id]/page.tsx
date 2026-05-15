@@ -1,4 +1,4 @@
-import { MechanicInspectionDetailPage } from "@/page-layers/mechanic/inspection-detail";
+import { MechanicInspectionDetailPage } from "@/page-layers/mechanic/inspections/detail";
 
 interface PageProps {
   params: Promise<{ id: string }>;

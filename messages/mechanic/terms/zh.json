@@ -1,6 +1,48 @@
 {
   "title": "规则",
+  "back": "返回",
   "loading": "加载中…",
   "error": "加载失败",
-  "retry": "重试"
+  "retry": "重试",
+  "heroTitle": "AZV Motors 文件",
+  "heroSubtitle": "技师协议、验收单和政策都在这里",
+  "company": "AZV Motors 有限合伙公司 · BIN 250140017533",
+  "copyright": "© 2026 AZV Motors。版权所有。",
+  "supportNote": "如有问题，请联系客服",
+  "sections": {
+    "agreements": "协议",
+    "contracts": "验收单"
+  },
+  "docs": {
+    "personalAgreement": {
+      "title": "用户协议",
+      "subtitle": "移动应用的使用条款"
+    },
+    "personalData": {
+      "title": "个人数据处理同意书",
+      "subtitle": "我们如何存储和保护您的数据"
+    },
+    "mainContract": {
+      "title": "加入合同",
+      "subtitle": "AZV Motors — 主合同"
+    },
+    "guarantee": {
+      "title": "担保合同",
+      "subtitle": "加入合同的附件"
+    },
+    "acceptance": {
+      "title": "交接验收单",
+      "subtitle": "合同附件 № 7 (1)"
+    },
+    "returnAct": {
+      "title": "归还验收单",
+      "subtitle": "合同附件 № 7 (2)"
+    }
+  },
+  "viewer": {
+    "close": "关闭",
+    "loading": "正在加载文档…",
+    "error": "无法加载文档",
+    "retry": "重试"
+  }
 }
