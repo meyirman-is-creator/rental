@@ -1,15 +1,223 @@
-.wrapper {
-  padding: 16px;
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow: hidden;
 }
 
-.loading,
-.error {
-  padding: 32px 16px;
+.headerBackBtn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s, color 0.2s;
+  padding: 0;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
+
+  &:active {
+    transform: scale(0.94);
+    background: var(--surface-3);
+  }
+}
+
+:global([data-theme="dark"]) .headerBackBtn {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+
+  &:hover {
+    background: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px calc(28px + 72px + env(safe-area-inset-bottom, 0px));
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@keyframes mechProfileRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: mechProfileRise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.d1 { animation-delay: 0.04s; }
+.d2 { animation-delay: 0.1s; }
+.d3 { animation-delay: 0.18s; }
+.d4 { animation-delay: 0.26s; }
+.d5 { animation-delay: 0.34s; }
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 60px 24px;
   text-align: center;
-  color: #6b7280;
-  font-size: 14px;
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
 }
 
-.error {
-  color: #b91c1c;
+:global([data-theme="dark"]) .state p {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.retryBtn {
+  margin-top: 4px;
+  padding: 10px 20px;
+  border-radius: var(--r-md);
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.12s;
+
+  &:hover {
+    background: var(--accent-pressed);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes mechProfileShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.skeletonBone {
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    var(--surface) 45%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: mechProfileShimmer 1.35s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .skeletonBone {
+  background: linear-gradient(
+    90deg,
+    #1c1c1c 0%,
+    #242424 45%,
+    #1c1c1c 100%
+  );
+  background-size: 200% 100%;
+}
+
+.skeletonHero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+:global([data-theme="dark"]) .skeletonHero {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.skeletonAvatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.skeletonLineLg {
+  height: 20px;
+  width: 65%;
+}
+
+.skeletonLineSm {
+  height: 12px;
+  width: 45%;
+}
+
+.skeletonCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:global([data-theme="dark"]) .skeletonCard {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.skeletonRow {
+  height: 14px;
+  width: 100%;
+}
+
+.skeletonRowShort {
+  width: 60%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonBone {
+    animation: none;
+  }
 }

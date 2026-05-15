@@ -1,24 +1,47 @@
 {
   "title": "Профиль",
+  "back": "Артқа",
+  "loading": "Жүктелуде…",
+  "retry": "Қайталау",
+  "photoTitleSelfie": "Механик селфиі",
+  "errors": {
+    "failedToLoad": "Профильді жүктеу мүмкін болмады."
+  },
   "fields": {
+    "title": "Жеке деректер",
     "fullName": "Аты-жөні",
     "phone": "Телефон",
     "email": "Email",
     "iin": "ЖСН",
+    "passportNumber": "Төлқұжат нөмірі",
     "birthDate": "Туған күні",
-    "autoClass": "Санаттар",
-    "documentsVerified": "Құжаттар тексерілген"
+    "notFilled": "Көрсетілмеген",
+    "emailVerified": "Расталған"
   },
   "documents": {
     "title": "Құжаттар",
-    "idCard": "Жеке куәлік",
-    "driversLicense": "Жүргізуші куәлігі",
-    "psychCertificate": "Психоневрологиядан анықтама",
-    "pensionCertificate": "Зейнетақы аударымдары туралы анықтама",
     "selfie": "Селфи",
-    "selfieWithLicense": "Куәлікпен селфи"
+    "idCardFront": "Куәлік — алдыңғы жағы",
+    "idCardBack": "Куәлік — артқы жағы",
+    "empty": "Жүктелмеген"
   },
-  "loading": "Жүктелуде…",
-  "error": "Профильді жүктеу мүмкін болмады",
-  "retry": "Қайталау"
+  "work": {
+    "title": "Жұмыс қорытындысы",
+    "completed": "Аяқталған",
+    "inProgress": "Жүруде",
+    "deliveries": "Жеткізулер"
+  },
+  "actions": {
+    "logout": "Шығу"
+  },
+  "viewer": {
+    "openPhoto": "Фотоны ашу",
+    "close": "Фотоны жабу"
+  },
+  "logoutConfirm": {
+    "title": "Шығу керек пе?",
+    "message": "Сіз қосымшадан шығып, кіру экранына ораласыз.",
+    "confirm": "Шығу",
+    "cancel": "Бас тарту"
+  }
 }

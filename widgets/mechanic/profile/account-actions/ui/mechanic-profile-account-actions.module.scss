@@ -1,0 +1,50 @@
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.logoutBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid rgba(220, 38, 38, 0.32);
+  background: var(--surface);
+  color: var(--danger-2);
+  border-radius: var(--r-md);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s;
+
+  &:hover {
+    background: rgba(220, 38, 38, 0.06);
+    border-color: rgba(220, 38, 38, 0.5);
+  }
+
+  &:active {
+    transform: scale(0.99);
+    background: rgba(220, 38, 38, 0.1);
+  }
+}
+
+:global([data-theme="dark"]) .logoutBtn {
+  background: #141414;
+  border-color: rgba(239, 68, 68, 0.36);
+  color: #f87171;
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.55);
+  }
+
+  &:active {
+    background: rgba(239, 68, 68, 0.16);
+  }
+}

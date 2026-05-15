@@ -1,0 +1,124 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 4px 16px;
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.cardTitle {
+  margin: 14px 4px 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+:global([data-theme="dark"]) .cardTitle {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
+}
+
+:global([data-theme="dark"]) .row + .row {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+.rowIcon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-sm);
+  display: grid;
+  place-items: center;
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid rgba(241, 124, 23, 0.18);
+}
+
+:global([data-theme="dark"]) .rowIcon {
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.28);
+}
+
+.rowBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rowLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+:global([data-theme="dark"]) .rowLabel {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.rowValue {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+:global([data-theme="dark"]) .rowValue {
+  color: #fafafa;
+}
+
+.rowValueEmpty {
+  color: var(--text-3);
+  font-weight: 500;
+  font-style: italic;
+}
+
+:global([data-theme="dark"]) .rowValueEmpty {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.rowTrailing {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.verifiedPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: rgba(21, 128, 61, 0.14);
+  color: #15803d;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:global([data-theme="dark"]) .verifiedPill {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+}

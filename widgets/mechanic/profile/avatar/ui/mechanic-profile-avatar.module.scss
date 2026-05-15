@@ -1,0 +1,206 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 50% 0%, rgba(241, 124, 23, 0.28) 0%, transparent 60%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 28px 18px 22px;
+}
+
+:global([data-theme="dark"]) .hero {
+  background:
+    radial-gradient(80% 70% at 50% 0%, rgba(241, 124, 23, 0.32) 0%, transparent 60%),
+    linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: -40% -20% 60% -20%;
+  background: radial-gradient(
+    closest-side,
+    rgba(241, 124, 23, 0.18) 0%,
+    rgba(241, 124, 23, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.heroContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 1;
+}
+
+.avatarWrap {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.avatar {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(160deg, #2a2d35 0%, #14161b 100%);
+  display: grid;
+  place-items: center;
+  color: #e8e9eb;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.22),
+    0 0 0 4px var(--surface),
+    0 0 0 5px rgba(241, 124, 23, 0.45);
+}
+
+:global([data-theme="dark"]) .avatar {
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.6),
+    0 0 0 4px #141414,
+    0 0 0 5px rgba(241, 124, 23, 0.55);
+}
+
+.avatarImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  margin: 0 auto;
+}
+
+.avatarInitials {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.avatarOpen {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.12s;
+  padding: 0;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+.verifiedBadge {
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--surface);
+  z-index: 2;
+}
+
+:global([data-theme="dark"]) .verifiedBadge {
+  border-color: #141414;
+}
+
+.verifiedBadgeOn {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(241, 124, 23, 0.45);
+}
+
+.verifiedBadgeOff {
+  background: var(--surface-2);
+  color: var(--text-3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+:global([data-theme="dark"]) .verifiedBadgeOff {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.name {
+  margin: 4px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+:global([data-theme="dark"]) .name {
+  color: #fafafa;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+  text-align: center;
+}
+
+:global([data-theme="dark"]) .subtitle {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ratingPill {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 11px 4px 9px;
+  border-radius: var(--r-pill);
+  background: var(--accent-tint);
+  border: 1px solid rgba(241, 124, 23, 0.22);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+:global([data-theme="dark"]) .ratingPill {
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.32);
+}
+
+.ratingStar {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ratingValue {
+  line-height: 1;
+}

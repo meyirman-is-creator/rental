@@ -1,24 +1,47 @@
 {
   "title": "Профиль",
+  "back": "Назад",
+  "loading": "Загрузка…",
+  "retry": "Повторить",
+  "photoTitleSelfie": "Селфи механика",
+  "errors": {
+    "failedToLoad": "Не удалось загрузить профиль."
+  },
   "fields": {
+    "title": "Личные данные",
     "fullName": "ФИО",
     "phone": "Телефон",
     "email": "Email",
     "iin": "ИИН",
+    "passportNumber": "Номер паспорта",
     "birthDate": "Дата рождения",
-    "autoClass": "Категории",
-    "documentsVerified": "Документы проверены"
+    "notFilled": "Не указано",
+    "emailVerified": "Подтверждён"
   },
   "documents": {
     "title": "Документы",
-    "idCard": "Удостоверение личности",
-    "driversLicense": "Водительское удостоверение",
-    "psychCertificate": "Справка от психоневролога",
-    "pensionCertificate": "Справка о пенсионных отчислениях",
     "selfie": "Селфи",
-    "selfieWithLicense": "Селфи с правами"
+    "idCardFront": "Удостоверение — лицевая",
+    "idCardBack": "Удостоверение — оборотная",
+    "empty": "Не загружено"
   },
-  "loading": "Загрузка…",
-  "error": "Не удалось загрузить профиль",
-  "retry": "Повторить"
+  "work": {
+    "title": "Сводка по работе",
+    "completed": "Завершено",
+    "inProgress": "В процессе",
+    "deliveries": "Доставки"
+  },
+  "actions": {
+    "logout": "Выйти"
+  },
+  "viewer": {
+    "openPhoto": "Открыть фото",
+    "close": "Закрыть фото"
+  },
+  "logoutConfirm": {
+    "title": "Выйти из аккаунта?",
+    "message": "Вы выйдете из приложения и вернётесь на экран входа.",
+    "confirm": "Выйти",
+    "cancel": "Отмена"
+  }
 }

@@ -1,24 +1,47 @@
 {
   "title": "Profile",
+  "back": "Back",
+  "loading": "Loading…",
+  "retry": "Retry",
+  "photoTitleSelfie": "Mechanic selfie",
+  "errors": {
+    "failedToLoad": "Failed to load your profile."
+  },
   "fields": {
+    "title": "Personal info",
     "fullName": "Full name",
     "phone": "Phone",
     "email": "Email",
     "iin": "IIN",
+    "passportNumber": "Passport number",
     "birthDate": "Date of birth",
-    "autoClass": "Categories",
-    "documentsVerified": "Documents verified"
+    "notFilled": "Not filled",
+    "emailVerified": "Verified"
   },
   "documents": {
     "title": "Documents",
-    "idCard": "ID card",
-    "driversLicense": "Driver's license",
-    "psychCertificate": "Psych-neurology certificate",
-    "pensionCertificate": "Pension contributions certificate",
     "selfie": "Selfie",
-    "selfieWithLicense": "Selfie with license"
+    "idCardFront": "ID — front",
+    "idCardBack": "ID — back",
+    "empty": "Not uploaded"
   },
-  "loading": "Loading…",
-  "error": "Failed to load profile",
-  "retry": "Retry"
+  "work": {
+    "title": "Inspections summary",
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "deliveries": "Deliveries"
+  },
+  "actions": {
+    "logout": "Log out"
+  },
+  "viewer": {
+    "openPhoto": "Open photo",
+    "close": "Close photo"
+  },
+  "logoutConfirm": {
+    "title": "Log out?",
+    "message": "You will be signed out and returned to the welcome screen.",
+    "confirm": "Log out",
+    "cancel": "Cancel"
+  }
 }
