@@ -4,10 +4,15 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0;
-  padding: 8px 4px max(8px, env(safe-area-inset-bottom));
-  background: #ffffff;
-  border-top: 1px solid #ececec;
+  padding: 8px max(4px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-bottom))
+    max(4px, env(safe-area-inset-right));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
   z-index: 50;
+}
+
+:global([data-theme="dark"]) .bottomNav {
+  border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 .navItem {
@@ -17,23 +22,64 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 6px 4px;
+  padding: 6px 4px 8px;
   background: transparent;
   border: none;
-  color: #6b7280;
+  color: var(--muted-2);
+  font-family: inherit;
   font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   user-select: none;
+  border-radius: 10px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s, background 0.2s;
+
+  &:hover {
+    color: var(--text-1);
+  }
 
   &:active {
     transform: scale(0.97);
   }
 }
 
+:global([data-theme="dark"]) .navItem {
+  color: rgba(255, 255, 255, 0.5);
+
+  &:hover {
+    color: #fff;
+  }
+}
+
 .navItemActive {
-  color: #f17c17;
+  color: var(--accent);
+  background: var(--accent-tint);
+  font-weight: 600;
+
+  svg {
+    color: var(--accent);
+  }
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+:global([data-theme="dark"]) .navItemActive {
+  color: var(--accent);
+  background: rgba(241, 124, 23, 0.14);
+
+  svg {
+    color: var(--accent);
+  }
+
+  &:hover {
+    color: var(--accent);
+    background: rgba(241, 124, 23, 0.18);
+  }
 }
 
 .navItemIconWrap {
@@ -47,9 +93,15 @@
   position: absolute;
   top: -2px;
   right: -4px;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #ef4444;
-  border: 2px solid #ffffff;
+  background: var(--danger);
+  border: 1.5px solid var(--bg);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+:global([data-theme="dark"]) .navUnreadDot {
+  border-color: #0a0a0a;
 }

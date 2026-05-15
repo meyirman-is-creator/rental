@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import React, { type ReactNode } from "react";
 import Link from "next/link";
-import { PiCaretRightBold } from "react-icons/pi";
+import { ChevronRight } from "lucide-react";
 import styles from "./mechanic-menu-list.module.scss";
 
 export interface MechanicMenuListItem {
@@ -14,19 +14,24 @@ export interface MechanicMenuListItem {
 
 export function MechanicMenuList({ items }: { items: MechanicMenuListItem[] }) {
   return (
-    <nav className={styles.list}>
+    <nav className={styles.menuCard}>
       {items.map((item, index) => (
         <Link
-          key={`${item.href}-${index}`}
+          key={`${item.href}-${item.label}-${index}`}
           href={item.href}
-          className={styles.item}
+          className={styles.menuItem}
         >
-          <span className={styles.icon}>{item.icon}</span>
-          <span className={styles.label}>{item.label}</span>
+          <span className={styles.menuIcon}>{item.icon}</span>
+          <span className={styles.menuLabel}>{item.label}</span>
           {item.trailing != null ? (
-            <span className={styles.trailing}>{item.trailing}</span>
+            <span className={styles.menuTrailing}>{item.trailing}</span>
           ) : null}
-          <PiCaretRightBold size={16} className={styles.chevron} aria-hidden />
+          <ChevronRight
+            size={18}
+            strokeWidth={1.8}
+            className={styles.menuChevron}
+            aria-hidden
+          />
         </Link>
       ))}
     </nav>

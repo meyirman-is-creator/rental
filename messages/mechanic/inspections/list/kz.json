@@ -1,21 +1,52 @@
 {
   "title": "Тексерулер",
-  "empty": "Тексерулер әлі жоқ",
+  "back": "Артқа",
   "loading": "Жүктелуде…",
   "error": "Жүктеу мүмкін болмады",
   "retry": "Қайталау",
+  "yearSuffix": "ж.",
+  "heroTitle": "Менің тексерулерім",
+  "heroSubtitle": "Айлар бойынша тексеру тарихы",
+  "sectionTitle": "Айдағы тексерулер",
+  "empty": "Бұл айда тексерулер жоқ",
   "filter": {
     "all": "Барлығы",
     "completed": "Аяқталған",
     "inProgress": "Жүруде"
   },
   "card": {
+    "unknownCar": "Көлік жоқ",
     "started": "Басталды: {date}",
     "finished": "Аяқталды: {date}",
+    "photos": "{count} фото",
     "status": {
       "PENDING": "Күтілуде",
       "IN_PROGRESS": "Жүруде",
-      "COMPLETED": "Аяқталды"
+      "COMPLETED": "Аяқталды",
+      "CANCELLED": "Бас тартылды"
     }
+  },
+  "months": {
+    "jan": "Қаңтар",
+    "feb": "Ақпан",
+    "mar": "Наурыз",
+    "apr": "Сәуір",
+    "may": "Мамыр",
+    "jun": "Маусым",
+    "jul": "Шілде",
+    "aug": "Тамыз",
+    "sep": "Қыркүйек",
+    "oct": "Қазан",
+    "nov": "Қараша",
+    "dec": "Желтоқсан"
+  },
+  "calendar": {
+    "label": "Күнтізбе"
+  },
+  "stats": {
+    "inspectionsCount": "Тексерулер саны",
+    "completed": "Аяқталды",
+    "inProgress": "Жүруде",
+    "totalMinutes": "Жалпы уақыт"
   }
 }

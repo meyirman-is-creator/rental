@@ -1,5 +1,5 @@
-import { MechanicInspectionsPage } from "@/page-layers/mechanic/inspections";
+import { MechanicInspectionsListPage } from "@/page-layers/mechanic/inspections/list";
 
 export default function MechanicInspectionsRoute() {
-  return <MechanicInspectionsPage />;
+  return <MechanicInspectionsListPage />;
 }

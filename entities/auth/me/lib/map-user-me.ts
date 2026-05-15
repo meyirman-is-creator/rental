@@ -2,6 +2,8 @@ import type {
   Application,
   RegistrationInfo,
   User,
+  UserLastInspection,
+  UserLastInspectionStatus,
   UserLastTransaction,
   UserLastTrip,
 } from "../model/types";
@@ -183,6 +185,12 @@ export function mapUserMePayload(raw: Record<string, any>): User {
     lastTransaction: mapLastTransaction(raw.last_transaction),
     lastTripEndAt: str(raw.last_trip_end_at),
     lastTrip: mapLastTrip(raw.last_trip),
+    completedInspectionsCount: Math.max(
+      0,
+      Math.floor(num(raw.completed_inspections_count, 0)),
+    ),
+    lastInspectionEndAt: str(raw.last_inspection_end_at),
+    lastInspection: mapLastInspection(raw.last_inspection),
   };
 }
 
@@ -215,6 +223,28 @@ function mapLastTrip(raw: unknown): UserLastTrip | null {
       r.total_price != null && Number.isFinite(Number(r.total_price))
         ? Number(r.total_price)
         : null,
+  };
+}
+
+function mapLastInspection(raw: unknown): UserLastInspection | null {
+  if (raw == null || typeof raw !== "object") return null;
+  const r = raw as Record<string, any>;
+  const id = str(r.id);
+  if (!id) return null;
+  const statusRaw = String(r.status ?? "").toUpperCase();
+  const status: UserLastInspectionStatus =
+    statusRaw === "IN_PROGRESS" ||
+    statusRaw === "COMPLETED" ||
+    statusRaw === "CANCELLED"
+      ? (statusRaw as UserLastInspectionStatus)
+      : "PENDING";
+  return {
+    id,
+    status,
+    startedAt: str(r.started_at),
+    finishedAt: str(r.finished_at),
+    carName: str(r.car_name),
+    carPlateNumber: str(r.car_plate_number),
   };
 }
 

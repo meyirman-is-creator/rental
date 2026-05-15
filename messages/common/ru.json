@@ -52,7 +52,17 @@
     "lastTripPrefix": "последняя",
     "noTripsHint": "Совершите первую поездку",
     "topupBalance": "Пополнить",
-    "startFirstTrip": "Поехать"
+    "startFirstTrip": "Поехать",
+    "inspectionsEyebrow": "Осмотры",
+    "inspectionsAllCaption": "всего",
+    "lastInspectionPrefix": "последний",
+    "noInspectionsHint": "Проведите первый осмотр",
+    "inspectionStatus": {
+      "PENDING": "ожидает",
+      "IN_PROGRESS": "в процессе",
+      "COMPLETED": "завершён",
+      "CANCELLED": "отменён"
+    }
   },
   "sidebar": {
     "myProfile": "Мой профиль",

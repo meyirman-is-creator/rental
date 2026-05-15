@@ -19,4 +19,8 @@ export type {
   Application,
   RegistrationInfo,
   GetMeWithServerTimeResult,
+  UserLastInspection,
+  UserLastInspectionStatus,
+  UserLastTransaction,
+  UserLastTrip,
 } from "./model/types";

@@ -1,22 +1,18 @@
 "use client";
 
-import { useMemo } from "react";
-import {
-  PiClipboardTextDuotone,
-  PiBookOpenDuotone,
-  PiSignOutDuotone,
-  PiBellDuotone,
-} from "react-icons/pi";
-import { useLocale, useTranslations } from "next-intl";
-import { locales, type Locale } from "@/i18n/config";
-import { setLocale } from "@/shared/lib/locale";
+import React, { useLayoutEffect, useMemo } from "react";
+import { Bell, BookOpen, LogOut } from "lucide-react";
+import { useTranslations } from "next-intl";
+import clsx from "clsx";
 import { useLogout } from "@/features/auth/logout";
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
 import type { User } from "@/entities/auth/me";
-import { useMechanicHeaderTitle } from "@/features/mechanic/shared";
+import { useMechanicAppHeader } from "@/shared/lib/mechanic-app-header";
+import { ThemeToggle } from "@/widgets/shared/theme-toggle";
+import { HeaderLangSwitcher } from "@/widgets/shared/header-lang-switcher";
 import {
-  MechanicLanguageSwitcher,
+  MechanicMenuHeroStats,
   MechanicMenuList,
   MechanicProfileCard,
   type MechanicMenuListItem,
@@ -40,32 +36,36 @@ function getInitials(user: User | null): string {
 export function MechanicMenuPage() {
   const t = useTranslations("common.mechanic.menu");
   const tNav = useTranslations("common.mechanic.nav");
-  const currentLocale = useLocale() as Locale;
+  const tCommon = useTranslations("common");
   const logout = useLogout();
   const user = useAppSelector(selectUser);
+  const { setHeader } = useMechanicAppHeader();
 
-  useMechanicHeaderTitle(tNav("menu"));
-
-  const handleLocaleChange = (locale: Locale) => {
-    if (locale !== currentLocale) setLocale(locale);
-  };
+  useLayoutEffect(() => {
+    setHeader({
+      title: tNav("menu"),
+      left: null,
+      right: (
+        <>
+          <HeaderLangSwitcher ariaLabel={t("language")} />
+          <ThemeToggle ariaLabel={tCommon("actions.themeToggle")} />
+        </>
+      ),
+    });
+    return () => setHeader({ title: null, left: null, right: null });
+  }, [t, tNav, tCommon, setHeader]);
 
   const menuItems = useMemo<MechanicMenuListItem[]>(() => {
     const unread = user?.unreadNotificationsCount ?? 0;
 
     return [
       {
-        label: t("inspections"),
-        href: "/mechanic/inspections",
-        icon: <PiClipboardTextDuotone size={22} />,
-      },
-      {
         label: t("notifications"),
         href: "/mechanic/notifications",
-        icon: <PiBellDuotone size={22} />,
+        icon: <Bell size={20} strokeWidth={1.8} />,
         trailing:
           unread > 0 ? (
-            <span className={styles.notificationsTrailing}>
+            <span className={clsx(styles.menuStat, styles.menuStatNew)}>
               {t("notificationsNew")} {unread}
             </span>
           ) : undefined,
@@ -73,7 +73,7 @@ export function MechanicMenuPage() {
       {
         label: t("rules"),
         href: "/mechanic/terms",
-        icon: <PiBookOpenDuotone size={22} />,
+        icon: <BookOpen size={20} strokeWidth={1.8} />,
       },
     ];
   }, [user, t]);
@@ -82,32 +82,37 @@ export function MechanicMenuPage() {
 
   return (
     <div className={styles.wrapper}>
-      <MechanicProfileCard
-        href="/mechanic/profile"
-        profileLabel={t("myProfile")}
-        displayName={displayUserName(user)}
-        subtitle={subtitle}
-        initials={getInitials(user)}
-        selfieUrl={user?.selfieUrl}
-      />
+      <div className={styles.scroll}>
+        <div className={styles.inner}>
+          <div className={`${styles.rise} ${styles.d1}`}>
+            <MechanicProfileCard
+              href="/mechanic/profile"
+              profileLabel={t("myProfile")}
+              displayName={displayUserName(user)}
+              subtitle={subtitle}
+              initials={getInitials(user)}
+              selfieUrl={user?.selfieUrl}
+            />
+          </div>
 
-      <MechanicLanguageSwitcher
-        locales={locales}
-        currentLocale={currentLocale}
-        sectionTitle={t("language")}
-        onLocaleChange={handleLocaleChange}
-      />
+          <div className={`${styles.rise} ${styles.d2}`}>
+            <MechanicMenuHeroStats user={user} />
+          </div>
 
-      <MechanicMenuList items={menuItems} />
+          <div className={`${styles.rise} ${styles.d3}`}>
+            <MechanicMenuList items={menuItems} />
+          </div>
 
-      <button
-        type="button"
-        className={styles.logoutBtn}
-        onClick={() => logout()}
-      >
-        <PiSignOutDuotone size={22} />
-        <span>{t("logout")}</span>
-      </button>
+          <button
+            type="button"
+            className={`${styles.logoutBtn} ${styles.rise} ${styles.d4}`}
+            onClick={() => logout()}
+          >
+            <LogOut size={18} strokeWidth={1.8} />
+            <span>{t("logout")}</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

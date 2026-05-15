@@ -1,68 +1,178 @@
 .card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   padding: 14px;
-  background: #ffffff;
-  border: 1px solid #ececec;
-  border-radius: 16px;
+  background:
+    radial-gradient(120% 130% at 100% 110%, var(--accent-tint) 0%, transparent 55%),
+    var(--surface);
+  color: var(--text-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   text-decoration: none;
-  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+
+  &:hover .chevron {
+    background: var(--accent-tint);
+    color: var(--accent);
+    transform: translateX(2px);
+  }
+
+  &:active {
+    transform: scale(0.995);
+  }
+}
+
+:global([data-theme="dark"]) .card {
+  background:
+    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.32) 0%, rgba(241, 124, 23, 0) 55%),
+    linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--elevation-2);
+}
+
+.avatarWrap {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-2);
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 0 rgba(241, 124, 23, 0.55);
+    animation: mechanicAvatarPulse 2.4s infinite;
+    z-index: 2;
+  }
+}
+
+:global([data-theme="dark"]) .avatarWrap {
+  border-color: rgba(255, 255, 255, 0.08);
+
+  &::after {
+    border-color: #0a0a0a;
+  }
+}
+
+@keyframes mechanicAvatarPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(241, 124, 23, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(241, 124, 23, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(241, 124, 23, 0);
+  }
 }
 
 .avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #f3f4f6;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-  font-size: 20px;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-.avatarImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+.avatarFallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(140% 110% at 30% 25%, #d8dbe2 0%, #8b9099 35%, #4a4f58 75%, #1e2128 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .info {
-  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 2px;
   min-width: 0;
+  flex: 1;
 }
 
 .label {
-  font-size: 12px;
-  color: #6b7280;
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .name {
+  margin-top: 5px;
   font-size: 16px;
-  font-weight: 600;
-  color: #111827;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+:global([data-theme="dark"]) .name {
+  color: #fff;
 }
 
 .subtitle {
+  margin-top: 1px;
   font-size: 13px;
-  color: #6b7280;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+:global([data-theme="dark"]) .subtitle {
+  color: rgba(255, 255, 255, 0.55);
+}
+
 .chevron {
-  color: #c5c5c5;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  color: var(--text-2);
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
+  transition: background 0.15s, transform 0.15s, color 0.15s;
+
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+:global([data-theme="dark"]) .chevron {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
 }

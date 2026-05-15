@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
-  PiTruckDuotone,
-  PiCarProfileDuotone,
-  PiMapTrifoldDuotone,
-  PiHeadsetDuotone,
-  PiListDuotone,
-} from "react-icons/pi";
+  Truck,
+  Car,
+  Map as MapIcon,
+  Headphones,
+  Menu as MenuIcon,
+} from "lucide-react";
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
 import { selectDeliveryHasItems } from "@/entities/mechanic/delivery";
@@ -44,7 +44,7 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
         }
       >
         <span className={styles.navItemIconWrap}>
-          <PiTruckDuotone size={26} aria-hidden />
+          <Truck size={22} strokeWidth={1.8} aria-hidden />
           {hasDelivery ? (
             <span className={styles.navUnreadDot} aria-hidden />
           ) : null}
@@ -63,7 +63,7 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
         }
       >
         <span className={styles.navItemIconWrap}>
-          <PiCarProfileDuotone size={26} aria-hidden />
+          <Car size={22} strokeWidth={1.8} aria-hidden />
           {hasInspection ? (
             <span className={styles.navUnreadDot} aria-hidden />
           ) : null}
@@ -76,7 +76,7 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
         className={`${styles.navItem} ${isActive("/mechanic/map") ? styles.navItemActive : ""}`}
         aria-current={isActive("/mechanic/map") ? "page" : undefined}
       >
-        <PiMapTrifoldDuotone size={26} aria-hidden />
+        <MapIcon size={22} strokeWidth={1.8} aria-hidden />
         <span>{t("mechanic.nav.map")}</span>
       </Link>
 
@@ -86,7 +86,7 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
         onClick={onSupportClick}
         aria-label={t("mechanic.nav.support")}
       >
-        <PiHeadsetDuotone size={26} aria-hidden />
+        <Headphones size={22} strokeWidth={1.8} aria-hidden />
         <span>{t("mechanic.nav.support")}</span>
       </button>
 
@@ -96,7 +96,7 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
         aria-current={isActive("/mechanic/menu") ? "page" : undefined}
       >
         <span className={styles.navItemIconWrap}>
-          <PiListDuotone size={26} aria-hidden />
+          <MenuIcon size={22} strokeWidth={1.8} aria-hidden />
           {hasUnreadNotifications ? (
             <span className={styles.navUnreadDot} aria-hidden />
           ) : null}

@@ -52,7 +52,17 @@
     "lastTripPrefix": "соңғы",
     "noTripsHint": "Алғашқы сапарыңызды жасаңыз",
     "topupBalance": "Толтыру",
-    "startFirstTrip": "Жүру"
+    "startFirstTrip": "Жүру",
+    "inspectionsEyebrow": "Тексерулер",
+    "inspectionsAllCaption": "барлығы",
+    "lastInspectionPrefix": "соңғы",
+    "noInspectionsHint": "Алғашқы тексеруді жасаңыз",
+    "inspectionStatus": {
+      "PENDING": "күтілуде",
+      "IN_PROGRESS": "жүруде",
+      "COMPLETED": "аяқталды",
+      "CANCELLED": "бас тартылды"
+    }
   },
   "sidebar": {
     "myProfile": "Менің профилім",

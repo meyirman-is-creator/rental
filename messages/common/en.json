@@ -52,7 +52,17 @@
     "lastTripPrefix": "last",
     "noTripsHint": "Take your first trip",
     "topupBalance": "Top up",
-    "startFirstTrip": "Drive"
+    "startFirstTrip": "Drive",
+    "inspectionsEyebrow": "Inspections",
+    "inspectionsAllCaption": "total",
+    "lastInspectionPrefix": "last",
+    "noInspectionsHint": "Run your first inspection",
+    "inspectionStatus": {
+      "PENDING": "pending",
+      "IN_PROGRESS": "in progress",
+      "COMPLETED": "completed",
+      "CANCELLED": "cancelled"
+    }
   },
   "sidebar": {
     "myProfile": "My Profile",

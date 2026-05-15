@@ -1,21 +1,52 @@
 {
   "title": "Inspections",
-  "empty": "No inspections yet",
+  "back": "Back",
   "loading": "Loading…",
   "error": "Failed to load",
   "retry": "Retry",
+  "yearSuffix": "",
+  "heroTitle": "My inspections",
+  "heroSubtitle": "Inspection history grouped by month",
+  "sectionTitle": "Inspections for the month",
+  "empty": "No inspections for this month",
   "filter": {
     "all": "All",
     "completed": "Completed",
     "inProgress": "In progress"
   },
   "card": {
+    "unknownCar": "Unknown car",
     "started": "Started: {date}",
     "finished": "Finished: {date}",
+    "photos": "{count} photos",
     "status": {
       "PENDING": "Pending",
       "IN_PROGRESS": "In progress",
-      "COMPLETED": "Completed"
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
     }
+  },
+  "months": {
+    "jan": "January",
+    "feb": "February",
+    "mar": "March",
+    "apr": "April",
+    "may": "May",
+    "jun": "June",
+    "jul": "July",
+    "aug": "August",
+    "sep": "September",
+    "oct": "October",
+    "nov": "November",
+    "dec": "December"
+  },
+  "calendar": {
+    "label": "Calendar"
+  },
+  "stats": {
+    "inspectionsCount": "Inspections count",
+    "completed": "Completed",
+    "inProgress": "In progress",
+    "totalMinutes": "Total time"
   }
 }

@@ -1,21 +1,52 @@
 {
   "title": "检查",
-  "empty": "暂无检查记录",
+  "back": "返回",
   "loading": "加载中…",
   "error": "加载失败",
   "retry": "重试",
+  "yearSuffix": "年",
+  "heroTitle": "我的检查",
+  "heroSubtitle": "按月份查看检查记录",
+  "sectionTitle": "本月检查",
+  "empty": "本月暂无检查记录",
   "filter": {
     "all": "全部",
     "completed": "已完成",
     "inProgress": "进行中"
   },
   "card": {
+    "unknownCar": "未知车辆",
     "started": "开始：{date}",
     "finished": "结束：{date}",
+    "photos": "{count} 张照片",
     "status": {
       "PENDING": "等待中",
       "IN_PROGRESS": "进行中",
-      "COMPLETED": "已完成"
+      "COMPLETED": "已完成",
+      "CANCELLED": "已取消"
     }
+  },
+  "months": {
+    "jan": "一月",
+    "feb": "二月",
+    "mar": "三月",
+    "apr": "四月",
+    "may": "五月",
+    "jun": "六月",
+    "jul": "七月",
+    "aug": "八月",
+    "sep": "九月",
+    "oct": "十月",
+    "nov": "十一月",
+    "dec": "十二月"
+  },
+  "calendar": {
+    "label": "日历"
+  },
+  "stats": {
+    "inspectionsCount": "检查数量",
+    "completed": "已完成",
+    "inProgress": "进行中",
+    "totalMinutes": "总时长"
   }
 }

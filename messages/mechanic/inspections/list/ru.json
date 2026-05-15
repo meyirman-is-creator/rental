@@ -1,21 +1,52 @@
 {
   "title": "Осмотры",
-  "empty": "Осмотров ещё нет",
+  "back": "Назад",
   "loading": "Загрузка…",
   "error": "Не удалось загрузить",
   "retry": "Повторить",
+  "yearSuffix": "г.",
+  "heroTitle": "Мои осмотры",
+  "heroSubtitle": "История осмотров по месяцам",
+  "sectionTitle": "Осмотры за месяц",
+  "empty": "В этом месяце нет осмотров",
   "filter": {
     "all": "Все",
     "completed": "Завершённые",
     "inProgress": "В процессе"
   },
   "card": {
+    "unknownCar": "Без автомобиля",
     "started": "Начат: {date}",
     "finished": "Завершён: {date}",
+    "photos": "{count} фото",
     "status": {
       "PENDING": "Ожидает",
       "IN_PROGRESS": "В процессе",
-      "COMPLETED": "Завершён"
+      "COMPLETED": "Завершён",
+      "CANCELLED": "Отменён"
     }
+  },
+  "months": {
+    "jan": "Январь",
+    "feb": "Февраль",
+    "mar": "Март",
+    "apr": "Апрель",
+    "may": "Май",
+    "jun": "Июнь",
+    "jul": "Июль",
+    "aug": "Август",
+    "sep": "Сентябрь",
+    "oct": "Октябрь",
+    "nov": "Ноябрь",
+    "dec": "Декабрь"
+  },
+  "calendar": {
+    "label": "Календарь"
+  },
+  "stats": {
+    "inspectionsCount": "Количество осмотров",
+    "completed": "Завершено",
+    "inProgress": "В процессе",
+    "totalMinutes": "Общее время"
   }
 }

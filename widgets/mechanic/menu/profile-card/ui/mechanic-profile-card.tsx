@@ -1,8 +1,9 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { PiCaretRightBold, PiUserDuotone } from "react-icons/pi";
+import { ChevronRight, User as UserIcon } from "lucide-react";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./mechanic-profile-card.module.scss";
 
@@ -26,30 +27,32 @@ export function MechanicProfileCard({
   const src = getImageUrl(selfieUrl);
   return (
     <Link href={href} className={styles.card}>
-      <span className={styles.avatar}>
+      <div className={styles.avatarWrap}>
         {src ? (
           <Image
             src={src}
             alt=""
-            width={56}
-            height={56}
-            className={styles.avatarImg}
+            width={60}
+            height={60}
+            className={styles.avatar}
             unoptimized
-            sizes="56px"
+            sizes="60px"
             decoding="async"
           />
-        ) : initials ? (
-          initials
         ) : (
-          <PiUserDuotone size={28} aria-hidden />
+          <span className={styles.avatarFallback}>
+            {initials || <UserIcon size={26} strokeWidth={1.6} aria-hidden />}
+          </span>
         )}
-      </span>
+      </div>
       <div className={styles.info}>
         <span className={styles.label}>{profileLabel}</span>
         <span className={styles.name}>{displayName}</span>
         <span className={styles.subtitle}>{subtitle}</span>
       </div>
-      <PiCaretRightBold size={18} className={styles.chevron} aria-hidden />
+      <span className={styles.chevron} aria-hidden>
+        <ChevronRight size={16} strokeWidth={1.8} />
+      </span>
     </Link>
   );
 }

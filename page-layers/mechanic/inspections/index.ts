@@ -1,1 +1,2 @@
-export { MechanicInspectionsPage } from "./ui/mechanic-inspections-page";
+export { MechanicInspectionsListPage } from "./list";
+export { MechanicInspectionsListPage as MechanicInspectionsPage } from "./list";

@@ -69,6 +69,12 @@ export interface User {
   lastTripEndAt: string | null;
   /** Краткая сводка по последней завершённой аренде. */
   lastTrip: UserLastTrip | null;
+  /** Число завершённых осмотров текущего пользователя как механика. */
+  completedInspectionsCount: number;
+  /** ISO-время окончания последнего осмотра механика. */
+  lastInspectionEndAt: string | null;
+  /** Краткая сводка по последнему осмотру механика. */
+  lastInspection: UserLastInspection | null;
 }
 
 export interface UserLastTransaction {
@@ -85,6 +91,21 @@ export interface UserLastTrip {
   endTime: string | null;
   startTime: string | null;
   totalPrice: number | null;
+}
+
+export type UserLastInspectionStatus =
+  | "PENDING"
+  | "IN_PROGRESS"
+  | "COMPLETED"
+  | "CANCELLED";
+
+export interface UserLastInspection {
+  id: string;
+  status: UserLastInspectionStatus;
+  startedAt: string | null;
+  finishedAt: string | null;
+  carName: string | null;
+  carPlateNumber: string | null;
 }
 
 /** Matches bff identity.py Application */
