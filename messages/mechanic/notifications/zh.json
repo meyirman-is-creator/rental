@@ -1,8 +1,28 @@
 {
   "title": "通知",
-  "empty": "暂无通知",
+  "back": "返回",
+  "unread": "未读通知",
   "loading": "加载中…",
-  "error": "加载失败",
+  "loadingMore": "加载更多…",
+  "errorTitle": "通知加载失败",
   "retry": "重试",
-  "markAllRead": "全部标为已读"
+  "emptyTitle": "暂无通知",
+  "emptyText": "当有检查、配送或系统消息到达时，将在此显示。",
+  "today": "今天",
+  "yesterday": "昨天",
+  "showMore": "再显示 {count} 条",
+  "hide": "收起",
+  "tab": {
+    "all": "全部",
+    "unread": "未读",
+    "important": "重要",
+    "inspection": "检查",
+    "delivery": "配送",
+    "system": "系统"
+  },
+  "category": {
+    "inspection": "检查",
+    "delivery": "配送",
+    "system": "系统"
+  }
 }

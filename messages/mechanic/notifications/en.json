@@ -1,8 +1,28 @@
 {
   "title": "Notifications",
-  "empty": "No notifications yet",
+  "back": "Back",
+  "unread": "Unread notifications",
   "loading": "Loading…",
-  "error": "Failed to load",
+  "loadingMore": "Loading more…",
+  "errorTitle": "Couldn’t load notifications",
   "retry": "Retry",
-  "markAllRead": "Mark all as read"
+  "emptyTitle": "No notifications yet",
+  "emptyText": "When inspections, deliveries or system messages arrive — you’ll see them here.",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "showMore": "Show {count} more",
+  "hide": "Collapse",
+  "tab": {
+    "all": "All",
+    "unread": "Unread",
+    "important": "Important",
+    "inspection": "Inspection",
+    "delivery": "Delivery",
+    "system": "System"
+  },
+  "category": {
+    "inspection": "Inspection",
+    "delivery": "Delivery",
+    "system": "System"
+  }
 }
