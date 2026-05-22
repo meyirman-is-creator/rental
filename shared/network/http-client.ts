@@ -25,3 +25,11 @@ export async function publicPostJson<T>(url: string, body: unknown): Promise<T> 
   });
   return res.json() as Promise<T>;
 }
+
+export async function publicGetJson<T>(
+  url: string,
+  init: RequestInit = {},
+): Promise<T> {
+  const res = await publicFetch(url, { ...init, method: "GET" });
+  return res.json() as Promise<T>;
+}

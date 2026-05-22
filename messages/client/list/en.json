@@ -1,6 +1,10 @@
 {
   "title": "Car list",
   "availableCars": "Available cars: {count}",
+  "toolbar": {
+    "collapse": "Hide filters",
+    "expand": "Show filters"
+  },
   "search": {
     "placeholder": "Search by name...",
     "label": "Search cars",
@@ -9,14 +13,26 @@
   "filters": {
     "bodyType": "Body type",
     "bodyTypeSubtitle": "Select one or more types",
-    "freeOnly": "Free only"
+    "freeOnly": "Free only",
+    "withoutChauffeur": "Without driver"
   },
   "card": {
     "free": "Available",
     "rented": "Rented",
+    "occupied": "Busy",
+    "newBadge": "New",
+    "onlyWithChauffeur": "Chauffeur only",
+    "hourWithMin": "hour (from {hours} h)",
+    "book": "Reserve",
+    "chauffeurHourly": "Hourly",
+    "chauffeurTwelve": "For 12 hours",
+    "chauffeurRental": "Rental with chauffeur",
+    "chauffeurBodyguard": "Add-on: bodyguard",
     "prevPhoto": "Previous photo",
     "nextPhoto": "Next photo",
     "photo": "Photo {number}"
   },
-  "empty": "Nothing found"
+  "empty": "Nothing found",
+  "loadError": "Failed to load list",
+  "retry": "Retry"
 }

@@ -1,6 +1,10 @@
 {
   "title": "Список авто",
   "availableCars": "Доступные машины: {count}",
+  "toolbar": {
+    "collapse": "Скрыть фильтры",
+    "expand": "Показать фильтры"
+  },
   "search": {
     "placeholder": "Поиск по названию...",
     "label": "Поиск автомобилей",
@@ -9,14 +13,26 @@
   "filters": {
     "bodyType": "Тип кузова",
     "bodyTypeSubtitle": "Выберите несколько из типов",
-    "freeOnly": "Только свободные"
+    "freeOnly": "Только свободные",
+    "withoutChauffeur": "Без водителя"
   },
   "card": {
     "free": "Свободна",
     "rented": "В аренде",
+    "occupied": "Занят",
+    "newBadge": "Новинка",
+    "onlyWithChauffeur": "Только с водителем",
+    "hourWithMin": "час (от {hours} ч)",
+    "book": "Забронировать",
+    "chauffeurHourly": "Почасово",
+    "chauffeurTwelve": "За 12 часов",
+    "chauffeurRental": "Аренда авто с водителем",
+    "chauffeurBodyguard": "Дополнительно: телохранитель",
     "prevPhoto": "Предыдущее фото",
     "nextPhoto": "Следующее фото",
     "photo": "Фото {number}"
   },
-  "empty": "Ничего не найдено"
+  "empty": "Ничего не найдено",
+  "loadError": "Не удалось загрузить список",
+  "retry": "Повторить"
 }

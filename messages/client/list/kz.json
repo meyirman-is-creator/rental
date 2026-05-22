@@ -1,6 +1,10 @@
 {
   "title": "Автокөліктер тізімі",
   "availableCars": "Қолжетімді көліктер: {count}",
+  "toolbar": {
+    "collapse": "Сүзгілерді жасыру",
+    "expand": "Сүзгілерді көрсету"
+  },
   "search": {
     "placeholder": "Атауы бойынша іздеу...",
     "label": "Автокөлік іздеу",
@@ -9,14 +13,26 @@
   "filters": {
     "bodyType": "Шанақ түрі",
     "bodyTypeSubtitle": "Бірнеше түрін таңдаңыз",
-    "freeOnly": "Тек бос"
+    "freeOnly": "Тек бос",
+    "withoutChauffeur": "Жүргізушісіз"
   },
   "card": {
     "free": "Бос",
     "rented": "Жалға берілген",
+    "occupied": "Бос емес",
+    "newBadge": "Жаңа",
+    "onlyWithChauffeur": "Тек жүргізушімен",
+    "hourWithMin": "сағ ({hours} сағ-нан)",
+    "book": "Брондау",
+    "chauffeurHourly": "Сағат сайын",
+    "chauffeurTwelve": "12 сағатқа",
+    "chauffeurRental": "Жүргізушімен автокөлік жалдау",
+    "chauffeurBodyguard": "Қосымша: күзетші",
     "prevPhoto": "Алдыңғы фото",
     "nextPhoto": "Келесі фото",
     "photo": "Фото {number}"
   },
-  "empty": "Ештеңе табылмады"
+  "empty": "Ештеңе табылмады",
+  "loadError": "Тізімді жүктеу мүмкін болмады",
+  "retry": "Қайталау"
 }

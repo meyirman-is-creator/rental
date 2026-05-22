@@ -1,0 +1,26 @@
+export interface CarPosition {
+  i: string;
+  la: number;
+  lo: number;
+  c: number | null;
+  s: number | null;
+  st: string | null;
+}
+
+export interface CarPositionsMessage {
+  type: "car_positions";
+  data: {
+    t: string;
+    cars: CarPosition[];
+  };
+  timestamp: string;
+}
+
+export interface PongMessage {
+  type: "pong";
+  timestamp: string;
+}
+
+export type CarPositionsServerMessage = CarPositionsMessage | PongMessage;
+
+export type CarPositionsSocketStatus = "connecting" | "open" | "disconnected";

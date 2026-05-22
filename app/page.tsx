@@ -19,5 +19,5 @@ export default async function Home() {
   if ((role ?? "").toLowerCase() === "mechanic") {
     redirect("/mechanic/map");
   }
-  redirect("/client/map");
+  redirect("/client/vehicles/map");
 }

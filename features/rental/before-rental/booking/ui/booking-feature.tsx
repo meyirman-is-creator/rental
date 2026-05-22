@@ -34,7 +34,7 @@ export function BookingFeature() {
   const car: Car | undefined = vehicles.find((v) => v.id === carId);
 
   const handleBackToMap = useCallback(() => {
-    router.push("/client/map");
+    router.push("/client/vehicles/map");
   }, [router]);
 
   const [remaining, setRemaining] = useState(FREE_WAIT_SECONDS);

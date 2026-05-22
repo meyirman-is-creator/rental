@@ -26,7 +26,7 @@ export function getTotalStagesInPhase(phase: RentalPhase): number {
 }
 
 export function getRouteForStage(stage: RentalStage): string {
-  return RENTAL_PIPELINE.find((s) => s.stage === stage)?.route ?? "/client/map";
+  return RENTAL_PIPELINE.find((s) => s.stage === stage)?.route ?? "/client/vehicles/map";
 }
 
 export function getNextStage(current: RentalStage): RentalStage | null {

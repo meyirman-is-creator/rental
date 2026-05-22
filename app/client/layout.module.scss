@@ -102,9 +102,8 @@
 
 /* ─── Bottom Navigation ────────────────────────────────── */
 .bottomNav {
-  display: flex;
-  align-items: stretch;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   width: 100%;
   box-sizing: border-box;
   gap: 0;
@@ -122,21 +121,20 @@
 }
 
 .navItem {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 100%;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  padding: 6px 2px 8px;
+  padding: 6px 4px 8px;
   text-decoration: none;
   color: var(--muted-2);
   font: inherit;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.2;
+  letter-spacing: 0.02em;
   transition: color 0.2s, background 0.2s;
   -webkit-tap-highlight-color: transparent;
   border-radius: 10px;
@@ -144,6 +142,7 @@
   background: transparent;
   border: 0;
   cursor: pointer;
+  user-select: none;
 
   & > span:last-child {
     max-width: 100%;
@@ -227,41 +226,6 @@
     color: var(--accent);
     background: rgba(241, 124, 23, 0.18);
   }
-}
-
-/* ─── Баланс (+ в круге) ─ */
-.balanceNavIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--text-1);
-  color: var(--bg);
-  flex-shrink: 0;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-  transition: background 0.2s, color 0.2s;
-
-  .navItemActive & {
-    background: var(--accent);
-    color: #fff;
-  }
-}
-
-:global([data-theme="dark"]) .balanceNavIcon {
-  background: #fff;
-  color: #0e0f12;
-}
-
-:global([data-theme="dark"]) .navItemActive .balanceNavIcon {
-  background: var(--accent);
-  color: #fff;
-}
-
-.navItem .balanceNavIcon svg {
-  width: 18px;
-  height: 18px;
 }
 
 /* ─── Tablet / Desktop ─────────────────────────────────── */

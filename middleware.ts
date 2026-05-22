@@ -267,7 +267,7 @@ export async function middleware(request: NextRequest) {
     }
   } else {
     if (pathname.startsWith("/mechanic")) {
-      return makeResponse(request, "/client/map", meForCookie);
+      return makeResponse(request, "/client/vehicles/map", meForCookie);
     }
   }
 

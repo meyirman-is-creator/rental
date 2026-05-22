@@ -37,6 +37,8 @@ export enum CarAutoClass {
   C = "C",
 }
 
+import type { AppShowcaseChauffeurInfo } from "./showcase-types";
+
 export interface Car {
   id: string;
   name: string;
@@ -67,4 +69,6 @@ export interface Car {
   color: string | null;
   description: string | null;
   rating: number | null;
+  chauffeur?: AppShowcaseChauffeurInfo;
+  is_new?: boolean;
 }

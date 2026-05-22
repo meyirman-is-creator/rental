@@ -14,7 +14,7 @@ export default function ReservedPage() {
 
   const handleCancel = useCallback(() => {
     dispatch(clearRental());
-    router.push("/client/map");
+    router.push("/client/vehicles/map");
   }, [dispatch, router]);
 
   return (

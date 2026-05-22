@@ -1,0 +1,103 @@
+export interface AppShowcaseChauffeurInfo {
+  chauffeur_enabled: boolean;
+  rental_driver_mode: "CLASSIC_ONLY" | "CHAUFFEUR_ONLY" | "BOTH" | string;
+  rental_driver_mode_display: string;
+  rental_driver_mode_hint: string;
+  chauffeur_driver_package_amount_minor: number;
+  chauffeur_bodyguard_unit_amount_minor: number;
+  chauffeur_driver_hourly_amount_minor: number;
+  chauffeur_owner_driver_12h_amount_minor: number;
+  chauffeur_bodyguard_hourly_amount_minor: number;
+  chauffeur_owner_bodyguard_12h_amount_minor: number;
+  chauffeur_bodyguard_count_min: number;
+  chauffeur_bodyguard_count_max: number;
+  chauffeur_bodyguard_count_default: number;
+  chauffeur_currency: string;
+  chauffeur_detail_hint_text: string | null;
+  chauffeur_manager_phone: string | null;
+}
+
+export interface AppShowcaseCarPublicItem {
+  id: string;
+  name: string;
+  plate_number: string;
+  price_per_minute: number;
+  price_per_hour: number;
+  price_per_day: number;
+  open_fee: number;
+  minutes_tariff_enabled?: boolean;
+  hourly_tariff_enabled?: boolean;
+  hourly_min_hours?: number;
+  sort_order: number;
+  collection: string;
+  auto_class?: string | null;
+  body_type?: string | null;
+  color?: string | null;
+  description?: string | null;
+  is_new?: boolean;
+  photos?: unknown[] | null;
+  rating?: number | null;
+  transmission_type?: string | null;
+  year?: number | null;
+  status?: string | null;
+  chauffeur?: AppShowcaseChauffeurInfo | null;
+}
+
+export interface AppShowcaseCarsPublicResponse {
+  collection: string;
+  cars: AppShowcaseCarPublicItem[];
+}
+
+export interface ShowcaseLiveFields {
+  latitude: number | null;
+  longitude: number | null;
+  course: number | null;
+  speed: number | null;
+  status: string | null;
+  updatedAt: string | null;
+}
+
+export interface ShowcaseCarBase {
+  id: string;
+  name: string;
+  plate_number: string;
+  price_per_minute: number;
+  price_per_hour: number;
+  price_per_day: number;
+  open_fee: number;
+  minutes_tariff_enabled: boolean;
+  hourly_tariff_enabled: boolean;
+  hourly_min_hours: number;
+  sort_order: number;
+  collection: string;
+  auto_class: string | null;
+  body_type: string;
+  color: string | null;
+  description: string | null;
+  is_new: boolean;
+  photos: string[];
+  rating: number | null;
+  transmission_type: string | null;
+  year: number | null;
+  status: string;
+  chauffeur: AppShowcaseChauffeurInfo;
+}
+
+export const EMPTY_CHAUFFEUR_INFO: AppShowcaseChauffeurInfo = {
+  chauffeur_enabled: false,
+  rental_driver_mode: "CLASSIC_ONLY",
+  rental_driver_mode_display: "",
+  rental_driver_mode_hint: "",
+  chauffeur_driver_package_amount_minor: 0,
+  chauffeur_bodyguard_unit_amount_minor: 0,
+  chauffeur_driver_hourly_amount_minor: 0,
+  chauffeur_owner_driver_12h_amount_minor: 0,
+  chauffeur_bodyguard_hourly_amount_minor: 0,
+  chauffeur_owner_bodyguard_12h_amount_minor: 0,
+  chauffeur_bodyguard_count_min: 0,
+  chauffeur_bodyguard_count_max: 0,
+  chauffeur_bodyguard_count_default: 0,
+  chauffeur_currency: "KZT",
+  chauffeur_detail_hint_text: null,
+  chauffeur_manager_phone: null,
+};

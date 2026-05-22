@@ -3,7 +3,7 @@
 import { Marker, useMap } from "react-map-gl/mapbox";
 import { useState, useEffect, useMemo } from "react";
 import { Car } from "@/entities/client/vehicle";
-import styles from "@/page-layers/client/map/ui/client-map-page.module.scss";
+import styles from "@/page-layers/client/vehicles/map/ui/client-map-page.module.scss";
 
 export function ClientMapCarMarkerMapbox({
   car,

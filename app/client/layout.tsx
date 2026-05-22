@@ -7,18 +7,17 @@ import {
   Map as MapIcon,
   List as ListIcon,
   Menu as MenuIcon,
-  Plus,
+  Wallet,
   Headphones,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
-import { useVehiclesSubscription } from "@/entities/client/vehicle";
 import {
   ClientAppHeaderProvider,
   useClientAppHeader,
 } from "@/shared/lib/client-app-header";
-import { ClientMapSupports } from "@/widgets/client/map";
+import { ClientMapSupports } from "@/widgets/client/vehicles/map";
 import styles from "./layout.module.scss";
 
 function ClientAppHeaderBar() {
@@ -45,7 +44,6 @@ export default function ClientLayout({
   const user = useAppSelector(selectUser);
   const unreadNotificationsCount = user?.unreadNotificationsCount ?? 0;
   const menuUnreadDot = unreadNotificationsCount > 0;
-  useVehiclesSubscription();
 
   const [supportOpen, setSupportOpen] = useState(false);
 
@@ -55,22 +53,22 @@ export default function ClientLayout({
     pathname.includes("/after-rental") ||
     pathname.includes("/delivery");
 
-  const isMapActive = pathname === "/client/map";
-  const isListActive = pathname === "/client/list";
+  const isMapActive = pathname === "/client/vehicles/map";
+  const isListActive = pathname === "/client/vehicles/list";
   const isMenuActive = pathname === "/client/menu";
   const isWalletActive = pathname === "/client/wallet";
 
   return (
     <div className={styles.layout}>
       <ClientAppHeaderProvider>
-        {!isRentalFlow && <ClientAppHeaderBar />}
+        {!isRentalFlow && !isListActive && <ClientAppHeaderBar />}
 
         <main className={styles.content}>{children}</main>
 
         {!isRentalFlow && (
           <nav className={styles.bottomNav}>
             <Link
-              href="/client/map"
+              href="/client/vehicles/map"
               className={`${styles.navItem} ${isMapActive ? styles.navItemActive : ""}`}
               aria-current={isMapActive ? "page" : undefined}
             >
@@ -78,7 +76,7 @@ export default function ClientLayout({
               <span>{t("nav.map")}</span>
             </Link>
             <Link
-              href="/client/list"
+              href="/client/vehicles/list"
               className={`${styles.navItem} ${isListActive ? styles.navItemActive : ""}`}
               aria-current={isListActive ? "page" : undefined}
             >
@@ -90,9 +88,7 @@ export default function ClientLayout({
               className={`${styles.navItem} ${isWalletActive ? styles.navItemActive : ""}`}
               aria-current={isWalletActive ? "page" : undefined}
             >
-              <span className={styles.balanceNavIcon}>
-                <Plus size={16} strokeWidth={2.4} aria-hidden />
-              </span>
+              <Wallet size={22} strokeWidth={1.8} aria-hidden />
               <span>{t("nav.balance")}</span>
             </Link>
             <button

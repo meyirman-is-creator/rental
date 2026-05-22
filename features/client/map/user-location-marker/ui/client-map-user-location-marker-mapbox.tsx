@@ -1,7 +1,7 @@
 "use client";
 
 import { Marker } from "react-map-gl/mapbox";
-import styles from "@/page-layers/client/map/ui/client-map-page.module.scss";
+import styles from "@/page-layers/client/vehicles/map/ui/client-map-page.module.scss";
 
 type UserPosition = { lat: number; lng: number };
 

@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { MdClose } from "react-icons/md";
 import { useTranslations } from "next-intl";
-import styles from "@/page-layers/client/map/ui/client-map-page.module.scss";
+import styles from "@/page-layers/client/vehicles/map/ui/client-map-page.module.scss";
 
 export function ClientMapViewContract({
   url,

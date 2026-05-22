@@ -14,7 +14,7 @@ export function useRentalGuard(expectedStage: RentalStage) {
 
   useEffect(() => {
     if (!rental) {
-      router.replace("/client/map");
+      router.replace("/client/vehicles/map");
       return;
     }
     const expectedRoute = getRouteForStage(rental.stage);

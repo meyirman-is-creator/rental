@@ -64,7 +64,7 @@ export function useChangeEmail() {
   }, []);
 
   const backHref = fromClient
-    ? "/client/list"
+    ? "/client/vehicles/list"
     : `/auth/registration/verify-sms?${searchParams.toString()}`;
 
   return {

@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { MdClose, MdChevronRight } from "react-icons/md";
 import { useTranslations } from "next-intl";
 import { ClientMapViewContract } from "@/features/client/contract/view-contract";
-import styles from "@/page-layers/client/map/ui/client-map-page.module.scss";
+import styles from "@/page-layers/client/vehicles/map/ui/client-map-page.module.scss";
 
 const RENTAL_MAIN_CONTRACT_URL = "/docs/html/rental_main_contract.html";
 

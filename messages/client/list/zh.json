@@ -1,6 +1,10 @@
 {
   "title": "车辆列表",
   "availableCars": "可用车辆：{count}",
+  "toolbar": {
+    "collapse": "隐藏过滤器",
+    "expand": "显示过滤器"
+  },
   "search": {
     "placeholder": "按名称搜索...",
     "label": "搜索车辆",
@@ -9,14 +13,26 @@
   "filters": {
     "bodyType": "车身类型",
     "bodyTypeSubtitle": "选择一种或多种类型",
-    "freeOnly": "仅空闲"
+    "freeOnly": "仅空闲",
+    "withoutChauffeur": "无司机"
   },
   "card": {
     "free": "空闲",
     "rented": "已租出",
+    "occupied": "占用",
+    "newBadge": "新车",
+    "onlyWithChauffeur": "仅含司机",
+    "hourWithMin": "小时（从 {hours} 小时起）",
+    "book": "预订",
+    "chauffeurHourly": "按小时",
+    "chauffeurTwelve": "12小时",
+    "chauffeurRental": "含司机租车",
+    "chauffeurBodyguard": "附加：保镖",
     "prevPhoto": "上一张照片",
     "nextPhoto": "下一张照片",
     "photo": "照片 {number}"
   },
-  "empty": "未找到"
+  "empty": "未找到",
+  "loadError": "加载列表失败",
+  "retry": "重试"
 }

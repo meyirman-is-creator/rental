@@ -93,7 +93,7 @@ export function getRedirectAfterLogin(user: User): string {
   if (!step) {
     return (user.role ?? "").toLowerCase() === "mechanic"
       ? "/mechanic/map"
-      : "/client/map";
+      : "/client/vehicles/map";
   }
   return STEP_ROUTE_MAP[step.step](user);
 }
