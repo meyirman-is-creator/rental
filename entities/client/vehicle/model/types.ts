@@ -71,4 +71,5 @@ export interface Car {
   rating: number | null;
   chauffeur?: AppShowcaseChauffeurInfo;
   is_new?: boolean;
+  rental_deadline?: string | null;
 }

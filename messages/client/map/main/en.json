@@ -62,6 +62,9 @@
     "email": "Email",
     "copyEmail": "Copy email",
     "copied": "Copied",
-    "understand": "Got it"
+    "understand": "Got it",
+    "themeToggle": "Switch theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme"
   }
 }

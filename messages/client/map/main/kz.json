@@ -62,6 +62,9 @@
     "email": "Пошта",
     "copyEmail": "Поштаны көшіру",
     "copied": "Көшірілді",
-    "understand": "Түсінікті"
+    "understand": "Түсінікті",
+    "themeToggle": "Тақырыпты ауыстыру",
+    "themeLight": "Ашық тақырып",
+    "themeDark": "Қара тақырып"
   }
 }

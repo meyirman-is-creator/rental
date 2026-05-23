@@ -22,6 +22,7 @@
     "occupied": "Бос емес",
     "newBadge": "Жаңа",
     "onlyWithChauffeur": "Тек жүргізушімен",
+    "freesAt": "Босайды ~ {time}",
     "hourWithMin": "сағ ({hours} сағ-нан)",
     "book": "Брондау",
     "chauffeurHourly": "Сағат сайын",

@@ -40,6 +40,7 @@ export interface AppShowcaseCarPublicItem {
   transmission_type?: string | null;
   year?: number | null;
   status?: string | null;
+  rental_deadline?: string | null;
   chauffeur?: AppShowcaseChauffeurInfo | null;
 }
 
@@ -54,6 +55,7 @@ export interface ShowcaseLiveFields {
   course: number | null;
   speed: number | null;
   status: string | null;
+  rental_deadline: string | null;
   updatedAt: string | null;
 }
 
@@ -80,6 +82,7 @@ export interface ShowcaseCarBase {
   transmission_type: string | null;
   year: number | null;
   status: string;
+  rental_deadline: string | null;
   chauffeur: AppShowcaseChauffeurInfo;
 }
 

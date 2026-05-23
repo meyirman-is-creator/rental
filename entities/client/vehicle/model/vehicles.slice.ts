@@ -74,6 +74,7 @@ const vehiclesSlice = createSlice({
           course: p.c,
           speed: p.s,
           status: p.st,
+          rental_deadline: p.d ?? null,
           updatedAt,
         };
       }

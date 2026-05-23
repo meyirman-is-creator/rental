@@ -22,6 +22,7 @@
     "occupied": "Занят",
     "newBadge": "Новинка",
     "onlyWithChauffeur": "Только с водителем",
+    "freesAt": "Освободится ~ {time}",
     "hourWithMin": "час (от {hours} ч)",
     "book": "Забронировать",
     "chauffeurHourly": "Почасово",

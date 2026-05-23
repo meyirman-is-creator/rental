@@ -22,6 +22,7 @@
     "occupied": "占用",
     "newBadge": "新车",
     "onlyWithChauffeur": "仅含司机",
+    "freesAt": "约 {time} 可用",
     "hourWithMin": "小时（从 {hours} 小时起）",
     "book": "预订",
     "chauffeurHourly": "按小时",

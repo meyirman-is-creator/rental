@@ -5,6 +5,8 @@ export interface CarPosition {
   c: number | null;
   s: number | null;
   st: string | null;
+  /** rental_deadline ISO — присутствует только для машин в IN_USE */
+  d?: string | null;
 }
 
 export interface CarPositionsMessage {

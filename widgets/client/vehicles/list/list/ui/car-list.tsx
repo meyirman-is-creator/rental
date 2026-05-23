@@ -12,6 +12,22 @@ import { CarListCardPrices } from "./car-list-card-prices";
 import { CarListCardChauffeurOnly } from "./car-list-card-chauffeur-only";
 import styles from "./car-list.module.scss";
 
+function formatDeadline(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  const today = new Date();
+  const sameDay =
+    d.getFullYear() === today.getFullYear() &&
+    d.getMonth() === today.getMonth() &&
+    d.getDate() === today.getDate();
+  if (sameDay) return `${hh}:${mm}`;
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mo = String(d.getMonth() + 1).padStart(2, "0");
+  return `${dd}.${mo} ${hh}:${mm}`;
+}
+
 function CardPhotoSlider({
   photos,
   name,
@@ -133,6 +149,12 @@ function CarListCardRegular({
         <div className={styles.cardBottomLeft}>
           <h3 className={styles.cardName}>{car.name}</h3>
           <CarListCardStatus status={car.status} />
+          {!isFree && car.rental_deadline && (
+            <span className={styles.deadlineNote}>
+              <span className={styles.deadlineDot} aria-hidden />
+              {t("freesAt", { time: formatDeadline(car.rental_deadline) })}
+            </span>
+          )}
         </div>
         <span className={styles.cardPlate}>{car.plate_number}</span>
       </div>

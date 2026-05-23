@@ -56,6 +56,8 @@ export const selectShowcaseVehicles = createSelector(
         rating: base.rating,
         chauffeur: base.chauffeur,
         is_new: base.is_new,
+        rental_deadline:
+          live?.rental_deadline ?? base.rental_deadline ?? null,
       });
     }
     return result;

@@ -22,6 +22,7 @@
     "occupied": "Busy",
     "newBadge": "New",
     "onlyWithChauffeur": "Chauffeur only",
+    "freesAt": "Free at ~ {time}",
     "hourWithMin": "hour (from {hours} h)",
     "book": "Reserve",
     "chauffeurHourly": "Hourly",

@@ -93,6 +93,7 @@ export function mapShowcaseItemToBase(
     transmission_type: item.transmission_type ?? null,
     year: item.year ?? null,
     status: (item.status ?? "FREE").toString(),
+    rental_deadline: item.rental_deadline ?? null,
     chauffeur: normalizeChauffeur(item.chauffeur),
   };
 }
