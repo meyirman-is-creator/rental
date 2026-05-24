@@ -6,6 +6,11 @@
   "zoomIn": "放大",
   "zoomOut": "缩小",
   "myLocation": "我的位置",
+  "legend": {
+    "title": "图例",
+    "ridingZone": "可行驶区域边界",
+    "completionZone": "可还车区域边界"
+  },
   "sheet": {
     "collapse": "收起",
     "expand": "展开",

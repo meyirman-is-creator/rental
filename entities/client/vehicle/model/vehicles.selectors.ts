@@ -58,6 +58,8 @@ export const selectShowcaseVehicles = createSelector(
         is_new: base.is_new,
         rental_deadline:
           live?.rental_deadline ?? base.rental_deadline ?? null,
+        show_on_client_map:
+          live?.show_on_client_map ?? base.show_on_client_map,
       });
     }
     return result;

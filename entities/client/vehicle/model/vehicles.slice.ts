@@ -68,6 +68,8 @@ const vehiclesSlice = createSlice({
       const updatedAt = new Date().toISOString();
       for (const p of action.payload) {
         if (!state.showcase.baseById[p.i]) continue;
+        const showOnClientMap =
+          p.m ?? p.show_on_client_map ?? null;
         state.showcase.liveById[p.i] = {
           latitude: p.la,
           longitude: p.lo,
@@ -76,6 +78,7 @@ const vehiclesSlice = createSlice({
           status: p.st,
           rental_deadline: p.d ?? null,
           updatedAt,
+          show_on_client_map: showOnClientMap,
         };
       }
     },

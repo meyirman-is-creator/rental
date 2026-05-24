@@ -61,7 +61,7 @@ export default function ClientLayout({
   return (
     <div className={styles.layout}>
       <ClientAppHeaderProvider>
-        {!isRentalFlow && !isListActive && <ClientAppHeaderBar />}
+        {!isRentalFlow && !isListActive && !isMapActive && <ClientAppHeaderBar />}
 
         <main className={styles.content}>{children}</main>
 

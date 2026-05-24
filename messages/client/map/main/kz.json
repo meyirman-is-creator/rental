@@ -6,6 +6,11 @@
   "zoomIn": "Үлкейту",
   "zoomOut": "Кішірейту",
   "myLocation": "Менің орналасуым",
+  "legend": {
+    "title": "Шартты белгілер",
+    "ridingZone": "Жүру аймағының шекарасы",
+    "completionZone": "Жалдауды аяқтау аймағының шекарасы"
+  },
   "sheet": {
     "collapse": "Жию",
     "expand": "Жаю",

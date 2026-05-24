@@ -7,10 +7,12 @@ import { Car } from "@/entities/client/vehicle";
 import { ClientMapServiceZonePolygonMapbox } from "@/features/client/map/service-zone-polygon";
 import { ClientMapUserLocationMarkerMapbox } from "@/features/client/map/user-location-marker";
 import { ClientMapCarMarkerMapbox } from "@/features/client/map/vehicle-marker";
+import { useTheme } from "@/shared/lib/theme";
 import type { ClientMapViewState } from "../map-view.types";
 import styles from "../map-view.module.scss";
 
-const MAPBOX_STYLE = "mapbox://styles/mapbox/streets-v12";
+const MAPBOX_STYLE_LIGHT = "mapbox://styles/mapbox/streets-v12";
+const MAPBOX_STYLE_DARK = "mapbox://styles/mapbox/dark-v11";
 
 const ZOOM = { MIN: 10, MAX: 18, DEFAULT: 13, CAR_FOCUS: 15 } as const;
 const BOUNDS: [[number, number], [number, number]] = [
@@ -40,6 +42,10 @@ export function MapView({
   onCarClick,
   mapboxAccessToken,
 }: MapViewProps) {
+  const { resolved } = useTheme();
+  const mapStyle =
+    resolved === "dark" ? MAPBOX_STYLE_DARK : MAPBOX_STYLE_LIGHT;
+
   const handleMove = useCallback(
     (evt: ViewStateChangeEvent) => {
       onMove(evt);
@@ -58,7 +64,7 @@ export function MapView({
           minZoom={ZOOM.MIN}
           maxZoom={ZOOM.MAX}
           maxBounds={BOUNDS}
-          mapStyle={MAPBOX_STYLE}
+          mapStyle={mapStyle}
           attributionControl={false}
           style={{ width: "100%", height: "100%" }}
           dragRotate={false}

@@ -14,18 +14,15 @@ import { useTranslations } from "next-intl";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
 import {
-  selectVehicles,
+  selectShowcaseVehicles,
   setSelectedCar,
   selectSelectedCar,
-  useVehiclesSubscription,
+  useShowcaseWithPositions,
+  carStatusBucket,
 } from "@/entities/client/vehicle";
 import { useSelectVehicleOnMap } from "@/features/client/vehicles/map/select-on-map";
 import type { ClientMapViewState } from "@/features/client/map/lib/map-view-state";
-import {
-  MdAdd,
-  MdRemove,
-  MdMyLocation,
-} from "react-icons/md";
+import { Plus, Minus, LocateFixed } from "lucide-react";
 import styles from "./client-map-page.module.scss";
 import { ClientMapCarBottomSheet } from "@/widgets/client/vehicles/map";
 
@@ -53,7 +50,7 @@ const MapView = dynamic(
 
 // ─── Main Map Page ──────────────────────────────────────────────
 export function ClientMapPage() {
-  useVehiclesSubscription();
+  useShowcaseWithPositions("default");
 
   const dispatch = useAppDispatch();
   const selectedCar = useAppSelector(selectSelectedCar);
@@ -76,16 +73,17 @@ export function ClientMapPage() {
     setIsMounted(true);
   }, []);
 
-  const vehicles = useAppSelector(selectVehicles);
+  const vehicles = useAppSelector(selectShowcaseVehicles);
   const validCars = useMemo(
     () =>
       vehicles.filter(
         (c) =>
           c.latitude != null &&
           c.longitude != null &&
-          c.status.toUpperCase() === "FREE"
+          carStatusBucket(c.status) === "free" &&
+          c.show_on_client_map !== false,
       ),
-    [vehicles]
+    [vehicles],
   );
 
   const [viewState, setViewState] = useState<ClientMapViewState>(INITIAL_VIEW);
@@ -211,7 +209,7 @@ export function ClientMapPage() {
           }
           aria-label={t("zoomIn")}
         >
-          <MdAdd size={20} aria-hidden />
+          <Plus size={20} strokeWidth={2} aria-hidden />
         </button>
         <button
           type="button"
@@ -224,7 +222,7 @@ export function ClientMapPage() {
           }
           aria-label={t("zoomOut")}
         >
-          <MdRemove size={20} aria-hidden />
+          <Minus size={20} strokeWidth={2} aria-hidden />
         </button>
         <button
           type="button"
@@ -233,9 +231,36 @@ export function ClientMapPage() {
           aria-label={t("myLocation")}
           title={t("myLocation")}
         >
-          <MdMyLocation size={22} aria-hidden />
+          <LocateFixed size={22} strokeWidth={2} aria-hidden />
         </button>
       </div>
+
+      {!selectedCar && (
+        <div
+          className={styles.legend}
+          role="group"
+          aria-label={t("legend.title")}
+        >
+          <div className={styles.legendRow}>
+            <span
+              className={`${styles.legendSwatch} ${styles.legendSwatchRiding}`}
+              aria-hidden
+            />
+            <span className={styles.legendLabel}>
+              {t("legend.ridingZone")}
+            </span>
+          </div>
+          <div className={styles.legendRow}>
+            <span
+              className={`${styles.legendSwatch} ${styles.legendSwatchCompletion}`}
+              aria-hidden
+            />
+            <span className={styles.legendLabel}>
+              {t("legend.completionZone")}
+            </span>
+          </div>
+        </div>
+      )}
 
       {selectedCar && (
         <ClientMapCarBottomSheet

@@ -6,6 +6,11 @@
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
   "myLocation": "My location",
+  "legend": {
+    "title": "Legend",
+    "ridingZone": "Driving zone boundary",
+    "completionZone": "Rental return zone boundary"
+  },
   "sheet": {
     "collapse": "Collapse",
     "expand": "Expand",

@@ -58,5 +58,6 @@ export function mapVehicleToCar(v: any): Car {
     color: v.color ?? null,
     description: v.description ?? null,
     rating: v.rating ?? null,
+    show_on_client_map: v.show_on_client_map ?? true,
   };
 }

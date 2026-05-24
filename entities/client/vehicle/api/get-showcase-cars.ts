@@ -95,5 +95,6 @@ export function mapShowcaseItemToBase(
     status: (item.status ?? "FREE").toString(),
     rental_deadline: item.rental_deadline ?? null,
     chauffeur: normalizeChauffeur(item.chauffeur),
+    show_on_client_map: item.show_on_client_map ?? true,
   };
 }

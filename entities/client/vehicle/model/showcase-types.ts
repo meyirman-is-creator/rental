@@ -42,6 +42,7 @@ export interface AppShowcaseCarPublicItem {
   status?: string | null;
   rental_deadline?: string | null;
   chauffeur?: AppShowcaseChauffeurInfo | null;
+  show_on_client_map?: boolean | null;
 }
 
 export interface AppShowcaseCarsPublicResponse {
@@ -57,6 +58,7 @@ export interface ShowcaseLiveFields {
   status: string | null;
   rental_deadline: string | null;
   updatedAt: string | null;
+  show_on_client_map: boolean | null;
 }
 
 export interface ShowcaseCarBase {
@@ -84,6 +86,7 @@ export interface ShowcaseCarBase {
   status: string;
   rental_deadline: string | null;
   chauffeur: AppShowcaseChauffeurInfo;
+  show_on_client_map: boolean;
 }
 
 export const EMPTY_CHAUFFEUR_INFO: AppShowcaseChauffeurInfo = {

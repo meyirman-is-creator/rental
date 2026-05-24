@@ -7,7 +7,12 @@ import {
 import { POLYGON_ZONE_FOR_RIDING } from "@/shared/constants/polygonZoneForRiding";
 import { Source, Layer } from "react-map-gl/mapbox";
 import { useMemo } from "react";
+import { useTheme } from "@/shared/lib/theme";
 import type { FillLayer, LineLayer } from "mapbox-gl";
+
+const RED = "#DC2626";
+const ACCENT_ORANGE = "#f17c17";
+const BLACK = "#1a1a1a";
 
 const ensureClosed = (coords: number[][]) => {
   if (
@@ -21,22 +26,16 @@ const ensureClosed = (coords: number[][]) => {
 
 const reverseRing = (coords: number[][]) => [...coords].reverse();
 
-// Зона завершения аренды (внутренняя, polygon.ts)
+// Зона завершения аренды (внутренняя, polygon.ts) — вне неё ездить можно, но завершить аренду нельзя
 const completionZoneCoords = POLYGON_COORDS.map((p) => [p.lng, p.lat]);
 ensureClosed(completionZoneCoords);
 
-// Зона езды (внешняя, map.json)
+// Зона езды (внешняя, map.json) — вне неё ездить вообще нельзя
 const ridingZoneCoords = POLYGON_ZONE_FOR_RIDING.map((p) => [p.lng, p.lat]);
 ensureClosed(ridingZoneCoords);
 
 const bgCoords = BACKGROUND_POLYGON_COORDS.map((p) => [p.lng, p.lat]);
-if (
-  bgCoords.length > 0 &&
-  (bgCoords[0][0] !== bgCoords[bgCoords.length - 1][0] ||
-    bgCoords[0][1] !== bgCoords[bgCoords.length - 1][1])
-) {
-  bgCoords.push(bgCoords[0]);
-}
+ensureClosed(bgCoords);
 
 // Красный фон: вне зоны езды (дырка = зона езды)
 const backgroundWithHoleGeoJSON: GeoJSON.Feature<GeoJSON.Polygon> = {
@@ -48,22 +47,17 @@ const backgroundWithHoleGeoJSON: GeoJSON.Feature<GeoJSON.Polygon> = {
   },
 };
 
-// Зона езды (прозрачная заливка, с дыркой под зону завершения если различаются)
-const ridingZonesEqual =
-  ridingZoneCoords.length === completionZoneCoords.length &&
-  JSON.stringify(ridingZoneCoords[0]) === JSON.stringify(completionZoneCoords[0]);
-const ridingZoneGeoJSON: GeoJSON.Feature<GeoJSON.Polygon> = {
+// Граница зоны езды (map.json)
+const ridingZoneLineGeoJSON: GeoJSON.Feature<GeoJSON.Polygon> = {
   type: "Feature",
   properties: {},
   geometry: {
     type: "Polygon",
-    coordinates: ridingZonesEqual
-      ? [ridingZoneCoords]
-      : [ridingZoneCoords, reverseRing(completionZoneCoords)],
+    coordinates: [ridingZoneCoords],
   },
 };
 
-// Зона завершения — только контур (заливка прозрачна)
+// Зона завершения — только контур
 const completionZoneGeoJSON: GeoJSON.Feature<GeoJSON.Polygon> = {
   type: "Feature",
   properties: {},
@@ -78,55 +72,8 @@ const backgroundFillLayer: FillLayer = {
   type: "fill",
   source: "client-map-service-zone-background",
   paint: {
-    "fill-color": "#DC2626",
+    "fill-color": RED,
     "fill-opacity": 0.4,
-  },
-};
-
-const ridingZoneFillLayer: FillLayer = {
-  id: "client-map-riding-zone-fill",
-  type: "fill",
-  source: "client-map-riding-zone",
-  paint: {
-    "fill-color": "#16A34A",
-    "fill-opacity": 0,
-  },
-};
-
-const completionZoneFillLayer: FillLayer = {
-  id: "client-map-completion-zone-fill",
-  type: "fill",
-  source: "client-map-completion-zone",
-  paint: {
-    "fill-color": "#86EFAC",
-    "fill-opacity": 0,
-  },
-};
-
-// Граница зоны завершения (polygon.ts) — чёрная, штриховая
-const completionZoneLineLayer: LineLayer = {
-  id: "client-map-completion-zone-border",
-  type: "line",
-  source: "client-map-completion-zone",
-  paint: {
-    "line-color": "#1a1a1a",
-    "line-width": 2,
-    "line-dasharray": [3, 2],
-    "line-opacity": 1,
-  },
-  layout: {
-    "line-cap": "butt",
-    "line-join": "round",
-  },
-};
-
-// Граница зоны езды (map.json) — красная
-const ridingZoneLineGeoJSON: GeoJSON.Feature<GeoJSON.Polygon> = {
-  type: "Feature",
-  properties: {},
-  geometry: {
-    type: "Polygon",
-    coordinates: [ridingZoneCoords],
   },
 };
 
@@ -135,45 +82,59 @@ const ridingZoneLineLayer: LineLayer = {
   type: "line",
   source: "client-map-riding-zone-border",
   paint: {
-    "line-color": "#DC2626",
+    "line-color": RED,
     "line-width": 2,
     "line-opacity": 1,
   },
 };
 
 export function ClientMapServiceZonePolygonMapbox() {
-  const sources = useMemo(
-    () => (
-      <>
-        <Source
-          id="client-map-service-zone-background"
-          type="geojson"
-          data={backgroundWithHoleGeoJSON}
-        >
-          <Layer {...backgroundFillLayer} />
-        </Source>
-        <Source id="client-map-riding-zone" type="geojson" data={ridingZoneGeoJSON}>
-          <Layer {...ridingZoneFillLayer} />
-        </Source>
-        <Source
-          id="client-map-riding-zone-border"
-          type="geojson"
-          data={ridingZoneLineGeoJSON}
-        >
-          <Layer {...ridingZoneLineLayer} />
-        </Source>
-        <Source
-          id="client-map-completion-zone"
-          type="geojson"
-          data={completionZoneGeoJSON}
-        >
-          <Layer {...completionZoneFillLayer} />
-          <Layer {...completionZoneLineLayer} />
-        </Source>
-      </>
-    ),
-    [],
+  const { resolved } = useTheme();
+  const completionLineColor = resolved === "dark" ? ACCENT_ORANGE : BLACK;
+
+  // Граница зоны завершения (polygon.ts): чёрная пунктирная в светлой теме, оранжевая — в тёмной
+  const completionZoneLineLayer = useMemo<LineLayer>(
+    () => ({
+      id: "client-map-completion-zone-border",
+      type: "line",
+      source: "client-map-completion-zone",
+      paint: {
+        "line-color": completionLineColor,
+        "line-width": 2,
+        "line-dasharray": [3, 2],
+        "line-opacity": 1,
+      },
+      layout: {
+        "line-cap": "butt",
+        "line-join": "round",
+      },
+    }),
+    [completionLineColor],
   );
 
-  return sources;
+  return (
+    <>
+      <Source
+        id="client-map-service-zone-background"
+        type="geojson"
+        data={backgroundWithHoleGeoJSON}
+      >
+        <Layer {...backgroundFillLayer} />
+      </Source>
+      <Source
+        id="client-map-riding-zone-border"
+        type="geojson"
+        data={ridingZoneLineGeoJSON}
+      >
+        <Layer {...ridingZoneLineLayer} />
+      </Source>
+      <Source
+        id="client-map-completion-zone"
+        type="geojson"
+        data={completionZoneGeoJSON}
+      >
+        <Layer {...completionZoneLineLayer} />
+      </Source>
+    </>
+  );
 }

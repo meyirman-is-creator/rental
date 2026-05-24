@@ -72,4 +72,5 @@ export interface Car {
   chauffeur?: AppShowcaseChauffeurInfo;
   is_new?: boolean;
   rental_deadline?: string | null;
+  show_on_client_map?: boolean;
 }

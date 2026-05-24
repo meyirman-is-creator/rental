@@ -7,6 +7,10 @@ export interface CarPosition {
   st: string | null;
   /** rental_deadline ISO — присутствует только для машин в IN_USE */
   d?: string | null;
+  /** show_on_client_map — короткий ключ */
+  m?: boolean | null;
+  /** show_on_client_map — на случай, если бэкенд шлёт полное имя */
+  show_on_client_map?: boolean | null;
 }
 
 export interface CarPositionsMessage {

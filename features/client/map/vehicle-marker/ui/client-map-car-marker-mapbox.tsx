@@ -3,6 +3,7 @@
 import { Marker, useMap } from "react-map-gl/mapbox";
 import { useState, useEffect, useMemo } from "react";
 import { Car } from "@/entities/client/vehicle";
+import { useTheme } from "@/shared/lib/theme";
 import styles from "@/page-layers/client/vehicles/map/ui/client-map-page.module.scss";
 
 export function ClientMapCarMarkerMapbox({
@@ -16,6 +17,9 @@ export function ClientMapCarMarkerMapbox({
 }) {
   const { "client-map": mapRef } = useMap();
   const [zoom, setZoom] = useState(13);
+  const { resolved } = useTheme();
+  const markerImg =
+    resolved === "dark" ? "/carmarker_dark.png" : "/carmarker_light.png";
 
   useEffect(() => {
     const map = mapRef?.getMap();
@@ -38,6 +42,8 @@ export function ClientMapCarMarkerMapbox({
     return { w, h };
   }, [zoom]);
 
+  const withChauffeur = Boolean(car.chauffeur?.chauffeur_enabled);
+
   if (car.latitude == null || car.longitude == null) return null;
 
   return (
@@ -53,7 +59,7 @@ export function ClientMapCarMarkerMapbox({
     >
       <div className={styles.markerWrap}>
         <div
-          className={`${styles.markerLabel} ${isSelected ? styles.markerLabelSelected : ""}`}
+          className={`${styles.markerLabel} ${isSelected ? styles.markerLabelSelected : ""} ${withChauffeur ? styles.markerLabelChauffeur : ""}`}
         >
           <span className={styles.markerName}>{car.name}</span>
           <span className={styles.markerPlate}>{car.plate_number}</span>
@@ -63,7 +69,7 @@ export function ClientMapCarMarkerMapbox({
           style={{ width: size.w, height: size.h }}
         >
           <img
-            src="/carmarker.png"
+            src={markerImg}
             alt=""
             style={{ width: "100%", height: "100%", objectFit: "contain" }}
           />
