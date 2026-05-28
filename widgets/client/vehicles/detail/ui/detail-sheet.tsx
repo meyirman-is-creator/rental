@@ -1,0 +1,97 @@
+"use client";
+
+import React, { useCallback, useRef } from "react";
+import {
+  MdClose,
+  MdKeyboardArrowDown,
+  MdKeyboardArrowUp,
+} from "react-icons/md";
+import { useTranslations } from "next-intl";
+import type { Car } from "@/entities/client/vehicle";
+import { cn } from "@/shared/lib/utils";
+import { ClientVehicleDetail } from "./detail";
+import styles from "./detail-sheet.module.scss";
+
+type Props = {
+  car: Car;
+  expanded: boolean;
+  onExpandToggle: () => void;
+  onClose: () => void;
+};
+
+export function ClientVehicleDetailSheet({
+  car,
+  expanded,
+  onExpandToggle,
+  onClose,
+}: Props) {
+  const t = useTranslations("clientMap.sheet");
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const touchStartY = useRef<number | null>(null);
+  const touchStartTime = useRef<number>(0);
+  const touchStartScrollTop = useRef<number>(0);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStartY.current = e.touches[0].clientY;
+    touchStartTime.current = Date.now();
+    touchStartScrollTop.current = sheetRef.current?.scrollTop ?? 0;
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      if (touchStartY.current === null) return;
+      const deltaY = e.changedTouches[0].clientY - touchStartY.current;
+      const elapsed = Date.now() - touchStartTime.current;
+      const velocity = Math.abs(deltaY) / elapsed;
+      const threshold = 30;
+      const wasAtTop = touchStartScrollTop.current <= 5;
+
+      if (deltaY < -threshold && !expanded) {
+        onExpandToggle();
+      } else if (deltaY > threshold && wasAtTop) {
+        if (expanded) {
+          onExpandToggle();
+        } else if (velocity > 0.4 || deltaY > 100) {
+          onClose();
+        }
+      }
+      touchStartY.current = null;
+    },
+    [expanded, onExpandToggle, onClose]
+  );
+
+  return (
+    <div
+      ref={sheetRef}
+      className={cn(styles.bottomSheet, expanded && styles.bottomSheetExpanded)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      <div className={styles.sheetTop}>
+        <div className={styles.dragHandle} />
+        <button
+          type="button"
+          className={styles.expandBtn}
+          onClick={onExpandToggle}
+          aria-label={expanded ? t("collapse") : t("expand")}
+        >
+          {expanded ? (
+            <MdKeyboardArrowDown size={28} aria-hidden />
+          ) : (
+            <MdKeyboardArrowUp size={28} aria-hidden />
+          )}
+        </button>
+        <button
+          type="button"
+          className={styles.closeBtn}
+          onClick={onClose}
+          aria-label={t("close")}
+        >
+          <MdClose size={24} aria-hidden />
+        </button>
+      </div>
+
+      <ClientVehicleDetail car={car} layout="sheet" />
+    </div>
+  );
+}

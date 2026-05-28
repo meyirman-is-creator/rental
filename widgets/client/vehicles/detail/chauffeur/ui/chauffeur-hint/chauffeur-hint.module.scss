@@ -1,0 +1,23 @@
+.chauffeurHintText {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-tint);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  color: var(--accent-pressed);
+  line-height: 1.4;
+
+  svg {
+    color: var(--accent-pressed);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  span {
+    flex: 1;
+  }
+}

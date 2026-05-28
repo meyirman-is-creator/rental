@@ -1,0 +1,49 @@
+.actionLinks {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-2);
+  overflow: hidden;
+}
+
+.actionLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s;
+
+  &:active {
+    background: var(--surface-2);
+  }
+}
+
+.actionLinkIcon {
+  color: var(--text-1);
+  flex-shrink: 0;
+}
+
+.actionLinkText {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-1);
+  text-align: left;
+}
+
+.actionLinkArrow {
+  color: var(--muted-2);
+  flex-shrink: 0;
+}
+
+.actionLinkDivider {
+  height: 1px;
+  background: var(--line);
+  margin: 0 16px;
+}

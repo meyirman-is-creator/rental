@@ -58,6 +58,45 @@
     "userAgreement": "用户协议"
   },
   "book": "预订 · {price}",
+  "chauffeurBadge": "含司机",
+  "driverMode": {
+    "classic": "无司机",
+    "chauffeur": "含司机"
+  },
+  "detail": {
+    "title": "车辆",
+    "back": "返回",
+    "loading": "正在加载车辆…",
+    "errorTitle": "加载失败",
+    "errorText": "请检查网络连接后重试",
+    "retry": "重试",
+    "notFoundTitle": "未找到车辆",
+    "notFoundText": "此车辆已不可用或已被删除",
+    "backToMap": "返回地图"
+  },
+  "chauffeur": {
+    "calcTitle": "含司机价格",
+    "calcIntro": "行程细节由经理确认。请联系我们预订。",
+    "billHourly": "按小时",
+    "bill12h": "12 小时",
+    "period12h": "× 12 小时",
+    "lineWithDriver": "含司机的车",
+    "bodyguardCheckbox": "添加保镖",
+    "bodyguardCountLabel": "保镖数量",
+    "calcRowBodyguardHourly": "{count} 名保镖 × {hours} 小时",
+    "calcRowBodyguard12h": "{count} 名保镖 × {hours}×12 小时",
+    "totalLabel": "合计",
+    "order": "下单 · {price}",
+    "orderManager": "联系经理 · {price}",
+    "notAvailable": "此车辆不支持含司机租赁",
+    "included": {
+      "title": "包含内容",
+      "fuel": "含燃油",
+      "wash": "洗车服务",
+      "insurance": "全险",
+      "support": "24/7 支持"
+    }
+  },
   "supports": {
     "title": "客服",
     "police": "102 — 警察",

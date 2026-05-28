@@ -58,6 +58,45 @@
     "userAgreement": "Пайдаланушы келісімі"
   },
   "book": "Брондау · {price}",
+  "chauffeurBadge": "Жүргізушімен",
+  "driverMode": {
+    "classic": "Жүргізушісіз",
+    "chauffeur": "Жүргізушімен"
+  },
+  "detail": {
+    "title": "Көлік",
+    "back": "Артқа",
+    "loading": "Көлік мәліметтері жүктелуде…",
+    "errorTitle": "Жүктеу мүмкін болмады",
+    "errorText": "Байланысты тексеріп, қайталап көріңіз",
+    "retry": "Қайталау",
+    "notFoundTitle": "Көлік табылмады",
+    "notFoundText": "Бұл көлік қолжетімсіз немесе жойылған",
+    "backToMap": "Картаға оралу"
+  },
+  "chauffeur": {
+    "calcTitle": "Жүргізушімен құны",
+    "calcIntro": "Сапар мәліметтерін менеджер растайды. Брондау үшін бізге хабарласыңыз.",
+    "billHourly": "Сағаттық",
+    "bill12h": "12 сағат",
+    "period12h": "× 12 сағ",
+    "lineWithDriver": "Жүргізушімен көлік",
+    "bodyguardCheckbox": "Күзет қосу",
+    "bodyguardCountLabel": "Күзетшілер саны",
+    "calcRowBodyguardHourly": "{count} күзетші × {hours} сағ",
+    "calcRowBodyguard12h": "{count} күзетші × {hours}×12 сағ",
+    "totalLabel": "Барлығы",
+    "order": "Тапсырыс беру · {price}",
+    "orderManager": "Менеджермен байланысу · {price}",
+    "notAvailable": "Бұл көлікте жүргізушімен жалдау қолжетімсіз",
+    "included": {
+      "title": "Кіретіні",
+      "fuel": "Жанармай қосылған",
+      "wash": "Көлікті жуу",
+      "insurance": "Толық сақтандыру",
+      "support": "Тәулік бойы қолдау"
+    }
+  },
   "supports": {
     "title": "Қолдау",
     "police": "102 — Полиция",

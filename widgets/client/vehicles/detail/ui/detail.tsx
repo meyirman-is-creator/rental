@@ -1,0 +1,76 @@
+"use client";
+
+import React, { useEffect } from "react";
+import type { Car } from "@/entities/client/vehicle";
+import { cn } from "@/shared/lib/utils";
+import {
+  VehicleHeader,
+  VehiclePhotoSlider,
+  VehicleSpecs,
+  VehicleRequirements,
+  VehicleInsurance,
+  VehicleAdditionalServices,
+  DriverModeToggle,
+} from "../shared";
+import { ClassicSection } from "../classic";
+import { ChauffeurSection } from "../chauffeur";
+import { useDriverView } from "../model/use-driver-view";
+import { isBoth } from "../model/rental-mode";
+import type { DetailLayout, DriverView } from "../model/detail.types";
+import styles from "./detail.module.scss";
+
+type Props = {
+  car: Car;
+  layout?: DetailLayout;
+  forceCalcOpen?: boolean;
+  initialView?: DriverView | null;
+  onDriverViewChange?: (view: DriverView) => void;
+};
+
+export function ClientVehicleDetail({
+  car,
+  layout = "page",
+  forceCalcOpen,
+  initialView,
+  onDriverViewChange,
+}: Props) {
+  const [driverView, setDriverView] = useDriverView(car, initialView);
+  const isChauffeur = driverView === "chauffeur";
+  const both = isBoth(car);
+
+  useEffect(() => {
+    if (!both) return;
+    onDriverViewChange?.(driverView);
+  }, [both, driverView, onDriverViewChange]);
+
+  return (
+    <div className={styles.container} data-layout={layout}>
+      <div
+        className={cn(
+          styles.contentScroll,
+          isChauffeur && styles.contentScrollChauffeur
+        )}
+      >
+        {car.photos && car.photos.length > 0 && (
+          <VehiclePhotoSlider photos={car.photos} name={car.name} />
+        )}
+
+        <div className={styles.stickyHeader}>
+          <VehicleHeader car={car} showChauffeurBadge={isChauffeur} />
+          {both && <DriverModeToggle value={driverView} onChange={setDriverView} />}
+        </div>
+
+        {isChauffeur ? (
+          <ChauffeurSection car={car} layout={layout} />
+        ) : (
+          <ClassicSection car={car} layout={layout} forceCalcOpen={forceCalcOpen} />
+        )}
+
+        <VehicleSpecs car={car} />
+        <VehicleRequirements />
+        <VehicleInsurance />
+        <VehicleAdditionalServices />
+      </div>
+    </div>
+  );
+}

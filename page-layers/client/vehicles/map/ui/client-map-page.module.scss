@@ -171,7 +171,7 @@
   }
 }
 
-/* ─── Marker ───────────────────────────────────────────── */
+/* ─── Marker (используется features/client/map/vehicle-marker) ─── */
 .markerWrap {
   display: flex;
   flex-direction: column;
@@ -289,277 +289,7 @@
   pointer-events: none;
 }
 
-/* ─── Bottom Sheet ─────────────────────────────────────── */
-.bottomSheet {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #fff;
-  border-radius: 20px 20px 0 0;
-  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.12);
-  z-index: 60;
-  padding: 0 20px 24px;
-  padding-top: 0;
-  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  max-height: 70dvh;
-  overflow-y: auto;
-  transition: max-height 0.4s cubic-bezier(0.32, 0.72, 0, 1);
-  will-change: max-height;
-
-  &.bottomSheetExpanded {
-    max-height: 92dvh;
-  }
-}
-
-@keyframes slideUp {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.bottomSheetTop {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 -20px 8px;
-  padding: 8px 20px 4px;
-  position: relative;
-  flex-direction: column;
-}
-
-.sheetDragHandle {
-  width: 36px;
-  height: 4px;
-  border-radius: 2px;
-  background: #d0d0d0;
-  margin-bottom: 6px;
-  flex-shrink: 0;
-}
-
-.sheetExpandBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  background: #f0f0f0;
-  color: #000;
-  border: none;
-  border-radius: 50%;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s;
-
-  &:active {
-    background: #e0e0e0;
-  }
-}
-
-.bottomSheetClose {
-  position: absolute;
-  top: 8px;
-  right: 16px;
-  width: 32px;
-  height: 32px;
-  background: #f0f0f0;
-  color: #000;
-  border: none;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    background: #ddd;
-  }
-}
-
-.bottomSheetContent {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* Липкий блок: изначально в потоке, при скролле остаётся сверху (название авто + тарифы) */
-.sheetStickyHeader {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  background: #fff;
-  margin: 0 -20px;
-  padding: 12px 20px 14px;
-  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.06);
-}
-
-/* ─── Photo Slider ─────────────────────────────────────── */
-.slider {
-  position: relative;
-  width: 100%;
-  height: 180px;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #f0f0f0;
-  flex-shrink: 0;
-}
-
-.sliderTrack {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.sliderSlide {
-  flex: 0 0 100%;
-  width: 100%;
-  height: 100%;
-  scroll-snap-align: center;
-  border: none;
-  padding: 0;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  display: block;
-}
-
-.sliderImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  user-select: none;
-  display: block;
-  pointer-events: none;
-}
-
-.fullscreenPhotoViewer {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: rgba(0, 0, 0, 0.95);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 0;
-  box-sizing: border-box;
-}
-
-.fullscreenPhotoViewerClose {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 44px;
-  height: 44px;
-  border: none;
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  z-index: 1;
-  transition: background 0.2s;
-
-  &:active {
-    background: rgba(255, 255, 255, 0.25);
-  }
-}
-
-.fullscreenPhotoViewerImgWrap {
-  width: 100%;
-  max-height: 100%;
-  overflow: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.fullscreenPhotoViewerImg {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-.fullscreenPhotoViewerBtn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
-  border: none;
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  z-index: 1;
-  transition: background 0.2s;
-
-  &:active {
-    background: rgba(255, 255, 255, 0.35);
-  }
-}
-
-.fullscreenPhotoViewerBtnLeft {
-  left: 16px;
-}
-
-.fullscreenPhotoViewerBtnRight {
-  right: 16px;
-}
-
-.fullscreenPhotoViewerDots {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-  z-index: 1;
-}
-
-.fullscreenPhotoViewerDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  padding: 0;
-  border: none;
-  background: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s;
-
-  &:active {
-    background: rgba(255, 255, 255, 0.6);
-  }
-}
-
-.fullscreenPhotoViewerDotActive {
-  background: #fff;
-}
-
-/* Contract Viewer (договор без перехода на новую вкладку) */
+/* ─── Contract Viewer (используется features/client/contract/view-contract) ─── */
 .contractViewerOverlay {
   position: fixed;
   inset: 0;
@@ -575,15 +305,14 @@
   width: 100%;
   height: 90vh;
   max-height: 90vh;
-  background: #fff;
-  border-radius: 20px 20px 0 0;
+  background: var(--bg);
+  border-radius: var(--r-2xl) var(--r-2xl) 0 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
 }
 
-/* Общие стили шапки панели (договор + пользовательское соглашение), закреплена при скролле */
 .contractViewerHeader,
 .userAgreementHeader {
   top: 0;
@@ -592,8 +321,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 36px 20px 16px;
-  border-bottom: 1px solid #f0f0f0;
-  background: #fff;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
   flex-shrink: 0;
   margin-top: 0px;
   position: sticky;
@@ -602,7 +331,7 @@
 .contractViewerTitle {
   font-size: 18px;
   font-weight: 700;
-  color: #000;
+  color: var(--text-1);
   margin: 0;
   padding-right: 8px;
 }
@@ -611,8 +340,8 @@
   width: 40px;
   height: 40px;
   border: none;
-  background: #f4f4f4;
-  color: #333;
+  background: var(--surface-2);
+  color: var(--text-2);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -622,7 +351,7 @@
   transition: background 0.2s;
 
   &:active {
-    background: #e8e8e8;
+    background: var(--surface-3);
   }
 }
 
@@ -639,7 +368,7 @@
   display: block;
 }
 
-/* User Agreement Modal */
+/* ─── User Agreement Modal (используется features/client/contract/open-user-agreement) ─── */
 .userAgreementOverlay {
   position: fixed;
   inset: 0;
@@ -654,8 +383,8 @@
 .userAgreementPanel {
   width: 100%;
   max-height: 90vh;
-  background: #fff;
-  border-radius: 20px 20px 0 0;
+  background: var(--bg);
+  border-radius: var(--r-2xl) var(--r-2xl) 0 0;
   display: block;
   overflow-y: auto;
   overflow-x: hidden;
@@ -665,7 +394,7 @@
 .userAgreementTitle {
   font-size: 18px;
   font-weight: 700;
-  color: #000;
+  color: var(--text-1);
   margin: 0;
 }
 
@@ -673,8 +402,8 @@
   width: 40px;
   height: 40px;
   border: none;
-  background: #f4f4f4;
-  color: #333;
+  background: var(--surface-2);
+  color: var(--text-2);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -684,7 +413,7 @@
   transition: background 0.2s;
 
   &:active {
-    background: #e8e8e8;
+    background: var(--surface-3);
   }
 }
 
@@ -694,14 +423,14 @@
 
 .userAgreementDescription {
   font-size: 14px;
-  color: #666;
+  color: var(--text-3);
   margin: 0 0 8px;
   line-height: 1.4;
 }
 
 .userAgreementMeta {
   font-size: 12px;
-  color: #999;
+  color: var(--muted);
   margin: 0 0 20px;
 }
 
@@ -716,13 +445,13 @@
 .userAgreementSectionTitle {
   font-size: 15px;
   font-weight: 700;
-  color: #000;
+  color: var(--text-1);
   margin: 0 0 10px;
 }
 
 .userAgreementSectionDesc {
   font-size: 14px;
-  color: #555;
+  color: var(--text-3);
   margin: 0 0 8px;
   line-height: 1.4;
 }
@@ -731,7 +460,7 @@
   margin: 0;
   padding-left: 20px;
   font-size: 14px;
-  color: #333;
+  color: var(--text-2);
   line-height: 1.5;
 
   li {
@@ -745,20 +474,20 @@
   gap: 6px;
   margin-top: 12px;
   padding: 10px 14px;
-  background: #f4f4f4;
+  background: var(--surface-2);
   border: none;
-  border-radius: 10px;
+  border-radius: var(--r-sm);
   font-size: 14px;
   font-weight: 600;
   font-family: inherit;
-  color: #000;
+  color: var(--text-1);
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.2s;
 
   &:active {
-    background: #e8e8e8;
+    background: var(--surface-3);
   }
 }
 
@@ -783,7 +512,7 @@
   }
 
   dt {
-    color: #666;
+    color: var(--text-3);
     margin: 0;
     font-weight: 500;
   }
@@ -791,18 +520,18 @@
   dd {
     margin: 0;
     font-weight: 600;
-    color: #000;
+    color: var(--text-1);
   }
 }
 
 .userAgreementFooter {
   padding-top: 20px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--line);
   margin-top: 8px;
 
   p {
     font-size: 13px;
-    color: #666;
+    color: var(--text-3);
     line-height: 1.5;
     margin: 0 0 8px;
   }
@@ -810,1189 +539,6 @@
 
 .userAgreementCopyright {
   font-size: 12px !important;
-  color: #999 !important;
+  color: var(--muted) !important;
   margin-top: 12px !important;
-}
-
-.sliderBtn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
-  background: rgba(255, 255, 255, 0.85);
-  color: #000;
-  border: none;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  backdrop-filter: blur(4px);
-  transition: background 0.15s;
-
-  &:active {
-    background: rgba(255, 255, 255, 1);
-  }
-}
-
-.sliderBtnLeft {
-  left: 8px;
-}
-
-.sliderBtnRight {
-  right: 8px;
-}
-
-.sliderDots {
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 5px;
-}
-
-.sliderDot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  transition: background 0.2s;
-}
-
-.sliderDotActive {
-  background: #fff;
-}
-
-.sheetHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.sheetCarName {
-  font-size: 20px;
-  font-weight: 700;
-  color: #000;
-  margin: 0;
-  line-height: 1.2;
-  flex-shrink: 0;
-}
-
-.sheetHeaderRight {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.fuelBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #555;
-
-  svg {
-    color: #666;
-  }
-}
-
-.plateBadge {
-  font-size: 13px;
-  font-weight: 500;
-  color: #888;
-  white-space: nowrap;
-}
-
-/* ─── Tariff Selector ──────────────────────────────────── */
-.tariffSelector {
-  display: flex;
-  background: #f3f3f3;
-  border-radius: 14px;
-  padding: 4px;
-  gap: 4px;
-}
-
-.tariffTab {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 10px 4px;
-  border: none;
-  border-radius: 10px;
-  background: transparent;
-  color: #888;
-  cursor: pointer;
-  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    transform: scale(0.97);
-  }
-}
-
-.tariffTabActive {
-  background: #000;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-
-  .tariffTabLabel {
-    color: rgba(255, 255, 255, 0.7);
-  }
-
-  .tariffTabPrice {
-    color: #fff;
-  }
-}
-
-.tariffTabLabel {
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #999;
-  transition: color 0.2s;
-}
-
-.tariffTabPrice {
-  font-size: 15px;
-  font-weight: 700;
-  color: #000;
-  transition: color 0.2s;
-}
-
-/* ─── Trip Calculator ───────────────────────────────────── */
-.calculator {
-  background: #fff;
-  border-radius: 14px;
-  border: 1px solid #f0f0f0;
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  overflow: hidden;
-}
-
-/* Flip-карточка: лицевая — калькулятор, оборотная — «как это работает» */
-/* min-height только при перевороте, чтобы в свёрнутом виде блок полностью закрывался */
-.calculatorFlip {
-  position: relative;
-  perspective: 1000px;
-}
-
-.calculatorFlipInner {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.5s ease;
-}
-
-.calculatorFlipped .calculatorFlip {
-  min-height: 320px;
-}
-
-.calculatorFlipped .calculatorFlipInner {
-  transform: rotateY(180deg);
-  min-height: 320px;
-}
-
-.calculatorFront,
-.calculatorBack {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.calculatorFront {
-  position: relative;
-  padding: 0;
-}
-
-.calculatorBack {
-  transform: rotateY(180deg);
-  padding: 0;
-  bottom: 0;
-  height: 100%;
-  min-height: 320px;
-}
-
-/* Ссылка «Как это работает?» — не кнопка, визуально отдельно от «Пополнить кошелёк» */
-.calculatorHowItWorks {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: auto;
-  margin: 12px auto 0;
-  padding: 8px 12px;
-  background: none;
-  border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #666;
-  cursor: pointer;
-  transition: color 0.2s, background 0.2s;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    color: #222;
-    background: rgba(0, 0, 0, 0.04);
-  }
-}
-
-.calculatorHowItWorksIcon {
-  color: #888;
-  flex-shrink: 0;
-}
-
-.calculatorHowItWorksText {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.calculatorBackBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: auto;
-  margin: 12px auto 0;
-  padding: 8px 12px;
-  background: none;
-  border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #666;
-  cursor: pointer;
-  transition: color 0.2s, background 0.2s;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    color: #222;
-    background: rgba(0, 0, 0, 0.04);
-  }
-}
-
-.calculatorBackBtnIcon {
-  color: #888;
-  flex-shrink: 0;
-}
-
-.calculatorBackBtnText {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.calculatorHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  padding: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.calculatorTitle {
-  font-size: 15px;
-  font-weight: 600;
-  color: #222;
-  margin: 0;
-}
-
-.calculatorChevron {
-  color: #999;
-  flex-shrink: 0;
-  transition: transform 0.25s ease;
-}
-
-.calculatorChevronClosed {
-  transform: rotate(180deg);
-}
-
-/* Collapsible body */
-.calcBody {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.calcBodyOpen {
-  max-height: 900px;
-  overflow: visible;
-}
-
-.calcSubline {
-  font-size: 12px;
-  color: #888;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.calcOverrun {
-  font-size: 11px;
-  color: #666;
-}
-
-.timeSelector {
-  display: flex;
-  align-items: stretch;
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.timeBtn {
-  width: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f5f5f5;
-  border: none;
-  color: #000;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s;
-
-  &:active {
-    background: #eee;
-  }
-}
-
-.timeValue {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  min-width: 80px;
-}
-
-.timeNum {
-  font-size: 22px;
-  font-weight: 800;
-  color: #000;
-  line-height: 1.1;
-}
-
-.timeUnit {
-  font-size: 12px;
-  color: #888;
-  margin-top: 2px;
-}
-
-.minutePresets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.minutePreset {
-  padding: 10px 14px;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  background: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  color: #333;
-  cursor: pointer;
-  transition: all 0.2s;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    transform: scale(0.97);
-  }
-}
-
-.minutePresetActive {
-  background: #000;
-  border-color: #000;
-  color: #fff;
-}
-
-.calcInfoLines {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.calcInfoLine {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #666;
-}
-
-.calcDayDiscountBlock {
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid #f0f0f0;
-  background: #fafafa;
-}
-
-.calcDayDiscountTitle {
-  font-size: 13px;
-  font-weight: 600;
-  color: #555;
-  margin: 0 0 10px;
-}
-
-.calcDayDiscountRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  color: #555;
-
-  &:not(:last-child) {
-    margin-bottom: 6px;
-  }
-}
-
-.calcDayDiscountPercent {
-  font-weight: 600;
-  color: #222;
-}
-
-.calcBreakdown {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 4px;
-}
-
-.calcRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  color: #555;
-}
-
-.calcRowValue {
-  font-weight: 700;
-  color: #222;
-}
-
-.calcRowValueDiscount {
-  font-weight: 700;
-  color: #222;
-}
-
-.calcTotal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 10px;
-  margin-top: 4px;
-  border-top: 1px solid #f0f0f0;
-  font-size: 15px;
-  font-weight: 700;
-  color: #222;
-}
-
-.calcTotalValue {
-  font-size: 18px;
-  font-weight: 800;
-  color: #000;
-}
-
-.calcNote {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  font-size: 11px;
-  color: #888;
-  margin: 0;
-  line-height: 1.35;
-
-  svg {
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-}
-
-.calcWalletBtn {
-  width: 100%;
-  padding: 14px;
-  background: #fff;
-  color: #222;
-  border: 1.5px solid #e0e0e0;
-  border-radius: 14px;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.15s;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    background: #f4f4f4;
-    border-color: #ccc;
-    transform: scale(0.98);
-  }
-}
-
-/* ─── Action Links (Точка авто / Доставка) — interactive ──── */
-.actionLinks {
-  background: #fff;
-  border-radius: 14px;
-  border: 1px solid #e0e0e0;
-  overflow: hidden;
-}
-
-.actionLink {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 14px 16px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s;
-
-  &:active {
-    background: #f4f4f4;
-  }
-}
-
-.actionLinkIcon {
-  color: #000;
-  flex-shrink: 0;
-}
-
-.actionLinkText {
-  flex: 1;
-  font-size: 15px;
-  font-weight: 600;
-  color: #111;
-  text-align: left;
-}
-
-.actionLinkArrow {
-  color: #bbb;
-  flex-shrink: 0;
-}
-
-.actionLinkDivider {
-  height: 1px;
-  background: #f0f0f0;
-  margin: 0 16px;
-}
-
-/* ─── Info Sections (требования, страховка, доп. услуги) ─────── */
-.infoSections {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.infoBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.infoBlockTitle {
-  font-size: 13px;
-  font-weight: 500;
-  color: #999;
-  margin: 0;
-}
-
-.infoList {
-  background: #fff;
-  border-radius: 14px;
-  border: 1px solid #f0f0f0;
-  overflow: hidden;
-}
-
-.infoRow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #222;
-  text-decoration: none;
-  cursor: default;
-  transition: background 0.15s;
-
-  span {
-    flex: 1;
-  }
-}
-
-/* Interactive infoRow (phone link, button) — выделяется жирностью, цветом иконки и стрелкой */
-a.infoRow,
-button.infoRow {
-  cursor: pointer;
-  font-weight: 600;
-  color: #111;
-  border: none;
-  width: 100%;
-  text-align: left;
-  background: transparent;
-
-  &:active {
-    background: #f4f4f4;
-  }
-
-  .infoRowIcon {
-    color: #000;
-  }
-}
-
-.infoRowIcon {
-  color: #555;
-  flex-shrink: 0;
-}
-
-.infoRowDivider {
-  height: 1px;
-  background: #f0f0f0;
-  margin: 0 16px;
-}
-
-.insuranceTags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.insuranceTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 16px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #222;
-  background: #fff;
-  border: 1px solid #f0f0f0;
-  border-radius: 14px;
-
-  svg {
-    color: #333;
-  }
-}
-
-/* ─── Что включено в тариф ─────────────────────────────── */
-.tariffIncludedBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.tariffIncludedHeader {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.tariffIncludedTitle {
-  font-size: 13px;
-  font-weight: 500;
-  color: #999;
-  margin: 0 0 2px;
-}
-
-.tariffIncludedList {
-  background: #fff;
-  border-radius: 14px;
-  border: 1px solid #f0f0f0;
-  overflow: hidden;
-}
-
-.tariffIncludedRow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #222;
-  line-height: 1.4;
-
-  span {
-    flex: 1;
-  }
-
-  &:not(:last-child) {
-    border-bottom: 1px solid #f0f0f0;
-  }
-}
-
-.tariffIncludedRowIcon {
-  color: #555;
-  flex-shrink: 0;
-}
-
-/* ─── Депозит не требуется ────────────────────────────── */
-.depositBlock {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.depositTitle {
-  font-size: 13px;
-  font-weight: 500;
-  color: #999;
-  margin: 0;
-}
-
-.depositContent {
-  background: #fff;
-  border-radius: 14px;
-  border: 1px solid #f0f0f0;
-  padding: 14px 16px;
-  overflow: hidden;
-}
-
-.depositIntro {
-  font-size: 14px;
-  color: #555;
-  margin: 0 0 14px;
-  line-height: 1.45;
-}
-
-.depositBullets {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.depositBullet {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #222;
-  line-height: 1.5;
-
-  span:last-child {
-    flex: 1;
-  }
-}
-
-.depositBulletNum {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  background: #222;
-  color: #fff;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.depositFooter {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 13px;
-  color: #999;
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid #f0f0f0;
-  line-height: 1.45;
-
-  span {
-    flex: 1;
-  }
-}
-
-.depositFooterIcon {
-  color: #bbb;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-/* ─── Details Cards (Привод, Коробка, Двигатель) ────────── */
-.sheetDetails {
-  display: flex;
-  gap: 10px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-  -webkit-overflow-scrolling: touch;
-
-  &::-webkit-scrollbar {
-    height: 0;
-  }
-}
-
-.detailCard {
-  flex: 1;
-  min-width: 120px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 14px 10px;
-  background: #fff;
-  border-radius: 14px;
-  border: 1px solid #f0f0f0;
-}
-
-.detailCardIcon {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  display: block;
-  object-fit: contain;
-}
-
-.detailCardTitle {
-  font-size: 13px;
-  font-weight: 700;
-  color: #222;
-  text-align: center;
-  line-height: 1.2;
-}
-
-.detailCardValue {
-  font-size: 12px;
-  font-weight: 500;
-  color: #999;
-  text-align: center;
-  line-height: 1.2;
-}
-
-.bottomSheet:not(.bottomSheetExpanded) .sheetDetails {
-  display: none;
-}
-
-.bottomSheet:not(.bottomSheetExpanded) .calculator {
-  display: none;
-}
-
-.bottomSheet:not(.bottomSheetExpanded) .actionLinks {
-  display: none;
-}
-
-.bottomSheet:not(.bottomSheetExpanded) .infoSections {
-  display: none;
-}
-
-.bottomSheet:not(.bottomSheetExpanded) .tariffIncludedBlock {
-  display: none;
-}
-
-
-/* При полном открытии — контент с отступом снизу под фиксированную кнопку */
-.bottomSheet.bottomSheetExpanded .bottomSheetContent {
-  padding-bottom: 88px;
-}
-
-/* Обёртка кнопки: при 95% открытии — fixed снизу */
-.sheetButtonWrap {
-  flex-shrink: 0;
-  max-width: 100%;
-}
-
-.bottomSheet.bottomSheetExpanded .sheetButtonWrap {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 12px 20px;
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
-  background: #fff;
-  z-index: 70;
-}
-
-
-/* ─── CTA Button ───────────────────────────────────────── */
-.sheetButton {
-  width: 100%;
-  max-width: 100%;
-  padding: 16px;
-  background: #000;
-  color: #fff;
-  border: none;
-  border-radius: 14px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    background: #333;
-    transform: scale(0.98);
-  }
-}
-
-/* ─── Tablet adjustments ───────────────────────────────── */
-@media (min-width: 768px) {
-  .bottomSheet {
-    max-width: 420px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    border-radius: 20px 20px 0 0;
-    animation: slideUpTablet 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .bottomSheet.bottomSheetExpanded .sheetButtonWrap {
-    left: 50%;
-    right: auto;
-    width: 100%;
-    max-width: 420px;
-    transform: translateX(-50%);
-    box-sizing: border-box;
-  }
-
-  @keyframes slideUpTablet {
-    from {
-      transform: translateX(-50%) translateY(100%);
-    }
-    to {
-      transform: translateX(-50%) translateY(0);
-    }
-  }
-}
-
-/* ─── Support Sheet ────────────────────────────────────── */
-.supportBackdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
-  background: rgba(0, 0, 0, 0.4);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  animation: supportFadeIn 0.2s ease-out;
-}
-
-.supportSheet {
-  width: 100%;
-  max-width: 480px;
-  max-height: 85vh;
-  background: #fff;
-  border-radius: 20px 20px 0 0;
-  padding: 16px 20px 34px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: supportSlideUp 0.25s ease-out;
-}
-
-.supportHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.supportTitle {
-  font-size: 20px;
-  font-weight: 700;
-  color: #000;
-  margin: 0;
-}
-
-.supportClose {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f5f5f5;
-  border: none;
-  border-radius: 50%;
-  color: #333;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    background: #e8e8e8;
-  }
-}
-
-.supportBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  overflow-y: auto;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.supportItem {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 4px;
-  border-bottom: 1px solid #f0f0f0;
-  text-decoration: none;
-  color: #000;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s;
-
-  &:last-child {
-    border-bottom: none;
-  }
-
-  &:active {
-    background: #fafafa;
-  }
-}
-
-.supportItemIcon {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f5f5f5;
-  border-radius: 12px;
-  color: #333;
-  flex-shrink: 0;
-}
-
-.supportItemLabel {
-  flex: 1;
-  font-size: 16px;
-  font-weight: 500;
-  color: #000;
-  min-width: 0;
-}
-
-.supportItemLabelLink {
-  flex: 1;
-  font-size: 16px;
-  font-weight: 500;
-  color: #000;
-  text-decoration: none;
-  min-width: 0;
-
-  &:active {
-    color: #333;
-  }
-}
-
-.supportCopyBtn {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f5f5f5;
-  border: none;
-  border-radius: 10px;
-  color: #555;
-  cursor: pointer;
-  flex-shrink: 0;
-  -webkit-tap-highlight-color: transparent;
-
-  &:active {
-    background: #e8e8e8;
-  }
-}
-
-.supportCopyHint {
-  position: absolute;
-  right: 100%;
-  margin-right: 8px;
-  padding: 4px 8px;
-  background: #333;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-  border-radius: 6px;
-  white-space: nowrap;
-  pointer-events: none;
-  animation: supportCopyHint 0.2s ease-out;
-}
-
-@keyframes supportCopyHint {
-  from {
-    opacity: 0;
-    transform: translateX(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.supportItemArrow {
-  color: #bbb;
-  flex-shrink: 0;
-}
-
-.supportDoneBtn {
-  width: 100%;
-  padding: 16px;
-  margin-top: 20px;
-  background: #000;
-  color: #fff;
-  border: none;
-  border-radius: 14px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, transform 0.15s;
-
-  &:active {
-    background: #333;
-    transform: scale(0.98);
-  }
-}
-
-@keyframes supportFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes supportSlideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
 }

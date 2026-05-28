@@ -1,0 +1,92 @@
+.chauffeurCheckboxOuter {
+  margin: 10px 0 4px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.chauffeurCheckboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chauffeurCheckbox {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  margin-top: 1px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.chauffeurCheckboxLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  line-height: 1.35;
+}
+
+.chauffeurBodyguardCountRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.chauffeurBodyguardCountLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.chauffeurBodyguardStepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.chauffeurBodyguardStepBtn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: none;
+  color: var(--text-1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  &:active:not(:disabled) {
+    background: var(--surface-3);
+  }
+}
+
+.chauffeurBodyguardCountNum {
+  min-width: 36px;
+  padding: 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-1);
+}

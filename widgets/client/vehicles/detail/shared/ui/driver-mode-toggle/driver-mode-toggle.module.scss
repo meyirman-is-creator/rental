@@ -1,0 +1,31 @@
+.driverModeToggle {
+  display: flex;
+  background: var(--surface-2);
+  border-radius: var(--r-lg);
+  padding: 4px;
+  gap: 4px;
+}
+
+.driverModeBtn {
+  flex: 1;
+  padding: 10px 12px;
+  border: none;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.driverModeBtnActive {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px var(--accent-glow);
+}

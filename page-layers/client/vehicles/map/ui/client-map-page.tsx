@@ -8,7 +8,6 @@ import React, {
   useMemo,
 } from "react";
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
 import type { ViewStateChangeEvent } from "react-map-gl/mapbox";
 import { useTranslations } from "next-intl";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
@@ -24,7 +23,7 @@ import { useSelectVehicleOnMap } from "@/features/client/vehicles/map/select-on-
 import type { ClientMapViewState } from "@/features/client/map/lib/map-view-state";
 import { Plus, Minus, LocateFixed } from "lucide-react";
 import styles from "./client-map-page.module.scss";
-import { ClientMapCarBottomSheet } from "@/widgets/client/vehicles/map";
+import { ClientVehicleDetailSheet } from "@/widgets/client/vehicles/detail";
 
 // ─── Zoom constraints ───────────────────────────────────────────
 const ZOOM = { MIN: 10, MAX: 18, DEFAULT: 13, CAR_FOCUS: 15 } as const;
@@ -54,15 +53,10 @@ export function ClientMapPage() {
 
   const dispatch = useAppDispatch();
   const selectedCar = useAppSelector(selectSelectedCar);
-  const searchParams = useSearchParams();
-  const deepLinkCarId = searchParams.get("car");
   const t = useTranslations("clientMap");
   const tCommon = useTranslations("common");
   const { setHeader } = useClientAppHeader();
   const [isMounted, setIsMounted] = useState(false);
-  const [pendingCarId, setPendingCarId] = useState<string | null>(
-    deepLinkCarId,
-  );
 
   useLayoutEffect(() => {
     setHeader({ title: tCommon("nav.map"), left: <></>, right: <></> });
@@ -141,15 +135,6 @@ export function ClientMapPage() {
       }));
     }
   }, [selectedCar?.id]);
-
-  // Deep-link from list: /client/vehicles/map?car=<sid>
-  useEffect(() => {
-    if (!pendingCarId) return;
-    const car = vehicles.find((c) => c.id === pendingCarId);
-    if (!car) return; // ждём, пока подписка подтянет машины
-    dispatch(setSelectedCar(car));
-    setPendingCarId(null);
-  }, [pendingCarId, vehicles, dispatch]);
 
   const accessToken = isMounted
     ? process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ?? ""
@@ -263,7 +248,7 @@ export function ClientMapPage() {
       )}
 
       {selectedCar && (
-        <ClientMapCarBottomSheet
+        <ClientVehicleDetailSheet
           car={selectedCar}
           onClose={handleCloseSheet}
           expanded={sheetExpanded}

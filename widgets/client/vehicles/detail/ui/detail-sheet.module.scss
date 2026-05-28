@@ -1,0 +1,110 @@
+.bottomSheet {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+  box-shadow: var(--elevation-3);
+  z-index: 60;
+  padding: 0 20px 24px;
+  padding-top: 0;
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 70dvh;
+  overflow-y: auto;
+  transition: max-height 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: max-height;
+
+  &.bottomSheetExpanded {
+    max-height: 92dvh;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.sheetTop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 -20px 8px;
+  padding: 8px 20px 4px;
+  position: relative;
+  flex-direction: column;
+}
+
+.dragHandle {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-3);
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.expandBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: var(--surface-2);
+  color: var(--text-1);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s;
+
+  &:active {
+    background: var(--surface-3);
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  background: var(--surface-2);
+  color: var(--text-1);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: var(--surface-3);
+  }
+}
+
+@media (min-width: 768px) {
+  .bottomSheet {
+    max-width: 420px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+    animation: slideUpTablet 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideUpTablet {
+    from {
+      transform: translateX(-50%) translateY(100%);
+    }
+    to {
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+}

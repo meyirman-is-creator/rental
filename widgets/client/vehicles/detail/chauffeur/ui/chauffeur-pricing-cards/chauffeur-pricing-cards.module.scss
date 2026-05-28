@@ -1,0 +1,46 @@
+.chauffeurPricingCards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chauffeurPricingCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.chauffeurPricingCardLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  flex: 1;
+  padding-right: 8px;
+}
+
+.chauffeurPricingCardAmount {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.chauffeurPricingCardTotal {
+  background: var(--accent-tint);
+  border-color: var(--accent-tint);
+}
+
+.chauffeurPricingCardTotal .chauffeurPricingCardLabel {
+  color: var(--accent-pressed);
+  font-weight: 600;
+}
+
+.chauffeurPricingCardTotal .chauffeurPricingCardAmount {
+  color: var(--accent-pressed);
+  font-size: 17px;
+  font-weight: 800;
+}

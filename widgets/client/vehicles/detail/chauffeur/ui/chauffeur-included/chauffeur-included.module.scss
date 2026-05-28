@@ -1,0 +1,43 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0;
+}
+
+.list {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.4;
+
+  span {
+    flex: 1;
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.rowIcon {
+  color: var(--accent);
+  flex-shrink: 0;
+}

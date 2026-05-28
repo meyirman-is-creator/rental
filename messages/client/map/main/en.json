@@ -58,6 +58,45 @@
     "userAgreement": "User agreement"
   },
   "book": "Book · {price}",
+  "chauffeurBadge": "With driver",
+  "driverMode": {
+    "classic": "Without driver",
+    "chauffeur": "With driver"
+  },
+  "detail": {
+    "title": "Vehicle",
+    "back": "Back",
+    "loading": "Loading vehicle…",
+    "errorTitle": "Failed to load",
+    "errorText": "Check your connection and try again",
+    "retry": "Retry",
+    "notFoundTitle": "Vehicle not found",
+    "notFoundText": "This vehicle is no longer available or was removed",
+    "backToMap": "Back to map"
+  },
+  "chauffeur": {
+    "calcTitle": "Price with driver",
+    "calcIntro": "Trip details will be confirmed by the manager. Contact us to book.",
+    "billHourly": "Hourly",
+    "bill12h": "12 hours",
+    "period12h": "× 12 h",
+    "lineWithDriver": "Car with driver",
+    "bodyguardCheckbox": "Add bodyguard",
+    "bodyguardCountLabel": "Bodyguards count",
+    "calcRowBodyguardHourly": "{count} bodyguard(s) × {hours} h",
+    "calcRowBodyguard12h": "{count} bodyguard(s) × {hours}×12 h",
+    "totalLabel": "Total",
+    "order": "Order · {price}",
+    "orderManager": "Contact manager · {price}",
+    "notAvailable": "Chauffeur rental is not available for this car",
+    "included": {
+      "title": "What's included",
+      "fuel": "Fuel included",
+      "wash": "Car wash",
+      "insurance": "Full insurance",
+      "support": "24/7 support"
+    }
+  },
   "supports": {
     "title": "Support",
     "police": "102 — Police",

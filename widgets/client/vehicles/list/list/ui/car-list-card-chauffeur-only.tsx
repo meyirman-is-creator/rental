@@ -4,7 +4,10 @@ import React from "react";
 import { useTranslations } from "next-intl";
 import type { Car } from "@/entities/client/vehicle";
 import { formatPrice } from "@/shared/lib/utils";
-import { BookOnMapButton } from "@/features/client/vehicles/list/book-on-map";
+import {
+  BookOnMapButton,
+  useBookOnMap,
+} from "@/features/client/vehicles/list/book-on-map";
 import { CarListCardStatus } from "./car-list-card-status";
 import styles from "./car-list-card-chauffeur-only.module.scss";
 
@@ -19,6 +22,7 @@ interface Props {
 
 export function CarListCardChauffeurOnly({ car, PhotoSlider }: Props) {
   const t = useTranslations("clientList.card");
+  const openOnMap = useBookOnMap();
   const c = car.chauffeur;
   if (!c) return null;
 
@@ -34,7 +38,18 @@ export function CarListCardChauffeurOnly({ car, PhotoSlider }: Props) {
   };
 
   return (
-    <div className={`${styles.card} ${isNew ? styles.cardNew : ""}`}>
+    <div
+      className={`${styles.card} ${isNew ? styles.cardNew : ""}`}
+      role="button"
+      tabIndex={0}
+      onClick={() => openOnMap(car)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openOnMap(car);
+        }
+      }}
+    >
       {isNew && (
         <span className={styles.newBadge}>
           <span className={styles.newBadgeDot} aria-hidden />

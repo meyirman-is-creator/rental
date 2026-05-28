@@ -58,6 +58,45 @@
     "userAgreement": "Пользовательское соглашение"
   },
   "book": "Забронировать · {price}",
+  "chauffeurBadge": "С водителем",
+  "driverMode": {
+    "classic": "Без водителя",
+    "chauffeur": "С водителем"
+  },
+  "detail": {
+    "title": "Машина",
+    "back": "Назад",
+    "loading": "Загружаем данные машины…",
+    "errorTitle": "Не удалось загрузить",
+    "errorText": "Проверьте соединение и повторите попытку",
+    "retry": "Повторить",
+    "notFoundTitle": "Машина не найдена",
+    "notFoundText": "Эта машина больше недоступна или была удалена",
+    "backToMap": "Вернуться на карту"
+  },
+  "chauffeur": {
+    "calcTitle": "Стоимость с водителем",
+    "calcIntro": "Детали поездки уточнит менеджер. Свяжитесь с нами, чтобы оформить заказ.",
+    "billHourly": "Почасовая",
+    "bill12h": "12 часов",
+    "period12h": "× 12 ч",
+    "lineWithDriver": "Машина с водителем",
+    "bodyguardCheckbox": "Добавить охрану",
+    "bodyguardCountLabel": "Количество охранников",
+    "calcRowBodyguardHourly": "Услуга {count} охр. за {hours} ч",
+    "calcRowBodyguard12h": "Услуга {count} охр. за {hours}×12 ч",
+    "totalLabel": "Итого",
+    "order": "Заказать · {price}",
+    "orderManager": "Связаться с менеджером · {price}",
+    "notAvailable": "Аренда с водителем недоступна для этой машины",
+    "included": {
+      "title": "Что входит",
+      "fuel": "Бензин включён в стоимость",
+      "wash": "Мойка автомобиля",
+      "insurance": "Полная страховка",
+      "support": "Поддержка 24/7"
+    }
+  },
   "supports": {
     "title": "Поддержка",
     "police": "102 — Полиция",
