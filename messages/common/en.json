@@ -126,7 +126,11 @@
       "email": "team@azvmotors.kz",
       "copyEmail": "Copy e-mail",
       "copied": "Copied",
-      "understand": "Got it"
+      "understand": "Got it",
+      "themeToggle": "Toggle theme",
+      "themeLight": "Light theme",
+      "themeDark": "Dark theme",
+      "language": "Language"
     }
   }
 }
