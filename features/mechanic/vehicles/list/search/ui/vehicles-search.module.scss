@@ -1,0 +1,53 @@
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 40px;
+  transition: border-color 0.2s;
+
+  &:focus-within {
+    border-color: var(--accent);
+  }
+}
+
+.icon {
+  color: var(--muted-2);
+  margin-right: 8px;
+}
+
+.input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-1);
+  font-family: inherit;
+  padding: 0;
+  min-width: 0;
+
+  &::placeholder {
+    color: var(--muted-2);
+  }
+}
+
+.clear {
+  background: transparent;
+  border: none;
+  color: var(--muted-2);
+  cursor: pointer;
+  padding: 4px;
+  margin-left: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    color: var(--text-1);
+  }
+}

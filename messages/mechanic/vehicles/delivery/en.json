@@ -1,0 +1,13 @@
+{
+  "title": "Delivery",
+  "empty": "No deliveries",
+  "loadError": "Failed to load the list",
+  "retry": "Retry",
+  "card": {
+    "openOnMap": "Open on map"
+  },
+  "actions": {
+    "accept": "Accept",
+    "markDelivered": "Mark delivered"
+  }
+}

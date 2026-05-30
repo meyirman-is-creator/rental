@@ -1,0 +1,32 @@
+{
+  "title": "Fleet",
+  "apiKeyNotFound": "Mapbox key is not set",
+  "loading": "Loading map…",
+  "error": "Failed to load the map",
+  "zoomIn": "Zoom in",
+  "zoomOut": "Zoom out",
+  "myLocation": "My location",
+  "closePanel": "Close panel",
+  "legend": {
+    "title": "Legend",
+    "open": "Show legend",
+    "close": "Hide legend",
+    "ridingZone": "Riding zone",
+    "completionZone": "Rental completion zone",
+    "colors": {
+      "title": "Status colors",
+      "free": "Free",
+      "inspection": "Inspection / delivery",
+      "rental": "In rental / occupied",
+      "reservation": "Reserved",
+      "owner": "With owner"
+    }
+  },
+  "toolbar": {
+    "all": "All",
+    "inspection": "Inspection",
+    "rental": "Rental",
+    "delivery": "Delivery",
+    "free": "Free"
+  }
+}

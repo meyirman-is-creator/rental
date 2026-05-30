@@ -1,0 +1,59 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-1);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.rowLabel {
+  color: var(--muted-2);
+  flex-shrink: 0;
+}
+
+.rowValue {
+  color: var(--text-1);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.deadlinePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  font-size: 13px;
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+.deadlineDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f17c17;
+}

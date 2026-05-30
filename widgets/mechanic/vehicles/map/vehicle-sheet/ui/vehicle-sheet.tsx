@@ -1,0 +1,160 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import {
+  MdClose,
+  MdKeyboardArrowDown,
+  MdKeyboardArrowUp,
+} from "react-icons/md";
+import { useTranslations } from "next-intl";
+import {
+  formatFuelLevel,
+  type FleetVehicle,
+} from "@/entities/mechanic/vehicle";
+import {
+  PhotoSlider,
+  VehicleStatusChip,
+} from "@/widgets/mechanic/vehicles/shared";
+import { InspectionBlock } from "../../inspection-block";
+import { RenterBlock } from "../../renter-block";
+import { RentalProjectionBlock } from "../../rental-projection-block";
+import styles from "./vehicle-sheet.module.scss";
+
+interface Props {
+  vehicle: FleetVehicle;
+  onClose: () => void;
+  onStartInspection?: () => void;
+  canStartInspection?: boolean;
+}
+
+export function VehicleSheet({
+  vehicle,
+  onClose,
+  onStartInspection,
+  canStartInspection,
+}: Props) {
+  const t = useTranslations("mechanicVehiclesFleet.sheet");
+  const [expanded, setExpanded] = useState(false);
+  const onExpandToggle = useCallback(() => {
+    setExpanded((prev) => !prev);
+  }, []);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const touchStartY = useRef<number | null>(null);
+  const touchStartTime = useRef<number>(0);
+  const touchStartScrollTop = useRef<number>(0);
+
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStartY.current = e.touches[0].clientY;
+    touchStartTime.current = Date.now();
+    touchStartScrollTop.current = sheetRef.current?.scrollTop ?? 0;
+  }, []);
+
+  const handleTouchEnd = useCallback(
+    (e: React.TouchEvent) => {
+      if (touchStartY.current === null) return;
+      const deltaY = e.changedTouches[0].clientY - touchStartY.current;
+      const elapsed = Date.now() - touchStartTime.current;
+      const velocity = Math.abs(deltaY) / elapsed;
+      const threshold = 30;
+      const wasAtTop = touchStartScrollTop.current <= 5;
+
+      if (deltaY < -threshold && !expanded) {
+        onExpandToggle();
+      } else if (deltaY > threshold && wasAtTop) {
+        if (expanded) {
+          onExpandToggle();
+        } else if (velocity > 0.4 || deltaY > 100) {
+          onClose();
+        }
+      }
+      touchStartY.current = null;
+    },
+    [expanded, onExpandToggle, onClose],
+  );
+
+  const fuelText = formatFuelLevel(vehicle.fuelLevel);
+
+  return (
+    <div
+      ref={sheetRef}
+      className={`${styles.bottomSheet} ${expanded ? styles.expanded : ""}`}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
+      <div className={styles.top}>
+        <div className={styles.dragHandle} aria-hidden />
+        <button
+          type="button"
+          className={styles.expandBtn}
+          onClick={onExpandToggle}
+          aria-label={expanded ? t("collapse") : t("expand")}
+        >
+          {expanded ? (
+            <MdKeyboardArrowDown size={26} aria-hidden />
+          ) : (
+            <MdKeyboardArrowUp size={26} aria-hidden />
+          )}
+        </button>
+        <button
+          type="button"
+          className={styles.closeBtn}
+          onClick={onClose}
+          aria-label={t("close")}
+        >
+          <MdClose size={20} aria-hidden />
+        </button>
+      </div>
+
+      <div className={styles.body}>
+        <PhotoSlider photos={vehicle.photos} alt={vehicle.name} />
+
+        <header className={styles.header}>
+          <div className={styles.headerTopRow}>
+            <h2 className={styles.name}>{vehicle.name}</h2>
+            <span className={styles.plate}>{vehicle.plateNumber}</span>
+          </div>
+          <VehicleStatusChip vehicle={vehicle} />
+        </header>
+
+        <div className={styles.meta}>
+          {fuelText ? (
+            <span className={styles.metaItem}>
+              <span className={styles.metaLabel}>{t("fuel")}:</span>
+              <span className={styles.metaValue}>{fuelText}</span>
+            </span>
+          ) : null}
+          {vehicle.openPrice > 0 ? (
+            <span className={styles.metaItem}>
+              <span className={styles.metaLabel}>{t("openPrice")}:</span>
+              <span className={styles.metaValue}>{vehicle.openPrice} ₸</span>
+            </span>
+          ) : null}
+        </div>
+
+        {vehicle.inspection ? (
+          <InspectionBlock inspection={vehicle.inspection} />
+        ) : null}
+
+        {vehicle.currentRenterDetails ? (
+          <RenterBlock renter={vehicle.currentRenterDetails} />
+        ) : null}
+
+        {vehicle.rentalProjection ? (
+          <RentalProjectionBlock projection={vehicle.rentalProjection} />
+        ) : null}
+
+        {canStartInspection && onStartInspection ? (
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={`${styles.btn} ${styles.btnPrimary}`}
+              onClick={onStartInspection}
+            >
+              {t("startInspection")}
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}

@@ -11,7 +11,16 @@ import {
   PiTelegramLogoDuotone,
   PiEnvelopeDuotone,
   PiCaretRightBold,
+  PiSunDuotone,
+  PiMoonDuotone,
 } from "react-icons/pi";
+import { useTheme } from "@/shared/lib/theme";
+import {
+  LOCALE_LABELS,
+  getStoredLocale,
+  setLocale,
+} from "@/shared/lib/locale";
+import { locales, type Locale } from "@/i18n/config";
 import styles from "./mechanic-support.module.scss";
 
 const EMAIL = "team@azvmotors.kz";
@@ -27,12 +36,22 @@ interface MechanicSupportProps {
   onClose: () => void;
 }
 
+const LOCALE_SHORT: Record<Locale, string> = {
+  ru: "RU",
+  kz: "KZ",
+  en: "EN",
+  zh: "中",
+};
+
 export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
   const t = useTranslations("common.mechanic.support");
   const tActions = useTranslations("common.actions");
   const [copied, setCopied] = useState(false);
+  const { resolved, toggle } = useTheme();
 
   if (!open) return null;
+
+  const currentLocale = getStoredLocale();
 
   const items: SupportItem[] = [
     {
@@ -67,6 +86,11 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
     });
   };
 
+  const handleLocaleChange = (loc: Locale) => {
+    if (loc === currentLocale) return;
+    setLocale(loc);
+  };
+
   return (
     <div className={styles.backdrop} onClick={onClose}>
       <div
@@ -75,6 +99,9 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
         role="dialog"
         aria-modal="true"
       >
+        <div className={styles.sheetTop}>
+          <div className={styles.dragHandle} aria-hidden />
+        </div>
         <div className={styles.header}>
           <h2 className={styles.title}>{t("title")}</h2>
           <button
@@ -85,6 +112,43 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
           >
             <PiXBold size={20} />
           </button>
+        </div>
+
+        <div className={styles.quickRow}>
+          <button
+            type="button"
+            className={styles.themeButton}
+            onClick={toggle}
+            aria-label={t("themeToggle")}
+          >
+            <span className={styles.themeIcon} aria-hidden>
+              {resolved === "dark" ? (
+                <PiSunDuotone size={18} />
+              ) : (
+                <PiMoonDuotone size={18} />
+              )}
+            </span>
+            {resolved === "dark" ? t("themeLight") : t("themeDark")}
+          </button>
+          <div
+            className={styles.langStrip}
+            role="group"
+            aria-label={t("language")}
+          >
+            {locales.map((loc) => (
+              <button
+                key={loc}
+                type="button"
+                className={`${styles.langChip} ${loc === currentLocale ? styles.langChipActive : ""}`}
+                onClick={() => handleLocaleChange(loc)}
+                aria-label={LOCALE_LABELS[loc]}
+                aria-pressed={loc === currentLocale}
+                title={LOCALE_LABELS[loc]}
+              >
+                {LOCALE_SHORT[loc]}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className={styles.body}>

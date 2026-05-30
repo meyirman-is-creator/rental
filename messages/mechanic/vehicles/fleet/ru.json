@@ -1,0 +1,54 @@
+{
+  "status": {
+    "FREE": "Свободна",
+    "IN_USE": "В аренде",
+    "DELIVERING": "Доставка",
+    "DELIVERING_IN_PROGRESS": "В пути на доставку",
+    "DELIVERY_RESERVED": "Зарезервирована под доставку",
+    "SERVICE": "На осмотре",
+    "PENDING": "Ожидает осмотра",
+    "RESERVED": "Забронирована",
+    "SCHEDULED": "Запланирована",
+    "OWNER": "У владельца",
+    "OCCUPIED": "Занята"
+  },
+  "bucket": {
+    "inspection": "На осмотре",
+    "rental": "В аренде",
+    "delivery": "Доставка",
+    "free": "Свободна",
+    "occupied": "Занята"
+  },
+  "sheet": {
+    "expand": "Развернуть",
+    "collapse": "Свернуть",
+    "close": "Закрыть",
+    "fuel": "Топливо",
+    "openPrice": "Открытие",
+    "openOnMap": "Показать на карте",
+    "startInspection": "Начать осмотр"
+  },
+  "inspection": {
+    "title": "Осмотр",
+    "inspector": "Инспектор",
+    "noInspector": "Инспектор ещё не назначен",
+    "startedAt": "Начат",
+    "comment": "Комментарий",
+    "photosBefore": "Фото до",
+    "photosAfter": "Фото после"
+  },
+  "renter": {
+    "title": "Арендатор",
+    "tariff": "Тариф",
+    "phone": "Телефон",
+    "openRental": "Открыть аренду",
+    "photosAfter": "Фото после аренды"
+  },
+  "projection": {
+    "title": "Освобождение",
+    "freesAt": "Освободится в {time}"
+  },
+  "actions": {
+    "call": "Позвонить"
+  }
+}

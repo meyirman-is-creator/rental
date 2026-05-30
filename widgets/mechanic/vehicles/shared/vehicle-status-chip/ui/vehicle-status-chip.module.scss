@@ -1,0 +1,65 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text-1);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.inspection {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+  .dot {
+    background: #dc2626;
+  }
+}
+
+.rental {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+  .dot {
+    background: #2563eb;
+  }
+}
+
+.delivery {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+  .dot {
+    background: #f17c17;
+  }
+}
+
+.free {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+  .dot {
+    background: #10b981;
+  }
+}
+
+.occupied {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+  color: var(--text-1);
+  .dot {
+    background: #6b7280;
+  }
+}

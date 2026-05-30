@@ -1,0 +1,54 @@
+{
+  "status": {
+    "FREE": "Free",
+    "IN_USE": "In rental",
+    "DELIVERING": "Delivery",
+    "DELIVERING_IN_PROGRESS": "On the way",
+    "DELIVERY_RESERVED": "Reserved for delivery",
+    "SERVICE": "Under inspection",
+    "PENDING": "Awaiting inspection",
+    "RESERVED": "Reserved",
+    "SCHEDULED": "Scheduled",
+    "OWNER": "With owner",
+    "OCCUPIED": "Occupied"
+  },
+  "bucket": {
+    "inspection": "Under inspection",
+    "rental": "In rental",
+    "delivery": "Delivery",
+    "free": "Free",
+    "occupied": "Occupied"
+  },
+  "sheet": {
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "close": "Close",
+    "fuel": "Fuel",
+    "openPrice": "Opening fee",
+    "openOnMap": "Show on map",
+    "startInspection": "Start inspection"
+  },
+  "inspection": {
+    "title": "Inspection",
+    "inspector": "Inspector",
+    "noInspector": "No inspector assigned",
+    "startedAt": "Started",
+    "comment": "Comment",
+    "photosBefore": "Photos before",
+    "photosAfter": "Photos after"
+  },
+  "renter": {
+    "title": "Renter",
+    "tariff": "Tariff",
+    "phone": "Phone",
+    "openRental": "Open rental",
+    "photosAfter": "Photos after rental"
+  },
+  "projection": {
+    "title": "Free at",
+    "freesAt": "Free at {time}"
+  },
+  "actions": {
+    "call": "Call"
+  }
+}

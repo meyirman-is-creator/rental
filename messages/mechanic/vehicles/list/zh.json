@@ -1,0 +1,22 @@
+{
+  "title": "车辆",
+  "empty": "没有车辆",
+  "loadError": "加载列表失败",
+  "retry": "重试",
+  "available": "车辆: {count}",
+  "toolbar": {
+    "expand": "显示筛选",
+    "collapse": "隐藏筛选",
+    "search": "按车牌或名称搜索"
+  },
+  "filter": {
+    "all": "全部",
+    "inspection": "检查",
+    "rental": "租赁",
+    "delivery": "配送",
+    "free": "可用"
+  },
+  "card": {
+    "openOnMap": "在地图上打开"
+  }
+}

@@ -1,0 +1,72 @@
+// types
+export type {
+  FleetVehicle,
+  FleetInspection,
+  FleetRenter,
+  FleetRentalProjection,
+  FleetSnapshot,
+  FleetGroup,
+  FleetVehicleStatus,
+  InspectionStatusRaw,
+  ViewerRole,
+} from "./model/types";
+export type {
+  MechanicFleetIncomingMessage,
+  MechanicFleetServerMessage,
+  SocketStatus,
+} from "./model/ws-types";
+
+// slices (reducers + actions)
+export {
+  default as mechanicFleetReducer,
+  setFleetSnapshot,
+  setFleetConnected,
+  setFleetLastUpdated,
+  clearFleet,
+} from "./model/fleet.slice";
+export {
+  default as selectedMechanicVehicleReducer,
+  setSelectedMechanicVehicleId,
+  clearSelectedMechanicVehicle,
+} from "./model/selected-vehicle.slice";
+
+// selectors
+export {
+  selectFleetVehicles,
+  selectFleetVehicleById,
+  selectFleetInspectionGroup,
+  selectFleetDeliveryGroup,
+  selectFleetRentalGroup,
+  selectFleetFreeGroup,
+  selectFleetTotal,
+  selectFleetViewerRole,
+  selectFleetIsConnected,
+  selectFleetLastUpdated,
+  selectFleetHasInspectionPending,
+  selectFleetHasDelivery,
+} from "./model/fleet.selectors";
+export {
+  selectSelectedMechanicVehicleId,
+  selectSelectedMechanicVehicle,
+} from "./model/selected-vehicle.selectors";
+
+// api
+export { fetchMechanicFleet } from "./api/get-fleet";
+export { connectMechanicFleet } from "./api/fleet-socket";
+
+// hooks
+export { useMechanicFleet } from "./hooks/use-mechanic-fleet";
+export { useFleetVehicle } from "./hooks/use-fleet-vehicle";
+
+// lib
+export {
+  vehicleBucket,
+  type VehicleBucket,
+} from "./lib/vehicle-status-bucket";
+export { BUCKET_PRIORITY } from "./lib/bucket-priority";
+export {
+  formatVehicleTitle,
+  formatRenterFullName,
+  formatFuelLevel,
+  formatDeadlineTime,
+} from "./lib/format-vehicle";

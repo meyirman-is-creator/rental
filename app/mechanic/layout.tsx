@@ -5,14 +5,15 @@ import {
   MechanicAppHeaderProvider,
   useMechanicAppHeader,
 } from "@/shared/lib/mechanic-app-header";
-import { useDeliverySubscription } from "@/entities/mechanic/delivery";
-import { useMechanicCarsSubscription } from "@/entities/mechanic/car";
+import { useMechanicFleet } from "@/entities/mechanic/vehicle";
 import { MechanicBottomNav } from "@/widgets/mechanic/navbar";
 import { MechanicSupport } from "@/widgets/mechanic/support";
 import styles from "./layout.module.scss";
 
 function MechanicAppHeaderBar() {
-  const { title, left, right } = useMechanicAppHeader();
+  const { title, left, right, hidden } = useMechanicAppHeader();
+
+  if (hidden) return null;
 
   return (
     <header className={styles.appHeader}>
@@ -28,8 +29,7 @@ function MechanicAppHeaderBar() {
 function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
   const [supportOpen, setSupportOpen] = useState(false);
 
-  useDeliverySubscription();
-  useMechanicCarsSubscription();
+  useMechanicFleet();
 
   return (
     <div className={styles.layout}>

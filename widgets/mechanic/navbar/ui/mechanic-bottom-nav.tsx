@@ -12,8 +12,10 @@ import {
 } from "lucide-react";
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
-import { selectDeliveryHasItems } from "@/entities/mechanic/delivery";
-import { selectMechanicCarsHasInspectionPending } from "@/entities/mechanic/car";
+import {
+  selectFleetHasDelivery,
+  selectFleetHasInspectionPending,
+} from "@/entities/mechanic/vehicle";
 import styles from "./mechanic-bottom-nav.module.scss";
 
 interface MechanicBottomNavProps {
@@ -23,8 +25,8 @@ interface MechanicBottomNavProps {
 export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
   const pathname = usePathname();
   const t = useTranslations("common");
-  const hasDelivery = useAppSelector(selectDeliveryHasItems);
-  const hasInspection = useAppSelector(selectMechanicCarsHasInspectionPending);
+  const hasDelivery = useAppSelector(selectFleetHasDelivery);
+  const hasInspection = useAppSelector(selectFleetHasInspectionPending);
   const user = useAppSelector(selectUser);
   const hasUnreadNotifications = (user?.unreadNotificationsCount ?? 0) > 0;
 
@@ -34,9 +36,11 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
   return (
     <nav className={styles.bottomNav}>
       <Link
-        href="/mechanic/delivery"
-        className={`${styles.navItem} ${startsWith("/mechanic/delivery") ? styles.navItemActive : ""}`}
-        aria-current={startsWith("/mechanic/delivery") ? "page" : undefined}
+        href="/mechanic/vehicles/delivery"
+        className={`${styles.navItem} ${startsWith("/mechanic/vehicles/delivery") ? styles.navItemActive : ""}`}
+        aria-current={
+          startsWith("/mechanic/vehicles/delivery") ? "page" : undefined
+        }
         aria-label={
           hasDelivery
             ? `${t("mechanic.nav.delivery")}, ${t("mechanic.nav.deliveryDot")}`
@@ -53,9 +57,11 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
       </Link>
 
       <Link
-        href="/mechanic/cars"
-        className={`${styles.navItem} ${startsWith("/mechanic/cars") ? styles.navItemActive : ""}`}
-        aria-current={startsWith("/mechanic/cars") ? "page" : undefined}
+        href="/mechanic/vehicles/list"
+        className={`${styles.navItem} ${startsWith("/mechanic/vehicles/list") ? styles.navItemActive : ""}`}
+        aria-current={
+          startsWith("/mechanic/vehicles/list") ? "page" : undefined
+        }
         aria-label={
           hasInspection
             ? `${t("mechanic.nav.cars")}, ${t("mechanic.nav.carsDot")}`
@@ -72,9 +78,9 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
       </Link>
 
       <Link
-        href="/mechanic/map"
-        className={`${styles.navItem} ${isActive("/mechanic/map") ? styles.navItemActive : ""}`}
-        aria-current={isActive("/mechanic/map") ? "page" : undefined}
+        href="/mechanic/vehicles/map"
+        className={`${styles.navItem} ${isActive("/mechanic/vehicles/map") ? styles.navItemActive : ""}`}
+        aria-current={isActive("/mechanic/vehicles/map") ? "page" : undefined}
       >
         <MapIcon size={22} strokeWidth={1.8} aria-hidden />
         <span>{t("mechanic.nav.map")}</span>

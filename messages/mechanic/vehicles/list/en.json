@@ -1,0 +1,22 @@
+{
+  "title": "Vehicles",
+  "empty": "No vehicles",
+  "loadError": "Failed to load the list",
+  "retry": "Retry",
+  "available": "Vehicles: {count}",
+  "toolbar": {
+    "expand": "Show filters",
+    "collapse": "Hide filters",
+    "search": "Search by plate or name"
+  },
+  "filter": {
+    "all": "All",
+    "inspection": "Inspection",
+    "rental": "Rental",
+    "delivery": "Delivery",
+    "free": "Free"
+  },
+  "card": {
+    "openOnMap": "Open on map"
+  }
+}

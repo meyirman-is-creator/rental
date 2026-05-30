@@ -126,7 +126,11 @@
       "email": "team@azvmotors.kz",
       "copyEmail": "Скопировать e-mail",
       "copied": "Скопировано",
-      "understand": "Понятно"
+      "understand": "Понятно",
+      "themeToggle": "Сменить тему",
+      "themeLight": "Светлая тема",
+      "themeDark": "Тёмная тема",
+      "language": "Язык"
     }
   }
 }

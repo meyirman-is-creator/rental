@@ -1,0 +1,54 @@
+{
+  "status": {
+    "FREE": "Бос",
+    "IN_USE": "Жалдауда",
+    "DELIVERING": "Жеткізу",
+    "DELIVERING_IN_PROGRESS": "Жолда",
+    "DELIVERY_RESERVED": "Жеткізуге резерв",
+    "SERVICE": "Тексеруде",
+    "PENDING": "Тексеруді күтуде",
+    "RESERVED": "Брондалған",
+    "SCHEDULED": "Жоспарланған",
+    "OWNER": "Иесінде",
+    "OCCUPIED": "Бос емес"
+  },
+  "bucket": {
+    "inspection": "Тексеруде",
+    "rental": "Жалдауда",
+    "delivery": "Жеткізу",
+    "free": "Бос",
+    "occupied": "Бос емес"
+  },
+  "sheet": {
+    "expand": "Жаю",
+    "collapse": "Жабу",
+    "close": "Жабу",
+    "fuel": "Жанармай",
+    "openPrice": "Ашу",
+    "openOnMap": "Картадан көрсету",
+    "startInspection": "Тексеруді бастау"
+  },
+  "inspection": {
+    "title": "Тексеру",
+    "inspector": "Инспектор",
+    "noInspector": "Инспектор тағайындалмаған",
+    "startedAt": "Басталды",
+    "comment": "Пікір",
+    "photosBefore": "Дейінгі суреттер",
+    "photosAfter": "Кейінгі суреттер"
+  },
+  "renter": {
+    "title": "Жалдаушы",
+    "tariff": "Тариф",
+    "phone": "Телефон",
+    "openRental": "Жалдауды ашу",
+    "photosAfter": "Жалдаудан кейінгі суреттер"
+  },
+  "projection": {
+    "title": "Босайды",
+    "freesAt": "{time} босайды"
+  },
+  "actions": {
+    "call": "Қоңырау шалу"
+  }
+}

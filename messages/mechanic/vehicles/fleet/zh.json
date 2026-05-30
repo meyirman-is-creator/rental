@@ -1,0 +1,54 @@
+{
+  "status": {
+    "FREE": "可用",
+    "IN_USE": "租用中",
+    "DELIVERING": "配送",
+    "DELIVERING_IN_PROGRESS": "配送中",
+    "DELIVERY_RESERVED": "已预定配送",
+    "SERVICE": "检查中",
+    "PENDING": "待检查",
+    "RESERVED": "已预定",
+    "SCHEDULED": "已安排",
+    "OWNER": "车主使用",
+    "OCCUPIED": "占用"
+  },
+  "bucket": {
+    "inspection": "检查中",
+    "rental": "租用中",
+    "delivery": "配送",
+    "free": "可用",
+    "occupied": "占用"
+  },
+  "sheet": {
+    "expand": "展开",
+    "collapse": "收起",
+    "close": "关闭",
+    "fuel": "燃油",
+    "openPrice": "开锁费",
+    "openOnMap": "在地图上显示",
+    "startInspection": "开始检查"
+  },
+  "inspection": {
+    "title": "检查",
+    "inspector": "检查员",
+    "noInspector": "尚未指派检查员",
+    "startedAt": "开始时间",
+    "comment": "备注",
+    "photosBefore": "之前的照片",
+    "photosAfter": "之后的照片"
+  },
+  "renter": {
+    "title": "租用人",
+    "tariff": "费率",
+    "phone": "电话",
+    "openRental": "打开租赁",
+    "photosAfter": "租赁后照片"
+  },
+  "projection": {
+    "title": "可用时间",
+    "freesAt": "{time} 可用"
+  },
+  "actions": {
+    "call": "呼叫"
+  }
+}

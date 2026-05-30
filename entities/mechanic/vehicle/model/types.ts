@@ -1,0 +1,73 @@
+export type ViewerRole = "MECHANIC" | "SECURITY" | "ADMIN" | string;
+
+export type FleetGroup = "inspection" | "fleet";
+
+export type FleetVehicleStatus =
+  | "FREE"
+  | "PENDING"
+  | "IN_USE"
+  | "DELIVERING"
+  | "DELIVERING_IN_PROGRESS"
+  | "DELIVERY_RESERVED"
+  | "SERVICE"
+  | "RESERVED"
+  | "SCHEDULED"
+  | "OWNER"
+  | "OCCUPIED"
+  | string;
+
+export type InspectionStatusRaw = "PENDING" | "IN_USE" | "SERVICE" | string;
+
+export interface FleetInspection {
+  rentalId: string;
+  inspectorId: string | null;
+  inspectorName: string | null;
+  inspectionStatus: InspectionStatusRaw;
+  startedAt: string | null;
+  photosBefore: string[];
+  photosAfter: string[];
+  comment: string | null;
+}
+
+export interface FleetRenter {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  middleName: string | null;
+  phoneNumber: string | null;
+  selfieUrl: string | null;
+  tariff: string | null;
+  rentalId: string | null;
+  photosAfter: string[];
+}
+
+export interface FleetRentalProjection {
+  [key: string]: unknown;
+}
+
+export interface FleetVehicle {
+  id: string;
+  name: string;
+  plateNumber: string;
+  latitude: number | null;
+  longitude: number | null;
+  course: number | null;
+  speed: number | null;
+  fuelLevel: number | null;
+  status: FleetVehicleStatus;
+  photos: string[];
+  openPrice: number;
+  fleetGroup: FleetGroup;
+  statusLabel: string | null;
+  underInspection: boolean;
+  inspection: FleetInspection | null;
+  currentRenterDetails: FleetRenter | null;
+  rentalProjection: FleetRentalProjection | null;
+  rentalId: string | null;
+}
+
+export interface FleetSnapshot {
+  vehicles: FleetVehicle[];
+  total: number;
+  viewerRole: ViewerRole;
+}

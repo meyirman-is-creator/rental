@@ -159,8 +159,13 @@ function isProtectedAuthPath(pathname: string): boolean {
   );
 }
 
-function isMechanicRole(role: string | null): boolean {
-  return (role ?? "").toLowerCase() === "mechanic";
+function isMechanicAreaRole(role: string | null): boolean {
+  const normalized = (role ?? "").toLowerCase();
+  return (
+    normalized === "mechanic" ||
+    normalized === "security" ||
+    normalized === "admin"
+  );
 }
 
 export async function middleware(request: NextRequest) {
@@ -261,9 +266,9 @@ export async function middleware(request: NextRequest) {
     return makeResponse(request, url, meForCookie);
   }
 
-  if (isMechanicRole(me.role)) {
+  if (isMechanicAreaRole(me.role)) {
     if (pathname === "/" || pathname.startsWith("/client")) {
-      return makeResponse(request, "/mechanic/map", meForCookie);
+      return makeResponse(request, "/mechanic/vehicles/map", meForCookie);
     }
   } else {
     if (pathname.startsWith("/mechanic")) {

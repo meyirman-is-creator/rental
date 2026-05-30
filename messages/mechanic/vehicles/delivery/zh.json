@@ -1,0 +1,13 @@
+{
+  "title": "配送",
+  "empty": "暂无配送",
+  "loadError": "加载列表失败",
+  "retry": "重试",
+  "card": {
+    "openOnMap": "在地图上打开"
+  },
+  "actions": {
+    "accept": "接受",
+    "markDelivered": "标记已送达"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "title": "车队",
+  "apiKeyNotFound": "未配置 Mapbox 密钥",
+  "loading": "加载地图中…",
+  "error": "地图加载失败",
+  "zoomIn": "放大",
+  "zoomOut": "缩小",
+  "myLocation": "我的位置",
+  "closePanel": "关闭面板",
+  "legend": {
+    "title": "图例",
+    "open": "显示图例",
+    "close": "隐藏图例",
+    "ridingZone": "可行驶区域",
+    "completionZone": "可结束租赁区域",
+    "colors": {
+      "title": "状态颜色",
+      "free": "可用",
+      "inspection": "检查 / 配送",
+      "rental": "租用中 / 占用",
+      "reservation": "已预定",
+      "owner": "车主使用"
+    }
+  },
+  "toolbar": {
+    "all": "全部",
+    "inspection": "检查",
+    "rental": "租赁",
+    "delivery": "配送",
+    "free": "可用"
+  }
+}
