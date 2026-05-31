@@ -29,6 +29,23 @@
     "delivery": "配送",
     "free": "可用"
   },
+  "drawRoute": {
+    "cta": "绘制路线",
+    "status": {
+      "locating": "正在获取您的位置…",
+      "routing": "正在生成路线…"
+    },
+    "result": {
+      "km": "{km} 公里",
+      "min": "{min} 分钟",
+      "close": "隐藏路线"
+    },
+    "errors": {
+      "noCoords": "车辆没有坐标",
+      "geoDenied": "无法获取位置",
+      "network": "生成路线失败"
+    }
+  },
   "findNearest": {
     "cta": "查找附近车辆",
     "picker": {

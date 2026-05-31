@@ -102,6 +102,8 @@
     "police": "102 — Police",
     "ambulance": "103 — Ambulance",
     "techSupport": "Technical support — 24/7",
+    "whatsapp": "WhatsApp bot",
+    "whatsappMessage": "Hello! Writing from the AZV Motors app.",
     "telegram": "Telegram bot",
     "email": "Email",
     "copyEmail": "Copy email",

@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { ViewStateChangeEvent } from "react-map-gl/mapbox";
 import { useMechanicAppHeader } from "@/shared/lib/mechanic-app-header";
@@ -15,6 +16,9 @@ import {
   setSelectedMechanicVehicleId,
 } from "@/entities/mechanic/vehicle";
 import {
+  DrawRouteButton,
+  DrawRouteResult,
+  DrawRouteStatus,
   FindNearestFab,
   FindNearestPicker,
   FindNearestResult,
@@ -24,6 +28,7 @@ import {
   ZoomControls,
   applyFleetFilter,
   useCloseSelectedVehicle,
+  useDrawRoute,
   useFindNearest,
   useFocusSelectedVehicle,
   useSelectVehicleOnMap,
@@ -32,7 +37,7 @@ import {
 import {
   MECHANIC_MAP_DEFAULT_VIEW_STATE,
   MECHANIC_MAP_ZOOM,
-  NearestRouteLayer,
+  RouteOverlay,
   VehicleSheet,
   type MechanicMapViewState,
 } from "@/widgets/mechanic/vehicles/map";
@@ -54,7 +59,11 @@ const MechanicMapView = dynamic(
 export function MechanicVehiclesMapPage() {
   const t = useTranslations("mechanicVehiclesMap");
   const tFn = useTranslations("mechanicVehiclesMap.findNearest");
+  const tDr = useTranslations("mechanicVehiclesMap.drawRoute");
   const dispatch = useAppDispatch();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const handoffAction = searchParams?.get("action") ?? null;
   const { setHeader } = useMechanicAppHeader();
 
   const user = useAppSelector(selectUser);
@@ -70,11 +79,47 @@ export function MechanicVehiclesMapPage() {
   const [filter, setFilter] = useState<FleetFilter>("all");
 
   const findNearest = useFindNearest(vehicles);
+  const {
+    state: drawRouteState,
+    start: drawRouteStart,
+    reset: drawRouteReset,
+  } = useDrawRoute();
+
   const nearestName = useMemo(() => {
     const s = findNearest.state;
     if (s.stage !== "ready") return null;
     return vehicles.find((v) => v.id === s.nearest.id)?.name ?? null;
   }, [findNearest.state, vehicles]);
+
+  const selectedCarCoord = useMemo<[number, number] | null>(() => {
+    if (
+      !selectedVehicle ||
+      selectedVehicle.latitude == null ||
+      selectedVehicle.longitude == null
+    ) {
+      return null;
+    }
+    return [selectedVehicle.longitude, selectedVehicle.latitude];
+  }, [selectedVehicle]);
+
+  // Сбрасываем draw-route при смене выбранной машины или закрытии sheet
+  useEffect(() => {
+    if (!selectedId) drawRouteReset();
+  }, [selectedId, drawRouteReset]);
+
+  // Авто-старт draw-route при заходе с /list через ?vehicle=...&action=draw-route
+  const autoRouteFiredRef = useRef(false);
+  useEffect(() => {
+    if (handoffAction !== "draw-route") return;
+    if (autoRouteFiredRef.current) return;
+    if (!selectedCarCoord) return;
+    autoRouteFiredRef.current = true;
+    void drawRouteStart(selectedCarCoord);
+    // подчищаем URL, чтобы рефреш не дернул автостарт повторно
+    const url = new URL(window.location.href);
+    url.searchParams.delete("action");
+    router.replace(url.pathname + (url.search || ""));
+  }, [handoffAction, selectedCarCoord, drawRouteStart, router]);
 
   useLayoutEffect(() => {
     setHeader({ title: null, left: null, right: null, hidden: true });
@@ -152,13 +197,27 @@ export function MechanicVehiclesMapPage() {
     !selectedVehicle?.inspection?.inspectorId;
 
   const findStage = findNearest.state.stage;
+  const drawStage = drawRouteState.stage;
   const showFab =
     !selectedVehicle &&
-    (findStage === "idle" || findStage === "error");
+    (findStage === "idle" || findStage === "error") &&
+    drawStage === "idle";
 
   const handleOpenCar = () => {
     if (findNearest.state.stage !== "ready") return;
     dispatch(setSelectedMechanicVehicleId(findNearest.state.nearest.id));
+  };
+
+  const handleDrawRouteStart = () => {
+    if (!selectedCarCoord) return;
+    // Гасим параллельный сценарий, чтобы линия была одна
+    findNearest.reset();
+    void drawRouteStart(selectedCarCoord);
+  };
+
+  const handleFindNearestOpen = () => {
+    drawRouteReset();
+    findNearest.open();
   };
 
   let errorMessage: string | null = null;
@@ -170,6 +229,14 @@ export function MechanicVehiclesMapPage() {
     } else {
       errorMessage = tFn("errors.network");
     }
+  }
+
+  let drawErrorMessage: string | null = null;
+  if (drawRouteState.stage === "error") {
+    drawErrorMessage =
+      drawRouteState.kind === "geo"
+        ? tDr("errors.geoDenied")
+        : tDr("errors.network");
   }
 
   return (
@@ -184,9 +251,15 @@ export function MechanicVehiclesMapPage() {
           mapboxAccessToken={token}
         >
           {findNearest.state.stage === "ready" ? (
-            <NearestRouteLayer
+            <RouteOverlay
               geometry={findNearest.state.route.geometry}
               client={findNearest.state.client}
+            />
+          ) : null}
+          {drawRouteState.stage === "ready" ? (
+            <RouteOverlay
+              geometry={drawRouteState.route.geometry}
+              client={drawRouteState.client}
             />
           ) : null}
         </MechanicMapView>
@@ -209,7 +282,7 @@ export function MechanicVehiclesMapPage() {
         onLocate={handleLocate}
       />
 
-      {showFab ? <FindNearestFab onClick={findNearest.open} /> : null}
+      {showFab ? <FindNearestFab onClick={handleFindNearestOpen} /> : null}
 
       {findStage === "picking" ? (
         <FindNearestPicker
@@ -258,12 +331,47 @@ export function MechanicVehiclesMapPage() {
         />
       ) : null}
 
+      {drawStage === "locating" ? (
+        <DrawRouteStatus
+          message={tDr("status.locating")}
+          variant="loading"
+          onCancel={drawRouteReset}
+        />
+      ) : null}
+      {drawStage === "routing" ? (
+        <DrawRouteStatus
+          message={tDr("status.routing")}
+          variant="loading"
+          onCancel={drawRouteReset}
+        />
+      ) : null}
+      {drawStage === "error" && drawErrorMessage ? (
+        <DrawRouteStatus
+          message={drawErrorMessage}
+          variant="error"
+          onCancel={drawRouteReset}
+        />
+      ) : null}
+      {drawRouteState.stage === "ready" ? (
+        <DrawRouteResult
+          route={drawRouteState.route}
+          onClose={drawRouteReset}
+        />
+      ) : null}
+
       {selectedVehicle ? (
         <VehicleSheet
           key={selectedVehicle.id}
           vehicle={selectedVehicle}
           onClose={handleClose}
           canStartInspection={canStartInspection}
+          extraAction={
+            <DrawRouteButton
+              onClick={handleDrawRouteStart}
+              disabled={!selectedCarCoord}
+              busy={drawStage === "locating" || drawStage === "routing"}
+            />
+          }
         />
       ) : null}
     </div>

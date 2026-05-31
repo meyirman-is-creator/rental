@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { MdKeyboardArrowDown, MdKeyboardArrowUp } from "react-icons/md";
 import { vehicleBucket, type FleetVehicle } from "@/entities/mechanic/vehicle";
 import {
   VEHICLES_FILTERS,
@@ -17,8 +16,6 @@ interface Props {
   onFilterChange: (next: VehiclesFilter) => void;
   vehicles: FleetVehicle[];
   filteredCount: number;
-  collapsed: boolean;
-  onCollapseToggle: () => void;
 }
 
 export function MechanicVehicleToolbar({
@@ -28,12 +25,9 @@ export function MechanicVehicleToolbar({
   onFilterChange,
   vehicles,
   filteredCount,
-  collapsed,
-  onCollapseToggle,
 }: Props) {
   const t = useTranslations("mechanicVehiclesList");
   const tFilter = useTranslations("mechanicVehiclesList.filter");
-  const tToolbar = useTranslations("mechanicVehiclesList.toolbar");
 
   const counts = vehicles.reduce<Record<VehiclesFilter, number>>(
     (acc, v) => {
@@ -49,45 +43,29 @@ export function MechanicVehicleToolbar({
   );
 
   return (
-    <>
-      <div className={`${styles.wrapper} ${collapsed ? styles.collapsed : ""}`}>
-        <VehiclesSearch value={search} onChange={onSearchChange} />
-        <div className={styles.filters}>
-          {VEHICLES_FILTERS.map((key) => (
+    <div className={styles.wrapper}>
+      <VehiclesSearch value={search} onChange={onSearchChange} />
+      <div className={styles.filters} role="tablist">
+        {VEHICLES_FILTERS.map((key) => {
+          const active = filter === key;
+          return (
             <button
               key={key}
               type="button"
-              className={`${styles.chip} ${filter === key ? styles.chipActive : ""}`}
+              role="tab"
+              aria-selected={active}
+              className={`${styles.chip} ${active ? styles.chipActive : ""}`}
               onClick={() => onFilterChange(key)}
             >
               {tFilter(key)}
               <span className={styles.count}>{counts[key]}</span>
             </button>
-          ))}
-        </div>
-        <p className={styles.summary}>
-          {t("available", { count: filteredCount })}
-        </p>
+          );
+        })}
       </div>
-
-      <button
-        type="button"
-        className={styles.toggle}
-        onClick={onCollapseToggle}
-        aria-expanded={!collapsed}
-      >
-        {collapsed ? (
-          <>
-            <MdKeyboardArrowDown size={16} aria-hidden />
-            {tToolbar("expand")}
-          </>
-        ) : (
-          <>
-            <MdKeyboardArrowUp size={16} aria-hidden />
-            {tToolbar("collapse")}
-          </>
-        )}
-      </button>
-    </>
+      <p className={styles.summary}>
+        {t("available", { count: filteredCount })}
+      </p>
+    </div>
   );
 }

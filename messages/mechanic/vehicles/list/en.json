@@ -14,10 +14,32 @@
     "inspection": "Inspection",
     "rental": "Rental",
     "delivery": "Delivery",
-    "free": "Free"
+    "free": "Free",
+    "occupied": "Other"
   },
   "card": {
     "openOnMap": "Open on map",
-    "drawRoute": "Draw route"
+    "drawRoute": "Route",
+    "acceptInspection": "Accept inspection",
+    "accepting": "Accepting…",
+    "speed": "{kmh} km/h",
+    "renter": {
+      "current": "Renter",
+      "last": "Last renter",
+      "callRenter": "Call"
+    },
+    "projection": {
+      "packageEnd": "Base tariff ends",
+      "fullRentalEnd": "With balance",
+      "overtime": "Overtime",
+      "minutesOnBalance": "{min} min left on balance"
+    },
+    "inspection": {
+      "progress": "Inspection: {min} of {max} min",
+      "inspector": "Inspector: {name}"
+    },
+    "lastRental": {
+      "endedAt": "Rental ended at: {time}"
+    }
   }
 }

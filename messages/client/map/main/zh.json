@@ -102,6 +102,8 @@
     "police": "102 — 警察",
     "ambulance": "103 — 急救",
     "techSupport": "技术支持 — 24/7",
+    "whatsapp": "WhatsApp 机器人",
+    "whatsappMessage": "您好！我正在使用 AZV Motors 应用。",
     "telegram": "Telegram 机器人",
     "email": "邮箱",
     "copyEmail": "复制邮箱",

@@ -14,10 +14,32 @@
     "inspection": "检查",
     "rental": "租赁",
     "delivery": "配送",
-    "free": "可用"
+    "free": "可用",
+    "occupied": "其他"
   },
   "card": {
     "openOnMap": "在地图上打开",
-    "drawRoute": "绘制路线"
+    "drawRoute": "路线",
+    "acceptInspection": "接受检查",
+    "accepting": "接受中…",
+    "speed": "{kmh} km/h",
+    "renter": {
+      "current": "租用人",
+      "last": "上次租用人",
+      "callRenter": "拨打电话"
+    },
+    "projection": {
+      "packageEnd": "基础套餐结束",
+      "fullRentalEnd": "考虑余额",
+      "overtime": "超时",
+      "minutesOnBalance": "余额剩 {min} 分钟"
+    },
+    "inspection": {
+      "progress": "检查: {min} / {max} 分钟",
+      "inspector": "检查员: {name}"
+    },
+    "lastRental": {
+      "endedAt": "租用结束: {time}"
+    }
   }
 }

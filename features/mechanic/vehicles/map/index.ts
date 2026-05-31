@@ -16,3 +16,10 @@ export {
   type FindNearestState,
   type FindStatus,
 } from "./find-nearest";
+export {
+  useDrawRoute,
+  DrawRouteButton,
+  DrawRouteStatus,
+  DrawRouteResult,
+  type DrawRouteState,
+} from "./draw-route";

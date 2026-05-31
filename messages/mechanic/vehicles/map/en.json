@@ -29,6 +29,23 @@
     "delivery": "Delivery",
     "free": "Free"
   },
+  "drawRoute": {
+    "cta": "Draw route",
+    "status": {
+      "locating": "Detecting your location…",
+      "routing": "Building the route…"
+    },
+    "result": {
+      "km": "{km} km",
+      "min": "{min} min",
+      "close": "Hide route"
+    },
+    "errors": {
+      "noCoords": "Vehicle has no coordinates",
+      "geoDenied": "Could not get your location",
+      "network": "Failed to build the route"
+    }
+  },
   "findNearest": {
     "cta": "Find nearest vehicle",
     "picker": {

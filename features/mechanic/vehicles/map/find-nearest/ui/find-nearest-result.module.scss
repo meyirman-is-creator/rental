@@ -75,7 +75,7 @@
   justify-content: center;
   gap: 6px;
   padding: 10px 14px;
-  background: #16a34a;
+  background: var(--accent);
   color: #ffffff;
   border: none;
   border-radius: 10px;
@@ -87,7 +87,7 @@
   transition: background 0.15s, transform 0.12s;
 
   &:hover {
-    background: #15803d;
+    background: var(--accent-pressed);
   }
 
   &:active {

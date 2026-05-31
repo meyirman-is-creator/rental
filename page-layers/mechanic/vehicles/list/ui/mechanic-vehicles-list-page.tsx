@@ -4,10 +4,15 @@ import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useMechanicAppHeader } from "@/shared/lib/mechanic-app-header";
 import { useAppSelector } from "@/shared/lib/hooks";
-import { selectFleetVehicles } from "@/entities/mechanic/vehicle";
+import {
+  selectFleetVehicles,
+  type FleetVehicle,
+} from "@/entities/mechanic/vehicle";
 import {
   applyVehiclesFilter,
   applyVehiclesSearch,
+  useAcceptInspection,
+  useHandoffToMap,
   useRefreshFleet,
   useSelectVehicleFromList,
   type VehiclesFilter,
@@ -25,11 +30,31 @@ export function MechanicVehiclesListPage() {
 
   const vehicles = useAppSelector(selectFleetVehicles);
   const selectFromList = useSelectVehicleFromList();
+  const handoffToMap = useHandoffToMap();
+  const acceptInspection = useAcceptInspection();
   const { refresh, error } = useRefreshFleet();
+
+  const handleDrawRoute = useCallback(
+    (vehicle: FleetVehicle) => {
+      handoffToMap(vehicle.id);
+    },
+    [handoffToMap],
+  );
+
+  const handleAccept = useCallback(
+    (vehicle: FleetVehicle) => {
+      void acceptInspection.accept(vehicle.id);
+    },
+    [acceptInspection],
+  );
+
+  const acceptPendingId =
+    acceptInspection.state.stage === "sending"
+      ? acceptInspection.state.carId
+      : null;
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<VehiclesFilter>("all");
-  const [collapsed, setCollapsed] = useState(false);
 
   useLayoutEffect(() => {
     setHeader({ title: t("title"), left: <></>, right: <></> });
@@ -54,14 +79,18 @@ export function MechanicVehiclesListPage() {
         onFilterChange={setFilter}
         vehicles={vehicles}
         filteredCount={filtered.length}
-        collapsed={collapsed}
-        onCollapseToggle={() => setCollapsed((v) => !v)}
       />
 
       {error ? (
         <MechanicVehicleListError message={error} onRetry={handleRetry} />
       ) : (
-        <MechanicVehicleList vehicles={filtered} onSelect={selectFromList} />
+        <MechanicVehicleList
+          vehicles={filtered}
+          onSelect={selectFromList}
+          onDrawRoute={handleDrawRoute}
+          onAcceptInspection={handleAccept}
+          acceptPendingId={acceptPendingId}
+        />
       )}
     </div>
   );

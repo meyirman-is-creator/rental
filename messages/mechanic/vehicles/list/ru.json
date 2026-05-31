@@ -14,10 +14,32 @@
     "inspection": "Осмотр",
     "rental": "Аренда",
     "delivery": "Доставка",
-    "free": "Свободные"
+    "free": "Свободные",
+    "occupied": "Прочие"
   },
   "card": {
     "openOnMap": "На карте",
-    "drawRoute": "Нарисовать маршрут"
+    "drawRoute": "Маршрут",
+    "acceptInspection": "Принять на осмотр",
+    "accepting": "Принимаем…",
+    "speed": "{kmh} км/ч",
+    "renter": {
+      "current": "Арендатор",
+      "last": "Последний арендатор",
+      "callRenter": "Позвонить"
+    },
+    "projection": {
+      "packageEnd": "Конец основного тарифа",
+      "fullRentalEnd": "С учётом баланса",
+      "overtime": "Сверхтариф",
+      "minutesOnBalance": "На балансе ещё {min} мин"
+    },
+    "inspection": {
+      "progress": "Осмотр: {min} из {max} мин",
+      "inspector": "Инспектор: {name}"
+    },
+    "lastRental": {
+      "endedAt": "Аренда завершилась: {time}"
+    }
   }
 }

@@ -1,9 +1,10 @@
 import type {
   FleetInspection,
   FleetRenter,
-  FleetRentalProjection,
   FleetSnapshot,
   FleetVehicle,
+  LastRental,
+  RentalProjection,
   ViewerRole,
 } from "../model/types";
 
@@ -16,6 +17,10 @@ function num(v: unknown): number | null {
   if (v == null) return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
+}
+
+function bool(v: unknown): boolean {
+  return v === true || v === "true" || v === 1;
 }
 
 function parsePhotos(v: unknown): string[] {
@@ -41,6 +46,8 @@ interface InspectionRaw {
   inspector_name?: unknown;
   inspection_status?: unknown;
   started_at?: unknown;
+  elapsed_seconds?: unknown;
+  max_seconds?: unknown;
   photos_before?: unknown;
   photos_after?: unknown;
   comment?: unknown;
@@ -56,6 +63,8 @@ function mapInspection(raw: InspectionRaw | null | undefined): FleetInspection |
     inspectorName: str(raw.inspector_name),
     inspectionStatus: str(raw.inspection_status) ?? "PENDING",
     startedAt: str(raw.started_at),
+    elapsedSeconds: num(raw.elapsed_seconds),
+    maxSeconds: num(raw.max_seconds),
     photosBefore: parsePhotos(raw.photos_before),
     photosAfter: parsePhotos(raw.photos_after),
     comment: str(raw.comment),
@@ -91,6 +100,46 @@ function mapRenter(raw: RenterRaw | null | undefined): FleetRenter | null {
   };
 }
 
+interface RentalProjectionRaw {
+  rental_type?: unknown;
+  time_zone?: unknown;
+  package_end_at?: unknown;
+  effective_rental_end_at?: unknown;
+  minutes_remaining_on_balance?: unknown;
+  in_overtime?: unknown;
+  approximate?: unknown;
+  estimated_balance_exhaustion_at?: unknown;
+}
+
+function mapRentalProjection(
+  raw: RentalProjectionRaw | null | undefined,
+): RentalProjection | null {
+  if (!raw) return null;
+  return {
+    rentalType: str(raw.rental_type),
+    timeZone: str(raw.time_zone),
+    packageEndAt: str(raw.package_end_at),
+    effectiveRentalEndAt: str(raw.effective_rental_end_at),
+    minutesRemainingOnBalance: num(raw.minutes_remaining_on_balance),
+    inOvertime: bool(raw.in_overtime),
+    approximate: bool(raw.approximate),
+    estimatedBalanceExhaustionAt: str(raw.estimated_balance_exhaustion_at),
+  };
+}
+
+interface LastRentalRaw {
+  end_at?: unknown;
+  rental_type?: unknown;
+}
+
+function mapLastRental(raw: LastRentalRaw | null | undefined): LastRental | null {
+  if (!raw) return null;
+  return {
+    endAt: str(raw.end_at),
+    rentalType: str(raw.rental_type),
+  };
+}
+
 interface VehicleRaw {
   id?: unknown;
   name?: unknown;
@@ -108,7 +157,9 @@ interface VehicleRaw {
   under_inspection?: unknown;
   inspection?: InspectionRaw | null;
   current_renter_details?: RenterRaw | null;
-  rental_projection?: Record<string, unknown> | null;
+  rental_projection?: RentalProjectionRaw | null;
+  last_renter?: RenterRaw | null;
+  last_rental?: LastRentalRaw | null;
   rental_id?: unknown;
 }
 
@@ -134,8 +185,9 @@ function mapVehicle(raw: VehicleRaw): FleetVehicle | null {
     underInspection: Boolean(raw.under_inspection),
     inspection: mapInspection(raw.inspection ?? null),
     currentRenterDetails: mapRenter(raw.current_renter_details ?? null),
-    rentalProjection:
-      (raw.rental_projection as FleetRentalProjection | null) ?? null,
+    rentalProjection: mapRentalProjection(raw.rental_projection ?? null),
+    lastRenter: mapRenter(raw.last_renter ?? null),
+    lastRental: mapLastRental(raw.last_rental ?? null),
     rentalId: str(raw.rental_id),
   };
 }

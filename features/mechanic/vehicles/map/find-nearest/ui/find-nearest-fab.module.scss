@@ -7,7 +7,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  background: #16a34a;
+  background: var(--accent);
   color: #ffffff;
   border: none;
   border-radius: 999px;
@@ -16,12 +16,12 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.4);
+  box-shadow: 0 6px 18px var(--accent-glow);
   -webkit-tap-highlight-color: transparent;
   transition: background 0.15s, transform 0.12s;
 
   &:hover:not(:disabled) {
-    background: #15803d;
+    background: var(--accent-pressed);
   }
 
   &:active:not(:disabled) {

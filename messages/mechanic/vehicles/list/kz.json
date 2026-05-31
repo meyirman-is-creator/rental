@@ -14,10 +14,32 @@
     "inspection": "Тексеру",
     "rental": "Жалдау",
     "delivery": "Жеткізу",
-    "free": "Бос"
+    "free": "Бос",
+    "occupied": "Басқалар"
   },
   "card": {
     "openOnMap": "Картадан көрсету",
-    "drawRoute": "Бағыт салу"
+    "drawRoute": "Бағыт",
+    "acceptInspection": "Тексеруге қабылдау",
+    "accepting": "Қабылдауда…",
+    "speed": "{kmh} км/сағ",
+    "renter": {
+      "current": "Жалдаушы",
+      "last": "Соңғы жалдаушы",
+      "callRenter": "Қоңырау шалу"
+    },
+    "projection": {
+      "packageEnd": "Негізгі тарифтің соңы",
+      "fullRentalEnd": "Балансты ескере",
+      "overtime": "Тарифтен тыс",
+      "minutesOnBalance": "Балансқа {min} мин қалды"
+    },
+    "inspection": {
+      "progress": "Тексеру: {min} / {max} мин",
+      "inspector": "Тексеруші: {name}"
+    },
+    "lastRental": {
+      "endedAt": "Жалдау аяқталды: {time}"
+    }
   }
 }

@@ -14,6 +14,8 @@ export type {
   NearestCandidate,
   RankedVehicle,
   NearestResult,
+  RentalProjection,
+  LastRental,
 } from "./model/types";
 export type {
   MechanicFleetIncomingMessage,
@@ -60,6 +62,7 @@ export { fetchMechanicFleet } from "./api/get-fleet";
 export { connectMechanicFleet } from "./api/fleet-socket";
 export { getDirections } from "./api/get-directions";
 export { getNearestVehicle } from "./api/get-nearest-vehicle";
+export { checkCar, type CheckCarResult } from "./api/check-car";
 
 // hooks
 export { useMechanicFleet } from "./hooks/use-mechanic-fleet";

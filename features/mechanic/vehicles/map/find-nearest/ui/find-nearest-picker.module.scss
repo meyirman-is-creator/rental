@@ -89,13 +89,13 @@
 }
 
 .optionActive {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 
   &:hover {
-    background: #15803d;
-    border-color: #15803d;
+    background: var(--accent-pressed);
+    border-color: var(--accent-pressed);
   }
 }
 
@@ -105,7 +105,7 @@
   justify-content: center;
   gap: 8px;
   padding: 14px 16px;
-  background: #16a34a;
+  background: var(--accent);
   color: #ffffff;
   border: none;
   border-radius: 14px;
@@ -117,7 +117,7 @@
   transition: background 0.15s, transform 0.12s;
 
   &:hover:not(:disabled) {
-    background: #15803d;
+    background: var(--accent-pressed);
   }
 
   &:active:not(:disabled) {

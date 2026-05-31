@@ -1,0 +1,56 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #991b1b;
+  font-size: 12px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon {
+  flex-shrink: 0;
+  color: #dc2626;
+}
+
+.text {
+  font-weight: 700;
+}
+
+.barTrack {
+  height: 6px;
+  background: rgba(220, 38, 38, 0.18);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.barOk {
+  background: #16a34a;
+}
+
+.barWarn {
+  background: #f59e0b;
+}
+
+.barOvertime {
+  background: #dc2626;
+}
+
+.inspector {
+  font-size: 11px;
+  opacity: 0.85;
+}

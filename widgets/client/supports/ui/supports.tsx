@@ -8,6 +8,7 @@ import {
   HeartPulse,
   Phone,
   Send,
+  MessageCircle,
   Mail,
   Copy,
   ChevronRight,
@@ -21,6 +22,7 @@ import { locales, type Locale } from "@/i18n/config";
 import styles from "./supports.module.scss";
 
 const EMAIL = "team@azvmotors.kz";
+const WHATSAPP_PHONE = "77066070006";
 
 interface SupportItem {
   label: string;
@@ -46,6 +48,11 @@ function useSupportItems(
       label: t("supports.techSupport"),
       href: "tel:+77066070006",
       icon: <Phone size={20} strokeWidth={2} aria-hidden />,
+    },
+    {
+      label: t("supports.whatsapp"),
+      href: `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(t("supports.whatsappMessage"))}`,
+      icon: <MessageCircle size={20} strokeWidth={2} aria-hidden />,
     },
     {
       label: t("supports.telegram"),

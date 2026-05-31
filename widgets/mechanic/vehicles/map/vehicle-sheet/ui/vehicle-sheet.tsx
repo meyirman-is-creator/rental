@@ -25,6 +25,7 @@ interface Props {
   onClose: () => void;
   onStartInspection?: () => void;
   canStartInspection?: boolean;
+  extraAction?: React.ReactNode;
 }
 
 export function VehicleSheet({
@@ -32,6 +33,7 @@ export function VehicleSheet({
   onClose,
   onStartInspection,
   canStartInspection,
+  extraAction,
 }: Props) {
   const t = useTranslations("mechanicVehiclesFleet.sheet");
   const [expanded, setExpanded] = useState(false);
@@ -143,15 +145,18 @@ export function VehicleSheet({
           <RentalProjectionBlock projection={vehicle.rentalProjection} />
         ) : null}
 
-        {canStartInspection && onStartInspection ? (
+        {(canStartInspection && onStartInspection) || extraAction ? (
           <div className={styles.actions}>
-            <button
-              type="button"
-              className={`${styles.btn} ${styles.btnPrimary}`}
-              onClick={onStartInspection}
-            >
-              {t("startInspection")}
-            </button>
+            {canStartInspection && onStartInspection ? (
+              <button
+                type="button"
+                className={`${styles.btn} ${styles.btnPrimary}`}
+                onClick={onStartInspection}
+              >
+                {t("startInspection")}
+              </button>
+            ) : null}
+            {extraAction}
           </div>
         ) : null}
       </div>

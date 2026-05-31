@@ -36,6 +36,34 @@
   }
 }
 
+.cardOccupied {
+  opacity: 0.82;
+
+  &:hover {
+    opacity: 0.95;
+  }
+}
+
+.photoWrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.photoOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  backdrop-filter: grayscale(0.6) saturate(0.6);
+  -webkit-backdrop-filter: grayscale(0.6) saturate(0.6);
+  pointer-events: none;
+  z-index: 2;
+}
+
+:global([data-theme="dark"]) .photoOverlay {
+  background: rgba(0, 0, 0, 0.55);
+}
+
 .inspectionBadge {
   position: absolute;
   top: 18px;
@@ -207,30 +235,3 @@
   }
 }
 
-.drawRoute {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 10px 14px;
-  background: #dc2626;
-  color: #ffffff;
-  border: 1px solid #dc2626;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s, transform 0.12s;
-
-  &:hover {
-    background: #b91c1c;
-    border-color: #b91c1c;
-  }
-
-  &:active {
-    transform: scale(0.97);
-  }
-}

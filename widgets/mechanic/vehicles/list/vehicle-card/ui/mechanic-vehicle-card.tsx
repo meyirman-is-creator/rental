@@ -1,71 +1,80 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/navigation";
-import { MapPin, Route as RouteIcon } from "lucide-react";
+import { Gauge } from "lucide-react";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
 import {
-  formatDeadlineTime,
   formatFuelLevel,
-  formatRenterFullName,
+  vehicleBucket,
   type FleetVehicle,
 } from "@/entities/mechanic/vehicle";
 import {
   PhotoSlider,
   VehicleStatusChip,
 } from "@/widgets/mechanic/vehicles/shared";
+import { RenterMini } from "../blocks/renter-mini";
+import { RentalProjectionMini } from "../blocks/rental-projection-mini";
+import { InspectionProgress } from "../blocks/inspection-progress";
+import { LastRentalEnd } from "../blocks/last-rental-end";
+import { CardActions } from "../blocks/card-actions";
 import styles from "./mechanic-vehicle-card.module.scss";
 
 interface Props {
   vehicle: FleetVehicle;
-  onClick: (vehicle: FleetVehicle) => void;
+  onOpenOnMap: (vehicle: FleetVehicle) => void;
+  onDrawRoute: (vehicle: FleetVehicle) => void;
+  onAcceptInspection?: (vehicle: FleetVehicle) => void;
+  acceptPending?: boolean;
 }
 
-function pickDeadline(vehicle: FleetVehicle): string | null {
-  const projection = vehicle.rentalProjection;
-  if (!projection) return null;
-  const candidates = [
-    "estimated_end_time",
-    "estimated_finish_at",
-    "deadline",
-    "rental_deadline",
-    "finish_at",
-    "ends_at",
-  ];
-  for (const key of candidates) {
-    const v = projection[key];
-    if (typeof v === "string") return v;
+type Mode = "in_use" | "service_other" | "pending" | "fleet";
+
+function pickMode(vehicle: FleetVehicle, viewerId: string | null): Mode {
+  if (vehicle.status === "IN_USE") return "in_use";
+  if (vehicle.status === "PENDING") return "pending";
+  if (vehicle.status === "SERVICE") {
+    const insp = vehicle.inspection;
+    if (insp?.inspectorId && insp.inspectorId !== viewerId) return "service_other";
+    return "pending";
   }
-  return null;
+  return "fleet";
 }
 
-export function MechanicVehicleCard({ vehicle, onClick }: Props) {
+export function MechanicVehicleCard({
+  vehicle,
+  onOpenOnMap,
+  onDrawRoute,
+  onAcceptInspection,
+  acceptPending,
+}: Props) {
   const t = useTranslations("mechanicVehiclesFleet");
   const tCard = useTranslations("mechanicVehiclesList.card");
-  const tInspection = useTranslations("mechanicVehiclesFleet.inspection");
-  const tRenter = useTranslations("mechanicVehiclesFleet.renter");
-  const tProjection = useTranslations("mechanicVehiclesFleet.projection");
-  const router = useRouter();
 
+  const viewer = useAppSelector(selectUser);
+  const viewerId = viewer?.id ?? null;
+
+  const mode = pickMode(vehicle, viewerId);
+  const bucket = vehicleBucket(vehicle);
+  const isOccupied = bucket === "occupied";
   const fuel = formatFuelLevel(vehicle.fuelLevel);
-  const renter = vehicle.currentRenterDetails;
-  const inspection = vehicle.inspection;
-  const deadline = formatDeadlineTime(pickDeadline(vehicle));
 
-  const handleDrawRoute = (e: React.MouseEvent | React.KeyboardEvent) => {
-    e.stopPropagation();
-    router.push(`/mechanic/vehicles/${vehicle.id}/directions`);
-  };
+  // «Принять на осмотр» — только когда машина требует осмотра и нет инспектора.
+  const showAccept =
+    onAcceptInspection &&
+    (vehicle.status === "PENDING" ||
+      (vehicle.status === "SERVICE" && !vehicle.inspection?.inspectorId));
 
   return (
     <div
       role="button"
       tabIndex={0}
-      className={`${styles.card} ${vehicle.underInspection ? styles.cardInspection : ""}`}
-      onClick={() => onClick(vehicle)}
+      className={`${styles.card} ${vehicle.underInspection ? styles.cardInspection : ""} ${isOccupied ? styles.cardOccupied : ""}`}
+      onClick={() => onOpenOnMap(vehicle)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          onClick(vehicle);
+          onOpenOnMap(vehicle);
         }
       }}
     >
@@ -76,7 +85,10 @@ export function MechanicVehicleCard({ vehicle, onClick }: Props) {
         </span>
       ) : null}
 
-      <PhotoSlider photos={vehicle.photos} alt={vehicle.name} />
+      <div className={styles.photoWrap}>
+        <PhotoSlider photos={vehicle.photos} alt={vehicle.name} />
+        {isOccupied ? <div className={styles.photoOverlay} aria-hidden /> : null}
+      </div>
 
       <div className={styles.bottom}>
         <div className={styles.left}>
@@ -86,7 +98,9 @@ export function MechanicVehicleCard({ vehicle, onClick }: Props) {
         <span className={styles.plate}>{vehicle.plateNumber}</span>
       </div>
 
-      {(fuel || vehicle.openPrice > 0) ? (
+      {(fuel ||
+        vehicle.openPrice > 0 ||
+        (mode === "in_use" && vehicle.speed != null && vehicle.speed > 0)) ? (
         <div className={styles.meta}>
           {fuel ? (
             <span className={styles.metaItem}>
@@ -99,50 +113,47 @@ export function MechanicVehicleCard({ vehicle, onClick }: Props) {
               <span className={styles.metaValue}>{vehicle.openPrice} ₸</span>
             </span>
           ) : null}
+          {mode === "in_use" && vehicle.speed != null && vehicle.speed > 0 ? (
+            <span className={styles.metaItem}>
+              <Gauge size={12} strokeWidth={2.2} aria-hidden />{" "}
+              <span className={styles.metaValue}>
+                {tCard("speed", { kmh: Math.round(vehicle.speed) })}
+              </span>
+            </span>
+          ) : null}
         </div>
       ) : null}
 
-      {inspection ? (
-        <span className={styles.inspector}>
-          <span className={styles.inspectorDot} aria-hidden />
-          {tInspection("inspector")}:{" "}
-          {inspection.inspectorName ?? tInspection("noInspector")}
-        </span>
+      {/* Статус-зависимые блоки */}
+      {mode === "in_use" && vehicle.currentRenterDetails ? (
+        <RenterMini renter={vehicle.currentRenterDetails} variant="current" />
+      ) : null}
+      {mode === "in_use" && vehicle.rentalProjection ? (
+        <RentalProjectionMini projection={vehicle.rentalProjection} />
       ) : null}
 
-      {renter ? (
-        <span className={styles.renter}>
-          <span className={styles.renterDot} aria-hidden />
-          {tRenter("title")}: {formatRenterFullName(renter) || "—"}
-        </span>
+      {mode === "service_other" && vehicle.lastRenter ? (
+        <RenterMini renter={vehicle.lastRenter} variant="last" />
+      ) : null}
+      {mode === "service_other" && vehicle.inspection ? (
+        <InspectionProgress inspection={vehicle.inspection} />
       ) : null}
 
-      {deadline ? (
-        <span className={styles.deadline}>
-          <span className={styles.deadlineDot} aria-hidden />
-          {tProjection("freesAt", { time: deadline })}
-        </span>
+      {mode === "pending" && vehicle.lastRenter ? (
+        <RenterMini renter={vehicle.lastRenter} variant="last" />
+      ) : null}
+      {mode === "pending" && vehicle.lastRental?.endAt ? (
+        <LastRentalEnd endAt={vehicle.lastRental.endAt} />
       ) : null}
 
-      <div className={styles.actions}>
-        <span className={styles.openOnMap}>
-          <MapPin size={14} strokeWidth={2.5} aria-hidden />
-          {tCard("openOnMap")}
-        </span>
-        {vehicle.underInspection ? (
-          <button
-            type="button"
-            className={styles.drawRoute}
-            onClick={handleDrawRoute}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") handleDrawRoute(e);
-            }}
-          >
-            <RouteIcon size={14} strokeWidth={2.5} aria-hidden />
-            {tCard("drawRoute")}
-          </button>
-        ) : null}
-      </div>
+      <CardActions
+        onOpenOnMap={() => onOpenOnMap(vehicle)}
+        onDrawRoute={() => onDrawRoute(vehicle)}
+        onAcceptInspection={
+          showAccept ? () => onAcceptInspection?.(vehicle) : undefined
+        }
+        acceptPending={acceptPending}
+      />
     </div>
   );
 }

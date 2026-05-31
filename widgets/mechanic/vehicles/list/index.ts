@@ -5,3 +5,7 @@ export {
   MechanicVehicleListSkeleton,
 } from "./vehicle-list";
 export { MechanicVehicleToolbar } from "./vehicle-toolbar";
+export {
+  MechanicVehicleSection,
+  type SectionTone,
+} from "./vehicle-section";

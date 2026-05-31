@@ -1,0 +1,106 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.openOnMap,
+.drawRoute,
+.acceptInspection {
+  flex: 1 1 calc(50% - 4px);
+  min-width: 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s,
+    transform 0.12s,
+    border-color 0.15s,
+    box-shadow 0.18s,
+    opacity 0.15s;
+}
+
+.openOnMap {
+  background: var(--surface-2);
+  color: var(--text-1);
+  border: 1px solid var(--line-2);
+
+  &:hover {
+    border-color: var(--line-3);
+    background: var(--surface-3);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Маршрут — мягкий вторичный акцент (оранжевая обводка / tint) */
+.drawRoute {
+  background: var(--accent-tint);
+  color: var(--accent-pressed);
+  border: 1px solid var(--accent);
+
+  &:hover {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Принять на осмотр — главное действие, сплошной оранжевый с тенью */
+.acceptInspection {
+  flex: 1 1 100%;
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  box-shadow: 0 4px 14px var(--accent-glow);
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-pressed);
+    border-color: var(--accent-pressed);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+    box-shadow: none;
+  }
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

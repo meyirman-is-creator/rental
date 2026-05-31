@@ -1,0 +1,120 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  color: var(--text-1);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+.count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted-1);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  min-width: 24px;
+  text-align: center;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* tone color accents — совпадают с цветами легенды на карте */
+.header_inspection {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+  .dot {
+    background: #dc2626;
+  }
+  .count {
+    background: #ffffff;
+    border-color: #fca5a5;
+    color: #991b1b;
+  }
+}
+
+.header_rental {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+  .dot {
+    background: #2563eb;
+  }
+  .count {
+    background: #ffffff;
+    border-color: #93c5fd;
+    color: #1e3a8a;
+  }
+}
+
+.header_delivery {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+  .dot {
+    background: #f17c17;
+  }
+  .count {
+    background: #ffffff;
+    border-color: #fdba74;
+    color: #9a3412;
+  }
+}
+
+.header_free {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+  .dot {
+    background: #16a34a;
+  }
+  .count {
+    background: #ffffff;
+    border-color: #86efac;
+    color: #166534;
+  }
+}
+
+.header_occupied {
+  background: var(--surface-2);
+  border-color: var(--line-2);
+  color: var(--muted-1);
+  .dot {
+    background: var(--muted-2);
+  }
+}

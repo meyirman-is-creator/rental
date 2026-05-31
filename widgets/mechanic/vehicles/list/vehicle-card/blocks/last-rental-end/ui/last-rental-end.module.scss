@@ -1,0 +1,18 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  align-self: flex-start;
+}
+
+.icon {
+  color: var(--muted-1);
+  flex-shrink: 0;
+}

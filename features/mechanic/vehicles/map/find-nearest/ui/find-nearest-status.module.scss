@@ -30,7 +30,7 @@
   height: 16px;
   border-radius: 50%;
   border: 2px solid var(--line-2);
-  border-top-color: #16a34a;
+  border-top-color: var(--accent);
   animation: spin 0.8s linear infinite;
   flex-shrink: 0;
 }

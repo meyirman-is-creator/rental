@@ -40,18 +40,25 @@ export function FleetLegend() {
   const t = useTranslations("mechanicVehiclesMap.legend");
   const tColors = useTranslations("mechanicVehiclesMap.legend.colors");
 
-  const [isOpen, setIsOpen] = useState<boolean>(readPersistedOpen);
+  // SSR-safe default — на сервере и при первом клиентском рендере одинаково.
+  const [isOpen, setIsOpen] = useState<boolean>(true);
 
+  // Восстанавливаем сохранённое значение после гидратации.
   useEffect(() => {
-    persistOpen(isOpen);
-  }, [isOpen]);
+    Promise.resolve().then(() => setIsOpen(readPersistedOpen()));
+  }, []);
+
+  const toggle = (next: boolean) => {
+    setIsOpen(next);
+    persistOpen(next);
+  };
 
   if (!isOpen) {
     return (
       <button
         type="button"
         className={styles.bubble}
-        onClick={() => setIsOpen(true)}
+        onClick={() => toggle(true)}
         aria-label={t("open")}
         title={t("open")}
       >
@@ -65,7 +72,7 @@ export function FleetLegend() {
       <button
         type="button"
         className={styles.closeBtn}
-        onClick={() => setIsOpen(false)}
+        onClick={() => toggle(false)}
         aria-label={t("close")}
         title={t("close")}
       >

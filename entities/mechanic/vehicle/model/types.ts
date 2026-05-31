@@ -24,6 +24,8 @@ export interface FleetInspection {
   inspectorName: string | null;
   inspectionStatus: InspectionStatusRaw;
   startedAt: string | null;
+  elapsedSeconds: number | null;
+  maxSeconds: number | null;
   photosBefore: string[];
   photosAfter: string[];
   comment: string | null;
@@ -41,9 +43,26 @@ export interface FleetRenter {
   photosAfter: string[];
 }
 
-export interface FleetRentalProjection {
-  [key: string]: unknown;
+export interface RentalProjection {
+  rentalType: string | null;
+  timeZone: string | null;
+  packageEndAt: string | null;
+  effectiveRentalEndAt: string | null;
+  minutesRemainingOnBalance: number | null;
+  inOvertime: boolean;
+  approximate: boolean;
+  estimatedBalanceExhaustionAt: string | null;
 }
+
+export interface LastRental {
+  endAt: string | null;
+  rentalType: string | null;
+}
+
+/**
+ * @deprecated use RentalProjection instead. Kept for backwards-compat re-export.
+ */
+export type FleetRentalProjection = RentalProjection;
 
 export interface FleetVehicle {
   id: string;
@@ -62,7 +81,9 @@ export interface FleetVehicle {
   underInspection: boolean;
   inspection: FleetInspection | null;
   currentRenterDetails: FleetRenter | null;
-  rentalProjection: FleetRentalProjection | null;
+  rentalProjection: RentalProjection | null;
+  lastRenter: FleetRenter | null;
+  lastRental: LastRental | null;
   rentalId: string | null;
 }
 

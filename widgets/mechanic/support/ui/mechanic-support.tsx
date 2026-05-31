@@ -9,6 +9,7 @@ import {
   PiAmbulanceDuotone,
   PiPhoneDuotone,
   PiTelegramLogoDuotone,
+  PiWhatsappLogoDuotone,
   PiEnvelopeDuotone,
   PiCaretRightBold,
   PiSunDuotone,
@@ -24,6 +25,7 @@ import { locales, type Locale } from "@/i18n/config";
 import styles from "./mechanic-support.module.scss";
 
 const EMAIL = "team@azvmotors.kz";
+const WHATSAPP_PHONE = "77066070006";
 
 interface SupportItem {
   label: string;
@@ -75,6 +77,12 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
     label: t("telegram"),
     href: "https://t.me/azvmotorsbot",
     icon: <PiTelegramLogoDuotone size={22} />,
+  };
+
+  const whatsapp: SupportItem = {
+    label: t("whatsapp"),
+    href: `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(t("whatsappMessage"))}`,
+    icon: <PiWhatsappLogoDuotone size={22} />,
   };
 
   const handleCopyEmail = (e: React.MouseEvent) => {
@@ -209,6 +217,21 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
               ) : null}
             </button>
           </div>
+
+          <a
+            href={whatsapp.href}
+            className={styles.item}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className={styles.itemIcon}>{whatsapp.icon}</span>
+            <span className={styles.itemLabel}>{whatsapp.label}</span>
+            <PiCaretRightBold
+              size={16}
+              className={styles.itemArrow}
+              aria-hidden
+            />
+          </a>
 
           <a
             href={telegram.href}
