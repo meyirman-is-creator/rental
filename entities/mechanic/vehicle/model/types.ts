@@ -71,3 +71,31 @@ export interface FleetSnapshot {
   total: number;
   viewerRole: ViewerRole;
 }
+
+export type DirectionsProfile =
+  | "driving-traffic"
+  | "driving"
+  | "walking"
+  | "cycling";
+
+export interface DirectionsResult {
+  geometry: GeoJSON.LineString;
+  distanceKm: number;
+  durationMin: number;
+}
+
+export interface NearestCandidate {
+  id: string;
+  coord: [number, number];
+}
+
+export interface RankedVehicle {
+  id: string;
+  coord: [number, number];
+  durationMin: number;
+  distanceKm: number;
+}
+
+export interface NearestResult {
+  ranked: RankedVehicle[];
+}

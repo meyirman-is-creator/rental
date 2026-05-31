@@ -29,6 +29,7 @@ export interface MechanicMapViewProps {
   selectedId: string | null;
   onVehicleClick: (vehicle: FleetVehicle) => void;
   mapboxAccessToken: string;
+  children?: React.ReactNode;
 }
 
 export function MechanicMapView({
@@ -38,6 +39,7 @@ export function MechanicMapView({
   selectedId,
   onVehicleClick,
   mapboxAccessToken,
+  children,
 }: MechanicMapViewProps) {
   const { resolved } = useTheme();
   const mapStyle =
@@ -75,6 +77,7 @@ export function MechanicMapView({
               onClick={onVehicleClick}
             />
           ))}
+          {children}
         </MapGL>
       </MapProvider>
     </div>

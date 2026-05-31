@@ -7,3 +7,12 @@ export { useSelectVehicleOnMap } from "./select-on-map";
 export { useFocusSelectedVehicle } from "./focus-selected";
 export { useCloseSelectedVehicle } from "./close-selected";
 export { CallButton } from "./call-user";
+export {
+  useFindNearest,
+  FindNearestFab,
+  FindNearestPicker,
+  FindNearestResult,
+  FindNearestStatus,
+  type FindNearestState,
+  type FindStatus,
+} from "./find-nearest";

@@ -1,21 +1,11 @@
-export type DirectionsProfile =
-  | "driving-traffic"
-  | "driving"
-  | "walking"
-  | "cycling";
+import type { DirectionsProfile, DirectionsResult } from "../model/types";
 
-export interface MechanicDirectionsResult {
-  geometry: GeoJSON.LineString;
-  distanceKm: number;
-  durationMin: number;
-}
-
-export async function fetchMechanicDirections(
+export async function getDirections(
   from: [number, number],
   to: [number, number],
   profile: DirectionsProfile,
   signal?: AbortSignal,
-): Promise<MechanicDirectionsResult> {
+): Promise<DirectionsResult> {
   const params = new URLSearchParams({
     from: `${from[0]},${from[1]}`,
     to: `${to[0]},${to[1]}`,
@@ -28,5 +18,5 @@ export async function fetchMechanicDirections(
   if (!res.ok) {
     throw new Error(data?.error ?? "Failed to fetch directions");
   }
-  return data as MechanicDirectionsResult;
+  return data as DirectionsResult;
 }

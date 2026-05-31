@@ -92,7 +92,7 @@ export function getRedirectAfterLogin(user: User): string {
   const step = getFirstIncompleteStep(user, ctx);
   if (!step) {
     return (user.role ?? "").toLowerCase() === "mechanic"
-      ? "/mechanic/map"
+      ? "/mechanic/vehicles/map"
       : "/client/vehicles/map";
   }
   return STEP_ROUTE_MAP[step.step](user);

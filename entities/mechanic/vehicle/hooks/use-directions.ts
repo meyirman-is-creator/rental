@@ -1,20 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  fetchMechanicDirections,
-  type DirectionsProfile,
-  type MechanicDirectionsResult,
-} from "../api/fetch-mechanic-directions";
+import { getDirections } from "../api/get-directions";
+import type { DirectionsProfile, DirectionsResult } from "../model/types";
 
 export type DirectionsState =
   | { status: "idle" }
   | { status: "loading" }
-  | { status: "ready"; data: MechanicDirectionsResult }
+  | { status: "ready"; data: DirectionsResult }
   | { status: "error"; message: string };
 
 type AsyncResult =
-  | { kind: "data"; key: string; data: MechanicDirectionsResult }
+  | { kind: "data"; key: string; data: DirectionsResult }
   | { kind: "error"; key: string; message: string }
   | null;
 
@@ -27,7 +24,7 @@ function makeKey(
   return `${profile}|${from[0]},${from[1]}|${to[0]},${to[1]}`;
 }
 
-export function useMechanicDirections(
+export function useDirections(
   from: [number, number] | null,
   to: [number, number] | null,
   profile: DirectionsProfile,
@@ -38,7 +35,7 @@ export function useMechanicDirections(
   useEffect(() => {
     if (!from || !to || !key) return;
     const ctrl = new AbortController();
-    fetchMechanicDirections(from, to, profile, ctrl.signal)
+    getDirections(from, to, profile, ctrl.signal)
       .then((data) => setResult({ kind: "data", key, data }))
       .catch((err: unknown) => {
         if (err instanceof DOMException && err.name === "AbortError") return;

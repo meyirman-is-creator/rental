@@ -28,5 +28,32 @@
     "rental": "Rental",
     "delivery": "Delivery",
     "free": "Free"
+  },
+  "findNearest": {
+    "cta": "Find nearest vehicle",
+    "picker": {
+      "title": "What are we looking for?",
+      "rental": "In rental",
+      "inspection": "Needs inspection",
+      "free": "Free",
+      "search": "Find",
+      "cancel": "Cancel"
+    },
+    "status": {
+      "locating": "Detecting your location…",
+      "matching": "Finding the nearest vehicle…",
+      "routing": "Building the route…"
+    },
+    "result": {
+      "km": "{km} km",
+      "min": "{min} min",
+      "openCar": "Open vehicle",
+      "reset": "Reset"
+    },
+    "errors": {
+      "geoDenied": "Could not get your location. Allow access in settings.",
+      "empty": "No vehicles of this type nearby",
+      "network": "Failed to build the route"
+    }
   }
 }

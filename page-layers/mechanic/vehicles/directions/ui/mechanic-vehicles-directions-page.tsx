@@ -5,13 +5,13 @@ import { useParams, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, Bike, Car, Footprints, Zap } from "lucide-react";
 import { useMechanicAppHeader } from "@/shared/lib/mechanic-app-header";
+import { useClientGeolocation } from "@/shared/lib/geolocation";
 import { useAppSelector } from "@/shared/lib/hooks";
-import { selectFleetVehicleById } from "@/entities/mechanic/vehicle";
 import {
-  useClientGeolocation,
-  useMechanicDirections,
+  selectFleetVehicleById,
+  useDirections,
   type DirectionsProfile,
-} from "@/features/mechanic/vehicles/directions";
+} from "@/entities/mechanic/vehicle";
 import { MechanicDirectionsMap } from "@/widgets/mechanic/vehicles/directions";
 import styles from "./mechanic-vehicles-directions-page.module.scss";
 
@@ -50,7 +50,7 @@ export function MechanicVehiclesDirectionsPage() {
     geoState.status === "ready" ? geoState.coords : null;
 
   const [profile, setProfile] = useState<DirectionsProfile>("driving-traffic");
-  const directions = useMechanicDirections(clientCoords, carCoords, profile);
+  const directions = useDirections(clientCoords, carCoords, profile);
 
   useLayoutEffect(() => {
     setHeader({

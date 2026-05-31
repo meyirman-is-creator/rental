@@ -52,7 +52,6 @@ export function useClientGeolocation(autoRequest = true) {
   useEffect(() => {
     if (!autoRequest || requestedRef.current) return;
     requestedRef.current = true;
-    // Defer to microtask so setState happens from a callback, not synchronously.
     Promise.resolve().then(() => runGeolocation(setState));
   }, [autoRequest]);
 

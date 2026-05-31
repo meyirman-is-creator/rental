@@ -227,7 +227,7 @@ export function ReviewDocumentsView() {
             onClick={() =>
               router.push(
                 (user?.role ?? "").toLowerCase() === "mechanic"
-                  ? "/mechanic/map"
+                  ? "/mechanic/vehicles/map"
                   : "/client/vehicles/map",
               )
             }

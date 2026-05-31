@@ -9,6 +9,11 @@ export type {
   FleetVehicleStatus,
   InspectionStatusRaw,
   ViewerRole,
+  DirectionsProfile,
+  DirectionsResult,
+  NearestCandidate,
+  RankedVehicle,
+  NearestResult,
 } from "./model/types";
 export type {
   MechanicFleetIncomingMessage,
@@ -53,10 +58,13 @@ export {
 // api
 export { fetchMechanicFleet } from "./api/get-fleet";
 export { connectMechanicFleet } from "./api/fleet-socket";
+export { getDirections } from "./api/get-directions";
+export { getNearestVehicle } from "./api/get-nearest-vehicle";
 
 // hooks
 export { useMechanicFleet } from "./hooks/use-mechanic-fleet";
 export { useFleetVehicle } from "./hooks/use-fleet-vehicle";
+export { useDirections, type DirectionsState } from "./hooks/use-directions";
 
 // lib
 export {

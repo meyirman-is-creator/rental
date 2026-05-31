@@ -28,5 +28,32 @@
     "rental": "租赁",
     "delivery": "配送",
     "free": "可用"
+  },
+  "findNearest": {
+    "cta": "查找附近车辆",
+    "picker": {
+      "title": "查找什么？",
+      "rental": "租用中",
+      "inspection": "需要检查",
+      "free": "可用",
+      "search": "查找",
+      "cancel": "取消"
+    },
+    "status": {
+      "locating": "正在获取您的位置…",
+      "matching": "正在查找最近的车辆…",
+      "routing": "正在生成路线…"
+    },
+    "result": {
+      "km": "{km} 公里",
+      "min": "{min} 分钟",
+      "openCar": "打开车辆",
+      "reset": "重置"
+    },
+    "errors": {
+      "geoDenied": "无法获取位置。请在设置中允许访问。",
+      "empty": "附近没有此类车辆",
+      "network": "生成路线失败"
+    }
   }
 }
