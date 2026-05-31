@@ -26,6 +26,7 @@
     "renter": {
       "current": "租用人",
       "last": "上次租用人",
+      "inspector": "检查机械师",
       "callRenter": "拨打电话"
     },
     "projection": {

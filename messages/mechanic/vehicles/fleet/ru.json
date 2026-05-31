@@ -19,6 +19,10 @@
     "free": "Свободна",
     "occupied": "Занята"
   },
+  "statusLabel": {
+    "requires_inspection": "Требует осмотра",
+    "in_inspection": "На осмотре"
+  },
   "sheet": {
     "expand": "Развернуть",
     "collapse": "Свернуть",

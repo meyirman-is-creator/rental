@@ -19,6 +19,10 @@
     "free": "可用",
     "occupied": "占用"
   },
+  "statusLabel": {
+    "requires_inspection": "需要检查",
+    "in_inspection": "检查中"
+  },
   "sheet": {
     "expand": "展开",
     "collapse": "收起",

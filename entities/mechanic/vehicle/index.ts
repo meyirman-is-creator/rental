@@ -2,6 +2,7 @@
 export type {
   FleetVehicle,
   FleetInspection,
+  FleetInspector,
   FleetRenter,
   FleetRentalProjection,
   FleetSnapshot,
@@ -16,6 +17,7 @@ export type {
   NearestResult,
   RentalProjection,
   LastRental,
+  StatusLabelKey,
 } from "./model/types";
 export type {
   MechanicFleetIncomingMessage,

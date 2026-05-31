@@ -7,6 +7,7 @@ import { selectUser } from "@/entities/auth/session";
 import {
   formatFuelLevel,
   vehicleBucket,
+  type FleetInspector,
   type FleetVehicle,
 } from "@/entities/mechanic/vehicle";
 import {
@@ -41,6 +42,28 @@ function pickMode(vehicle: FleetVehicle, viewerId: string | null): Mode {
   return "fleet";
 }
 
+/**
+ * Если бэкенд ещё не отдаёт полного объекта inspector (только inspector_name),
+ * синтезируем минимальный PersonLike из имени, чтобы хотя бы показать ФИО.
+ * "Фамилия Имя Отчество" → { lastName, firstName, middleName }
+ */
+function inspectorFromInspection(
+  insp: FleetVehicle["inspection"],
+): FleetInspector | null {
+  if (!insp) return null;
+  if (insp.inspector) return insp.inspector;
+  if (!insp.inspectorName) return null;
+  const parts = insp.inspectorName.trim().split(/\s+/);
+  return {
+    id: insp.inspectorId ?? `inspector:${insp.rentalId}`,
+    lastName: parts[0] ?? null,
+    firstName: parts[1] ?? null,
+    middleName: parts.slice(2).join(" ") || null,
+    phoneNumber: null,
+    selfieUrl: null,
+  };
+}
+
 export function MechanicVehicleCard({
   vehicle,
   onOpenOnMap,
@@ -58,6 +81,7 @@ export function MechanicVehicleCard({
   const bucket = vehicleBucket(vehicle);
   const isOccupied = bucket === "occupied";
   const fuel = formatFuelLevel(vehicle.fuelLevel);
+  const inspector = inspectorFromInspection(vehicle.inspection);
 
   // «Принять на осмотр» — только когда машина требует осмотра и нет инспектора.
   const showAccept =
@@ -69,7 +93,15 @@ export function MechanicVehicleCard({
     <div
       role="button"
       tabIndex={0}
-      className={`${styles.card} ${vehicle.underInspection ? styles.cardInspection : ""} ${isOccupied ? styles.cardOccupied : ""}`}
+      className={`${styles.card} ${
+        vehicle.statusLabelKey === "requires_inspection"
+          ? styles.cardPendingInspection
+          : vehicle.statusLabelKey === "in_inspection"
+            ? styles.cardInService
+            : vehicle.underInspection
+              ? styles.cardInService
+              : ""
+      } ${isOccupied ? styles.cardOccupied : ""}`}
       onClick={() => onOpenOnMap(vehicle)}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -126,21 +158,24 @@ export function MechanicVehicleCard({
 
       {/* Статус-зависимые блоки */}
       {mode === "in_use" && vehicle.currentRenterDetails ? (
-        <RenterMini renter={vehicle.currentRenterDetails} variant="current" />
+        <RenterMini person={vehicle.currentRenterDetails} variant="current" />
       ) : null}
       {mode === "in_use" && vehicle.rentalProjection ? (
         <RentalProjectionMini projection={vehicle.rentalProjection} />
       ) : null}
 
+      {mode === "service_other" && inspector ? (
+        <RenterMini person={inspector} variant="inspector" />
+      ) : null}
       {mode === "service_other" && vehicle.lastRenter ? (
-        <RenterMini renter={vehicle.lastRenter} variant="last" />
+        <RenterMini person={vehicle.lastRenter} variant="last" />
       ) : null}
       {mode === "service_other" && vehicle.inspection ? (
         <InspectionProgress inspection={vehicle.inspection} />
       ) : null}
 
       {mode === "pending" && vehicle.lastRenter ? (
-        <RenterMini renter={vehicle.lastRenter} variant="last" />
+        <RenterMini person={vehicle.lastRenter} variant="last" />
       ) : null}
       {mode === "pending" && vehicle.lastRental?.endAt ? (
         <LastRentalEnd endAt={vehicle.lastRental.endAt} />

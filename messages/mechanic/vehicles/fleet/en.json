@@ -19,6 +19,10 @@
     "free": "Free",
     "occupied": "Occupied"
   },
+  "statusLabel": {
+    "requires_inspection": "Needs inspection",
+    "in_inspection": "Under inspection"
+  },
   "sheet": {
     "expand": "Expand",
     "collapse": "Collapse",

@@ -22,12 +22,25 @@ interface Props {
 
 export function VehicleStatusChip({ vehicle }: Props) {
   const t = useTranslations("mechanicVehiclesFleet");
+  const tLabel = useTranslations("mechanicVehiclesFleet.statusLabel");
   const bucket = vehicleBucket(vehicle);
-  const cls = BUCKET_CLASS[bucket];
 
-  const label = vehicle.statusLabel
-    ? vehicle.statusLabel
-    : safeStatusLabel(vehicle.status, t);
+  // Различаем под-тоны inspection: PENDING — янтарный, SERVICE — красный.
+  let cls = BUCKET_CLASS[bucket];
+  let label: string;
+  if (vehicle.statusLabelKey === "requires_inspection") {
+    cls = styles.inspectionPending;
+    label = tLabel("requires_inspection");
+  } else if (vehicle.statusLabelKey === "in_inspection") {
+    cls = styles.inspectionService;
+    label = tLabel("in_inspection");
+    const inspector = vehicle.inspection?.inspectorName;
+    if (inspector) {
+      label = `${label} · ${inspector}`;
+    }
+  } else {
+    label = vehicle.statusLabel ?? safeStatusLabel(vehicle.status, t);
+  }
 
   return (
     <span className={`${styles.chip} ${cls}`}>

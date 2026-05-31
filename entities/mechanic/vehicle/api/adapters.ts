@@ -1,10 +1,12 @@
 import type {
   FleetInspection,
+  FleetInspector,
   FleetRenter,
   FleetSnapshot,
   FleetVehicle,
   LastRental,
   RentalProjection,
+  StatusLabelKey,
   ViewerRole,
 } from "../model/types";
 
@@ -40,10 +42,34 @@ function parsePhotos(v: unknown): string[] {
   return [];
 }
 
+interface InspectorRaw {
+  id?: unknown;
+  first_name?: unknown;
+  last_name?: unknown;
+  middle_name?: unknown;
+  phone_number?: unknown;
+  selfie_url?: unknown;
+}
+
+function mapInspector(raw: InspectorRaw | null | undefined): FleetInspector | null {
+  if (!raw) return null;
+  const id = str(raw.id);
+  if (!id) return null;
+  return {
+    id,
+    firstName: str(raw.first_name),
+    lastName: str(raw.last_name),
+    middleName: str(raw.middle_name),
+    phoneNumber: str(raw.phone_number),
+    selfieUrl: str(raw.selfie_url),
+  };
+}
+
 interface InspectionRaw {
   rental_id?: unknown;
   inspector_id?: unknown;
   inspector_name?: unknown;
+  inspector?: InspectorRaw | null;
   inspection_status?: unknown;
   started_at?: unknown;
   elapsed_seconds?: unknown;
@@ -61,6 +87,7 @@ function mapInspection(raw: InspectionRaw | null | undefined): FleetInspection |
     rentalId,
     inspectorId: str(raw.inspector_id),
     inspectorName: str(raw.inspector_name),
+    inspector: mapInspector(raw.inspector ?? null),
     inspectionStatus: str(raw.inspection_status) ?? "PENDING",
     startedAt: str(raw.started_at),
     elapsedSeconds: num(raw.elapsed_seconds),
@@ -154,6 +181,7 @@ interface VehicleRaw {
   open_price?: unknown;
   fleet_group?: unknown;
   status_label?: unknown;
+  status_label_key?: unknown;
   under_inspection?: unknown;
   inspection?: InspectionRaw | null;
   current_renter_details?: RenterRaw | null;
@@ -168,6 +196,9 @@ function mapVehicle(raw: VehicleRaw): FleetVehicle | null {
   if (!id) return null;
   const fleetGroupRaw = str(raw.fleet_group);
   const fleetGroup = fleetGroupRaw === "inspection" ? "inspection" : "fleet";
+  const slk = str(raw.status_label_key);
+  const statusLabelKey: StatusLabelKey | null =
+    slk === "requires_inspection" || slk === "in_inspection" ? slk : null;
   return {
     id,
     name: str(raw.name) ?? "",
@@ -182,6 +213,7 @@ function mapVehicle(raw: VehicleRaw): FleetVehicle | null {
     openPrice: num(raw.open_price) ?? 0,
     fleetGroup,
     statusLabel: str(raw.status_label),
+    statusLabelKey,
     underInspection: Boolean(raw.under_inspection),
     inspection: mapInspection(raw.inspection ?? null),
     currentRenterDetails: mapRenter(raw.current_renter_details ?? null),

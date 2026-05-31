@@ -26,6 +26,7 @@
     "renter": {
       "current": "Арендатор",
       "last": "Последний арендатор",
+      "inspector": "Механик-инспектор",
       "callRenter": "Позвонить"
     },
     "projection": {

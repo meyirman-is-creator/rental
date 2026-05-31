@@ -28,6 +28,28 @@
   }
 }
 
+/* PENDING — ждёт механика, янтарный */
+.inspectionPending {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+  .dot {
+    background: #f17c17;
+  }
+}
+
+/* SERVICE — осмотр уже идёт, красный */
+.inspectionService {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+  text-transform: none;
+  letter-spacing: 0;
+  .dot {
+    background: #dc2626;
+  }
+}
+
 .rental {
   background: #eff6ff;
   border-color: #93c5fd;

@@ -26,13 +26,25 @@
   }
 }
 
-.cardInspection {
+/* SERVICE — кто-то уже взял на осмотр, красная рамка */
+.cardInService {
   border-color: #fca5a5;
   box-shadow: 0 6px 18px rgba(220, 38, 38, 0.12);
 
   &:hover {
     border-color: #dc2626;
     box-shadow: 0 6px 22px rgba(220, 38, 38, 0.2);
+  }
+}
+
+/* PENDING — требует осмотра, янтарная рамка */
+.cardPendingInspection {
+  border-color: #fdba74;
+  box-shadow: 0 6px 18px rgba(241, 124, 23, 0.15);
+
+  &:hover {
+    border-color: #f17c17;
+    box-shadow: 0 6px 22px rgba(241, 124, 23, 0.25);
   }
 }
 

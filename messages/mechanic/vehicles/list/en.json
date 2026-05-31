@@ -26,6 +26,7 @@
     "renter": {
       "current": "Renter",
       "last": "Last renter",
+      "inspector": "Mechanic inspector",
       "callRenter": "Call"
     },
     "projection": {

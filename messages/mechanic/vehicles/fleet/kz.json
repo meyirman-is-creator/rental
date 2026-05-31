@@ -19,6 +19,10 @@
     "free": "Бос",
     "occupied": "Бос емес"
   },
+  "statusLabel": {
+    "requires_inspection": "Тексеруді қажет етеді",
+    "in_inspection": "Тексеруде"
+  },
   "sheet": {
     "expand": "Жаю",
     "collapse": "Жабу",

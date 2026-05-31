@@ -26,6 +26,7 @@
     "renter": {
       "current": "Жалдаушы",
       "last": "Соңғы жалдаушы",
+      "inspector": "Тексеруші механик",
       "callRenter": "Қоңырау шалу"
     },
     "projection": {

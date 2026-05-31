@@ -18,10 +18,22 @@ export type FleetVehicleStatus =
 
 export type InspectionStatusRaw = "PENDING" | "IN_USE" | "SERVICE" | string;
 
+export type StatusLabelKey = "requires_inspection" | "in_inspection";
+
+export interface FleetInspector {
+  id: string;
+  firstName: string | null;
+  lastName: string | null;
+  middleName: string | null;
+  phoneNumber: string | null;
+  selfieUrl: string | null;
+}
+
 export interface FleetInspection {
   rentalId: string;
   inspectorId: string | null;
   inspectorName: string | null;
+  inspector: FleetInspector | null;
   inspectionStatus: InspectionStatusRaw;
   startedAt: string | null;
   elapsedSeconds: number | null;
@@ -78,6 +90,7 @@ export interface FleetVehicle {
   openPrice: number;
   fleetGroup: FleetGroup;
   statusLabel: string | null;
+  statusLabelKey: StatusLabelKey | null;
   underInspection: boolean;
   inspection: FleetInspection | null;
   currentRenterDetails: FleetRenter | null;
