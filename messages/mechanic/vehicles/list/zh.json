@@ -17,6 +17,7 @@
     "free": "可用"
   },
   "card": {
-    "openOnMap": "在地图上打开"
+    "openOnMap": "在地图上打开",
+    "drawRoute": "绘制路线"
   }
 }

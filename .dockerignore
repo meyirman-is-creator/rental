@@ -1,0 +1,51 @@
+# Локальные зависимости / билды (всегда пересобираем внутри образа)
+node_modules
+.pnpm-store
+.next
+.next-dev
+.turbo
+dist
+out
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# IDE / OS
+.idea
+.vscode
+.DS_Store
+*.swp
+
+# Логи / отладка
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Локальные env (на бэкенд/секреты)
+.env*.local
+.env.development
+.env.test
+
+# Документация / служебное
+README.md
+*.md
+USER_PROFILE_DESIGN_UPDATE.md
+cars-page-backend-requests.md
+remove-translations.js
+
+# Docker / compose
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+docker/
+
+# CI/CD
+.gitlab-ci.yml
+.github/
+.claude/
+
+# TS build info
+tsconfig.tsbuildinfo

@@ -1,0 +1,191 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text-1);
+}
+
+.mapWrap {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.headerBackBtn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
+
+  &:active {
+    transform: scale(0.94);
+    background: var(--surface-3);
+  }
+}
+
+.profileToggle {
+  position: absolute;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  margin: 0 auto;
+  max-width: 520px;
+  isolation: isolate;
+}
+
+.profileThumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  background: #16a34a;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(22, 163, 74, 0.35);
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0.32, 1), width 0.22s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.profileOption {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted-1);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.18s ease;
+
+  &:hover {
+    color: var(--text-1);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.profileOptionActive {
+  color: #ffffff;
+
+  &:hover {
+    color: #ffffff;
+  }
+}
+
+.profileLabel {
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 480px) {
+  .profileLabel {
+    display: none;
+  }
+
+  .profileOption {
+    padding: 11px 8px;
+  }
+}
+
+.infoPanel {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--text-1);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+.infoPanelError {
+  color: #b91c1c;
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.infoItem {
+  white-space: nowrap;
+}
+
+.infoDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--muted-2);
+}
+
+.message {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted-1);
+  font-size: 14px;
+}
+
+.retryBtn {
+  align-self: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: var(--surface-2);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}

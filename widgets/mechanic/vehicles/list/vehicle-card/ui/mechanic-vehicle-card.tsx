@@ -1,7 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { MapPin } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { MapPin, Route as RouteIcon } from "lucide-react";
 import {
   formatDeadlineTime,
   formatFuelLevel,
@@ -43,17 +44,30 @@ export function MechanicVehicleCard({ vehicle, onClick }: Props) {
   const tInspection = useTranslations("mechanicVehiclesFleet.inspection");
   const tRenter = useTranslations("mechanicVehiclesFleet.renter");
   const tProjection = useTranslations("mechanicVehiclesFleet.projection");
+  const router = useRouter();
 
   const fuel = formatFuelLevel(vehicle.fuelLevel);
   const renter = vehicle.currentRenterDetails;
   const inspection = vehicle.inspection;
   const deadline = formatDeadlineTime(pickDeadline(vehicle));
 
+  const handleDrawRoute = (e: React.MouseEvent | React.KeyboardEvent) => {
+    e.stopPropagation();
+    router.push(`/mechanic/vehicles/${vehicle.id}/directions`);
+  };
+
   return (
-    <button
-      type="button"
+    <div
+      role="button"
+      tabIndex={0}
       className={`${styles.card} ${vehicle.underInspection ? styles.cardInspection : ""}`}
       onClick={() => onClick(vehicle)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onClick(vehicle);
+        }
+      }}
     >
       {vehicle.underInspection ? (
         <span className={styles.inspectionBadge}>
@@ -115,7 +129,20 @@ export function MechanicVehicleCard({ vehicle, onClick }: Props) {
           <MapPin size={14} strokeWidth={2.5} aria-hidden />
           {tCard("openOnMap")}
         </span>
+        {vehicle.underInspection ? (
+          <button
+            type="button"
+            className={styles.drawRoute}
+            onClick={handleDrawRoute}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") handleDrawRoute(e);
+            }}
+          >
+            <RouteIcon size={14} strokeWidth={2.5} aria-hidden />
+            {tCard("drawRoute")}
+          </button>
+        ) : null}
       </div>
-    </button>
+    </div>
   );
 }

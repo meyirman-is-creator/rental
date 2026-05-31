@@ -206,3 +206,31 @@
     background: var(--surface-3);
   }
 }
+
+.drawRoute {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #dc2626;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.12s;
+
+  &:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}

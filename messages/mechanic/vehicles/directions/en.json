@@ -1,0 +1,21 @@
+{
+  "title": "Route to vehicle",
+  "back": "Back",
+  "notFound": "Vehicle not found",
+  "noCarCoords": "Vehicle has no coordinates",
+  "geoLoading": "Detecting your location…",
+  "geoDenied": "Location access denied. Allow it in browser settings and try again.",
+  "geoUnavailable": "Geolocation is not available on this device",
+  "geoError": "Could not detect your location",
+  "routeLoading": "Building route…",
+  "routeError": "Failed to build the route",
+  "retry": "Retry",
+  "distance": "{km} km",
+  "duration": "{min} min",
+  "profile": {
+    "driving-traffic": "Car (traffic)",
+    "driving": "Car",
+    "walking": "Walking",
+    "cycling": "Cycling"
+  }
+}

@@ -130,35 +130,45 @@
   margin-bottom: 14px;
 }
 
-.themeButton {
+.themeToggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   height: 38px;
-  padding: 0 12px;
+  padding: 3px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-1);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.15s, color 0.15s, background 0.15s;
-
-  &:hover {
-    border-color: var(--accent);
-    color: var(--accent-pressed);
-    background: var(--accent-tint);
-  }
+  border-radius: 999px;
+  gap: 2px;
 }
 
-.themeIcon {
+.themeOption {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s, color 0.18s;
+
+  &:hover {
+    color: var(--text-1);
+  }
+}
+
+.themeOptionActive {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px var(--accent-glow);
+
+  &:hover {
+    color: #fff;
+  }
 }
 
 .langStrip {

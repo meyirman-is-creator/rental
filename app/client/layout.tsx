@@ -17,7 +17,7 @@ import {
   ClientAppHeaderProvider,
   useClientAppHeader,
 } from "@/shared/lib/client-app-header";
-import { ClientMapSupports } from "@/widgets/client/vehicles/map";
+import { ClientMapSupports } from "@/widgets/client/supports";
 import styles from "./layout.module.scss";
 
 function ClientAppHeaderBar() {

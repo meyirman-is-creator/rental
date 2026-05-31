@@ -4,7 +4,6 @@ WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
 
 FROM base AS deps
-RUN pnpm install --frozen-lockfile --prod
 RUN pnpm install --frozen-lockfile
 
 FROM base AS builder

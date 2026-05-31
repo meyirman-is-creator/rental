@@ -72,7 +72,7 @@ export function ClientMapSupports({
   const t = useTranslations("clientMap");
   const tCommon = useTranslations("common.actions");
   const [copied, setCopied] = useState(false);
-  const { resolved, toggle } = useTheme();
+  const { resolved, setMode } = useTheme();
   const supportItems = useSupportItems(t);
 
   const currentLocale = getStoredLocale();
@@ -119,23 +119,36 @@ export function ClientMapSupports({
         </div>
 
         <div className={styles.quickRow}>
-          <button
-            type="button"
-            className={styles.themeButton}
-            onClick={toggle}
+          <div
+            className={styles.themeToggle}
+            role="group"
             aria-label={t("supports.themeToggle")}
           >
-            <span className={styles.themeIcon} aria-hidden>
-              {resolved === "dark" ? (
-                <Sun size={18} strokeWidth={2} />
-              ) : (
-                <Moon size={18} strokeWidth={2} />
-              )}
-            </span>
-            {resolved === "dark"
-              ? t("supports.themeLight")
-              : t("supports.themeDark")}
-          </button>
+            <button
+              type="button"
+              className={`${styles.themeOption} ${resolved === "light" ? styles.themeOptionActive : ""}`}
+              onClick={() => {
+                if (resolved !== "light") setMode("light");
+              }}
+              aria-pressed={resolved === "light"}
+              aria-label={t("supports.themeLight")}
+              title={t("supports.themeLight")}
+            >
+              <Sun size={18} strokeWidth={2} aria-hidden />
+            </button>
+            <button
+              type="button"
+              className={`${styles.themeOption} ${resolved === "dark" ? styles.themeOptionActive : ""}`}
+              onClick={() => {
+                if (resolved !== "dark") setMode("dark");
+              }}
+              aria-pressed={resolved === "dark"}
+              aria-label={t("supports.themeDark")}
+              title={t("supports.themeDark")}
+            >
+              <Moon size={18} strokeWidth={2} aria-hidden />
+            </button>
+          </div>
           <div className={styles.langStrip} role="group" aria-label="Language">
             {locales.map((loc) => (
               <button

@@ -17,6 +17,7 @@
     "free": "Free"
   },
   "card": {
-    "openOnMap": "Open on map"
+    "openOnMap": "Open on map",
+    "drawRoute": "Draw route"
   }
 }

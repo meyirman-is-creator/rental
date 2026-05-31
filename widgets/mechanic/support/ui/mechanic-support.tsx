@@ -47,7 +47,7 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
   const t = useTranslations("common.mechanic.support");
   const tActions = useTranslations("common.actions");
   const [copied, setCopied] = useState(false);
-  const { resolved, toggle } = useTheme();
+  const { resolved, setMode } = useTheme();
 
   if (!open) return null;
 
@@ -115,21 +115,36 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
         </div>
 
         <div className={styles.quickRow}>
-          <button
-            type="button"
-            className={styles.themeButton}
-            onClick={toggle}
+          <div
+            className={styles.themeToggle}
+            role="group"
             aria-label={t("themeToggle")}
           >
-            <span className={styles.themeIcon} aria-hidden>
-              {resolved === "dark" ? (
-                <PiSunDuotone size={18} />
-              ) : (
-                <PiMoonDuotone size={18} />
-              )}
-            </span>
-            {resolved === "dark" ? t("themeLight") : t("themeDark")}
-          </button>
+            <button
+              type="button"
+              className={`${styles.themeOption} ${resolved === "light" ? styles.themeOptionActive : ""}`}
+              onClick={() => {
+                if (resolved !== "light") setMode("light");
+              }}
+              aria-pressed={resolved === "light"}
+              aria-label={t("themeLight")}
+              title={t("themeLight")}
+            >
+              <PiSunDuotone size={18} aria-hidden />
+            </button>
+            <button
+              type="button"
+              className={`${styles.themeOption} ${resolved === "dark" ? styles.themeOptionActive : ""}`}
+              onClick={() => {
+                if (resolved !== "dark") setMode("dark");
+              }}
+              aria-pressed={resolved === "dark"}
+              aria-label={t("themeDark")}
+              title={t("themeDark")}
+            >
+              <PiMoonDuotone size={18} aria-hidden />
+            </button>
+          </div>
           <div
             className={styles.langStrip}
             role="group"
