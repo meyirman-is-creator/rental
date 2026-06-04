@@ -2,7 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+  /* Запас снизу под FAB «Найти ближайшую», чтобы последняя кнопка карточки
+     не пряталась под ним. */
+  padding: 16px 16px calc(140px + env(safe-area-inset-bottom));
 }
 
 .empty {

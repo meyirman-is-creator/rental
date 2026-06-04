@@ -11,6 +11,7 @@ interface Props {
 
 export function DeliveryFindNearestFab({ onClick, disabled }: Props) {
   const t = useTranslations("mechanicVehiclesMap.findNearest");
+  const label = t("cta");
 
   return (
     <button
@@ -18,9 +19,10 @@ export function DeliveryFindNearestFab({ onClick, disabled }: Props) {
       className={styles.fab}
       onClick={onClick}
       disabled={disabled}
+      aria-label={label}
+      title={label}
     >
-      <Navigation size={16} strokeWidth={2.4} aria-hidden />
-      <span>{t("cta")}</span>
+      <Navigation size={18} strokeWidth={2.4} aria-hidden />
     </button>
   );
 }

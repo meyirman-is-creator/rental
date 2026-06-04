@@ -7,6 +7,7 @@
     "openOnMap": "在地图上打开",
     "pointCar": "汽车位置",
     "pointDelivery": "配送地点",
+    "drawRoute": "路线",
     "orderedAt": "已下单",
     "waitingFor": "等待 {min} 分钟"
   },

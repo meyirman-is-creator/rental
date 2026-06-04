@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Clock, MapPin, Navigation } from "lucide-react";
+import { Clock, MapPin, Navigation, Route as RouteIcon } from "lucide-react";
 import {
   formatRenterFullName,
   type FleetVehicle,
@@ -19,6 +19,7 @@ interface Props {
   onMarkDelivered: (vehicle: FleetVehicle) => void;
   onOpenOnMap: (vehicle: FleetVehicle) => void;
   onOpenDestination?: (vehicle: FleetVehicle) => void;
+  onDrawRoute?: (vehicle: FleetVehicle) => void;
 }
 
 function formatOrderTime(iso: string | null): string | null {
@@ -40,6 +41,7 @@ export function MechanicDeliveryCard({
   onMarkDelivered,
   onOpenOnMap,
   onOpenDestination,
+  onDrawRoute,
 }: Props) {
   const tCard = useTranslations("mechanicVehiclesDelivery.card");
   const tActions = useTranslations("mechanicVehiclesDelivery.actions");
@@ -95,20 +97,31 @@ export function MechanicDeliveryCard({
       <div className={styles.actions}>
         <button
           type="button"
-          className={`${styles.btn} ${styles.btnSecondary}`}
+          className={styles.openOnMap}
           onClick={() => onOpenOnMap(vehicle)}
         >
-          <MapPin size={14} strokeWidth={2.5} aria-hidden />
+          <MapPin size={14} strokeWidth={2.4} aria-hidden />
           {tCard("pointCar")}
         </button>
+
+        {onDrawRoute ? (
+          <button
+            type="button"
+            className={styles.drawRoute}
+            onClick={() => onDrawRoute(vehicle)}
+          >
+            <RouteIcon size={14} strokeWidth={2.4} aria-hidden />
+            {tCard("drawRoute")}
+          </button>
+        ) : null}
 
         {hasDestination ? (
           <button
             type="button"
-            className={`${styles.btn} ${styles.btnSecondary}`}
+            className={styles.pointDelivery}
             onClick={() => onOpenDestination?.(vehicle)}
           >
-            <Navigation size={14} strokeWidth={2.5} aria-hidden />
+            <Navigation size={14} strokeWidth={2.4} aria-hidden />
             {tCard("pointDelivery")}
           </button>
         ) : null}
@@ -116,10 +129,13 @@ export function MechanicDeliveryCard({
         {canAccept ? (
           <button
             type="button"
-            className={`${styles.btn} ${styles.btnPrimary}`}
+            className={styles.primaryCta}
             onClick={() => onAccept(vehicle)}
             disabled={pending}
           >
+            {pending ? (
+              <span className={styles.spinner} aria-hidden />
+            ) : null}
             {tActions("accept")}
           </button>
         ) : null}
@@ -127,10 +143,13 @@ export function MechanicDeliveryCard({
         {canMarkDelivered ? (
           <button
             type="button"
-            className={`${styles.btn} ${styles.btnPrimary}`}
+            className={styles.primaryCta}
             onClick={() => onMarkDelivered(vehicle)}
             disabled={pending}
           >
+            {pending ? (
+              <span className={styles.spinner} aria-hidden />
+            ) : null}
             {tActions("markDelivered")}
           </button>
         ) : null}

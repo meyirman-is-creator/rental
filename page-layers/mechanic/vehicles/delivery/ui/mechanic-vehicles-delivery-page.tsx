@@ -19,7 +19,10 @@ import {
   DeliveryFindNearestPicker,
   useDeliveryFindNearestPicker,
 } from "@/features/mechanic/vehicles/delivery/find-nearest";
-import { useRefreshFleet } from "@/features/mechanic/vehicles/list";
+import {
+  useHandoffToMap,
+  useRefreshFleet,
+} from "@/features/mechanic/vehicles/list";
 import {
   MechanicDeliveryList,
   MechanicDeliveryListError,
@@ -36,6 +39,13 @@ export function MechanicVehiclesDeliveryPage() {
   const { markDelivered, pendingId: deliverPending } = useMarkDelivered();
   const openOnMap = useOpenDeliveryOnMap();
   const openDestination = useOpenDeliveryDestinationOnMap();
+  const handoffToMap = useHandoffToMap();
+  const handleDrawRoute = useCallback(
+    (vehicle: FleetVehicle) => {
+      handoffToMap(vehicle.id);
+    },
+    [handoffToMap],
+  );
   const { refresh, error } = useRefreshFleet();
 
   const [actionError, setActionError] = useState<string | null>(null);
@@ -97,6 +107,7 @@ export function MechanicVehiclesDeliveryPage() {
           onMarkDelivered={handleMarkDelivered}
           onOpenOnMap={openOnMap}
           onOpenDestination={openDestination}
+          onDrawRoute={handleDrawRoute}
         />
       )}
 

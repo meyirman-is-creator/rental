@@ -17,6 +17,7 @@ interface DeliveryHandlers {
   onMarkDelivered: (vehicle: FleetVehicle) => void;
   onOpenOnMap: (vehicle: FleetVehicle) => void;
   onOpenDestination: (vehicle: FleetVehicle) => void;
+  onDrawRoute?: (vehicle: FleetVehicle) => void;
 }
 
 interface Props {
@@ -92,6 +93,7 @@ export function MechanicVehicleList({
                   onMarkDelivered={delivery.onMarkDelivered}
                   onOpenOnMap={delivery.onOpenOnMap}
                   onOpenDestination={delivery.onOpenDestination}
+                  onDrawRoute={delivery.onDrawRoute ?? onDrawRoute}
                 />
               )}
             />

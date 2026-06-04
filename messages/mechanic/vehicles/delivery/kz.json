@@ -7,6 +7,7 @@
     "openOnMap": "Картадан көрсету",
     "pointCar": "Көлік нүктесі",
     "pointDelivery": "Жеткізу нүктесі",
+    "drawRoute": "Бағыт",
     "orderedAt": "Тапсырыс берілген",
     "waitingFor": "{min} мин күтуде"
   },
