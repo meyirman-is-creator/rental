@@ -42,5 +42,15 @@
     "lastRental": {
       "endedAt": "租用结束: {time}"
     }
+  },
+  "findNearest": {
+    "picker": {
+      "title": "我们在寻找谁?",
+      "rental": "出租中",
+      "inspection": "需检查",
+      "free": "可用",
+      "search": "查找",
+      "cancel": "关闭"
+    }
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { MapPin } from "lucide-react";
+import { Clock, MapPin, Navigation } from "lucide-react";
 import {
   formatRenterFullName,
   type FleetVehicle,
@@ -18,6 +18,19 @@ interface Props {
   onAccept: (vehicle: FleetVehicle) => void;
   onMarkDelivered: (vehicle: FleetVehicle) => void;
   onOpenOnMap: (vehicle: FleetVehicle) => void;
+  onOpenDestination?: (vehicle: FleetVehicle) => void;
+}
+
+function formatOrderTime(iso: string | null): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleString(undefined, {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 export function MechanicDeliveryCard({
@@ -26,6 +39,7 @@ export function MechanicDeliveryCard({
   onAccept,
   onMarkDelivered,
   onOpenOnMap,
+  onOpenDestination,
 }: Props) {
   const tCard = useTranslations("mechanicVehiclesDelivery.card");
   const tActions = useTranslations("mechanicVehiclesDelivery.actions");
@@ -36,6 +50,10 @@ export function MechanicDeliveryCard({
   const canMarkDelivered = status === "DELIVERING_IN_PROGRESS";
 
   const renter = vehicle.currentRenterDetails;
+  const delivery = vehicle.delivery;
+  const orderedAt = formatOrderTime(delivery?.orderedAt ?? null);
+  const waitingMin = delivery?.waitingMinutes ?? null;
+  const hasDestination = !!delivery?.coordinates && !!onOpenDestination;
 
   return (
     <article className={styles.card}>
@@ -56,6 +74,24 @@ export function MechanicDeliveryCard({
         </span>
       ) : null}
 
+      {orderedAt || waitingMin != null ? (
+        <div className={styles.orderInfo}>
+          <Clock size={14} strokeWidth={2.2} aria-hidden />
+          <div className={styles.orderInfoText}>
+            {orderedAt ? (
+              <span className={styles.orderInfoMain}>
+                {tCard("orderedAt")}: {orderedAt}
+              </span>
+            ) : null}
+            {waitingMin != null ? (
+              <span className={styles.orderInfoSub}>
+                {tCard("waitingFor", { min: waitingMin })}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
       <div className={styles.actions}>
         <button
           type="button"
@@ -63,8 +99,19 @@ export function MechanicDeliveryCard({
           onClick={() => onOpenOnMap(vehicle)}
         >
           <MapPin size={14} strokeWidth={2.5} aria-hidden />
-          {tCard("openOnMap")}
+          {tCard("pointCar")}
         </button>
+
+        {hasDestination ? (
+          <button
+            type="button"
+            className={`${styles.btn} ${styles.btnSecondary}`}
+            onClick={() => onOpenDestination?.(vehicle)}
+          >
+            <Navigation size={14} strokeWidth={2.5} aria-hidden />
+            {tCard("pointDelivery")}
+          </button>
+        ) : null}
 
         {canAccept ? (
           <button

@@ -42,5 +42,15 @@
     "lastRental": {
       "endedAt": "Аренда завершилась: {time}"
     }
+  },
+  "findNearest": {
+    "picker": {
+      "title": "Кого ищем?",
+      "rental": "В аренде",
+      "inspection": "Требует осмотра",
+      "free": "Свободная",
+      "search": "Найти",
+      "cancel": "Закрыть"
+    }
   }
 }

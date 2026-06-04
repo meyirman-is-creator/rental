@@ -4,10 +4,24 @@
   "loadError": "Тізімді жүктеу мүмкін болмады",
   "retry": "Қайталау",
   "card": {
-    "openOnMap": "Картадан көрсету"
+    "openOnMap": "Картадан көрсету",
+    "pointCar": "Көлік нүктесі",
+    "pointDelivery": "Жеткізу нүктесі",
+    "orderedAt": "Тапсырыс берілген",
+    "waitingFor": "{min} мин күтуде"
   },
   "actions": {
     "accept": "Қабылдау",
     "markDelivered": "Жеткізілді деп белгілеу"
+  },
+  "findNearest": {
+    "picker": {
+      "title": "Кімді іздейміз?",
+      "rental": "Жалда",
+      "inspection": "Тексеру керек",
+      "free": "Бос",
+      "search": "Іздеу",
+      "cancel": "Жабу"
+    }
   }
 }

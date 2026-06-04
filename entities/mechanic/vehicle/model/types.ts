@@ -71,6 +71,19 @@ export interface LastRental {
   rentalType: string | null;
 }
 
+export interface DeliveryCoordinates {
+  latitude: number;
+  longitude: number;
+}
+
+export interface FleetDeliveryInfo {
+  rentalId: string;
+  coordinates: DeliveryCoordinates | null;
+  orderedAt: string | null;
+  waitingMinutes: number | null;
+  assignedToMechanic: boolean;
+}
+
 /**
  * @deprecated use RentalProjection instead. Kept for backwards-compat re-export.
  */
@@ -98,6 +111,7 @@ export interface FleetVehicle {
   lastRenter: FleetRenter | null;
   lastRental: LastRental | null;
   rentalId: string | null;
+  delivery: FleetDeliveryInfo | null;
 }
 
 export interface FleetSnapshot {

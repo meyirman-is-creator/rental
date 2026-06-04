@@ -18,6 +18,8 @@ export type {
   RentalProjection,
   LastRental,
   StatusLabelKey,
+  FleetDeliveryInfo,
+  DeliveryCoordinates,
 } from "./model/types";
 export type {
   MechanicFleetIncomingMessage,

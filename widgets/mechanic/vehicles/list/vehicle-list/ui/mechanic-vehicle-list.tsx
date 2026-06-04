@@ -7,8 +7,17 @@ import {
   type FleetVehicle,
   type VehicleBucket,
 } from "@/entities/mechanic/vehicle";
+import { MechanicDeliveryCard } from "../../../delivery/delivery-card";
 import { MechanicVehicleSection } from "../../vehicle-section";
 import styles from "./mechanic-vehicle-list.module.scss";
+
+interface DeliveryHandlers {
+  pendingId: string | null;
+  onAccept: (vehicle: FleetVehicle) => void;
+  onMarkDelivered: (vehicle: FleetVehicle) => void;
+  onOpenOnMap: (vehicle: FleetVehicle) => void;
+  onOpenDestination: (vehicle: FleetVehicle) => void;
+}
 
 interface Props {
   vehicles: FleetVehicle[];
@@ -16,6 +25,7 @@ interface Props {
   onDrawRoute: (vehicle: FleetVehicle) => void;
   onAcceptInspection?: (vehicle: FleetVehicle) => void;
   acceptPendingId?: string | null;
+  delivery?: DeliveryHandlers;
 }
 
 const SECTION_ORDER: VehicleBucket[] = [
@@ -32,6 +42,7 @@ export function MechanicVehicleList({
   onDrawRoute,
   onAcceptInspection,
   acceptPendingId,
+  delivery,
 }: Props) {
   const t = useTranslations("mechanicVehiclesList");
   const tFilter = useTranslations("mechanicVehiclesList.filter");
@@ -57,18 +68,48 @@ export function MechanicVehicleList({
 
   return (
     <div className={styles.list}>
-      {SECTION_ORDER.map((bucket) => (
-        <MechanicVehicleSection
-          key={bucket}
-          tone={bucket}
-          title={tFilter(bucket)}
-          vehicles={grouped[bucket]}
-          onSelect={onSelect}
-          onDrawRoute={onDrawRoute}
-          onAcceptInspection={onAcceptInspection}
-          acceptPendingId={acceptPendingId}
-        />
-      ))}
+      {SECTION_ORDER.map((bucket) => {
+        const items = grouped[bucket];
+        if (items.length === 0) return null;
+        if (bucket === "delivery" && delivery) {
+          return (
+            <MechanicVehicleSection
+              key={bucket}
+              tone="delivery"
+              title={tFilter("delivery")}
+              vehicles={items}
+              onSelect={onSelect}
+              onDrawRoute={onDrawRoute}
+              renderCard={(vehicle) => (
+                <MechanicDeliveryCard
+                  key={vehicle.id}
+                  vehicle={vehicle}
+                  pending={
+                    delivery.pendingId === vehicle.id ||
+                    delivery.pendingId === vehicle.rentalId
+                  }
+                  onAccept={delivery.onAccept}
+                  onMarkDelivered={delivery.onMarkDelivered}
+                  onOpenOnMap={delivery.onOpenOnMap}
+                  onOpenDestination={delivery.onOpenDestination}
+                />
+              )}
+            />
+          );
+        }
+        return (
+          <MechanicVehicleSection
+            key={bucket}
+            tone={bucket}
+            title={tFilter(bucket)}
+            vehicles={items}
+            onSelect={onSelect}
+            onDrawRoute={onDrawRoute}
+            onAcceptInspection={onAcceptInspection}
+            acceptPendingId={acceptPendingId}
+          />
+        );
+      })}
     </div>
   );
 }

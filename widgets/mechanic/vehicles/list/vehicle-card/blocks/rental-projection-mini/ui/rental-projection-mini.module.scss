@@ -10,6 +10,12 @@
   font-size: 12px;
 }
 
+:global([data-theme="dark"]) .root {
+  background: rgba(247, 143, 48, 0.12);
+  border-color: rgba(247, 143, 48, 0.48);
+  color: #ffc88a;
+}
+
 .row {
   display: flex;
   align-items: center;
@@ -22,6 +28,10 @@
   color: #c2410c;
 }
 
+:global([data-theme="dark"]) .icon {
+  color: #f78f30;
+}
+
 .label {
   font-weight: 600;
   opacity: 0.85;
@@ -30,6 +40,10 @@
 .value {
   font-weight: 700;
   color: #7c2d12;
+}
+
+:global([data-theme="dark"]) .value {
+  color: #ffe2c0;
 }
 
 .balanceRow {

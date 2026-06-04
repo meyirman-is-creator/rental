@@ -4,10 +4,24 @@
   "loadError": "Не удалось загрузить список",
   "retry": "Повторить",
   "card": {
-    "openOnMap": "На карте"
+    "openOnMap": "На карте",
+    "pointCar": "Точка авто",
+    "pointDelivery": "Точка доставки",
+    "orderedAt": "Заказано",
+    "waitingFor": "Ждёт {min} мин"
   },
   "actions": {
     "accept": "Принять",
     "markDelivered": "Сдать клиенту"
+  },
+  "findNearest": {
+    "picker": {
+      "title": "Кого ищем?",
+      "rental": "В аренде",
+      "inspection": "Требует осмотра",
+      "free": "Свободная",
+      "search": "Найти",
+      "cancel": "Закрыть"
+    }
   }
 }

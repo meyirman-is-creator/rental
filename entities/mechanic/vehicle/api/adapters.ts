@@ -1,4 +1,5 @@
 import type {
+  FleetDeliveryInfo,
   FleetInspection,
   FleetInspector,
   FleetRenter,
@@ -167,6 +168,37 @@ function mapLastRental(raw: LastRentalRaw | null | undefined): LastRental | null
   };
 }
 
+interface DeliveryRaw {
+  rental_id?: unknown;
+  coordinates?: { latitude?: unknown; longitude?: unknown } | null;
+  ordered_at?: unknown;
+  waiting_minutes?: unknown;
+  assigned_to_mechanic?: unknown;
+}
+
+function mapDelivery(
+  raw: DeliveryRaw | null | undefined,
+): FleetDeliveryInfo | null {
+  if (!raw) return null;
+  const rentalId = str(raw.rental_id);
+  if (!rentalId) return null;
+  let coordinates: FleetDeliveryInfo["coordinates"] = null;
+  if (raw.coordinates) {
+    const lat = num(raw.coordinates.latitude);
+    const lng = num(raw.coordinates.longitude);
+    if (lat != null && lng != null) {
+      coordinates = { latitude: lat, longitude: lng };
+    }
+  }
+  return {
+    rentalId,
+    coordinates,
+    orderedAt: str(raw.ordered_at),
+    waitingMinutes: num(raw.waiting_minutes),
+    assignedToMechanic: bool(raw.assigned_to_mechanic),
+  };
+}
+
 interface VehicleRaw {
   id?: unknown;
   name?: unknown;
@@ -189,6 +221,7 @@ interface VehicleRaw {
   last_renter?: RenterRaw | null;
   last_rental?: LastRentalRaw | null;
   rental_id?: unknown;
+  delivery?: DeliveryRaw | null;
 }
 
 function mapVehicle(raw: VehicleRaw): FleetVehicle | null {
@@ -221,6 +254,7 @@ function mapVehicle(raw: VehicleRaw): FleetVehicle | null {
     lastRenter: mapRenter(raw.last_renter ?? null),
     lastRental: mapLastRental(raw.last_rental ?? null),
     rentalId: str(raw.rental_id),
+    delivery: mapDelivery(raw.delivery ?? null),
   };
 }
 

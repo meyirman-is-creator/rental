@@ -26,6 +26,20 @@
   color: #991b1b;
 }
 
+:global([data-theme="dark"]) {
+  .rootCurrent {
+    border-color: rgba(96, 165, 250, 0.45);
+    background: rgba(96, 165, 250, 0.12);
+    color: #c5dafd;
+  }
+
+  .rootInspector {
+    border-color: rgba(255, 107, 128, 0.45);
+    background: rgba(255, 107, 128, 0.12);
+    color: #ffb3bd;
+  }
+}
+
 .avatar {
   width: 32px;
   height: 32px;

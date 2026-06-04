@@ -42,5 +42,15 @@
     "lastRental": {
       "endedAt": "Жалдау аяқталды: {time}"
     }
+  },
+  "findNearest": {
+    "picker": {
+      "title": "Кімді іздейміз?",
+      "rental": "Жалда",
+      "inspection": "Тексеру керек",
+      "free": "Бос",
+      "search": "Іздеу",
+      "cancel": "Жабу"
+    }
   }
 }

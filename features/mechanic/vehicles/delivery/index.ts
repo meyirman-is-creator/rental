@@ -1,3 +1,6 @@
 export { useAcceptDelivery } from "./accept";
 export { useMarkDelivered } from "./mark-delivered";
-export { useOpenDeliveryOnMap } from "./open-on-map";
+export {
+  useOpenDeliveryOnMap,
+  useOpenDeliveryDestinationOnMap,
+} from "./open-on-map";

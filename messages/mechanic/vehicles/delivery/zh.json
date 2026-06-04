@@ -4,10 +4,24 @@
   "loadError": "加载列表失败",
   "retry": "重试",
   "card": {
-    "openOnMap": "在地图上打开"
+    "openOnMap": "在地图上打开",
+    "pointCar": "汽车位置",
+    "pointDelivery": "配送地点",
+    "orderedAt": "已下单",
+    "waitingFor": "等待 {min} 分钟"
   },
   "actions": {
     "accept": "接受",
     "markDelivered": "标记已送达"
+  },
+  "findNearest": {
+    "picker": {
+      "title": "我们在寻找谁?",
+      "rental": "出租中",
+      "inspection": "需检查",
+      "free": "可用",
+      "search": "查找",
+      "cancel": "关闭"
+    }
   }
 }

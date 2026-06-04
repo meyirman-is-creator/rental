@@ -4,10 +4,24 @@
   "loadError": "Failed to load the list",
   "retry": "Retry",
   "card": {
-    "openOnMap": "Open on map"
+    "openOnMap": "Open on map",
+    "pointCar": "Car location",
+    "pointDelivery": "Drop-off point",
+    "orderedAt": "Ordered",
+    "waitingFor": "Waiting {min} min"
   },
   "actions": {
     "accept": "Accept",
     "markDelivered": "Mark delivered"
+  },
+  "findNearest": {
+    "picker": {
+      "title": "Who are we looking for?",
+      "rental": "In rental",
+      "inspection": "Needs inspection",
+      "free": "Free",
+      "search": "Find",
+      "cancel": "Close"
+    }
   }
 }

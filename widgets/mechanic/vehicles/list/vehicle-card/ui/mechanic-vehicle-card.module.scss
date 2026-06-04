@@ -37,6 +37,16 @@
   }
 }
 
+:global([data-theme="dark"]) .cardInService {
+  border-color: rgba(255, 107, 128, 0.45);
+  box-shadow: 0 6px 18px rgba(255, 107, 128, 0.18);
+
+  &:hover {
+    border-color: rgba(255, 107, 128, 0.7);
+    box-shadow: 0 6px 22px rgba(255, 107, 128, 0.28);
+  }
+}
+
 /* PENDING — требует осмотра, янтарная рамка */
 .cardPendingInspection {
   border-color: #fdba74;
@@ -45,6 +55,16 @@
   &:hover {
     border-color: #f17c17;
     box-shadow: 0 6px 22px rgba(241, 124, 23, 0.25);
+  }
+}
+
+:global([data-theme="dark"]) .cardPendingInspection {
+  border-color: rgba(247, 143, 48, 0.5);
+  box-shadow: 0 6px 18px rgba(247, 143, 48, 0.2);
+
+  &:hover {
+    border-color: rgba(247, 143, 48, 0.8);
+    box-shadow: 0 6px 22px rgba(247, 143, 48, 0.3);
   }
 }
 
@@ -181,6 +201,16 @@
   background: #dc2626;
 }
 
+:global([data-theme="dark"]) .inspector {
+  color: #ffb3bd;
+  background: rgba(255, 107, 128, 0.14);
+  border-color: rgba(255, 107, 128, 0.45);
+
+  .inspectorDot {
+    background: #ff6b80;
+  }
+}
+
 .renter {
   display: inline-flex;
   align-items: center;
@@ -200,6 +230,16 @@
   background: #2563eb;
 }
 
+:global([data-theme="dark"]) .renter {
+  color: #c5dafd;
+  background: rgba(96, 165, 250, 0.14);
+  border-color: rgba(96, 165, 250, 0.45);
+
+  .renterDot {
+    background: #60a5fa;
+  }
+}
+
 .deadline {
   display: inline-flex;
   align-items: center;
@@ -217,6 +257,16 @@
   height: 6px;
   border-radius: 50%;
   background: #f17c17;
+}
+
+:global([data-theme="dark"]) .deadline {
+  color: #ffc88a;
+  background: rgba(247, 143, 48, 0.14);
+  border-color: rgba(247, 143, 48, 0.5);
+
+  .deadlineDot {
+    background: #f78f30;
+  }
 }
 
 .actions {

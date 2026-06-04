@@ -64,6 +64,9 @@ export function MechanicVehiclesMapPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const handoffAction = searchParams?.get("action") ?? null;
+  const focusKind = searchParams?.get("focus") ?? null;
+  const focusLat = searchParams?.get("lat");
+  const focusLng = searchParams?.get("lng");
   const { setHeader } = useMechanicAppHeader();
 
   const user = useAppSelector(selectUser);
@@ -120,6 +123,23 @@ export function MechanicVehiclesMapPage() {
     url.searchParams.delete("action");
     router.replace(url.pathname + (url.search || ""));
   }, [handoffAction, selectedCarCoord, drawRouteStart, router]);
+
+  // Заход с /delivery «Точка доставки» — центрируем камеру на координате доставки
+  const focusFiredRef = useRef(false);
+  useEffect(() => {
+    if (focusKind !== "delivery") return;
+    if (focusFiredRef.current) return;
+    const lat = focusLat != null ? Number(focusLat) : NaN;
+    const lng = focusLng != null ? Number(focusLng) : NaN;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    focusFiredRef.current = true;
+    setViewState({ latitude: lat, longitude: lng, zoom: MECHANIC_MAP_ZOOM.CAR_FOCUS });
+    const url = new URL(window.location.href);
+    url.searchParams.delete("focus");
+    url.searchParams.delete("lat");
+    url.searchParams.delete("lng");
+    router.replace(url.pathname + (url.search || ""));
+  }, [focusKind, focusLat, focusLng, router]);
 
   useLayoutEffect(() => {
     setHeader({ title: null, left: null, right: null, hidden: true });

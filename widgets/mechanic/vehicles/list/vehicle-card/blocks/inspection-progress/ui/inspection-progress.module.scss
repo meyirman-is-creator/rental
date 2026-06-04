@@ -10,6 +10,12 @@
   font-size: 12px;
 }
 
+:global([data-theme="dark"]) .root {
+  background: rgba(255, 107, 128, 0.12);
+  border-color: rgba(255, 107, 128, 0.45);
+  color: #ffb3bd;
+}
+
 .head {
   display: flex;
   align-items: center;
@@ -19,6 +25,10 @@
 .icon {
   flex-shrink: 0;
   color: #dc2626;
+}
+
+:global([data-theme="dark"]) .icon {
+  color: #ff6b80;
 }
 
 .text {

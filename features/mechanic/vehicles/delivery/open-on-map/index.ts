@@ -1,1 +1,4 @@
-export { useOpenDeliveryOnMap } from "./lib/use-open-delivery-on-map";
+export {
+  useOpenDeliveryOnMap,
+  useOpenDeliveryDestinationOnMap,
+} from "./lib/use-open-delivery-on-map";

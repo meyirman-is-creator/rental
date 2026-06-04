@@ -11,6 +11,7 @@ interface Props {
   onAccept: (vehicle: FleetVehicle) => void;
   onMarkDelivered: (vehicle: FleetVehicle) => void;
   onOpenOnMap: (vehicle: FleetVehicle) => void;
+  onOpenDestination?: (vehicle: FleetVehicle) => void;
 }
 
 export function MechanicDeliveryList({
@@ -19,6 +20,7 @@ export function MechanicDeliveryList({
   onAccept,
   onMarkDelivered,
   onOpenOnMap,
+  onOpenDestination,
 }: Props) {
   const t = useTranslations("mechanicVehiclesDelivery");
 
@@ -36,6 +38,7 @@ export function MechanicDeliveryList({
           onAccept={onAccept}
           onMarkDelivered={onMarkDelivered}
           onOpenOnMap={onOpenOnMap}
+          onOpenDestination={onOpenDestination}
         />
       ))}
     </div>

@@ -12,7 +12,13 @@ import {
   useAcceptDelivery,
   useMarkDelivered,
   useOpenDeliveryOnMap,
+  useOpenDeliveryDestinationOnMap,
 } from "@/features/mechanic/vehicles/delivery";
+import {
+  DeliveryFindNearestFab,
+  DeliveryFindNearestPicker,
+  useDeliveryFindNearestPicker,
+} from "@/features/mechanic/vehicles/delivery/find-nearest";
 import { useRefreshFleet } from "@/features/mechanic/vehicles/list";
 import {
   MechanicDeliveryList,
@@ -29,11 +35,14 @@ export function MechanicVehiclesDeliveryPage() {
   const { accept, pendingId: acceptPending } = useAcceptDelivery();
   const { markDelivered, pendingId: deliverPending } = useMarkDelivered();
   const openOnMap = useOpenDeliveryOnMap();
+  const openDestination = useOpenDeliveryDestinationOnMap();
   const { refresh, error } = useRefreshFleet();
 
   const [actionError, setActionError] = useState<string | null>(null);
 
   const pendingId = acceptPending ?? deliverPending;
+
+  const findNearestPicker = useDeliveryFindNearestPicker();
 
   useLayoutEffect(() => {
     setHeader({ title: t("title"), left: <></>, right: <></> });
@@ -87,7 +96,17 @@ export function MechanicVehiclesDeliveryPage() {
           onAccept={handleAccept}
           onMarkDelivered={handleMarkDelivered}
           onOpenOnMap={openOnMap}
+          onOpenDestination={openDestination}
         />
+      )}
+
+      {findNearestPicker.isOpen ? (
+        <DeliveryFindNearestPicker
+          onCancel={findNearestPicker.close}
+          onSearch={findNearestPicker.search}
+        />
+      ) : (
+        <DeliveryFindNearestFab onClick={findNearestPicker.open} />
       )}
     </div>
   );

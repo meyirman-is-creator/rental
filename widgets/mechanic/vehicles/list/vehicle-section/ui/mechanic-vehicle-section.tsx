@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { FleetVehicle } from "@/entities/mechanic/vehicle";
 import { MechanicVehicleCard } from "../../vehicle-card";
 import styles from "./mechanic-vehicle-section.module.scss";
@@ -14,6 +15,7 @@ interface Props {
   onDrawRoute: (vehicle: FleetVehicle) => void;
   onAcceptInspection?: (vehicle: FleetVehicle) => void;
   acceptPendingId?: string | null;
+  renderCard?: (vehicle: FleetVehicle) => ReactNode;
 }
 
 export function MechanicVehicleSection({
@@ -24,6 +26,7 @@ export function MechanicVehicleSection({
   onDrawRoute,
   onAcceptInspection,
   acceptPendingId,
+  renderCard,
 }: Props) {
   if (vehicles.length === 0) return null;
 
@@ -35,16 +38,20 @@ export function MechanicVehicleSection({
         <span className={styles.count}>{vehicles.length}</span>
       </header>
       <div className={styles.list}>
-        {vehicles.map((v) => (
-          <MechanicVehicleCard
-            key={v.id}
-            vehicle={v}
-            onOpenOnMap={onSelect}
-            onDrawRoute={onDrawRoute}
-            onAcceptInspection={onAcceptInspection}
-            acceptPending={acceptPendingId === v.id}
-          />
-        ))}
+        {vehicles.map((v) =>
+          renderCard ? (
+            renderCard(v)
+          ) : (
+            <MechanicVehicleCard
+              key={v.id}
+              vehicle={v}
+              onOpenOnMap={onSelect}
+              onDrawRoute={onDrawRoute}
+              onAcceptInspection={onAcceptInspection}
+              acceptPending={acceptPendingId === v.id}
+            />
+          ),
+        )}
       </div>
     </section>
   );

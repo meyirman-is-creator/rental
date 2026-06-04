@@ -42,5 +42,15 @@
     "lastRental": {
       "endedAt": "Rental ended at: {time}"
     }
+  },
+  "findNearest": {
+    "picker": {
+      "title": "Who are we looking for?",
+      "rental": "In rental",
+      "inspection": "Needs inspection",
+      "free": "Free",
+      "search": "Find",
+      "cancel": "Close"
+    }
   }
 }
