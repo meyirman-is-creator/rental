@@ -12,6 +12,7 @@ import type { ViewStateChangeEvent } from "react-map-gl/mapbox";
 import { useTranslations } from "next-intl";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import { useClientGeolocation } from "@/shared/lib/geolocation";
 import {
   selectShowcaseVehicles,
   setSelectedCar,
@@ -88,6 +89,17 @@ export function ClientMapPage() {
     lat: number;
     lng: number;
   } | null>(null);
+
+  // Автоматически запрашиваем геолокацию при заходе на карту — точка пользователя
+  // отображается без нажатия кнопки «Моё местоположение».
+  const { state: geoState } = useClientGeolocation();
+  useEffect(() => {
+    if (geoState.status !== "ready") return;
+    const [lng, lat] = geoState.coords;
+    setUserPosition((prev) =>
+      prev && prev.lat === lat && prev.lng === lng ? prev : { lat, lng },
+    );
+  }, [geoState]);
 
   const handleMove = useCallback((evt: ViewStateChangeEvent) => {
     setViewState(evt.viewState);

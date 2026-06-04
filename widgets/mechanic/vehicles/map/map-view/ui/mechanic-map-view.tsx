@@ -9,6 +9,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import type { FleetVehicle } from "@/entities/mechanic/vehicle";
 import {
   MechanicMapServiceZonePolygonMapbox,
+  MechanicMapUserLocationMarker,
   MechanicVehicleMarker,
 } from "@/features/mechanic/vehicles/map";
 import { useTheme } from "@/shared/lib/theme";
@@ -29,6 +30,7 @@ export interface MechanicMapViewProps {
   selectedId: string | null;
   onVehicleClick: (vehicle: FleetVehicle) => void;
   mapboxAccessToken: string;
+  userPosition?: { latitude: number; longitude: number } | null;
   children?: React.ReactNode;
 }
 
@@ -39,6 +41,7 @@ export function MechanicMapView({
   selectedId,
   onVehicleClick,
   mapboxAccessToken,
+  userPosition,
   children,
 }: MechanicMapViewProps) {
   const { resolved } = useTheme();
@@ -69,6 +72,7 @@ export function MechanicMapView({
           style={{ width: "100%", height: "100%" }}
         >
           <MechanicMapServiceZonePolygonMapbox />
+          <MechanicMapUserLocationMarker position={userPosition ?? null} />
           {vehicles.map((v) => (
             <MechanicVehicleMarker
               key={v.id}

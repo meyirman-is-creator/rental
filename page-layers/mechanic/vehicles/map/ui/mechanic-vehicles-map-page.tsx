@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import type { ViewStateChangeEvent } from "react-map-gl/mapbox";
 import { useMechanicAppHeader } from "@/shared/lib/mechanic-app-header";
 import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import { useClientGeolocation } from "@/shared/lib/geolocation";
 import { selectUser } from "@/entities/auth/session";
 import {
   selectFleetVehicles,
@@ -80,6 +81,16 @@ export function MechanicVehiclesMapPage() {
     MECHANIC_MAP_DEFAULT_VIEW_STATE,
   );
   const [filter, setFilter] = useState<FleetFilter>("all");
+
+  // Текущая геопозиция механика — точка на карте (запрашивается автоматически).
+  const { state: geoState } = useClientGeolocation();
+  const userPosition = useMemo(
+    () =>
+      geoState.status === "ready"
+        ? { longitude: geoState.coords[0], latitude: geoState.coords[1] }
+        : null,
+    [geoState],
+  );
 
   const findNearest = useFindNearest(vehicles);
   const {
@@ -269,6 +280,7 @@ export function MechanicVehiclesMapPage() {
           selectedId={selectedId}
           onVehicleClick={selectOnMap}
           mapboxAccessToken={token}
+          userPosition={userPosition}
         >
           {findNearest.state.stage === "ready" ? (
             <RouteOverlay

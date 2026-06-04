@@ -1,4 +1,5 @@
 export { MechanicVehicleMarker } from "./vehicle-marker";
+export { MechanicMapUserLocationMarker } from "./user-location-marker";
 export { MechanicMapServiceZonePolygonMapbox } from "./service-zone-polygon";
 export { FleetToolbar, applyFleetFilter, type FleetFilter } from "./fleet-toolbar";
 export { FleetLegend } from "./fleet-legend";
