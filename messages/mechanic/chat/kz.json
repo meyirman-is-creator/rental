@@ -1,0 +1,19 @@
+{
+  "title": "Чат",
+  "senderSupport": "AZV Motors қолдау",
+  "voiceNote": "Дауыстық хабарлама ({seconds} с)",
+  "statusSending": "жіберілуде…",
+  "statusFailed": "жеткізілмеді · қайта",
+  "composerPlaceholder": "Хабарлама жазыңыз",
+  "send": "Жіберу",
+  "emptyTitle": "Сұхбатты бастаңыз",
+  "emptyHint": "Жалдау, жеткізу туралы сұраңыз немесе менеджерге қосылыңыз — біз көмектесеміз.",
+  "status": {
+    "idle": "күту",
+    "connecting": "қосылуда",
+    "ready": "онлайн",
+    "reconnecting": "қайта қосылу",
+    "authError": "авторизация керек",
+    "closed": "офлайн"
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useLayoutEffect, useMemo } from "react";
-import { Bell, BookOpen, LogOut } from "lucide-react";
+import { Bell, BookOpen, LogOut, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import clsx from "clsx";
 import { useLogout } from "@/features/auth/logout";
@@ -33,6 +33,25 @@ function getInitials(user: User | null): string {
   return `${first}${last}`.toUpperCase();
 }
 
+/** Превью последнего сообщения в чате для строки меню. */
+function chatPreview(
+  user: User | null,
+  fallbacks: { image: string; voice: string; you: string },
+): string | null {
+  const m = user?.lastChatMessage;
+  if (!m) return null;
+  const body = m.body?.trim() || "";
+  let core = body;
+  if (!core) {
+    if (m.hasImage) core = fallbacks.image;
+    else if (m.hasVoice) core = fallbacks.voice;
+    else return null;
+  }
+  // Сжимаем длинные сообщения — в строке меню максимум ~60 символов.
+  const trimmed = core.length > 60 ? `${core.slice(0, 60).trimEnd()}…` : core;
+  return m.fromMe ? `${fallbacks.you}: ${trimmed}` : trimmed;
+}
+
 export function MechanicMenuPage() {
   const t = useTranslations("common.mechanic.menu");
   const tNav = useTranslations("common.mechanic.nav");
@@ -58,7 +77,19 @@ export function MechanicMenuPage() {
   const menuItems = useMemo<MechanicMenuListItem[]>(() => {
     const unread = user?.unreadNotificationsCount ?? 0;
 
+    const preview = chatPreview(user, {
+      image: t("chatPreview.image"),
+      voice: t("chatPreview.voice"),
+      you: t("chatPreview.you"),
+    });
+
     return [
+      {
+        label: t("chat"),
+        href: "/mechanic/chat",
+        icon: <MessageCircle size={20} strokeWidth={1.8} />,
+        subtitle: preview ?? undefined,
+      },
       {
         label: t("notifications"),
         href: "/mechanic/notifications",

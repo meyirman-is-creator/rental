@@ -112,10 +112,16 @@
       "myProfile": "My profile",
       "inspections": "Inspections",
       "notifications": "Notifications",
+      "chat": "Chat",
       "rules": "Rules",
       "language": "Language",
       "logout": "Log out",
-      "notificationsNew": "new"
+      "notificationsNew": "new",
+      "chatPreview": {
+        "you": "You",
+        "image": "📷 Photo",
+        "voice": "🎙 Voice message"
+      }
     },
     "support": {
       "title": "Support",

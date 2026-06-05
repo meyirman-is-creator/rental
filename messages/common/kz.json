@@ -112,10 +112,16 @@
       "myProfile": "Менің профилім",
       "inspections": "Тексерулер",
       "notifications": "Хабарландырулар",
+      "chat": "Чат",
       "rules": "Ережелер",
       "language": "Тіл",
       "logout": "Шығу",
-      "notificationsNew": "жаңа"
+      "notificationsNew": "жаңа",
+      "chatPreview": {
+        "you": "Сіз",
+        "image": "📷 Фото",
+        "voice": "🎙 Дауыстық хабарлама"
+      }
     },
     "support": {
       "title": "Қолдау",

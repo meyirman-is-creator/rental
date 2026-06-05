@@ -9,6 +9,8 @@ export interface MechanicMenuListItem {
   label: string;
   href: string;
   icon: ReactNode;
+  /** Subtitle under the label (e.g. last chat message preview). */
+  subtitle?: ReactNode;
   trailing?: ReactNode;
 }
 
@@ -22,7 +24,12 @@ export function MechanicMenuList({ items }: { items: MechanicMenuListItem[] }) {
           className={styles.menuItem}
         >
           <span className={styles.menuIcon}>{item.icon}</span>
-          <span className={styles.menuLabel}>{item.label}</span>
+          <span className={styles.menuText}>
+            <span className={styles.menuLabel}>{item.label}</span>
+            {item.subtitle != null ? (
+              <span className={styles.menuSubtitle}>{item.subtitle}</span>
+            ) : null}
+          </span>
           {item.trailing != null ? (
             <span className={styles.menuTrailing}>{item.trailing}</span>
           ) : null}

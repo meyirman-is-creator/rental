@@ -2,6 +2,7 @@ import type {
   Application,
   RegistrationInfo,
   User,
+  UserLastChatMessage,
   UserLastInspection,
   UserLastInspectionStatus,
   UserLastTransaction,
@@ -191,6 +192,30 @@ export function mapUserMePayload(raw: Record<string, any>): User {
     ),
     lastInspectionEndAt: str(raw.last_inspection_end_at),
     lastInspection: mapLastInspection(raw.last_inspection),
+    lastChatMessage: mapLastChatMessage(raw.last_chat_message),
+  };
+}
+
+function mapLastChatMessage(raw: unknown): UserLastChatMessage | null {
+  if (raw == null || typeof raw !== "object") return null;
+  const r = raw as Record<string, any>;
+  const senderRaw = str(r.sender);
+  const sender: UserLastChatMessage["sender"] =
+    senderRaw === "user" ||
+    senderRaw === "ai_assistant" ||
+    senderRaw === "manager"
+      ? senderRaw
+      : null;
+  return {
+    chatId: str(r.chat_id),
+    id: str(r.id),
+    body: str(r.body),
+    sender,
+    senderName: str(r.sender_name),
+    fromMe: Boolean(r.from_me),
+    hasImage: Boolean(r.has_image),
+    hasVoice: Boolean(r.has_voice),
+    sentAt: str(r.sent_at),
   };
 }
 

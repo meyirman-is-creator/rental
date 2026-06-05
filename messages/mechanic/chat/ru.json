@@ -1,0 +1,19 @@
+{
+  "title": "Чат",
+  "senderSupport": "AZV Motors поддержка",
+  "voiceNote": "Голосовое сообщение ({seconds} с)",
+  "statusSending": "отправляется…",
+  "statusFailed": "не доставлено · повторить",
+  "composerPlaceholder": "Напишите сообщение",
+  "send": "Отправить",
+  "emptyTitle": "Начните диалог",
+  "emptyHint": "Спросите про аренду, доставку или передайте чат менеджеру — мы поможем.",
+  "status": {
+    "idle": "ожидание",
+    "connecting": "подключение",
+    "ready": "онлайн",
+    "reconnecting": "переподключение",
+    "authError": "нужна авторизация",
+    "closed": "офлайн"
+  }
+}

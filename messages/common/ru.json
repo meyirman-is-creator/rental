@@ -112,10 +112,16 @@
       "myProfile": "Мой профиль",
       "inspections": "Осмотры",
       "notifications": "Уведомления",
+      "chat": "Чат",
       "rules": "Правила",
       "language": "Язык",
       "logout": "Выйти",
-      "notificationsNew": "новых"
+      "notificationsNew": "новых",
+      "chatPreview": {
+        "you": "Вы",
+        "image": "📷 Фото",
+        "voice": "🎙 Голосовое сообщение"
+      }
     },
     "support": {
       "title": "Поддержка",

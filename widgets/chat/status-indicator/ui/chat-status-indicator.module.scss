@@ -1,0 +1,86 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.chip_ok {
+  color: #117a3a;
+  background: var(--success-soft);
+  border-color: rgba(17, 122, 58, 0.35);
+  .dot {
+    background: #117a3a;
+    box-shadow: 0 0 0 0 rgba(17, 122, 58, 0.5);
+    animation: chatPulse 1.6s ease-out infinite;
+  }
+}
+
+.chip_warn {
+  color: var(--warning-text);
+  background: var(--warning-soft);
+  border-color: rgba(241, 124, 23, 0.35);
+  .dot {
+    background: var(--accent);
+  }
+}
+
+.chip_err {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: rgba(220, 38, 38, 0.35);
+  .dot {
+    background: var(--danger);
+  }
+}
+
+:global([data-theme="dark"]) {
+  .chip_ok {
+    color: #a6f0c3;
+    background: rgba(61, 220, 132, 0.14);
+    border-color: rgba(61, 220, 132, 0.42);
+    .dot {
+      background: #3ddc84;
+    }
+  }
+
+  .chip_warn {
+    color: #ffc88a;
+    background: rgba(247, 143, 48, 0.14);
+    border-color: rgba(247, 143, 48, 0.42);
+    .dot {
+      background: #f78f30;
+    }
+  }
+
+  .chip_err {
+    color: #ffb3bd;
+    background: rgba(255, 107, 128, 0.14);
+    border-color: rgba(255, 107, 128, 0.42);
+    .dot {
+      background: #ff6b80;
+    }
+  }
+}
+
+@keyframes chatPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(17, 122, 58, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 6px rgba(17, 122, 58, 0);
+  }
+}

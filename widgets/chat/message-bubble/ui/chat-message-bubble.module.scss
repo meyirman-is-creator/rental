@@ -1,0 +1,117 @@
+.row {
+  display: flex;
+  width: 100%;
+}
+
+.row_own {
+  justify-content: flex-end;
+}
+
+.row_ai,
+.row_manager {
+  justify-content: flex-start;
+}
+
+.bubble {
+  max-width: min(76%, 520px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 12px 7px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-word;
+  border: 1px solid transparent;
+}
+
+.bubble_own {
+  background: var(--accent);
+  color: #ffffff;
+  border-bottom-right-radius: 6px;
+}
+
+/* Поддержка (и AI, и менеджер) — один и тот же визуальный стиль,
+   пользователь не различает «бот» и «человек». */
+.bubble_ai,
+.bubble_manager {
+  background: var(--surface);
+  color: var(--text-1);
+  border-color: var(--line);
+  border-bottom-left-radius: 6px;
+}
+
+.sender {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.9;
+}
+
+.body {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.image {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.voiceNote {
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-end;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.bubble_ai .meta,
+.bubble_manager .meta {
+  color: var(--muted);
+}
+
+.bubble_own .meta {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  font-style: italic;
+}
+
+.retryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "title": "聊天",
+  "senderSupport": "AZV Motors 客服",
+  "voiceNote": "语音消息 ({seconds}秒)",
+  "statusSending": "发送中…",
+  "statusFailed": "未送达 · 重试",
+  "composerPlaceholder": "输入消息",
+  "send": "发送",
+  "emptyTitle": "开始对话",
+  "emptyHint": "询问租车、配送或转接经理 — 我们随时为您服务。",
+  "status": {
+    "idle": "空闲",
+    "connecting": "连接中",
+    "ready": "在线",
+    "reconnecting": "重新连接",
+    "authError": "需要授权",
+    "closed": "离线"
+  }
+}

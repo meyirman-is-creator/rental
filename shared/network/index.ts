@@ -1,3 +1,8 @@
-export { getRestApiOrigin, getWsApiOrigin } from "./origin";
+export {
+  getRestApiOrigin,
+  getWsApiOrigin,
+  getAiAgentOrigin,
+  getAiAgentWsOrigin,
+} from "./origin";
 export { readFastApiError } from "./errors";
 export { publicFetch, publicPostJson, publicGetJson } from "./http-client";

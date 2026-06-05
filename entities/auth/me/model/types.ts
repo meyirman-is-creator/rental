@@ -75,6 +75,20 @@ export interface User {
   lastInspectionEndAt: string | null;
   /** Краткая сводка по последнему осмотру механика. */
   lastInspection: UserLastInspection | null;
+  /** Последнее сообщение в чате пользователя (из azv-ai-agent). */
+  lastChatMessage: UserLastChatMessage | null;
+}
+
+export interface UserLastChatMessage {
+  chatId: string | null;
+  id: string | null;
+  body: string | null;
+  sender: "user" | "ai_assistant" | "manager" | null;
+  senderName: string | null;
+  fromMe: boolean;
+  hasImage: boolean;
+  hasVoice: boolean;
+  sentAt: string | null;
 }
 
 export interface UserLastTransaction {

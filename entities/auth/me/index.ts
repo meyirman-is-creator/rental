@@ -23,4 +23,5 @@ export type {
   UserLastInspectionStatus,
   UserLastTransaction,
   UserLastTrip,
+  UserLastChatMessage,
 } from "./model/types";

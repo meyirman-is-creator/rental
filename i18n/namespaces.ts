@@ -36,6 +36,7 @@ export const NAMESPACES: Record<string, string | string[]> = {
   mechanicVehiclesDelivery:       "mechanic/vehicles/delivery",
   mechanicVehiclesFleet:          "mechanic/vehicles/fleet",
   mechanicMenu:                   "mechanic/menu",
+  mechanicChat:                   "mechanic/chat",
   mechanicProfile:                "mechanic/profile",
   mechanicInspections:            "mechanic/inspections/list",
   mechanicInspectionDetail:       "mechanic/inspections/detail",
