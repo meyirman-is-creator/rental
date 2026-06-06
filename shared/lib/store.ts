@@ -11,6 +11,7 @@ import {
   selectedMechanicVehicleReducer,
 } from "@/entities/mechanic/vehicle";
 import { chatReducer } from "@/entities/chat";
+import { chatClientReducer } from "@/entities/chat-client";
 
 export const store = configureStore({
   reducer: {
@@ -22,6 +23,7 @@ export const store = configureStore({
     mechanicFleet: mechanicFleetReducer,
     selectedMechanicVehicle: selectedMechanicVehicleReducer,
     chat: chatReducer,
+    chatClient: chatClientReducer,
   },
 });
 

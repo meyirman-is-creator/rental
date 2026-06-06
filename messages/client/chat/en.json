@@ -1,0 +1,19 @@
+{
+  "title": "Chat",
+  "senderSupport": "AZV Motors Support",
+  "voiceNote": "Voice message ({seconds}s)",
+  "statusSending": "sending…",
+  "statusFailed": "not delivered · retry",
+  "composerPlaceholder": "Type a message",
+  "send": "Send",
+  "emptyTitle": "Start a conversation",
+  "emptyHint": "Ask about rentals, delivery, or hand off to a manager — we are here to help.",
+  "status": {
+    "idle": "idle",
+    "connecting": "connecting",
+    "ready": "online",
+    "reconnecting": "reconnecting",
+    "authError": "auth required",
+    "closed": "offline"
+  }
+}

@@ -1,0 +1,80 @@
+/* Дубликат page-layers/mechanic/chat — собственные стили для /client/chat. */
+
+$bottom-nav-h: 72px;
+
+.headerBackBtn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.15s,
+    color 0.2s;
+  padding: 0;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
+
+  &:active {
+    transform: scale(0.94);
+    background: var(--surface-3);
+  }
+}
+
+:global([data-theme="dark"]) .headerBackBtn {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+
+  &:hover {
+    background: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow: hidden;
+  /* Нижний таб-бар оверлеит контент — освобождаем место под ним. */
+  padding-bottom: calc(#{$bottom-nav-h} + env(safe-area-inset-bottom, 0px));
+}
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  scrollbar-width: none;
+}
+
+.composerSlot {
+  flex-shrink: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .composerSlot {
+  border-top-color: rgba(255, 255, 255, 0.06);
+}

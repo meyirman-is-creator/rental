@@ -7,6 +7,7 @@ import {
   ScrollText,
   LogOut,
   Bell,
+  MessageCircle,
 } from "lucide-react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
@@ -149,6 +150,11 @@ export function ClientMenuPage() {
     }
 
     items.push(
+      {
+        label: t("sidebar.chat"),
+        icon: <MessageCircle size={20} strokeWidth={1.8} />,
+        href: "/client/chat",
+      },
       {
         label: t("sidebar.notifications"),
         icon: <Bell size={20} strokeWidth={1.8} />,

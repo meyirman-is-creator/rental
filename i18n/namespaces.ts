@@ -20,6 +20,7 @@ export const NAMESPACES: Record<string, string | string[]> = {
   clientTerms:                    "client/terms",
   clientNotifications:            "client/notifications",
   clientProfile:                  "client/profile",
+  clientChat:                     "client/chat",
   clientGuarantor: [
     "client/guarantor/shared",
     "client/guarantor/my-clients",

@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { FileText, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTermsDocumentHtml } from "../../model/use-terms-document-html";
 import { termsDocUrl } from "../../model/types";
@@ -49,34 +49,34 @@ export function TermsDocumentViewer({
   const body = (() => {
     if (loading && !html) {
       return (
-        <div className={styles.skeleton} role="status" aria-busy aria-live="polite">
-          <span className={`${styles.bone} ${styles.boneTitle}`} />
-          {Array.from({ length: 7 }).map((_, i) => (
-            <span
-              key={i}
-              className={`${styles.bone} ${styles.boneLine} ${i % 4 === 3 ? styles.boneShort : ""}`}
-            />
-          ))}
-          <span className={styles.srOnly}>{t("loading")}</span>
+        <div className={styles.state} role="status" aria-busy aria-live="polite">
+          <span className={styles.spinner} aria-hidden />
+          <span>{t("loading")}</span>
         </div>
       );
     }
     if (error) {
       return (
-        <div className={styles.errorBlock}>
-          <p className={styles.errorText}>{t("viewer.error")}</p>
+        <div className={`${styles.state} ${styles.stateError}`}>
+          <span>{t("viewer.error")}</span>
           <button type="button" className={styles.retryBtn} onClick={reload}>
             {t("viewer.retry")}
           </button>
         </div>
       );
     }
-    return (
-      <div
-        className={styles.docContent}
-        dangerouslySetInnerHTML={{ __html: html ?? "" }}
-      />
-    );
+    if (html) {
+      // Iframe полностью изолирует стили и шрифты документа от внешнего приложения.
+      return (
+        <iframe
+          className={styles.docIframe}
+          title={title}
+          srcDoc={html}
+          sandbox="allow-same-origin"
+        />
+      );
+    }
+    return null;
   })();
 
   const content = (
@@ -89,7 +89,12 @@ export function TermsDocumentViewer({
     >
       <div className={styles.panel} onClick={(e) => e.stopPropagation()}>
         <header className={styles.header}>
-          <h2 className={styles.title}>{title}</h2>
+          <div className={styles.headerLeft}>
+            <span className={styles.iconCircle} aria-hidden>
+              <FileText size={16} strokeWidth={1.8} />
+            </span>
+            <h2 className={styles.title}>{title}</h2>
+          </div>
           <button
             type="button"
             className={styles.closeBtn}
@@ -99,7 +104,14 @@ export function TermsDocumentViewer({
             <X size={20} strokeWidth={1.8} aria-hidden />
           </button>
         </header>
+
         <div className={styles.body}>{body}</div>
+
+        <footer className={styles.footer}>
+          <button type="button" className={styles.ctaBtn} onClick={onClose}>
+            {t("viewer.close")}
+          </button>
+        </footer>
       </div>
     </div>
   );
