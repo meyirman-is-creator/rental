@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { MdArrowBack } from "react-icons/md";
+import { ArrowLeft } from "lucide-react";
 import { AuthDocViewer } from "@/features/auth/shared/doc-viewer";
 import { AuthSupportWithSheet } from "@/features/auth/shared/support";
 import {
@@ -24,7 +24,7 @@ export function EnterPhonePage() {
           className={formStyles.backLink}
           aria-label={tCommon("actions.back")}
         >
-          <MdArrowBack size={26} />
+          <ArrowLeft size={26} />
         </Link>
         <AuthSupportWithSheet />
       </header>

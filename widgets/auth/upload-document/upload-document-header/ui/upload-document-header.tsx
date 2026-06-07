@@ -3,7 +3,7 @@
 import React, { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import { MdLanguage, MdChevronRight, MdCheck } from "react-icons/md";
+import { Globe, ChevronRight, Check } from "lucide-react";
 import { AuthSupportButton } from "@/features/auth/shared/support";
 import { clearTokens } from "@/entities/auth/session";
 import { useAppDispatch } from "@/shared/lib/hooks";
@@ -72,9 +72,9 @@ export function UploadDocumentHeader({ onSupportOpen }: UploadDocumentHeaderProp
             aria-haspopup="listbox"
             aria-label={tCommon("sidebar.language")}
           >
-            <MdLanguage size={20} aria-hidden />
+            <Globe size={20} aria-hidden />
             <span>{LOCALE_FLAGS[currentLocale]}</span>
-            <MdChevronRight
+            <ChevronRight
               size={18}
               className={`${styles.langChevron} ${langOpen ? styles.langChevronOpen : ""}`}
               aria-hidden
@@ -96,7 +96,7 @@ export function UploadDocumentHeader({ onSupportOpen }: UploadDocumentHeaderProp
                     <span className={styles.langFlag}>{LOCALE_FLAGS[loc]}</span>
                     <span className={styles.langLabel}>{LOCALE_LABELS[loc]}</span>
                     {loc === currentLocale && (
-                      <MdCheck size={18} className={styles.langCheck} aria-hidden />
+                      <Check size={18} className={styles.langCheck} aria-hidden />
                     )}
                   </button>
                 ))}

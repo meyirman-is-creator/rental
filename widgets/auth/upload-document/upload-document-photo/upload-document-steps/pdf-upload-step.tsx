@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useRef, useState } from "react";
-import { MdPictureAsPdf } from "react-icons/md";
+import { FileText } from "lucide-react";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/upload-document/consent-doc-viewer";
 import styles from "./pdf-upload-step.module.scss";
 
@@ -49,7 +49,7 @@ export function PdfUploadStep({
   return (
     <div className={styles.container}>
       <div className={styles.iconArea} aria-hidden>
-        <MdPictureAsPdf size={72} className={styles.pdfIcon} />
+        <FileText size={72} className={styles.pdfIcon} />
       </div>
 
       <div className={styles.content}>

@@ -1,21 +1,8 @@
-/* ─── Dark theme (как в login / auth) ───────────────────── */
-$bg-page: #1a1a1a;
-$text-primary: #ffffff;
-$text-secondary: rgba(255, 255, 255, 0.85);
-$btn-primary-bg: #ffffff;
-$btn-primary-text: #0a0a0a;
-$btn-outline-border: rgba(255, 255, 255, 0.9);
-$btn-outline-bg: transparent;
-$radius-btn: 12px;
-$icon-circle-bg: #ffffff;
-$icon-color: #0a0a0a;
-
-/* ─── Container ─────────────────────────────────────────── */
 .container {
   height: 100dvh;
-  min-height: 0; /* нужен для flex-детей со скроллом */
-  background: $bg-page;
-  color: $text-primary;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text-1);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -27,7 +14,6 @@ $icon-color: #0a0a0a;
   padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
 
-/* ─── Header ─────────────────────────────────────────────── */
 .header {
   display: flex;
   align-items: center;
@@ -42,24 +28,28 @@ $icon-color: #0a0a0a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: $text-primary;
+  color: var(--danger);
   font-size: 14px;
   font-weight: 500;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  border-radius: var(--r-md);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.35);
+    background: var(--danger-soft);
   }
 
   &:active {
     transform: scale(0.97);
   }
+}
+
+:global([data-theme="dark"]) .logoutBtn {
+  background: transparent;
+  border-color: rgba(255, 107, 128, 0.4);
 }
 
 .headerRight {
@@ -68,7 +58,6 @@ $icon-color: #0a0a0a;
   gap: 8px;
 }
 
-/* ─── Language switcher ─────────────────────────────────── */
 .langWrap {
   position: relative;
 }
@@ -79,10 +68,10 @@ $icon-color: #0a0a0a;
   align-items: center;
   gap: 6px;
   padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-1);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -90,13 +79,18 @@ $icon-color: #0a0a0a;
   transition: background 0.2s, border-color 0.2s, transform 0.15s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.35);
+    background: var(--surface-2);
+    border-color: var(--line-2);
   }
 
   &:active {
     transform: scale(0.97);
   }
+}
+
+:global([data-theme="dark"]) .langToggle {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .langChevron {
@@ -121,11 +115,17 @@ $icon-color: #0a0a0a;
   right: 0;
   min-width: 160px;
   padding: 6px;
-  background: rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--elevation-3);
   z-index: 11;
   animation: langFadeIn 0.2s ease;
+}
+
+:global([data-theme="dark"]) .langDropdown {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 @keyframes langFadeIn {
@@ -145,23 +145,23 @@ $icon-color: #0a0a0a;
   gap: 10px;
   width: 100%;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-2);
   font-size: 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.15s, color 0.15s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: var(--surface-2);
+    color: var(--text-1);
   }
 
   &Active {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent);
+    background: var(--accent-tint);
   }
 }
 
@@ -169,7 +169,7 @@ $icon-color: #0a0a0a;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
   width: 24px;
   text-align: center;
 }
@@ -180,7 +180,7 @@ $icon-color: #0a0a0a;
 }
 
 .langCheck {
-  color: #4ade80;
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -190,21 +190,24 @@ $icon-color: #0a0a0a;
   justify-content: center;
   width: 44px;
   height: 44px;
-  background: $icon-circle-bg;
-  color: $icon-color;
-  border: none;
-  border-radius: 12px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s;
+
+  &:hover {
+    background: var(--accent);
+    color: #fff;
+  }
 
   &:active {
-    opacity: 0.85;
     transform: scale(0.94);
   }
 }
 
-/* ─── Content ───────────────────────────────────────────── */
 .content {
   display: flex;
   flex-direction: column;
@@ -215,12 +218,11 @@ $icon-color: #0a0a0a;
   flex-shrink: 0;
 }
 
-/* ─── Icon (белый круг, иконка флага) ────────────────────── */
 .iconWrap {
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: $icon-circle-bg;
+  background: var(--accent-tint);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -229,16 +231,15 @@ $icon-color: #0a0a0a;
 }
 
 .icon {
-  color: $icon-color;
+  color: var(--accent);
   flex-shrink: 0;
 }
 
-/* ─── Типографика ────────────────────────────────────────── */
 .headline {
   font-size: clamp(22px, 5.5vw, 28px);
   font-weight: 700;
   line-height: 1.25;
-  color: $text-primary;
+  color: var(--text-1);
   margin: 0 0 12px;
   letter-spacing: -0.02em;
 }
@@ -247,12 +248,11 @@ $icon-color: #0a0a0a;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.45;
-  color: $text-secondary;
+  color: var(--text-3);
   margin: 0 0 24px;
   max-width: 280px;
 }
 
-/* ─── Бонус и таймер (ниже кнопок) ───────────────────────── */
 .bonusBlock {
   width: 100%;
   max-width: 360px;
@@ -265,7 +265,7 @@ $icon-color: #0a0a0a;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
-  color: #ffffff;
+  color: var(--text-1);
   margin: 0 0 16px;
 }
 
@@ -285,13 +285,13 @@ $icon-color: #0a0a0a;
 }
 
 .bonusCircleTrack {
-  stroke: rgba(74, 222, 128, 0.25);
+  stroke: var(--accent-tint);
   stroke-width: 5;
   transition: stroke-dashoffset 1s linear;
 }
 
 .bonusCircleProgress {
-  stroke: #4ade80;
+  stroke: var(--accent);
   stroke-width: 5;
   stroke-linecap: round;
   transition: stroke-dashoffset 1s linear;
@@ -303,18 +303,20 @@ $icon-color: #0a0a0a;
   font-size: 24px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #ffffff;
+  color: var(--text-1);
   margin: 0;
   letter-spacing: 0.04em;
 }
 
 .error {
   font-size: 13px;
-  color: #e57373;
+  color: var(--danger);
+  background: var(--danger-soft);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
   margin: 0 0 12px;
 }
 
-/* ─── Кнопки выбора (переключение) ───────────────────────── */
 .buttons {
   display: flex;
   flex-direction: column;
@@ -327,12 +329,13 @@ $icon-color: #0a0a0a;
   width: 100%;
   min-height: 52px;
   padding: 0 20px;
-  border-radius: $radius-btn;
+  border-radius: var(--r-md);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s,
+    box-shadow 0.2s;
   border: 1px solid transparent;
 
   &:active {
@@ -341,47 +344,57 @@ $icon-color: #0a0a0a;
 }
 
 .buttonPrimary {
-  background: $btn-primary-bg;
-  color: $btn-primary-text;
-  border-color: $btn-primary-bg;
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+    background: var(--accent-pressed);
+    border-color: var(--accent-pressed);
+    box-shadow: 0 6px 18px -8px var(--accent-glow);
   }
 }
 
 .buttonOutline {
-  background: $btn-outline-bg;
-  color: $text-primary;
-  border-color: $btn-outline-border;
+  background: var(--surface);
+  color: var(--text-1);
+  border-color: var(--line);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.95);
+    background: var(--surface-2);
+    border-color: var(--line-2);
   }
 }
 
-/* ─── Кнопка «Продолжить» (после выбора) ─────────────────── */
+:global([data-theme="dark"]) .buttonOutline {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    background: #1c1c1c;
+  }
+}
+
 .continueBtn {
   margin-top: 24px;
   width: 100%;
   max-width: 360px;
   min-height: 52px;
   padding: 0 20px;
-  border-radius: $radius-btn;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background: transparent;
-  color: $text-primary;
+  border-radius: var(--r-md);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
   animation: continueFadeIn 0.2s ease;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--accent-pressed);
+    box-shadow: 0 6px 18px -8px var(--accent-glow);
   }
 
   &:active {
@@ -400,29 +413,23 @@ $icon-color: #0a0a0a;
   }
 }
 
-/* ─── Ссылка на сайт ────────────────────────────────────── */
 .siteLink {
   margin-top: auto;
   padding-top: 28px;
   font-size: 14px;
   font-weight: 500;
-  color: #4a9eff;
+  color: var(--accent);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.2s;
 
   &:hover {
-    color: #6eb3ff;
+    color: var(--accent-pressed);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-
-  &:active {
-    color: #3a8aef;
-  }
 }
 
-/* ─── Планшет ───────────────────────────────────────────── */
 @media (min-width: 600px) {
   .container {
     padding-left: 40px;

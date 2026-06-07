@@ -1,5 +1,3 @@
-$text-primary: #ffffff;
-
 .header {
   display: flex;
   align-items: center;
@@ -14,23 +12,31 @@ $text-primary: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: $text-primary;
+  color: var(--danger);
   font-size: 14px;
   font-weight: 500;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  border-radius: var(--r-md);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.35);
+    background: var(--danger-soft);
   }
 
   &:active {
     transform: scale(0.97);
+  }
+}
+
+:global([data-theme="dark"]) .logoutBtn {
+  background: transparent;
+  border-color: rgba(255, 107, 128, 0.4);
+
+  &:hover {
+    background: var(--danger-soft);
   }
 }
 
@@ -50,10 +56,10 @@ $text-primary: #ffffff;
   align-items: center;
   gap: 6px;
   padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-1);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
@@ -61,12 +67,21 @@ $text-primary: #ffffff;
   transition: background 0.2s, border-color 0.2s, transform 0.15s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.35);
+    background: var(--surface-2);
+    border-color: var(--line-2);
   }
 
   &:active {
     transform: scale(0.97);
+  }
+}
+
+:global([data-theme="dark"]) .langToggle {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    background: #1c1c1c;
   }
 }
 
@@ -92,11 +107,17 @@ $text-primary: #ffffff;
   right: 0;
   min-width: 160px;
   padding: 6px;
-  background: rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--elevation-3);
   z-index: 11;
   animation: langFadeIn 0.2s ease;
+}
+
+:global([data-theme="dark"]) .langDropdown {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 @keyframes langFadeIn {
@@ -116,23 +137,29 @@ $text-primary: #ffffff;
   gap: 10px;
   width: 100%;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-2);
   font-size: 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.15s, color 0.15s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: var(--surface-2);
+    color: var(--text-1);
   }
 
   &Active {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
+    color: var(--accent);
+    background: var(--accent-tint);
+  }
+}
+
+:global([data-theme="dark"]) .langOption {
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -140,7 +167,7 @@ $text-primary: #ffffff;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.5px;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
   width: 24px;
   text-align: center;
 }
@@ -151,7 +178,7 @@ $text-primary: #ffffff;
 }
 
 .langCheck {
-  color: #4ade80;
+  color: var(--accent);
   flex-shrink: 0;
 }
 

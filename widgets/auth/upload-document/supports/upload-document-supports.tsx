@@ -1,61 +1,61 @@
 "use client";
 
 import React, { useState } from "react";
-import { MdClose, MdContentCopy } from "react-icons/md";
+import {
+  Headphones,
+  X,
+  ShieldAlert,
+  HeartPulse,
+  Phone,
+  Send,
+  Mail,
+  Copy,
+  ChevronRight,
+  Sun,
+  Moon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useTheme } from "@/shared/lib/theme";
+import { getStoredLocale, setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
+import { locales, type Locale } from "@/i18n/config";
 import styles from "./upload-document-supports.module.scss";
 
 const EMAIL = "team@azvmotors.kz";
 
-function useSupportItems(t: ReturnType<typeof useTranslations>) {
+const LOCALE_SHORT: Record<Locale, string> = {
+  ru: "RU",
+  kz: "KZ",
+  en: "EN",
+  zh: "中",
+};
+
+interface SupportItem {
+  label: string;
+  href: string;
+  icon: React.ReactNode;
+}
+
+function useSupportItems(t: ReturnType<typeof useTranslations>): SupportItem[] {
   return [
     {
       label: t("supports.police"),
       href: "tel:102",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M12 2C7.58 2 4 5.58 4 10c0 5.25 8 12 8 12s8-6.75 8-12c0-4.42-3.58-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"
-            fill="currentColor"
-          />
-        </svg>
-      ),
+      icon: <ShieldAlert size={20} strokeWidth={2} aria-hidden />,
     },
     {
       label: t("supports.ambulance"),
       href: "tel:103",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"
-            fill="currentColor"
-          />
-        </svg>
-      ),
+      icon: <HeartPulse size={20} strokeWidth={2} aria-hidden />,
     },
     {
       label: t("supports.techSupport"),
       href: "tel:+77066070006",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z"
-            fill="currentColor"
-          />
-        </svg>
-      ),
+      icon: <Phone size={20} strokeWidth={2} aria-hidden />,
     },
     {
       label: t("supports.telegram"),
       href: "https://t.me/azvmotorsbot",
-      icon: (
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"
-            fill="currentColor"
-          />
-        </svg>
-      ),
+      icon: <Send size={20} strokeWidth={2} aria-hidden />,
     },
   ];
 }
@@ -70,7 +70,10 @@ export function UploadDocumentSupports({
   const t = useTranslations("clientMap");
   const tCommon = useTranslations("common.actions");
   const [copied, setCopied] = useState(false);
+  const { resolved, setMode } = useTheme();
   const supportItems = useSupportItems(t);
+
+  const currentLocale = getStoredLocale();
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -81,28 +84,88 @@ export function UploadDocumentSupports({
     });
   };
 
+  const handleLocaleChange = (loc: Locale) => {
+    if (loc === currentLocale) return;
+    setLocale(loc);
+  };
+
   if (!open) return null;
+
+  const callItems = supportItems.slice(0, 3);
+  const externalItems = supportItems.slice(3);
 
   return (
     <div className={styles.backdrop} onClick={onClose}>
-      <div
-        className={styles.sheet}
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className={styles.sheet} onClick={(e) => e.stopPropagation()}>
+        <div className={styles.handle} aria-hidden />
+
         <div className={styles.header}>
-          <h2 className={styles.title}>{t("supports.title")}</h2>
+          <div className={styles.titleWrap}>
+            <span className={styles.titleIcon}>
+              <Headphones size={20} strokeWidth={2} aria-hidden />
+            </span>
+            <h2 className={styles.title}>{t("supports.title")}</h2>
+          </div>
           <button
             type="button"
             className={styles.closeBtn}
             onClick={onClose}
             aria-label={tCommon("close")}
           >
-            <MdClose size={22} />
+            <X size={20} strokeWidth={2.2} aria-hidden />
           </button>
         </div>
 
+        <div className={styles.quickRow}>
+          <div
+            className={styles.themeToggle}
+            role="group"
+            aria-label={t("supports.themeToggle")}
+          >
+            <button
+              type="button"
+              className={`${styles.themeOption} ${resolved === "light" ? styles.themeOptionActive : ""}`}
+              onClick={() => {
+                if (resolved !== "light") setMode("light");
+              }}
+              aria-pressed={resolved === "light"}
+              aria-label={t("supports.themeLight")}
+              title={t("supports.themeLight")}
+            >
+              <Sun size={18} strokeWidth={2} aria-hidden />
+            </button>
+            <button
+              type="button"
+              className={`${styles.themeOption} ${resolved === "dark" ? styles.themeOptionActive : ""}`}
+              onClick={() => {
+                if (resolved !== "dark") setMode("dark");
+              }}
+              aria-pressed={resolved === "dark"}
+              aria-label={t("supports.themeDark")}
+              title={t("supports.themeDark")}
+            >
+              <Moon size={18} strokeWidth={2} aria-hidden />
+            </button>
+          </div>
+          <div className={styles.langStrip} role="group" aria-label="Language">
+            {locales.map((loc) => (
+              <button
+                key={loc}
+                type="button"
+                className={`${styles.langChip} ${loc === currentLocale ? styles.langChipActive : ""}`}
+                onClick={() => handleLocaleChange(loc)}
+                aria-label={LOCALE_LABELS[loc]}
+                aria-pressed={loc === currentLocale}
+                title={LOCALE_LABELS[loc]}
+              >
+                {LOCALE_SHORT[loc]}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className={styles.body}>
-          {supportItems.slice(0, 3).map((item) => (
+          {callItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -116,37 +179,20 @@ export function UploadDocumentSupports({
             >
               <span className={styles.itemIcon}>{item.icon}</span>
               <span className={styles.itemLabel}>{item.label}</span>
-              <svg
+              <ChevronRight
+                size={18}
+                strokeWidth={2}
                 className={styles.itemArrow}
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M9 6l6 6-6 6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+                aria-hidden
+              />
             </a>
           ))}
 
-          <div className={styles.item}>
+          <div className={`${styles.item} ${styles.itemEmail}`}>
             <span className={styles.itemIcon}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"
-                  fill="currentColor"
-                />
-              </svg>
+              <Mail size={20} strokeWidth={2} aria-hidden />
             </span>
-            <a
-              href={`mailto:${EMAIL}`}
-              className={styles.itemLabelLink}
-            >
+            <a href={`mailto:${EMAIL}`} className={styles.itemEmailLink}>
               {t("supports.email")}
             </a>
             <button
@@ -156,14 +202,14 @@ export function UploadDocumentSupports({
               aria-label={t("supports.copyEmail")}
               title={t("supports.copyEmail")}
             >
-              <MdContentCopy size={20} />
+              <Copy size={18} strokeWidth={2} aria-hidden />
               {copied && (
                 <span className={styles.copyHint}>{t("supports.copied")}</span>
               )}
             </button>
           </div>
 
-          {supportItems.slice(3).map((item) => (
+          {externalItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
@@ -177,30 +223,17 @@ export function UploadDocumentSupports({
             >
               <span className={styles.itemIcon}>{item.icon}</span>
               <span className={styles.itemLabel}>{item.label}</span>
-              <svg
+              <ChevronRight
+                size={18}
+                strokeWidth={2}
                 className={styles.itemArrow}
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <path
-                  d="M9 6l6 6-6 6"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+                aria-hidden
+              />
             </a>
           ))}
         </div>
 
-        <button
-          type="button"
-          className={styles.doneBtn}
-          onClick={onClose}
-        >
+        <button type="button" className={styles.doneBtn} onClick={onClose}>
           {t("supports.understand")}
         </button>
       </div>

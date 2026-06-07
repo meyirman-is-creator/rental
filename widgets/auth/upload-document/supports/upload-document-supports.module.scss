@@ -1,65 +1,236 @@
-/* ─── Support sheet (bottom) ────────────────────────────── */
+/* ─── Backdrop & sheet ─────────────────────────────────── */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: 1100;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  animation: supportFadeIn 0.2s ease-out;
+  animation: fadeIn 0.2s ease-out;
+  backdrop-filter: blur(2px);
 }
 
 .sheet {
+  position: relative;
   width: 100%;
   max-width: 480px;
-  max-height: 85vh;
-  background: #fff;
-  border-radius: 20px 20px 0 0;
-  padding: 16px 20px 34px;
+  max-height: 90vh;
+  background: var(--surface);
+  color: var(--text-1);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 20px max(20px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: supportSlideUp 0.25s ease-out;
+  animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.18);
+  isolation: isolate;
 }
 
+/* glow-акцент сверху */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: -120px -40px auto -40px;
+  height: 180px;
+  background: radial-gradient(
+    60% 100% at 50% 0%,
+    var(--accent-glow) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-3);
+  margin: 0 auto 14px;
+  flex-shrink: 0;
+}
+
+/* ─── Header ──────────────────────────────────────────── */
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.titleWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.titleIcon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px var(--accent-glow);
+  flex-shrink: 0;
 }
 
 .title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #000;
   margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .closeBtn {
   width: 36px;
   height: 36px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f5f5f5;
+  background: var(--surface-2);
+  color: var(--text-2);
   border: none;
   border-radius: 50%;
-  color: #333;
   cursor: pointer;
+  flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover {
+    background: var(--surface-3);
+    color: var(--text-1);
+  }
 
   &:active {
-    background: #e8e8e8;
+    transform: scale(0.94);
   }
 }
 
+/* ─── Quick actions (theme + lang) ─────────────────────── */
+.quickRow {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.themeOption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.18s, color 0.18s;
+
+  &:hover {
+    color: var(--text-1);
+  }
+}
+
+.themeOptionActive {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px var(--accent-glow);
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.langStrip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  justify-content: flex-end;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.langChip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent-pressed);
+  }
+}
+
+.langChipActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+
+  &:hover {
+    background: var(--accent-pressed);
+    border-color: var(--accent-pressed);
+    color: #fff;
+  }
+}
+
+/* ─── Items list ──────────────────────────────────────── */
 .body {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 8px;
   overflow-y: auto;
+  padding-bottom: 6px;
 
   &::-webkit-scrollbar {
     display: none;
@@ -71,133 +242,179 @@
 .item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 16px 4px;
-  border-bottom: 1px solid #f0f0f0;
+  gap: 12px;
+  padding: 12px 12px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  border-radius: 14px;
   text-decoration: none;
-  color: #000;
+  color: var(--text-1);
+  cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s;
+  transition: border-color 0.15s, background 0.15s, transform 0.05s;
 
-  &:last-child {
-    border-bottom: none;
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent-tint);
   }
 
   &:active {
-    background: #fafafa;
+    transform: scale(0.99);
+  }
+}
+
+.itemEmail {
+  cursor: default;
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+  }
+
+  &:active {
+    transform: none;
   }
 }
 
 .itemIcon {
-  width: 40px;
-  height: 40px;
-  display: flex;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f5f5f5;
+  background: var(--accent-tint);
+  color: var(--accent-pressed);
   border-radius: 12px;
-  color: #333;
   flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+
+  .item:hover & {
+    background: var(--accent);
+    color: #fff;
+  }
 }
 
 .itemLabel {
   flex: 1;
-  font-size: 16px;
-  font-weight: 500;
-  color: #000;
   min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.itemLabelLink {
+.itemEmailLink {
   flex: 1;
-  font-size: 16px;
-  font-weight: 500;
-  color: #000;
-  text-decoration: none;
   min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-1);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 
-  &:active {
-    color: #333;
+  &:hover {
+    color: var(--accent-pressed);
   }
+}
+
+.itemArrow {
+  color: var(--muted);
+  flex-shrink: 0;
 }
 
 .copyBtn {
   position: relative;
-  width: 40px;
-  height: 40px;
-  display: flex;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f5f5f5;
-  border: none;
+  background: var(--surface);
+  color: var(--text-2);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  color: #555;
   cursor: pointer;
   flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, color 0.15s;
 
-  &:active {
-    background: #e8e8e8;
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent-pressed);
   }
 }
 
 .copyHint {
   position: absolute;
-  right: 100%;
-  margin-right: 8px;
-  padding: 4px 8px;
-  background: #333;
-  color: #fff;
+  right: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 10px;
+  background: var(--text-1);
+  color: var(--bg);
   font-size: 12px;
-  font-weight: 500;
-  border-radius: 6px;
+  font-weight: 600;
+  border-radius: 8px;
   white-space: nowrap;
   pointer-events: none;
-  animation: supportCopyHint 0.2s ease-out;
+  animation: copyHint 0.2s ease-out;
 }
 
-@keyframes supportCopyHint {
+@keyframes copyHint {
   from {
     opacity: 0;
-    transform: translateX(4px);
+    transform: translate(4px, -50%);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: translate(0, -50%);
   }
 }
 
-.itemArrow {
-  color: #bbb;
-  flex-shrink: 0;
-}
-
+/* ─── Footer button ───────────────────────────────────── */
 .doneBtn {
   width: 100%;
-  padding: 16px;
-  margin-top: 20px;
-  background: #000;
+  padding: 14px;
+  margin-top: 14px;
+  background: var(--accent);
   color: #fff;
   border: none;
   border-radius: 14px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.15s, transform 0.1s;
+
+  &:hover {
+    background: var(--accent-pressed);
+  }
 
   &:active {
-    background: #333;
     transform: scale(0.98);
   }
 }
 
-@keyframes supportFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* ─── Animations ──────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-@keyframes supportSlideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }

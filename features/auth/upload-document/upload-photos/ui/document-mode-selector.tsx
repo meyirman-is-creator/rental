@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdArrowBack, MdPhotoCamera, MdPictureAsPdf } from "react-icons/md";
+import { ArrowLeft, Camera, FileText } from "lucide-react";
 import type { DocumentMode } from "../model/steps-config";
 import styles from "./document-mode-selector.module.scss";
 
@@ -18,7 +18,7 @@ export function DocumentModeSelector({ onSelect, onBack }: DocumentModeSelectorP
     <div className={styles.container}>
       <header className={styles.topBar}>
         <button type="button" className={styles.backBtn} onClick={onBack} aria-label={t("back")}>
-          <MdArrowBack size={26} />
+          <ArrowLeft size={26} />
         </button>
       </header>
 
@@ -28,12 +28,12 @@ export function DocumentModeSelector({ onSelect, onBack }: DocumentModeSelectorP
 
         <div className={styles.cards}>
           <button type="button" className={styles.card} onClick={() => onSelect("electronic")}>
-            <MdPictureAsPdf size={40} className={styles.cardIcon} aria-hidden />
+            <FileText size={40} className={styles.cardIcon} aria-hidden />
             <span className={styles.cardTitle}>{t("modeElectronic")}</span>
             <span className={styles.cardDesc}>{t("modeElectronicDesc")}</span>
           </button>
           <button type="button" className={styles.card} onClick={() => onSelect("photo")}>
-            <MdPhotoCamera size={40} className={styles.cardIcon} aria-hidden />
+            <Camera size={40} className={styles.cardIcon} aria-hidden />
             <span className={styles.cardTitle}>{t("modePhoto")}</span>
             <span className={styles.cardDesc}>{t("modePhotoDesc")}</span>
           </button>

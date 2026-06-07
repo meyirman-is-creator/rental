@@ -2,7 +2,7 @@
 
 import React from "react";
 import { createPortal } from "react-dom";
-import { MdClose } from "react-icons/md";
+import { X } from "lucide-react";
 import styles from "./guide-modal.module.scss";
 
 interface GuideModalProps {
@@ -44,7 +44,7 @@ export function GuideModal({
             onClick={onClose}
             aria-label={closeLabel}
           >
-            <MdClose size={24} />
+            <X size={24} />
           </button>
         </div>
         <div className={styles.modalBody}>

@@ -1,15 +1,14 @@
-$bg-card: #1e1e1e;
-$border-card: rgba(255, 255, 255, 0.08);
-$text-primary: #ffffff;
-$text-muted: rgba(255, 255, 255, 0.45);
-$radius-card: 16px;
-
 .card {
-  background: $bg-card;
-  border: 1px solid $border-card;
-  border-radius: $radius-card;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
   padding: 20px;
   margin-bottom: 28px;
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .cardRow {
@@ -24,8 +23,12 @@ $radius-card: 16px;
   }
 
   & + & {
-    border-top: 1px solid $border-card;
+    border-top: 1px solid var(--line);
   }
+}
+
+:global([data-theme="dark"]) .cardRow + .cardRow {
+  border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 .cardLabelRow {
@@ -38,7 +41,7 @@ $radius-card: 16px;
 .cardLabel {
   font-size: 13px;
   font-weight: 400;
-  color: $text-muted;
+  color: var(--muted);
 }
 
 .cardCopyBtn {
@@ -50,16 +53,16 @@ $radius-card: 16px;
   height: 32px;
   padding: 0;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--r-sm);
   background: transparent;
-  color: $text-muted;
+  color: var(--muted);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.2s, background 0.2s;
 
   &:hover:not(:disabled) {
-    color: $text-primary;
-    background: rgba(255, 255, 255, 0.08);
+    color: var(--accent);
+    background: var(--accent-tint);
   }
 
   &:disabled {
@@ -72,7 +75,7 @@ $radius-card: 16px;
   display: block;
   font-size: 16px;
   font-weight: 600;
-  color: $text-primary;
+  color: var(--text-1);
   word-break: break-word;
 }
 
@@ -80,7 +83,7 @@ $radius-card: 16px;
   display: block;
   font-size: 13px;
   font-weight: 400;
-  color: $text-primary;
+  color: var(--text-1);
   word-break: break-all;
   line-height: 1.5;
 }
@@ -89,7 +92,7 @@ $radius-card: 16px;
   .card {
     padding: 24px;
     margin-bottom: 32px;
-    border-radius: 20px;
+    border-radius: var(--r-2xl);
   }
 
   .cardRow {

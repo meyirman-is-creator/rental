@@ -1,18 +1,8 @@
-$bg-page: #1a1a1a;
-$text-primary: #ffffff;
-$text-secondary: rgba(255, 255, 255, 0.65);
-$text-muted: rgba(255, 255, 255, 0.4);
-$success: #4caf50;
-$error: #e57373;
-$btn-bg: rgba(255, 255, 255, 0.15);
-$btn-bg-active: rgba(255, 255, 255, 0.25);
-$radius-btn: 12px;
-
 .container {
   height: 100dvh;
   min-height: 100dvh;
-  background: $bg-page;
-  color: $text-primary;
+  background: var(--bg);
+  color: var(--text-1);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -28,20 +18,20 @@ $radius-btn: 12px;
   z-index: 10;
   padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 12px
     max(16px, env(safe-area-inset-left));
-  background: $bg-page;
+  background: var(--bg);
 }
 
 .progress {
   width: 100%;
   height: 4px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--surface-2);
   border-radius: 2px;
   overflow: hidden;
 }
 
 .progressBar {
   height: 100%;
-  background: $text-primary;
+  background: var(--accent);
   border-radius: 2px;
   transition: width 0.35s ease;
 }
@@ -54,11 +44,11 @@ $radius-btn: 12px;
   gap: 8px;
   padding: 10px 16px;
   margin: 0 16px 8px;
-  background: rgba(229, 115, 115, 0.15);
-  border: 1px solid rgba(229, 115, 115, 0.3);
-  border-radius: 10px;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  border-radius: var(--r-md);
   font-size: 13px;
-  color: $error;
+  color: var(--danger);
   animation: fadeIn 0.2s ease;
 
   span {
@@ -76,13 +66,13 @@ $radius-btn: 12px;
   height: 28px;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--r-xs);
   background: transparent;
-  color: $error;
+  color: var(--danger);
   cursor: pointer;
 
   &:hover {
-    background: rgba(229, 115, 115, 0.15);
+    background: var(--danger-soft);
   }
 }
 
@@ -91,7 +81,7 @@ $radius-btn: 12px;
 .loadingBar {
   height: 3px;
   margin: 0 16px 4px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--surface-2);
   border-radius: 2px;
   overflow: hidden;
 }
@@ -99,7 +89,7 @@ $radius-btn: 12px;
 .loadingBarInner {
   height: 100%;
   width: 40%;
-  background: $text-primary;
+  background: var(--accent);
   border-radius: 2px;
   animation: loadingSlide 1.2s ease-in-out infinite;
 }
@@ -148,8 +138,12 @@ $radius-btn: 12px;
   width: 100%;
   max-width: 420px;
   margin: 12px auto 0;
-  border-radius: 16px;
+  border-radius: var(--r-xl);
   overflow: hidden;
+  background: var(--surface-2);
+}
+
+:global([data-theme="dark"]) .previewImageWrapper {
   background: #111;
 }
 
@@ -164,8 +158,8 @@ $radius-btn: 12px;
 .pdfPreview {
   width: 100%;
   min-height: 120px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 12px;
+  background: var(--surface-2);
+  border-radius: var(--r-md);
   overflow: hidden;
 }
 
@@ -182,14 +176,14 @@ $radius-btn: 12px;
   border: none;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.6);
-  color: $text-primary;
+  color: #fff;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   backdrop-filter: blur(4px);
   transition: background 0.2s, transform 0.15s;
 
   &:hover {
-    background: rgba(229, 57, 53, 0.8);
+    background: var(--danger);
   }
 
   &:active {
@@ -205,14 +199,14 @@ $radius-btn: 12px;
 .previewTitle {
   font-size: 17px;
   font-weight: 700;
-  color: $text-primary;
+  color: var(--text-1);
   margin: 0 0 8px;
 }
 
 .previewCheck {
   font-size: 14px;
   font-weight: 500;
-  color: $success;
+  color: var(--success);
   margin: 0;
 }
 
@@ -220,7 +214,7 @@ $radius-btn: 12px;
   font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
-  color: $text-secondary;
+  color: var(--text-3);
   margin: 12px 0 0;
 }
 
@@ -228,7 +222,7 @@ $radius-btn: 12px;
   background: none;
   border: none;
   padding: 0;
-  color: #6eb3ff;
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
@@ -237,7 +231,7 @@ $radius-btn: 12px;
   transition: color 0.2s;
 
   &:hover {
-    color: #8ac4ff;
+    color: var(--accent-pressed);
   }
 }
 
@@ -252,18 +246,32 @@ $radius-btn: 12px;
   flex: 0 0 auto;
   min-height: 50px;
   padding: 0 24px;
-  border: none;
-  border-radius: $radius-btn;
-  background: $btn-bg;
-  color: $text-secondary;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text-1);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-2);
+  }
 
   &:active {
-    background: $btn-bg-active;
+    background: var(--surface-3);
+  }
+}
+
+:global([data-theme="dark"]) .backButton {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    background: #1c1c1c;
   }
 }
 
@@ -272,17 +280,22 @@ $radius-btn: 12px;
   min-height: 50px;
   padding: 0 20px;
   border: none;
-  border-radius: $radius-btn;
-  background: $text-primary;
-  color: $bg-page;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
 
   &:active {
     transform: scale(0.98);
+  }
+
+  &:hover {
+    background: var(--accent-pressed);
+    box-shadow: 0 6px 18px -8px var(--accent-glow);
   }
 }
 
@@ -297,17 +310,22 @@ $radius-btn: 12px;
   width: 100%;
   min-height: 52px;
   border: none;
-  border-radius: $radius-btn;
-  background: $text-primary;
-  color: $bg-page;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
 
   &:active {
     transform: scale(0.98);
+  }
+
+  &:hover {
+    background: var(--accent-pressed);
+    box-shadow: 0 6px 18px -8px var(--accent-glow);
   }
 }
 

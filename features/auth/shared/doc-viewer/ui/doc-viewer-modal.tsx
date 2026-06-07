@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { MdClose } from "react-icons/md";
+import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMobileAndWebView } from "@/shared/hooks/useMobileAndWebView";
 import { enhanceHtmlForMobile } from "@/features/auth/shared/contract-inject/inject-contract-data";
@@ -108,7 +108,7 @@ export function DocViewerModal({
             onClick={onClose}
             aria-label={tCommon("close")}
           >
-            <MdClose size={24} aria-hidden />
+            <X size={24} aria-hidden />
           </button>
         </div>
         <div className={styles.body}>{bodyContent}</div>

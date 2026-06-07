@@ -3,7 +3,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { MdEdit } from "react-icons/md";
+import { Pencil } from "lucide-react";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./document-grid.module.scss";
 
@@ -58,7 +58,7 @@ export function DocumentGrid({
               aria-label={`${editLabel}: ${doc.label}`}
               scroll={false}
             >
-              <MdEdit size={18} aria-hidden />
+              <Pencil size={18} aria-hidden />
             </Link>
             {resolvedUrl ? (
               isPdf(doc.url ?? "") ? (

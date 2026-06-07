@@ -1,8 +1,3 @@
-$bg-input: #1e1e1e;
-$border-input: rgba(255, 255, 255, 0.08);
-$text-primary: #ffffff;
-$radius-input: 12px;
-
 .codeRow {
   display: flex;
   margin-bottom: 24px;
@@ -21,23 +16,29 @@ $radius-input: 12px;
   min-width: 0;
   aspect-ratio: 1;
   padding: 0;
-  border: 1px solid $border-input;
-  border-radius: $radius-input;
-  background: $bg-input;
-  color: $text-primary;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text-1);
   font-weight: 600;
   text-align: center;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.2);
+    color: var(--disabled);
   }
 
   &:focus {
     outline: none;
-    border-color: rgba(255, 255, 255, 0.25);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
   }
+}
+
+:global([data-theme="dark"]) .codeInput {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .sms .codeInput {

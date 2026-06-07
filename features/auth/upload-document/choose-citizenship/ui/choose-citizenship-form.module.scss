@@ -1,17 +1,8 @@
-$bg-page: #1a1a1a;
-$text-primary: #ffffff;
-$text-secondary: rgba(255, 255, 255, 0.85);
-$btn-primary-bg: #ffffff;
-$btn-primary-text: #0a0a0a;
-$btn-outline-border: rgba(255, 255, 255, 0.9);
-$btn-outline-bg: transparent;
-$radius-btn: 12px;
-
 .container {
   height: 100dvh;
   min-height: 0;
-  background: $bg-page;
-  color: $text-primary;
+  background: var(--bg);
+  color: var(--text-1);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -37,7 +28,7 @@ $radius-btn: 12px;
   font-size: clamp(22px, 5.5vw, 28px);
   font-weight: 700;
   line-height: 1.25;
-  color: $text-primary;
+  color: var(--text-1);
   margin: 0 0 12px;
   letter-spacing: -0.02em;
 }
@@ -46,14 +37,17 @@ $radius-btn: 12px;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.45;
-  color: $text-secondary;
+  color: var(--text-3);
   margin: 0 0 24px;
   max-width: 280px;
 }
 
 .error {
   font-size: 13px;
-  color: #e57373;
+  color: var(--danger);
+  background: var(--danger-soft);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
   margin: 0 0 12px;
 }
 
@@ -69,12 +63,13 @@ $radius-btn: 12px;
   width: 100%;
   min-height: 52px;
   padding: 0 20px;
-  border-radius: $radius-btn;
+  border-radius: var(--r-md);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s,
+    box-shadow 0.2s;
   border: 1px solid transparent;
 
   &:active {
@@ -83,24 +78,34 @@ $radius-btn: 12px;
 }
 
 .buttonPrimary {
-  background: $btn-primary-bg;
-  color: $btn-primary-text;
-  border-color: $btn-primary-bg;
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+    background: var(--accent-pressed);
+    border-color: var(--accent-pressed);
+    box-shadow: 0 6px 18px -8px var(--accent-glow);
   }
 }
 
 .buttonOutline {
-  background: $btn-outline-bg;
-  color: $text-primary;
-  border-color: $btn-outline-border;
+  background: var(--surface);
+  color: var(--text-1);
+  border-color: var(--line);
 
   &:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.95);
+    background: var(--surface-2);
+    border-color: var(--line-2);
+  }
+}
+
+:global([data-theme="dark"]) .buttonOutline {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    background: #1c1c1c;
   }
 }
 
@@ -109,19 +114,15 @@ $radius-btn: 12px;
   padding-top: 28px;
   font-size: 14px;
   font-weight: 500;
-  color: #4a9eff;
+  color: var(--accent);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.2s;
 
   &:hover {
-    color: #6eb3ff;
+    color: var(--accent-pressed);
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-
-  &:active {
-    color: #3a8aef;
   }
 }
 

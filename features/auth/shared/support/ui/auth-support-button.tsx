@@ -2,7 +2,7 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { MdHeadsetMic } from "react-icons/md";
+import { Headphones } from "lucide-react";
 import styles from "./auth-support-button.module.scss";
 
 export interface AuthSupportButtonProps {
@@ -22,7 +22,7 @@ export function AuthSupportButton({ onClick, className }: AuthSupportButtonProps
       aria-label={label}
       title={label}
     >
-      <MdHeadsetMic size={22} aria-hidden />
+      <Headphones size={22} aria-hidden />
     </button>
   );
 }

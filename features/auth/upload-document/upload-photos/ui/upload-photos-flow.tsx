@@ -3,7 +3,7 @@
 import React, { useState, useCallback, useMemo, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdClose } from "react-icons/md";
+import { X } from "lucide-react";
 import { DocumentPhotoStep, SelfieStep, PdfUploadStep } from "@/widgets/auth/upload-document/upload-document-photo/upload-document-steps";
 import { ConfirmModal } from "@/widgets/auth/upload-document/confirm-modal";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/upload-document/consent-doc-viewer";
@@ -455,7 +455,7 @@ export function UploadPhotosFlow() {
         <div className={styles.errorBar} role="alert">
           <span>{error}</span>
           <button type="button" className={styles.errorClose} onClick={() => setError(null)}>
-            <MdClose size={18} />
+            <X size={18} />
           </button>
         </div>
       )}
@@ -503,7 +503,7 @@ export function UploadPhotosFlow() {
                   onClick={() => setDeleteConfirm({ fileKey: step.fileKey, url: currentUrl })}
                   aria-label={t("deletePhoto")}
                 >
-                  <MdClose size={22} />
+                  <X size={22} />
                 </button>
               </div>
               <div className={styles.previewContent}>

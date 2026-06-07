@@ -1,6 +1,6 @@
 "use client";
 
-import { MdCheckCircle, MdRadioButtonUnchecked } from "react-icons/md";
+import { CheckCircle2, Circle } from "lucide-react";
 import { UserInfoCard } from "@/widgets/auth/registration/user-info-card";
 import styles from "./sign-contracts-form.module.scss";
 
@@ -64,11 +64,11 @@ export function SignContractsForm({
             disabled={signingIndex !== null}
           >
             {checks[index] ? (
-              <MdCheckCircle size={24} className={styles.checkIconActive} />
+              <CheckCircle2 size={24} className={styles.checkIconActive} />
             ) : signingIndex === index ? (
               <span className={styles.checkSpinner} aria-hidden />
             ) : (
-              <MdRadioButtonUnchecked size={24} className={styles.checkIcon} />
+              <Circle size={24} className={styles.checkIcon} />
             )}
             <span className={styles.checkLabel}>
               {labelContent}

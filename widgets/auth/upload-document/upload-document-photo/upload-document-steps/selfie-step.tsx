@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useMemo, useRef, useState } from "react";
-import { MdPerson } from "react-icons/md";
+import { User } from "lucide-react";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/upload-document/consent-doc-viewer";
 import { NativeCamera } from "@/shared/utils/native-camera";
 import { SELFIE_STENCIL, SELFIE_WITH_DOCUMENT_STENCIL } from "@/shared/constants/camera-stencils";
@@ -84,7 +84,7 @@ export function SelfieStep({
     <div className={styles.container}>
       <div className={styles.templateArea}>
         <div className={styles.iconCircle}>
-          <MdPerson size={56} className={styles.icon} />
+          <User size={56} className={styles.icon} />
         </div>
       </div>
 

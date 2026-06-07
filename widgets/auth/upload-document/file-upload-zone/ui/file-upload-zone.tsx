@@ -2,7 +2,7 @@
 
 import React, { useRef, useCallback } from "react";
 import { IoCloudUploadOutline } from "react-icons/io5";
-import { MdClose } from "react-icons/md";
+import { X } from "lucide-react";
 import styles from "./file-upload-zone.module.scss";
 
 interface FileUploadZoneProps {
@@ -89,7 +89,7 @@ export function FileUploadZone({
             }}
             aria-label={clearLabel}
           >
-            <MdClose size={18} />
+            <X size={18} />
           </button>
         )}
         <IoCloudUploadOutline className={styles.cloudIcon} />

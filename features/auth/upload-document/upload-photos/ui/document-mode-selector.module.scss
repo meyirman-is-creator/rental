@@ -1,14 +1,7 @@
-$bg-page: #1a1a1a;
-$text-primary: #ffffff;
-$text-secondary: rgba(255, 255, 255, 0.65);
-$card-bg: rgba(255, 255, 255, 0.08);
-$card-border: rgba(255, 255, 255, 0.12);
-$btn-bg: rgba(255, 255, 255, 0.15);
-
 .container {
   min-height: 100dvh;
-  background: $bg-page;
-  color: $text-primary;
+  background: var(--bg);
+  color: var(--text-1);
   display: flex;
   flex-direction: column;
 }
@@ -21,7 +14,7 @@ $btn-bg: rgba(255, 255, 255, 0.15);
   align-items: center;
   padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px
     max(16px, env(safe-area-inset-left));
-  background: $bg-page;
+  background: var(--bg);
 }
 
 .backBtn {
@@ -31,20 +24,31 @@ $btn-bg: rgba(255, 255, 255, 0.15);
   width: 44px;
   height: 44px;
   padding: 0;
-  border: none;
-  border-radius: 12px;
-  background: $btn-bg;
-  color: $text-primary;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text-1);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.22);
+    background: var(--surface-2);
+    border-color: var(--line-2);
   }
 
   &:active {
     transform: scale(0.96);
+    background: var(--surface-3);
+  }
+}
+
+:global([data-theme="dark"]) .backBtn {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    background: #1c1c1c;
   }
 }
 
@@ -61,11 +65,12 @@ $btn-bg: rgba(255, 255, 255, 0.15);
   font-weight: 700;
   margin: 0 0 8px;
   line-height: 1.25;
+  color: var(--text-1);
 }
 
 .subheadline {
   font-size: 14px;
-  color: $text-secondary;
+  color: var(--text-3);
   margin: 0 0 24px;
   line-height: 1.45;
 }
@@ -83,26 +88,47 @@ $btn-bg: rgba(255, 255, 255, 0.15);
   align-items: flex-start;
   text-align: left;
   padding: 20px 18px;
-  border-radius: 16px;
-  border: 1px solid $card-border;
-  background: $card-bg;
-  color: inherit;
+  border-radius: var(--r-xl);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-1);
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.12s;
   -webkit-tap-highlight-color: transparent;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: var(--surface-2);
+    border-color: var(--line-2);
   }
 
   &:active {
     transform: scale(0.99);
+    background: var(--surface-3);
+  }
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+
+  &:hover {
+    background: #1c1c1c;
+  }
+
+  &:active {
+    background: #242424;
   }
 }
 
 .cardIcon {
-  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--accent-tint);
+  color: var(--accent);
   margin-bottom: 12px;
 }
 
@@ -110,10 +136,11 @@ $btn-bg: rgba(255, 255, 255, 0.15);
   font-size: 17px;
   font-weight: 700;
   margin-bottom: 6px;
+  color: var(--text-1);
 }
 
 .cardDesc {
   font-size: 13px;
-  color: $text-secondary;
+  color: var(--text-3);
   line-height: 1.45;
 }

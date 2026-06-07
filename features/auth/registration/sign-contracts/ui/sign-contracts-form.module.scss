@@ -1,18 +1,7 @@
-$bg-page: #121212;
-$border-card: rgba(255, 255, 255, 0.08);
-$text-primary: #ffffff;
-$text-secondary: rgba(255, 255, 255, 0.65);
-$text-muted: rgba(255, 255, 255, 0.45);
-$btn-bg: rgba(255, 255, 255, 0.18);
-$btn-text: rgba(255, 255, 255, 0.9);
-$btn-bg-active: rgba(255, 255, 255, 0.28);
-$link-color: #ffffff;
-$radius-btn: 12px;
-
 .container {
   height: 100dvh;
-  background: $bg-page;
-  color: $text-primary;
+  background: var(--bg);
+  color: var(--text-1);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -39,12 +28,18 @@ $radius-btn: 12px;
   width: 44px;
   height: 44px;
   margin: -10px 0 0 -10px;
-  color: $text-primary;
+  border-radius: var(--r-md);
+  color: var(--text-1);
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 0.2s;
+  transition: background 0.15s, opacity 0.2s;
+
+  &:hover {
+    background: var(--surface-2);
+  }
 
   &:active {
-    opacity: 0.7;
+    background: var(--surface-3);
+    opacity: 0.85;
   }
 }
 
@@ -59,7 +54,7 @@ $radius-btn: 12px;
   font-size: clamp(24px, 5.5vw, 28px);
   font-weight: 700;
   line-height: 1.25;
-  color: $text-primary;
+  color: var(--text-1);
   margin: 0 0 12px;
   letter-spacing: -0.02em;
 }
@@ -68,13 +63,16 @@ $radius-btn: 12px;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.45;
-  color: $text-secondary;
+  color: var(--text-3);
   margin: 0 0 28px;
 }
 
 .signError {
   font-size: 13px;
-  color: #e57373;
+  color: var(--danger);
+  background: var(--danger-soft);
+  padding: 8px 12px;
+  border-radius: var(--r-md);
   margin: 0 0 12px;
 }
 
@@ -107,8 +105,8 @@ $radius-btn: 12px;
   width: 24px;
   height: 24px;
   margin-top: 1px;
-  border: 2px solid $border-card;
-  border-top-color: $text-primary;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: checkSpinner 0.7s linear infinite;
 }
@@ -120,20 +118,20 @@ $radius-btn: 12px;
 }
 
 .checkSigning {
-  color: $text-muted;
+  color: var(--muted);
   font-size: 13px;
 }
 
 .checkIcon {
   flex-shrink: 0;
-  color: $text-muted;
+  color: var(--muted);
   margin-top: 1px;
   transition: color 0.2s;
 }
 
 .checkIconActive {
   flex-shrink: 0;
-  color: $text-primary;
+  color: var(--accent);
   margin-top: 1px;
   transition: color 0.2s;
 }
@@ -142,18 +140,18 @@ $radius-btn: 12px;
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: $text-secondary;
+  color: var(--text-2);
 }
 
 .checkLink {
-  color: $link-color;
+  color: var(--accent);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer;
 
   &:hover {
-    opacity: 0.9;
+    color: var(--accent-pressed);
   }
 }
 
@@ -163,27 +161,35 @@ $radius-btn: 12px;
   padding: 0 20px;
   margin-top: auto;
   border: none;
-  border-radius: $radius-btn;
-  background: $btn-bg;
-  color: $btn-text;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
 
   &:active {
     transform: scale(0.98);
   }
 
   &:disabled {
-    opacity: 0.6;
+    background: var(--disabled);
+    color: #fff;
+    opacity: 0.7;
     cursor: not-allowed;
   }
 
   &:not(:disabled):hover {
-    background: $btn-bg-active;
+    background: var(--accent-pressed);
+    box-shadow: 0 6px 18px -8px var(--accent-glow);
   }
+}
+
+:global([data-theme="dark"]) .submitBtn:disabled {
+  background: var(--surface-3);
+  color: var(--muted);
 }
 
 @media (min-width: 600px) {

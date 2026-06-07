@@ -1,6 +1,6 @@
 "use client";
 
-import { MdLanguage, MdChevronRight, MdCheck } from "react-icons/md";
+import { Globe, ChevronRight, Check } from "lucide-react";
 import { locales, type Locale } from "@/i18n/config";
 import { LOCALE_LABELS } from "@/shared/lib/locale";
 import styles from "./welcome-lang-switcher.module.scss";
@@ -39,9 +39,9 @@ export function WelcomeLangSwitcher({
         aria-haspopup="listbox"
         aria-label={languageAriaLabel}
       >
-        <MdLanguage size={20} aria-hidden />
+        <Globe size={20} aria-hidden />
         <span>{LOCALE_FLAGS[currentLocale]}</span>
-        <MdChevronRight
+        <ChevronRight
           size={18}
           className={`${styles.langChevron} ${langOpen ? styles.langChevronOpen : ""}`}
           aria-hidden
@@ -63,7 +63,7 @@ export function WelcomeLangSwitcher({
                 <span className={styles.langFlag}>{LOCALE_FLAGS[loc]}</span>
                 <span className={styles.langLabel}>{LOCALE_LABELS[loc]}</span>
                 {loc === currentLocale && (
-                  <MdCheck size={18} className={styles.langCheck} aria-hidden />
+                  <Check size={18} className={styles.langCheck} aria-hidden />
                 )}
               </button>
             ))}

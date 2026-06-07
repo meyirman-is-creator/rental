@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdEdit } from "react-icons/md";
+import { Pencil } from "lucide-react";
 import { DocumentGrid } from "@/widgets/auth/upload-document/document-grid";
 import { getMe, getMyApplication } from "@/entities/auth/me";
 import { getMeCache } from "@/entities/auth/session";
@@ -154,7 +154,7 @@ export function ReviewDocumentsView() {
               className={styles.editBtn}
               onClick={() => router.push(informationsPath)}
             >
-              <MdEdit size={16} />
+              <Pencil size={16} />
               {t("edit")}
             </button>
           </div>

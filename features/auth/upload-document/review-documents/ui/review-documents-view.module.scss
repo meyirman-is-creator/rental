@@ -1,18 +1,8 @@
-$bg-page: #1a1a1a;
-$bg-card: #252525;
-$bg-input: #2a2a2a;
-$border-input: rgba(255, 255, 255, 0.08);
-$text-primary: #ffffff;
-$text-secondary: rgba(255, 255, 255, 0.85);
-$btn-bg: rgba(255, 255, 255, 0.9);
-$btn-text: #1a1a1a;
-$radius: 12px;
-
 .container {
   height: 100dvh;
   min-height: 100dvh;
-  background: $bg-page;
-  color: $text-primary;
+  background: var(--bg);
+  color: var(--text-1);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -37,7 +27,7 @@ $radius: 12px;
   font-size: clamp(22px, 5.5vw, 28px);
   font-weight: 700;
   line-height: 1.25;
-  color: $text-primary;
+  color: var(--text-1);
   margin: 0 0 8px;
   letter-spacing: -0.02em;
 }
@@ -46,7 +36,7 @@ $radius: 12px;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.45;
-  color: $text-secondary;
+  color: var(--text-3);
   margin: 0 0 28px;
 }
 
@@ -68,7 +58,7 @@ $radius: 12px;
 .sectionTitle {
   font-size: 17px;
   font-weight: 600;
-  color: $text-primary;
+  color: var(--text-1);
   margin: 0;
 }
 
@@ -77,29 +67,45 @@ $radius: 12px;
   align-items: center;
   gap: 6px;
   padding: 6px 14px;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  border-radius: 8px;
-  color: $text-primary;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--text-1);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s;
+  transition: background 0.2s, border-color 0.2s;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--surface-3);
+    border-color: var(--line-2);
   }
 
   &:active {
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--surface-3);
+  }
+}
+
+:global([data-theme="dark"]) .editBtn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
   }
 }
 
 .infoCard {
-  background: $bg-card;
-  border-radius: $radius;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
   padding: 4px 0;
+}
+
+:global([data-theme="dark"]) .infoCard {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
 }
 
 .infoRow {
@@ -110,20 +116,24 @@ $radius: 12px;
   gap: 12px;
 
   & + & {
-    border-top: 1px solid $border-input;
+    border-top: 1px solid var(--line);
   }
+}
+
+:global([data-theme="dark"]) .infoRow + .infoRow {
+  border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 .infoLabel {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted);
   flex-shrink: 0;
 }
 
 .infoValue {
   font-size: 14px;
   font-weight: 500;
-  color: $text-primary;
+  color: var(--text-1);
   text-align: right;
   word-break: break-all;
 }
@@ -134,10 +144,14 @@ $radius: 12px;
   left: 0;
   right: 0;
   z-index: 100;
-  background: $bg-page;
+  background: var(--bg);
   padding: 12px max(20px, env(safe-area-inset-left));
   padding-bottom: max(12px, env(safe-area-inset-bottom));
-  border-top: 1px solid $border-input;
+  border-top: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .bottomActions {
+  border-top-color: rgba(255, 255, 255, 0.06);
 }
 
 .bottomActionsInner {
@@ -151,21 +165,22 @@ $radius: 12px;
   min-height: 52px;
   padding: 0 20px;
   border: none;
-  border-radius: $radius;
-  background: $btn-bg;
-  color: $btn-text;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
 
   &:active {
     transform: scale(0.98);
   }
 
   &:not(:disabled):hover {
-    background: #ffffff;
+    background: var(--accent-pressed);
+    box-shadow: 0 6px 18px -8px var(--accent-glow);
   }
 }
 
@@ -179,8 +194,8 @@ $radius: 12px;
 .spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid rgba(255, 255, 255, 0.15);
-  border-top-color: $text-primary;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
