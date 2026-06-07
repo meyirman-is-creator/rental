@@ -1,7 +1,9 @@
 {
   "headline": "Создайте аккаунт",
   "subheadline": "Заполните свои данные, чтобы создать аккаунт",
-  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "phonePlaceholder": "747 206 10 55",
+  "countryLabel": "Страна",
+  "countrySearchPlaceholder": "Поиск страны",
   "namePlaceholder": "Ваше имя",
   "surnamePlaceholder": "Ваша фамилия",
   "patronymicPlaceholder": "Ваше отчество (не обязательно)",

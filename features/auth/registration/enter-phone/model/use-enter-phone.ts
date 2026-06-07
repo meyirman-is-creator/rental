@@ -1,11 +1,17 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { sendRegistrationSms } from "@/entities/auth/session";
-import { formatPhone, parseDigits } from "../lib/phone-format";
-
-const DIGITS_ONLY = /^\d*$/;
+import {
+  buildE164,
+  formatNationalDigits,
+  getStoredCountry,
+  isValidNationalDigits,
+  parseNationalDigits,
+  setStoredCountry,
+  type Country,
+} from "@/shared/lib/phone-country";
 
 export interface DocViewState {
   url: string;
@@ -14,6 +20,7 @@ export interface DocViewState {
 
 export function useEnterPhone() {
   const router = useRouter();
+  const [country, setCountryState] = useState<Country>(() => getStoredCountry());
   const [digits, setDigits] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -21,17 +28,27 @@ export function useEnterPhone() {
   const [error, setError] = useState<string | null>(null);
   const [docView, setDocView] = useState<DocViewState | null>(null);
 
-  const displayPhone = formatPhone(digits);
-  const isPhoneValid = digits.length === 10;
+  useEffect(() => {
+    setCountryState(getStoredCountry());
+  }, []);
+
+  const displayPhone = formatNationalDigits(digits, country);
+  const isPhoneValid = isValidNationalDigits(digits, country);
   const isNameValid = firstName.trim().length > 0 && lastName.trim().length > 0;
   const isValid = isPhoneValid && isNameValid;
 
-  const handlePhoneChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value;
-    const next = parseDigits(raw);
-    if (raw === "" || DIGITS_ONLY.test(raw.replace(/\D/g, ""))) {
+  const handlePhoneChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const next = parseNationalDigits(e.target.value, country);
       setDigits(next);
-    }
+    },
+    [country]
+  );
+
+  const setCountry = useCallback((c: Country) => {
+    setCountryState(c);
+    setStoredCountry(c.iso2);
+    setDigits((prev) => prev.slice(0, c.maxLength));
   }, []);
 
   const handleSubmit = useCallback(
@@ -39,7 +56,7 @@ export function useEnterPhone() {
       e.preventDefault();
       if (!isValid || loading) return;
 
-      const phone = "7" + digits;
+      const phone = buildE164(digits, country);
       setLoading(true);
       setError(null);
 
@@ -48,14 +65,16 @@ export function useEnterPhone() {
           firstName: firstName.trim() || undefined,
           lastName: lastName.trim() || undefined,
         });
-        router.push(`/auth/registration/verify-sms?phone=${encodeURIComponent(phone)}`);
+        router.push(
+          `/auth/registration/verify-sms?phone=${encodeURIComponent(phone)}`
+        );
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
       } finally {
         setLoading(false);
       }
     },
-    [isValid, loading, digits, firstName, lastName, router]
+    [isValid, loading, digits, country, firstName, lastName, router]
   );
 
   const openDoc = useCallback((url: string, title: string) => {
@@ -67,6 +86,8 @@ export function useEnterPhone() {
   }, []);
 
   return {
+    country,
+    setCountry,
     firstName,
     setFirstName,
     lastName,

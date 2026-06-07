@@ -1,7 +1,9 @@
 {
   "headline": "Аккаунт жасаңыз",
   "subheadline": "Аккаунт жасау үшін деректеріңізді толтырыңыз",
-  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "phonePlaceholder": "747 206 10 55",
+  "countryLabel": "Ел",
+  "countrySearchPlaceholder": "Елді іздеу",
   "namePlaceholder": "Сіздің атыңыз",
   "surnamePlaceholder": "Сіздің тегіңіз",
   "patronymicPlaceholder": "Сіздің әкеңіздің аты (міндетті емес)",

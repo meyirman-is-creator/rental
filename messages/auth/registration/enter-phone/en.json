@@ -1,7 +1,9 @@
 {
   "headline": "Create an account",
   "subheadline": "Fill in your details to create an account",
-  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "phonePlaceholder": "747 206 10 55",
+  "countryLabel": "Country",
+  "countrySearchPlaceholder": "Search country",
   "namePlaceholder": "Your first name",
   "surnamePlaceholder": "Your surname",
   "patronymicPlaceholder": "Your patronymic (optional)",

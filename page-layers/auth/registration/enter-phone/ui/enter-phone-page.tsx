@@ -30,7 +30,10 @@ export function EnterPhonePage() {
       </header>
 
       <EnterPhoneForm
-        countryCode="+7"
+        country={p.country}
+        onCountryChange={p.setCountry}
+        countryAriaLabel={t("countryLabel")}
+        countrySearchPlaceholder={t("countrySearchPlaceholder")}
         firstName={p.firstName}
         lastName={p.lastName}
         onFirstNameChange={(e) => p.setFirstName(e.target.value)}

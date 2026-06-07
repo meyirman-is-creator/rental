@@ -26,7 +26,8 @@ export function useVerifyPhone() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
-  const phoneDigits = parsePhoneFromSearch(searchParams.get("phone"));
+  const phoneFromUrl = searchParams.get("phone");
+  const phoneDigits = parsePhoneFromSearch(phoneFromUrl);
   const displayPhone = formatPhoneForDisplay(phoneDigits);
 
   const [code, setCode] = useState<string[]>(() =>
@@ -92,7 +93,7 @@ export function useVerifyPhone() {
       e.preventDefault();
       if (!isValid || loading) return;
 
-      const phone = searchParams.get("phone") ?? "7" + phoneDigits;
+      const phone = phoneFromUrl ?? phoneDigits;
       setLoading(true);
       setError(null);
 
@@ -132,7 +133,7 @@ export function useVerifyPhone() {
         setLoading(false);
       }
     },
-    [isValid, loading, codeString, searchParams, phoneDigits, router, dispatch]
+    [isValid, loading, codeString, phoneFromUrl, phoneDigits, router, dispatch]
   );
 
   const handleResend = useCallback(async () => {
@@ -144,7 +145,7 @@ export function useVerifyPhone() {
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
-  }, [canResend, searchParams, phoneDigits]);
+  }, [canResend, phoneFromUrl, phoneDigits]);
 
   return {
     displayPhone,

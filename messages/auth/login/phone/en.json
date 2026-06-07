@@ -1,7 +1,9 @@
 {
   "headline": "Enter your phone number",
   "subheadline": "We will send an access code. Do not share the code with anyone.",
-  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "phonePlaceholder": "747 206 10 55",
+  "countryLabel": "Country",
+  "countrySearchPlaceholder": "Search country",
   "submit": "Log in",
   "legal": "By using the app, you agree to the <userAgreement>User Agreement</userAgreement> and <privacyPolicy>Privacy Policy</privacyPolicy>",
   "docTitleUserAgreement": "User Agreement",

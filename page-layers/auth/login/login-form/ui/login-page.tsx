@@ -31,7 +31,10 @@ export function LoginPage() {
         subheadline={t("subheadline")}
         phonePlaceholder={t("phonePlaceholder")}
         submitLabel={t("submit")}
-        countryCode="+7"
+        country={p.country}
+        onCountryChange={p.setCountry}
+        countryAriaLabel={t("countryLabel")}
+        countrySearchPlaceholder={t("countrySearchPlaceholder")}
         displayValue={p.displayValue}
         onPhoneChange={p.handlePhoneInputChange}
         onSubmit={p.handleSubmit}

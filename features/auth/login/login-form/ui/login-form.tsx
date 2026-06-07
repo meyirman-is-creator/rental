@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { CountryPicker } from "@/widgets/auth/shared/country-picker";
+import { placeholderForCountry, type Country } from "@/shared/lib/phone-country";
 import styles from "./login-form.module.scss";
 
 export interface LoginFormProps {
@@ -8,7 +10,10 @@ export interface LoginFormProps {
   subheadline: string;
   phonePlaceholder: string;
   submitLabel: string;
-  countryCode: string;
+  country: Country;
+  onCountryChange: (country: Country) => void;
+  countryAriaLabel?: string;
+  countrySearchPlaceholder?: string;
   displayValue: string;
   onPhoneChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onSubmit: (e: React.FormEvent) => void;
@@ -26,7 +31,10 @@ export function LoginForm({
   subheadline,
   phonePlaceholder,
   submitLabel,
-  countryCode,
+  country,
+  onCountryChange,
+  countryAriaLabel,
+  countrySearchPlaceholder,
   displayValue,
   onPhoneChange,
   onSubmit,
@@ -44,18 +52,21 @@ export function LoginForm({
       <p className={styles.subheadline}>{subheadline}</p>
 
       <div className={styles.phoneWrap}>
-        <span className={styles.countryCode} aria-hidden>
-          {countryCode}
-        </span>
+        <CountryPicker
+          country={country}
+          onChange={onCountryChange}
+          ariaLabel={countryAriaLabel}
+          searchPlaceholder={countrySearchPlaceholder}
+        />
         <input
           type="tel"
           inputMode="numeric"
           autoComplete="tel-national"
           className={styles.phoneInput}
-          placeholder={phonePlaceholder}
+          placeholder={placeholderForCountry(country)}
           value={displayValue}
           onChange={onPhoneChange}
-          aria-label={headline}
+          aria-label={phonePlaceholder || headline}
         />
       </div>
 

@@ -1,7 +1,9 @@
 {
   "headline": "创建账户",
   "subheadline": "填写您的信息以创建账户",
-  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "phonePlaceholder": "747 206 10 55",
+  "countryLabel": "国家",
+  "countrySearchPlaceholder": "搜索国家",
   "namePlaceholder": "您的名字",
   "surnamePlaceholder": "您的姓氏",
   "patronymicPlaceholder": "您的父称（选填）",

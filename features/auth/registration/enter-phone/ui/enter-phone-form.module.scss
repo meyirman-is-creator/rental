@@ -74,8 +74,9 @@
 .phoneWrap {
   display: flex;
   align-items: center;
+  gap: 8px;
   min-height: 56px;
-  padding: 0 16px;
+  padding: 6px 14px 6px 6px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -94,24 +95,18 @@
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-.countryCode {
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--text-1);
-  margin-right: 8px;
-  flex-shrink: 0;
-}
-
 .phoneInput {
   flex: 1;
   min-width: 0;
-  height: 54px;
-  padding: 0;
+  height: 44px;
+  padding: 0 0 0 12px;
   border: none;
+  border-left: 1px solid var(--line);
   background: transparent;
   color: var(--text-1);
   font-size: 17px;
-  font-weight: 400;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 
   &::placeholder {
     color: var(--muted);
@@ -120,6 +115,10 @@
   &:focus {
     outline: none;
   }
+}
+
+:global([data-theme="dark"]) .phoneInput {
+  border-left-color: rgba(255, 255, 255, 0.08);
 }
 
 /* ─── Text inputs (name, surname, patronymic) ───────────── */
@@ -259,17 +258,13 @@
   }
 
   .phoneWrap {
-    min-height: 58px;
-    padding: 0 20px;
+    min-height: 60px;
+    padding: 6px 18px 6px 6px;
     margin-bottom: 20px;
   }
 
   .phoneInput,
   .textInput {
-    font-size: 18px;
-  }
-
-  .countryCode {
     font-size: 18px;
   }
 

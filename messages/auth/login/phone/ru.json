@@ -1,7 +1,9 @@
 {
   "headline": "Укажите номер телефона",
   "subheadline": "Мы отправим код для входа. Никому не сообщайте код.",
-  "phonePlaceholder": "(747) 206 - 10 - 55",
+  "phonePlaceholder": "747 206 10 55",
+  "countryLabel": "Страна",
+  "countrySearchPlaceholder": "Поиск страны",
   "submit": "Войти",
   "legal": "Используя приложение, вы соглашаетесь с <userAgreement>Пользовательским соглашением</userAgreement> и <privacyPolicy>Политикой конфиденциальности</privacyPolicy>",
   "docTitleUserAgreement": "Пользовательское соглашение",

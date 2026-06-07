@@ -1,9 +1,14 @@
 "use client";
 
+import { CountryPicker } from "@/widgets/auth/shared/country-picker";
+import { placeholderForCountry, type Country } from "@/shared/lib/phone-country";
 import styles from "./enter-phone-form.module.scss";
 
 export interface EnterPhoneFormProps {
-  countryCode: string;
+  country: Country;
+  onCountryChange: (country: Country) => void;
+  countryAriaLabel?: string;
+  countrySearchPlaceholder?: string;
   firstName: string;
   lastName: string;
   onFirstNameChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -24,7 +29,10 @@ export interface EnterPhoneFormProps {
 }
 
 export function EnterPhoneForm({
-  countryCode,
+  country,
+  onCountryChange,
+  countryAriaLabel,
+  countrySearchPlaceholder,
   firstName,
   lastName,
   onFirstNameChange,
@@ -68,15 +76,18 @@ export function EnterPhoneForm({
       />
 
       <div className={styles.phoneWrap}>
-        <span className={styles.countryCode} aria-hidden>
-          {countryCode}
-        </span>
+        <CountryPicker
+          country={country}
+          onChange={onCountryChange}
+          ariaLabel={countryAriaLabel}
+          searchPlaceholder={countrySearchPlaceholder}
+        />
         <input
           type="tel"
           inputMode="numeric"
           autoComplete="tel-national"
           className={styles.phoneInput}
-          placeholder={phonePlaceholder}
+          placeholder={placeholderForCountry(country)}
           value={displayPhone}
           onChange={onPhoneChange}
           aria-label={phonePlaceholder}

@@ -13,31 +13,27 @@ import { getRedirectAfterLogin } from "@/entities/auth/registration";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/session";
 import { tryGetGeoForVerify } from "@/entities/auth/session";
+import { formatE164ForDisplay } from "@/shared/lib/phone-country";
 
 const CODE_LENGTH = 4;
 const RESEND_COOLDOWN_SEC = 300;
 
-export function formatPhoneForDisplay(digits: string): string {
-  if (digits.length < 3) return digits;
-  if (digits.length < 6) return `+7 (${digits.slice(0, 3)}) ${digits.slice(3)}`;
-  if (digits.length < 8) {
-    return `+7 (${digits.slice(0, 3)}) ${digits.slice(3, 6)} ${digits.slice(6)}`;
-  }
-  return `+7 (${digits.slice(0, 3)}) ${digits.slice(3, 6)} ${digits.slice(6, 8)} ${digits.slice(8)}`;
+export function formatPhoneForDisplay(rawOrDigits: string): string {
+  if (!rawOrDigits) return "";
+  return formatE164ForDisplay(rawOrDigits);
 }
 
 export function parsePhoneFromSearch(phone: string | null): string {
   if (!phone) return "";
-  const d = phone.replace(/\D/g, "");
-  if (d.length === 11 && (d[0] === "8" || d[0] === "7")) return d.slice(1);
-  return d.slice(0, 10);
+  return phone.replace(/^\+/, "").replace(/\D/g, "");
 }
 
 export function useVerifyLoginSms() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
-  const phoneDigits = parsePhoneFromSearch(searchParams.get("phone"));
+  const phoneFromUrl = searchParams.get("phone");
+  const phoneDigits = parsePhoneFromSearch(phoneFromUrl);
   const displayPhone = formatPhoneForDisplay(phoneDigits);
 
   const [code, setCode] = useState<string[]>(() =>
@@ -103,7 +99,7 @@ export function useVerifyLoginSms() {
       e.preventDefault();
       if (!isValid || loading) return;
 
-      const phone = searchParams.get("phone") ?? "7" + phoneDigits;
+      const phone = phoneFromUrl ?? phoneDigits;
       setLoading(true);
       setError(null);
 
@@ -123,19 +119,19 @@ export function useVerifyLoginSms() {
         setLoading(false);
       }
     },
-    [isValid, loading, codeString, searchParams, phoneDigits, router, dispatch]
+    [isValid, loading, codeString, phoneFromUrl, phoneDigits, router, dispatch]
   );
 
   const handleResend = useCallback(async () => {
     if (!canResend) return;
-    const phone = searchParams.get("phone") ?? "7" + phoneDigits;
+    const phone = phoneFromUrl ?? phoneDigits;
     try {
       await sendLoginSms(phone);
       setResendSeconds(RESEND_COOLDOWN_SEC);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
     }
-  }, [canResend, searchParams, phoneDigits]);
+  }, [canResend, phoneFromUrl, phoneDigits]);
 
   return {
     phoneDigits,
