@@ -12,5 +12,11 @@
   "docTitlePersonalData": "Processing of Personal Data",
   "docTitleMainContract": "Adhesion Contract",
   "submit": "Continue",
-  "signing": "Signing…"
+  "signing": "Signing…",
+  "progressAriaLabel": "Registration step",
+  "progressStep1": "Phone",
+  "progressStep2": "SMS code",
+  "progressStep3": "Agreement",
+  "progressStep4": "Personal data",
+  "progressStep5": "Contract"
 }

@@ -4,5 +4,11 @@
   "descriptionLine2": "Do not share the code with anyone.",
   "resendPrompt": "You can resend the code in <seconds>{count}</seconds> seconds",
   "resendReady": "Resend code",
-  "submitButton": "Send code"
+  "submitButton": "Send code",
+  "progressAriaLabel": "Registration step",
+  "progressStep1": "Phone",
+  "progressStep2": "SMS code",
+  "progressStep3": "Agreement",
+  "progressStep4": "Personal data",
+  "progressStep5": "Contract"
 }

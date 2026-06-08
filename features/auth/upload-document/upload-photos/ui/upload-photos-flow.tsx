@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useMemo, useEffect } from "react";
+import React, { useState, useCallback, useMemo, useEffect, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
@@ -67,7 +67,11 @@ function pickDocumentUrlFromProfile(
   }
 }
 
-export function UploadPhotosFlow() {
+interface UploadPhotosFlowProps {
+  topSlot?: ReactNode;
+}
+
+export function UploadPhotosFlow({ topSlot }: UploadPhotosFlowProps = {}) {
   const t = useTranslations("authUploadDocumentPhoto");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -425,10 +429,13 @@ export function UploadPhotosFlow() {
 
   if (showModeSelector) {
     return (
-      <DocumentModeSelector
-        onSelect={handleModeSelect}
-        onBack={() => router.push(informationsHref())}
-      />
+      <>
+        {topSlot ? <div className={styles.modeSelectorTop}>{topSlot}</div> : null}
+        <DocumentModeSelector
+          onSelect={handleModeSelect}
+          onBack={() => router.push(informationsHref())}
+        />
+      </>
     );
   }
 
@@ -446,9 +453,11 @@ export function UploadPhotosFlow() {
   return (
     <div className={styles.container}>
       <header className={styles.header}>
-        <div className={styles.progress}>
-          <div className={styles.progressBar} style={{ width: `${progressPct}%` }} />
-        </div>
+        {topSlot ?? (
+          <div className={styles.progress}>
+            <div className={styles.progressBar} style={{ width: `${progressPct}%` }} />
+          </div>
+        )}
       </header>
 
       {error && (

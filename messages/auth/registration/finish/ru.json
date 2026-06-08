@@ -12,5 +12,11 @@
   "docTitlePersonalData": "Обработка персональных данных",
   "docTitleMainContract": "Договор присоединения",
   "submit": "Продолжить",
-  "signing": "Подписание…"
+  "signing": "Подписание…",
+  "progressAriaLabel": "Шаг регистрации",
+  "progressStep1": "Телефон",
+  "progressStep2": "SMS код",
+  "progressStep3": "Соглашение",
+  "progressStep4": "Перс. данные",
+  "progressStep5": "Договор"
 }

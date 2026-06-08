@@ -9,6 +9,7 @@ import {
   EnterPhoneForm,
   useEnterPhone,
 } from "@/features/auth/registration/enter-phone";
+import { RegistrationProgressBar } from "@/widgets/auth/registration/progress-bar";
 import formStyles from "@/features/auth/registration/enter-phone/ui/enter-phone-form.module.scss";
 
 export function EnterPhonePage() {
@@ -28,6 +29,11 @@ export function EnterPhonePage() {
         </Link>
         <AuthSupportWithSheet />
       </header>
+
+      <RegistrationProgressBar
+        current="enterPhone"
+        ariaLabel={t("progressAriaLabel")}
+      />
 
       <EnterPhoneForm
         country={p.country}

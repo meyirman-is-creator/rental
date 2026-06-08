@@ -1,5 +1,10 @@
 export { uploadDocuments } from "./api/upload-documents";
 export { patchUploadDocumentFiles } from "./api/patch-upload-document-files";
+export {
+  claimDocumentsBonus,
+  claimDocumentsBonusSilent,
+} from "./api/claim-documents-bonus";
+export type { ClaimDocumentsBonusResponse } from "./api/claim-documents-bonus";
 
 export {
   FILE_KEY_TO_FIELD,

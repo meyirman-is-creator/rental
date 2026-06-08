@@ -11,5 +11,11 @@
   "legal": "By using the app, you agree to the <userAgreement>User Agreement</userAgreement> and <privacyPolicy>Privacy Policy</privacyPolicy>",
   "docTitleUserAgreement": "User Agreement",
   "docTitlePrivacyPolicy": "Privacy Policy",
-  "submit": "Register"
+  "submit": "Register",
+  "progressAriaLabel": "Registration step",
+  "progressStep1": "Phone",
+  "progressStep2": "SMS code",
+  "progressStep3": "Agreement",
+  "progressStep4": "Personal data",
+  "progressStep5": "Contract"
 }

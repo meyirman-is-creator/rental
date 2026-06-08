@@ -11,5 +11,11 @@
   "legal": "Қолданбаны пайдалана отырып, сіз <userAgreement>Пайдаланушы келісімі</userAgreement> мен <privacyPolicy>Құпиялылық саясаты</privacyPolicy> мен келісесіз",
   "docTitleUserAgreement": "Пайдаланушы келісімі",
   "docTitlePrivacyPolicy": "Құпиялылық саясаты",
-  "submit": "Тіркелу"
+  "submit": "Тіркелу",
+  "progressAriaLabel": "Тіркелу қадамы",
+  "progressStep1": "Телефон",
+  "progressStep2": "SMS коды",
+  "progressStep3": "Келісім",
+  "progressStep4": "Жеке деректер",
+  "progressStep5": "Шарт"
 }

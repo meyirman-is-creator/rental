@@ -1,7 +1,7 @@
 {
   "headline": "您是哈萨克斯坦公民吗？",
   "subheadline": "请选择您的公民身份以继续",
-  "bonusText": "6小时内上传文件即可获得5000坚戈奖金",
+  "bonusText": "6小时内上传文件即可获得10000坚戈奖金",
   "yesButton": "是的，我是哈萨克斯坦公民",
   "noButton": "不，我不是哈萨克斯坦公民",
   "continueButton": "继续",
@@ -9,5 +9,9 @@
   "support": "客服",
   "siteLink": "访问网站",
   "mapCarsAvailable": "{count} 辆车可用",
-  "viewAllCars": "查看所有车辆"
+  "viewAllCars": "查看所有车辆",
+  "mapTitle": "可用车辆",
+  "mapSubtitle": "AZV Motors 阿拉木图车队",
+  "mapUnavailable": "地图不可用",
+  "progressAriaLabel": "文件上传步骤"
 }

@@ -25,6 +25,14 @@ interface MeData {
   isCertificatesUploaded: boolean;
   email: string | null;
   role: string | null;
+  /** transaction_type последней транзакции — нужен чтобы понять, выдан ли бонус. */
+  lastTransactionType: string | null;
+}
+
+const DOCS_BONUS_TRANSACTION_TYPE = "support_bonus_granted";
+
+function hasClaimedDocumentsBonus(me: MeData): boolean {
+  return me.lastTransactionType === DOCS_BONUS_TRANSACTION_TYPE;
 }
 
 interface MeCacheExtended extends MeData {
@@ -223,6 +231,13 @@ export async function middleware(request: NextRequest) {
   }
 
   if (pathname.startsWith("/auth/upload-document/finish")) {
+    // Бонус уже выдан — пользователь не должен попадать обратно на /finish.
+    if (hasClaimedDocumentsBonus(me)) {
+      const target = isMechanicAreaRole(me.role)
+        ? "/mechanic/vehicles/map"
+        : "/client/vehicles/map";
+      return makeResponse(request, target, meForCookie);
+    }
     return makeResponse(request, null, meForCookie);
   }
 
@@ -262,6 +277,13 @@ export async function middleware(request: NextRequest) {
   }
 
   if (pathname.startsWith("/auth")) {
+    // Если бонус уже забран — не возвращаем пользователя на /finish, ведём в основное приложение.
+    if (hasClaimedDocumentsBonus(me)) {
+      const target = isMechanicAreaRole(me.role)
+        ? "/mechanic/vehicles/map"
+        : "/client/vehicles/map";
+      return makeResponse(request, target, meForCookie);
+    }
     const url = buildFinishRedirectUrl(request, me, cachedMe);
     return makeResponse(request, url, meForCookie);
   }

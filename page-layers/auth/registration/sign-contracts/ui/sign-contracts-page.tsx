@@ -9,6 +9,10 @@ import {
   SignContractsForm,
   useSignContracts,
 } from "@/features/auth/registration/sign-contracts";
+import {
+  RegistrationProgressBar,
+  type RegistrationProgressStep,
+} from "@/widgets/auth/registration/progress-bar";
 import formStyles from "@/features/auth/registration/sign-contracts/ui/sign-contracts-form.module.scss";
 
 export function SignContractsPage() {
@@ -96,6 +100,15 @@ export function SignContractsPage() {
     }),
   ];
 
+  const signedCount = s.checks.filter(Boolean).length;
+  const currentProgress: RegistrationProgressStep = s.allChecked
+    ? "done"
+    : signedCount === 0
+      ? "contract1"
+      : signedCount === 1
+        ? "contract2"
+        : "contract3";
+
   return (
     <div className={formStyles.container}>
       <header className={formStyles.header}>
@@ -108,6 +121,11 @@ export function SignContractsPage() {
         </Link>
         <AuthSupportWithSheet />
       </header>
+
+      <RegistrationProgressBar
+        current={currentProgress}
+        ariaLabel={t("progressAriaLabel")}
+      />
 
       <SignContractsForm
         headline={t("headline")}

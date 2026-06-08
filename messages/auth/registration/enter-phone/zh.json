@@ -11,5 +11,11 @@
   "legal": "使用应用即表示您同意<userAgreement>用户协议</userAgreement>和<privacyPolicy>隐私政策</privacyPolicy>",
   "docTitleUserAgreement": "用户协议",
   "docTitlePrivacyPolicy": "隐私政策",
-  "submit": "注册"
+  "submit": "注册",
+  "progressAriaLabel": "注册步骤",
+  "progressStep1": "电话",
+  "progressStep2": "短信验证码",
+  "progressStep3": "协议",
+  "progressStep4": "个人数据",
+  "progressStep5": "合同"
 }

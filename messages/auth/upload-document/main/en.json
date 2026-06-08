@@ -1,7 +1,7 @@
 {
   "headline": "Are you a citizen of Kazakhstan?",
   "subheadline": "Select your citizenship to continue",
-  "bonusText": "Upload documents within 6 hours and get 5000 tenge bonus",
+  "bonusText": "Upload documents within 6 hours and get 10000 tenge bonus",
   "yesButton": "Yes, I am a citizen of Kazakhstan",
   "noButton": "No, I am not a citizen of Kazakhstan",
   "continueButton": "Continue",
@@ -9,5 +9,9 @@
   "support": "Support",
   "siteLink": "Go to website",
   "mapCarsAvailable": "{count} cars available",
-  "viewAllCars": "View all cars"
+  "viewAllCars": "View all cars",
+  "mapTitle": "Available cars",
+  "mapSubtitle": "AZV Motors fleet in Almaty",
+  "mapUnavailable": "Map unavailable",
+  "progressAriaLabel": "Document upload step"
 }

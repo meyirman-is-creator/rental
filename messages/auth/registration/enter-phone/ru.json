@@ -11,5 +11,11 @@
   "legal": "Используя приложение, вы соглашаетесь с <userAgreement>Пользовательским соглашением</userAgreement> и <privacyPolicy>Политикой конфиденциальности</privacyPolicy>",
   "docTitleUserAgreement": "Пользовательское соглашение",
   "docTitlePrivacyPolicy": "Политика конфиденциальности",
-  "submit": "Зарегистрироваться"
+  "submit": "Зарегистрироваться",
+  "progressAriaLabel": "Шаг регистрации",
+  "progressStep1": "Телефон",
+  "progressStep2": "SMS код",
+  "progressStep3": "Соглашение",
+  "progressStep4": "Перс. данные",
+  "progressStep5": "Договор"
 }

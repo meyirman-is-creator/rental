@@ -70,46 +70,63 @@
   margin: 0 0 28px;
 }
 
-/* ─── Phone input ───────────────────────────────────────── */
+/* ─── Phone input (style as vehicles-search) ─────────────── */
 .phoneWrap {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-height: 56px;
   padding: 6px 14px 6px 6px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
+  border: 1.5px solid var(--line-2);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   margin-bottom: 24px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+
+  &:hover {
+    border-color: var(--line-3);
+  }
 
   &:focus-within {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
+    box-shadow:
+      0 0 0 4px var(--accent-glow),
+      0 1px 2px rgba(0, 0, 0, 0.04);
   }
 }
 
 :global([data-theme="dark"]) .phoneWrap {
   background: #141414;
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  &:focus-within {
+    border-color: var(--accent);
+  }
 }
 
 .phoneInput {
   flex: 1;
   min-width: 0;
   height: 44px;
-  padding: 0 0 0 4px;
+  padding: 0 0 0 12px;
   border: none;
+  border-left: 1px solid var(--line-2);
   background: transparent;
   color: var(--text-1);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  border-left: 1px solid var(--line);
-  padding-left: 12px;
+  letter-spacing: -0.005em;
 
   &::placeholder {
-    color: var(--muted);
+    color: var(--muted-2);
+    font-weight: 400;
   }
 
   &:focus {
@@ -200,62 +217,79 @@
   }
 }
 
-/* ─── Register prompt (new user) ────────────────────────── */
+/* ─── Register prompt (new user) — card-style like vehicle-card ─ */
 .registerPrompt {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--elevation-1);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--text-3);
+  color: var(--text-2);
   text-align: center;
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    border-color: var(--accent);
+    box-shadow: 0 6px 18px var(--accent-glow);
+  }
 }
 
 :global([data-theme="dark"]) .registerPrompt {
-  border-top-color: rgba(255, 255, 255, 0.06);
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+
+  &:hover {
+    border-color: var(--accent);
+  }
 }
 
 .registerPromptText {
   display: block;
+  color: var(--text-3);
+  font-weight: 500;
 }
 
 .registerLink {
-  display: inline-block;
-  padding: 10px 20px;
-  border-radius: var(--r-md);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--text-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 12px;
+  background: var(--accent-tint);
+  border: 1.5px solid transparent;
+  color: var(--accent);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.005em;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.1s;
 
   &:hover {
-    background: var(--surface-2);
-    border-color: var(--line-2);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
   }
 
   &:active {
-    background: var(--surface-3);
+    transform: scale(0.98);
   }
 }
 
 :global([data-theme="dark"]) .registerLink {
-  background: #141414;
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(241, 124, 23, 0.16);
+  color: var(--accent);
 
   &:hover {
-    background: #1c1c1c;
-  }
-
-  &:active {
-    background: #242424;
+    background: var(--accent);
+    color: #fff;
   }
 }
 

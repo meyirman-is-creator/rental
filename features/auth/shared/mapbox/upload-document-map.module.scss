@@ -118,48 +118,63 @@
   }
 }
 
-/* ─── Car markers (simplified for preview) ─────────────── */
+/* ─── Car markers ─────────────────────────────────────── */
 .markerWrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   pointer-events: none;
+  gap: 2px;
 }
 
 .markerLabel {
   background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  padding: 2px 6px;
-  margin-bottom: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 8px;
+  padding: 3px 8px;
   text-align: center;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
   white-space: nowrap;
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 
+:global([data-theme="dark"]) .markerLabel {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
 .markerName {
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
-  color: #000;
+  color: #0a0a0a;
   line-height: 1.2;
+  letter-spacing: -0.005em;
 }
 
 .markerPlate {
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 500;
-  color: #666;
+  color: #6a6a6e;
   line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+:global([data-theme="dark"]) .markerName {
+  color: #fafafa;
+}
+
+:global([data-theme="dark"]) .markerPlate {
+  color: #a3a3a3;
 }
 
 .markerIcon {
-  width: 14px;
-  height: 34px;
   border-radius: 3px;
   overflow: hidden;
   background: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
 }
 
 /* ─── Tablet ───────────────────────────────────────────── */

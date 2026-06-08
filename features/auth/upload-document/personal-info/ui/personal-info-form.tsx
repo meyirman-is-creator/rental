@@ -1,11 +1,14 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { UploadDocumentConsentDocViewer } from "@/features/auth/upload-document/consent-doc-viewer";
 import { CustomDatePicker } from "@/features/auth/upload-document/validation";
 import type { PersonalInfoFormProps } from "../model/use-personal-info";
 import styles from "./personal-info-form.module.scss";
 
-export function PersonalInfoForm(props: PersonalInfoFormProps) {
+export function PersonalInfoForm(
+  props: PersonalInfoFormProps & { topSlot?: ReactNode }
+) {
   const {
     t,
     firstName,
@@ -28,10 +31,12 @@ export function PersonalInfoForm(props: PersonalInfoFormProps) {
     handleContinue,
     handleSubmit,
     onBack,
+    topSlot,
   } = props;
 
   return (
     <div className={styles.container}>
+      {topSlot}
       <div className={styles.content}>
         <h1 className={styles.headline}>{t("title")}</h1>
         <p className={styles.subheadline}>{t("description")}</p>

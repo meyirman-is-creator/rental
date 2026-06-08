@@ -12,5 +12,11 @@
   "docTitlePersonalData": "Жеке деректерді өңдеу",
   "docTitleMainContract": "Қосылу келісімшарты",
   "submit": "Жалғастыру",
-  "signing": "Қол қойылуда…"
+  "signing": "Қол қойылуда…",
+  "progressAriaLabel": "Тіркелу қадамы",
+  "progressStep1": "Телефон",
+  "progressStep2": "SMS коды",
+  "progressStep3": "Келісім",
+  "progressStep4": "Жеке деректер",
+  "progressStep5": "Шарт"
 }

@@ -8,6 +8,7 @@ import {
   VerifyPhoneForm,
   useVerifyPhone,
 } from "@/features/auth/registration/verify-phone";
+import { RegistrationProgressBar } from "@/widgets/auth/registration/progress-bar";
 import formStyles from "@/features/auth/registration/verify-phone/ui/verify-phone-form.module.scss";
 
 export function VerifyPhonePage() {
@@ -44,6 +45,11 @@ export function VerifyPhonePage() {
         </Link>
         <AuthSupportWithSheet />
       </header>
+
+      <RegistrationProgressBar
+        current="verifyPhone"
+        ariaLabel={t("progressAriaLabel")}
+      />
 
       <VerifyPhoneForm
         headline={t("headline")}

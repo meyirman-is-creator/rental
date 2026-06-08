@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from "react";
+import React, { useState, useEffect, useMemo, useCallback, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Pencil } from "lucide-react";
 import { DocumentGrid } from "@/widgets/auth/upload-document/document-grid";
 import { getMe, getMyApplication } from "@/entities/auth/me";
 import { getMeCache } from "@/entities/auth/session";
+import { claimDocumentsBonus } from "@/entities/auth/kyc";
 import type { User, Application } from "@/entities/auth/me";
 import styles from "./review-documents-view.module.scss";
 
@@ -16,7 +17,11 @@ interface PhotoDocumentItem {
   editHref: string;
 }
 
-export function ReviewDocumentsView() {
+interface ReviewDocumentsViewProps {
+  topSlot?: ReactNode;
+}
+
+export function ReviewDocumentsView({ topSlot }: ReviewDocumentsViewProps = {}) {
   const t = useTranslations("authUploadDocumentFinish");
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -26,6 +31,24 @@ export function ReviewDocumentsView() {
   const [user, setUser] = useState<User | null>(null);
   const [application, setApplication] = useState<Application | null>(null);
   const [loading, setLoading] = useState(true);
+  const [claimingBonus, setClaimingBonus] = useState(false);
+
+  const handleClaimBonus = useCallback(async () => {
+    if (claimingBonus) return;
+    setClaimingBonus(true);
+    try {
+      // Idempotent: бэк сам решит, выдавать бонус или нет (уже выдан / истекло 24 ч).
+      await claimDocumentsBonus();
+    } catch {
+      // Ошибка не должна блокировать переход в основное приложение.
+    } finally {
+      const target =
+        (user?.role ?? "").toLowerCase() === "mechanic"
+          ? "/mechanic/vehicles/map"
+          : "/client/vehicles/map";
+      router.push(target);
+    }
+  }, [claimingBonus, router, user?.role]);
 
   useEffect(() => {
     let cancelled = false;
@@ -120,6 +143,7 @@ export function ReviewDocumentsView() {
   if (loading) {
     return (
       <div className={styles.container}>
+        {topSlot}
         <div className={styles.loadingWrapper}>
           <div className={styles.spinner} />
         </div>
@@ -129,6 +153,7 @@ export function ReviewDocumentsView() {
 
   return (
     <div className={styles.container}>
+      {topSlot}
       <div className={styles.content}>
         <h1 className={styles.headline}>{t("title")}</h1>
         <p className={styles.subtitle}>{t("subtitle")}</p>
@@ -224,15 +249,10 @@ export function ReviewDocumentsView() {
           <button
             type="button"
             className={styles.viewCarsBtn}
-            onClick={() =>
-              router.push(
-                (user?.role ?? "").toLowerCase() === "mechanic"
-                  ? "/mechanic/vehicles/map"
-                  : "/client/vehicles/map",
-              )
-            }
+            disabled={claimingBonus}
+            onClick={handleClaimBonus}
           >
-            {t("claimBonusTenge")}
+            {claimingBonus ? "…" : t("claimBonusTenge")}
           </button>
         </div>
       </div>

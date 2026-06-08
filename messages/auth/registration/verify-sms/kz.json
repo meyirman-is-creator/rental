@@ -4,5 +4,11 @@
   "descriptionLine2": "Кодты ешкімге бермеңіз.",
   "resendPrompt": "Кодты <seconds>{count}</seconds> секундтан кейін қайта жібере аласыз",
   "resendReady": "Кодты қайта жіберу",
-  "submitButton": "Кодты жіберу"
+  "submitButton": "Кодты жіберу",
+  "progressAriaLabel": "Тіркелу қадамы",
+  "progressStep1": "Телефон",
+  "progressStep2": "SMS коды",
+  "progressStep3": "Келісім",
+  "progressStep4": "Жеке деректер",
+  "progressStep5": "Шарт"
 }

@@ -4,5 +4,11 @@
   "descriptionLine2": "请勿将验证码告知他人。",
   "resendPrompt": "您可以在 <seconds>{count}</seconds> 秒后重新发送验证码",
   "resendReady": "重新发送验证码",
-  "submitButton": "发送验证码"
+  "submitButton": "发送验证码",
+  "progressAriaLabel": "注册步骤",
+  "progressStep1": "电话",
+  "progressStep2": "短信验证码",
+  "progressStep3": "协议",
+  "progressStep4": "个人数据",
+  "progressStep5": "合同"
 }

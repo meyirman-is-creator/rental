@@ -356,8 +356,19 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
   isCertificatesUploaded: boolean;
   email: string | null;
   role: string | null;
+  /**
+   * `transaction_type` последней транзакции кошелька (если есть). Используется
+   * middleware'ом для определения, выдан ли уже бонус за загрузку документов —
+   * чтобы не возвращать пользователя на `/auth/upload-document/finish` повторно.
+   */
+  lastTransactionType: string | null;
 } {
   const u = mapUserMePayload(raw);
+  const lastTx = raw?.last_transaction;
+  const lastTransactionType =
+    lastTx && typeof lastTx === "object" && typeof lastTx.transaction_type === "string"
+      ? (lastTx.transaction_type as string)
+      : null;
   return {
     id: u.id,
     isEmailVerified: u.isEmailVerified,
@@ -369,5 +380,6 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
     isCertificatesUploaded: u.isCertificatesUploaded,
     email: u.email,
     role: u.role,
+    lastTransactionType,
   };
 }
