@@ -1,13 +1,18 @@
 "use client";
 
-import React, { useLayoutEffect, useMemo } from "react";
-import { Bell, BookOpen, LogOut, MessageCircle } from "lucide-react";
+import React, { useEffect, useLayoutEffect, useMemo } from "react";
+import { Bell, BookOpen } from "lucide-react";
 import { useTranslations } from "next-intl";
 import clsx from "clsx";
-import { useLogout } from "@/features/auth/logout";
-import { useAppSelector } from "@/shared/lib/hooks";
-import { selectUser } from "@/entities/auth/session";
+import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import {
+  applyIncomingChatMessage,
+  selectUser,
+  setUnreadChat,
+} from "@/entities/auth/session";
 import type { User } from "@/entities/auth/me";
+import { fetchAppChatMessages } from "@/entities/chat";
+import { useChatNotifications } from "@/features/chat";
 import { useMechanicAppHeader } from "@/shared/lib/mechanic-app-header";
 import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import { HeaderLangSwitcher } from "@/widgets/shared/header-lang-switcher";
@@ -15,6 +20,7 @@ import {
   MechanicMenuHeroStats,
   MechanicMenuList,
   MechanicProfileCard,
+  MechanicMenuChatCard,
   type MechanicMenuListItem,
 } from "@/widgets/mechanic/menu";
 import styles from "./mechanic-menu-page.module.scss";
@@ -47,7 +53,6 @@ function chatPreview(
     else if (m.hasVoice) core = fallbacks.voice;
     else return null;
   }
-  // Сжимаем длинные сообщения — в строке меню максимум ~60 символов.
   const trimmed = core.length > 60 ? `${core.slice(0, 60).trimEnd()}…` : core;
   return m.fromMe ? `${fallbacks.you}: ${trimmed}` : trimmed;
 }
@@ -56,9 +61,48 @@ export function MechanicMenuPage() {
   const t = useTranslations("common.mechanic.menu");
   const tNav = useTranslations("common.mechanic.nav");
   const tCommon = useTranslations("common");
-  const logout = useLogout();
+  const dispatch = useAppDispatch();
   const user = useAppSelector(selectUser);
   const { setHeader } = useMechanicAppHeader();
+
+  // Live-обновления превью и бейджа чата без перезапроса /user/me.
+  useChatNotifications();
+
+  // Подтягиваем последнее сообщение чата напрямую с бэка — `/user/me` может
+  // приехать со stale `last_chat_message: null`, и тогда карточка показывала бы
+  // заглушку. Чтобы placeholder появлялся только для реально пустых чатов,
+  // при заходе на меню делаем мини-запрос `GET /api/app/chat/messages?limit=1`.
+  useEffect(() => {
+    const ac = new AbortController();
+    (async () => {
+      try {
+        const snapshot = await fetchAppChatMessages({
+          limit: 1,
+          signal: ac.signal,
+        });
+        if (ac.signal.aborted) return;
+        const latest = snapshot.messages[snapshot.messages.length - 1];
+        if (latest) {
+          dispatch(
+            applyIncomingChatMessage({
+              chatId: snapshot.chatId,
+              id: latest.id,
+              body: latest.body,
+              sender: latest.sender,
+              senderName: latest.senderName,
+              hasImage: latest.imageUrl != null,
+              hasVoice: latest.voiceDurationSeconds != null,
+              sentAt: latest.sentAt,
+            }),
+          );
+        }
+        dispatch(setUnreadChat(snapshot.unreadCount));
+      } catch {
+        // тихо — превью обновится в следующий заход или по WS-событию.
+      }
+    })();
+    return () => ac.abort();
+  }, [dispatch]);
 
   useLayoutEffect(() => {
     setHeader({
@@ -76,20 +120,7 @@ export function MechanicMenuPage() {
 
   const menuItems = useMemo<MechanicMenuListItem[]>(() => {
     const unread = user?.unreadNotificationsCount ?? 0;
-
-    const preview = chatPreview(user, {
-      image: t("chatPreview.image"),
-      voice: t("chatPreview.voice"),
-      you: t("chatPreview.you"),
-    });
-
     return [
-      {
-        label: t("chat"),
-        href: "/mechanic/chat",
-        icon: <MessageCircle size={20} strokeWidth={1.8} />,
-        subtitle: preview ?? undefined,
-      },
       {
         label: t("notifications"),
         href: "/mechanic/notifications",
@@ -108,6 +139,17 @@ export function MechanicMenuPage() {
       },
     ];
   }, [user, t]);
+
+  const chatSubtitle = useMemo(
+    () =>
+      chatPreview(user, {
+        image: t("chatPreview.image"),
+        voice: t("chatPreview.voice"),
+        you: t("chatPreview.you"),
+      }),
+    [user, t],
+  );
+  const unreadChat = user?.lastChatMessage?.unreadCount ?? 0;
 
   const subtitle = user?.phone || user?.email || "";
 
@@ -134,14 +176,15 @@ export function MechanicMenuPage() {
             <MechanicMenuList items={menuItems} />
           </div>
 
-          <button
-            type="button"
-            className={`${styles.logoutBtn} ${styles.rise} ${styles.d4}`}
-            onClick={() => logout()}
-          >
-            <LogOut size={18} strokeWidth={1.8} />
-            <span>{t("logout")}</span>
-          </button>
+          <div className={`${styles.rise} ${styles.d4}`}>
+            <MechanicMenuChatCard
+              label={t("chat")}
+              subtitle={chatSubtitle}
+              unreadCount={unreadChat}
+              emptyHint={t("chatPreview.empty")}
+              unreadLabel={t("chatUnread")}
+            />
+          </div>
         </div>
       </div>
     </div>

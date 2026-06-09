@@ -1,38 +1,71 @@
 .composer {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  padding: 10px 12px;
-  background: var(--bg);
+  gap: 10px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: transparent;
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  overflow-y: hidden;
+}
+
+.inputWrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 22px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    border-color: var(--line-3, var(--line-2));
+  }
+
+  &:focus-within {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--accent-tint, rgba(255, 122, 0, 0.18));
+  }
+}
+
+:global([data-theme="dark"]) .inputWrap {
+  background: #161616;
+  border-color: rgba(255, 255, 255, 0.08);
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  &:focus-within {
+    background: #1c1c1c;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 122, 0, 0.22);
+  }
 }
 
 .input {
-  flex: 1;
+  flex: 1 1 auto;
   resize: none;
-  min-height: 40px;
+  min-height: 24px;
   max-height: 144px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: var(--surface-2);
+  padding: 11px 16px;
+  border: 0;
+  background: transparent;
   color: var(--text-1);
-  border: 1px solid var(--line-2);
   font-family: inherit;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.4;
   outline: none;
-  transition: border-color 0.15s, background 0.15s;
+  appearance: none;
+  scrollbar-width: thin;
 
   &::placeholder {
     color: var(--muted-2);
-  }
-
-  &:focus {
-    border-color: var(--accent);
-    background: var(--surface);
   }
 
   &:disabled {
@@ -42,22 +75,32 @@
 }
 
 .sendBtn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--accent);
   color: #ffffff;
-  border: none;
+  border: 0;
   border-radius: 50%;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s, transform 0.12s, opacity 0.15s;
+  box-shadow: 0 4px 14px -6px rgba(255, 122, 0, 0.45);
+  transition:
+    background 0.15s,
+    transform 0.12s,
+    opacity 0.18s,
+    box-shadow 0.18s;
+
+  svg {
+    transform: translate(1px, -1px);
+  }
 
   &:hover:not(:disabled) {
     background: var(--accent-pressed);
+    box-shadow: 0 6px 18px -6px rgba(255, 122, 0, 0.55);
   }
 
   &:active:not(:disabled) {
@@ -65,7 +108,8 @@
   }
 
   &:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
+    box-shadow: none;
     cursor: default;
   }
 }

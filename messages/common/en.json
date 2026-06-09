@@ -128,8 +128,10 @@
       "chatPreview": {
         "you": "You",
         "image": "📷 Photo",
-        "voice": "🎙 Voice message"
-      }
+        "voice": "🎙 Voice message",
+        "empty": "Drop us a message — we'll reply right here"
+      },
+      "chatUnread": "new"
     },
     "support": {
       "title": "Support",

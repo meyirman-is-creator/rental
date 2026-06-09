@@ -1,0 +1,220 @@
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text-1);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      120% 100% at 0% 0%,
+      var(--accent-tint, rgba(255, 122, 0, 0.12)) 0%,
+      transparent 55%
+    );
+    opacity: 0.7;
+    z-index: -1;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover {
+    border-color: var(--line-2);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.18);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .chevron {
+      transform: translateX(2px);
+      color: var(--text-2);
+    }
+  }
+
+  &:active {
+    transform: scale(0.995);
+  }
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #fafafa;
+
+  &::before {
+    background: radial-gradient(
+      120% 100% at 0% 0%,
+      rgba(255, 122, 0, 0.16) 0%,
+      transparent 55%
+    );
+    opacity: 0.55;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 6px 20px -12px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.cardActive {
+  border-color: rgba(255, 122, 0, 0.45);
+  box-shadow:
+    0 8px 24px -14px rgba(255, 122, 0, 0.35),
+    0 1px 0 rgba(255, 122, 0, 0.05);
+
+  &::before {
+    opacity: 1;
+  }
+}
+
+:global([data-theme="dark"]) .cardActive {
+  border-color: rgba(255, 122, 0, 0.5);
+  box-shadow:
+    0 8px 28px -14px rgba(255, 122, 0, 0.35),
+    0 0 0 1px rgba(255, 122, 0, 0.15);
+}
+
+.icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--accent-tint, rgba(255, 122, 0, 0.12));
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+:global([data-theme="dark"]) .icon {
+  background: rgba(255, 122, 0, 0.16);
+}
+
+.iconPulse {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--danger-2, #e63950);
+  border: 2px solid var(--surface);
+  animation: mechanicChatCardPulse 1.6s infinite;
+}
+
+:global([data-theme="dark"]) .iconPulse {
+  border-color: #141414;
+}
+
+@keyframes mechanicChatCardPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+}
+
+.body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: var(--r-pill);
+  background: var(--danger-soft, rgba(230, 57, 80, 0.12));
+  color: var(--danger-2, #e63950);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: lowercase;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+
+  &::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: mechanicChatCardPulse 1.6s infinite;
+  }
+}
+
+:global([data-theme="dark"]) .badge {
+  background: rgba(176, 0, 32, 0.22);
+  color: #ff8a8a;
+}
+
+.preview {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:global([data-theme="dark"]) .preview {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.previewEmpty {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--text-2);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+:global([data-theme="dark"]) .chevron {
+  color: rgba(255, 255, 255, 0.55);
+}

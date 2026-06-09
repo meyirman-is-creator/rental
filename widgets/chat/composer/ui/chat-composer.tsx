@@ -59,17 +59,19 @@ export function ChatComposer({ onSend, disabled, placeholder }: Props) {
         submit();
       }}
     >
-      <textarea
-        ref={taRef}
-        className={styles.input}
-        rows={1}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        onKeyDown={handleKey}
-        placeholder={placeholder ?? t("composerPlaceholder")}
-        aria-label={t("composerPlaceholder")}
-        disabled={disabled}
-      />
+      <div className={styles.inputWrap}>
+        <textarea
+          ref={taRef}
+          className={styles.input}
+          rows={1}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={handleKey}
+          placeholder={placeholder ?? t("composerPlaceholder")}
+          aria-label={t("composerPlaceholder")}
+          disabled={disabled}
+        />
+      </div>
       <button
         type="submit"
         className={styles.sendBtn}

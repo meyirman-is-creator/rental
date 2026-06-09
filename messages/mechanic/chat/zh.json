@@ -8,6 +8,7 @@
   "send": "发送",
   "emptyTitle": "开始对话",
   "emptyHint": "询问租车、配送或转接经理 — 我们随时为您服务。",
+  "newDivider": "新消息",
   "status": {
     "idle": "空闲",
     "connecting": "连接中",

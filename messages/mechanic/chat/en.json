@@ -8,6 +8,7 @@
   "send": "Send",
   "emptyTitle": "Start a conversation",
   "emptyHint": "Ask about rentals, delivery, or hand off to a manager — we are here to help.",
+  "newDivider": "New messages",
   "status": {
     "idle": "idle",
     "connecting": "connecting",

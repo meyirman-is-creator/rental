@@ -12,6 +12,8 @@ interface ChatState {
   messages: ChatMessage[];
   /** Map clientMessageId -> message index for O(1) updates. */
   byClientId: Record<string, number>;
+  lastReadMessageId: string | null;
+  unreadCount: number;
 }
 
 const initialState: ChatState = {
@@ -19,6 +21,8 @@ const initialState: ChatState = {
   status: "idle",
   messages: [],
   byClientId: {},
+  lastReadMessageId: null,
+  unreadCount: 0,
 };
 
 interface ServerMessage {
@@ -56,6 +60,18 @@ const chatSlice = createSlice({
       state.status = "idle";
       state.messages = [];
       state.byClientId = {};
+      state.lastReadMessageId = null;
+      state.unreadCount = 0;
+    },
+    setChatReadMarker(
+      state,
+      action: PayloadAction<{
+        lastReadMessageId: string | null;
+        unreadCount: number;
+      }>,
+    ) {
+      state.lastReadMessageId = action.payload.lastReadMessageId;
+      state.unreadCount = Math.max(0, action.payload.unreadCount);
     },
     /**
      * Optimistic add. Renders immediately while the server is still processing.
@@ -218,6 +234,7 @@ export const {
   setChatStatus,
   setChatId,
   clearChat,
+  setChatReadMarker,
   enqueueOutgoingMessage,
   receiveServerMessage,
   markMessageFailed,

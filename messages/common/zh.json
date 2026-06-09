@@ -128,8 +128,10 @@
       "chatPreview": {
         "you": "您",
         "image": "📷 图片",
-        "voice": "🎙 语音消息"
-      }
+        "voice": "🎙 语音消息",
+        "empty": "给我们留言，我们将在此回复"
+      },
+      "chatUnread": "条新消息"
     },
     "support": {
       "title": "客服",

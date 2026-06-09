@@ -5,3 +5,4 @@ export {
 export { MechanicProfileCard } from "./profile-card/ui/mechanic-profile-card";
 export { MechanicLanguageSwitcher } from "./language-switcher/ui/mechanic-language-switcher";
 export { MechanicMenuHeroStats } from "./hero-stats";
+export { MechanicMenuChatCard } from "./chat-card";

@@ -9,6 +9,7 @@ export {
   setChatStatus,
   setChatId,
   clearChat,
+  setChatReadMarker,
   enqueueOutgoingMessage,
   receiveServerMessage,
   markMessageFailed,
@@ -18,8 +19,14 @@ export {
   selectChatMessages,
   selectChatStatus,
   selectChatId,
+  selectChatLastReadMessageId,
+  selectChatUnreadCount,
 } from "./model/chat.selectors";
 export {
-  fetchAppChatHistory,
-  type ChatHistoryResult,
-} from "./api/get-chat-history";
+  fetchAppChatMessages,
+  type ChatMessagesResult,
+} from "./api/get-chat-messages";
+export {
+  markAppChatRead,
+  type ChatReadMarker,
+} from "./api/mark-chat-read";

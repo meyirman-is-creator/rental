@@ -10,9 +10,13 @@ import styles from "./chat-thread.module.scss";
 interface Props {
   messages: ChatMessage[];
   onRetry?: (clientMessageId: string) => void;
+  /** id'шники сообщений, которые пришли уже после открытия чата (live-сессия). */
+  newIds?: ReadonlySet<string>;
+  /** Подпись разделителя «Новые сообщения». */
+  newDividerLabel?: string;
 }
 
-export function ChatThread({ messages, onRetry }: Props) {
+export function ChatThread({ messages, onRetry, newIds, newDividerLabel }: Props) {
   const t = useTranslations("mechanicChat");
   const bottomRef = useRef<HTMLDivElement | null>(null);
 
@@ -33,17 +37,36 @@ export function ChatThread({ messages, onRetry }: Props) {
     );
   }
 
+  // Разделитель рисуем строго перед первой «новой» репликой подряд: классический
+  // паттерн мессенджеров, без шума на каждом отдельном сообщении.
+  let dividerShown = false;
+  const firstNewIdx = newIds && newIds.size > 0
+    ? messages.findIndex((m) => m.id != null && newIds.has(m.id))
+    : -1;
+
   return (
     <div className={styles.thread}>
       {messages.map((m, i) => {
         const prev = messages[i - 1];
         const sameSenderAsPrev = prev && prev.sender === m.sender;
+        const showDivider = i === firstNewIdx && !dividerShown;
+        if (showDivider) dividerShown = true;
         return (
-          <div
-            key={m.clientMessageId}
-            className={`${styles.row} ${sameSenderAsPrev ? styles.rowDense : ""}`}
-          >
-            <ChatMessageBubble message={m} onRetry={onRetry} />
+          <div key={m.clientMessageId} className={styles.cluster}>
+            {showDivider ? (
+              <div className={styles.newDivider} role="separator">
+                <span className={styles.newDividerLabel}>
+                  {newDividerLabel ?? "Новые"}
+                </span>
+              </div>
+            ) : null}
+            <div
+              className={`${styles.row} ${
+                sameSenderAsPrev && !showDivider ? styles.rowDense : ""
+              }`}
+            >
+              <ChatMessageBubble message={m} onRetry={onRetry} />
+            </div>
           </div>
         );
       })}

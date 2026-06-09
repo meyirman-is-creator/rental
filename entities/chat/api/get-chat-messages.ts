@@ -1,3 +1,9 @@
+/**
+ * REST-клиент `GET /api/app/chat/messages` — пагинированная история чата
+ * текущего пользователя (механика) плюс read-маркер и счётчик непрочитанных
+ * от AI/менеджера. Заменяет deprecated `/app/chat/history`.
+ */
+
 import { getAccessToken } from "@/entities/auth/session";
 import { getAiAgentOrigin } from "@/shared/network";
 import type { ChatMessage } from "../model/types";
@@ -16,18 +22,22 @@ interface RawMessage {
   channel_message_id?: unknown;
 }
 
-interface RawHistoryResponse {
+interface RawMessagesResponse {
   chat_id?: unknown;
   items?: unknown;
   total_count?: unknown;
   has_more?: unknown;
+  last_read_message_id?: unknown;
+  unread_count?: unknown;
 }
 
-export interface ChatHistoryResult {
+export interface ChatMessagesResult {
   chatId: string | null;
   messages: ChatMessage[];
   totalCount: number;
   hasMore: boolean;
+  lastReadMessageId: string | null;
+  unreadCount: number;
 }
 
 function str(v: unknown): string | null {
@@ -46,13 +56,12 @@ function mapMessage(raw: RawMessage): ChatMessage | null {
   const senderRaw = str(raw.sender);
   if (!id) return null;
   const sender =
-    senderRaw === "user" || senderRaw === "ai_assistant" || senderRaw === "manager"
+    senderRaw === "user" ||
+    senderRaw === "ai_assistant" ||
+    senderRaw === "manager"
       ? senderRaw
       : "ai_assistant";
-  // Без серверного client_message_id для исторических сообщений используем srv:id —
-  // тот же приём, что в receiveServerMessage slice'а.
-  const clientMessageId =
-    str(raw.channel_message_id) ?? `srv:${id}`;
+  const clientMessageId = str(raw.channel_message_id) ?? `srv:${id}`;
   return {
     id,
     clientMessageId,
@@ -67,23 +76,22 @@ function mapMessage(raw: RawMessage): ChatMessage | null {
   };
 }
 
-/**
- * Загружает историю чата текущего пользователя.
- *
- * Вызывается один раз при открытии экрана `/mechanic/chat` ДО подключения WS,
- * чтобы пользователь сразу увидел переписку без «пустого» состояния.
- * Сервер: `GET /app/chat/history` в azv-ai-agent (auth — тот же JWT, что
- * передаётся в `?token=` к WS).
- */
-export async function fetchAppChatHistory(
+export async function fetchAppChatMessages(
   options: { limit?: number; offset?: number; signal?: AbortSignal } = {},
-): Promise<ChatHistoryResult> {
+): Promise<ChatMessagesResult> {
   const token = getAccessToken();
   if (!token) {
-    return { chatId: null, messages: [], totalCount: 0, hasMore: false };
+    return {
+      chatId: null,
+      messages: [],
+      totalCount: 0,
+      hasMore: false,
+      lastReadMessageId: null,
+      unreadCount: 0,
+    };
   }
   const { limit = 50, offset = 0, signal } = options;
-  const url = new URL(`${getAiAgentOrigin()}/app/chat/history`);
+  const url = new URL(`${getAiAgentOrigin()}/app/chat/messages`);
   url.searchParams.set("limit", String(limit));
   url.searchParams.set("offset", String(offset));
 
@@ -96,9 +104,9 @@ export async function fetchAppChatHistory(
     signal,
   });
   if (!res.ok) {
-    throw new Error(`chat history: ${res.status}`);
+    throw new Error(`chat messages: ${res.status}`);
   }
-  const raw = (await res.json()) as RawHistoryResponse;
+  const raw = (await res.json()) as RawMessagesResponse;
   const rawItems = Array.isArray(raw.items) ? (raw.items as RawMessage[]) : [];
   const messages: ChatMessage[] = [];
   for (const item of rawItems) {
@@ -110,5 +118,7 @@ export async function fetchAppChatHistory(
     messages,
     totalCount: num(raw.total_count) ?? messages.length,
     hasMore: Boolean(raw.has_more),
+    lastReadMessageId: str(raw.last_read_message_id),
+    unreadCount: Math.max(0, num(raw.unread_count) ?? 0),
   };
 }
