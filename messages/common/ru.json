@@ -85,7 +85,14 @@
     "language": "Язык",
     "logout": "Выйти",
     "openMenu": "Открыть меню",
-    "closeMenu": "Закрыть меню"
+    "closeMenu": "Закрыть меню",
+    "chatPreview": {
+      "you": "Вы",
+      "image": "📷 Фото",
+      "voice": "🎙 Голосовое сообщение",
+      "empty": "Напишите нам — ответим прямо здесь"
+    },
+    "chatUnread": "новых"
   },
   "registration": {
     "steps": {

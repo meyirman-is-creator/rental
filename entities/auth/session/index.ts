@@ -31,7 +31,14 @@ export { doRefresh } from "./lib/refresh";
 export { tryGetGeoForVerify } from "./lib/verify-geo";
 
 export { default as authReducer } from "./model/auth.slice";
-export { fetchMe, setUser, clearUser, setUnreadNotifications } from "./model/auth.slice";
+export {
+  fetchMe,
+  setUser,
+  clearUser,
+  setUnreadNotifications,
+  setUnreadChat,
+  applyIncomingChatMessage,
+} from "./model/auth.slice";
 export {
   selectUser,
   selectAuthStatus,

@@ -216,6 +216,7 @@ function mapLastChatMessage(raw: unknown): UserLastChatMessage | null {
     hasImage: Boolean(r.has_image),
     hasVoice: Boolean(r.has_voice),
     sentAt: str(r.sent_at),
+    unreadCount: Math.max(0, Math.floor(num(r.unread_count, 0))),
   };
 }
 

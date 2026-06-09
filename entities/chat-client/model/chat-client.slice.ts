@@ -15,6 +15,8 @@ interface ChatClientState {
   status: ChatClientConnectionStatus;
   messages: ChatClientMessage[];
   byClientId: Record<string, number>;
+  lastReadMessageId: string | null;
+  unreadCount: number;
 }
 
 const initialState: ChatClientState = {
@@ -22,6 +24,8 @@ const initialState: ChatClientState = {
   status: "idle",
   messages: [],
   byClientId: {},
+  lastReadMessageId: null,
+  unreadCount: 0,
 };
 
 interface ServerMessage {
@@ -63,6 +67,18 @@ const chatClientSlice = createSlice({
       state.status = "idle";
       state.messages = [];
       state.byClientId = {};
+      state.lastReadMessageId = null;
+      state.unreadCount = 0;
+    },
+    setChatClientReadMarker(
+      state,
+      action: PayloadAction<{
+        lastReadMessageId: string | null;
+        unreadCount: number;
+      }>,
+    ) {
+      state.lastReadMessageId = action.payload.lastReadMessageId;
+      state.unreadCount = Math.max(0, action.payload.unreadCount);
     },
     enqueueClientOutgoingMessage(
       state,
@@ -213,6 +229,7 @@ export const {
   setChatClientStatus,
   setChatClientId,
   clearChatClient,
+  setChatClientReadMarker,
   enqueueClientOutgoingMessage,
   receiveClientServerMessage,
   markClientMessageFailed,

@@ -85,7 +85,14 @@
     "language": "语言",
     "logout": "退出",
     "openMenu": "打开菜单",
-    "closeMenu": "关闭菜单"
+    "closeMenu": "关闭菜单",
+    "chatPreview": {
+      "you": "您",
+      "image": "📷 图片",
+      "voice": "🎙 语音消息",
+      "empty": "给我们留言，我们将在此回复"
+    },
+    "chatUnread": "条新消息"
   },
   "registration": {
     "steps": {

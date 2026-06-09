@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { getMeWithServerTime } from "../../me/api/get-me";
-import type { User } from "../../me/model/types";
+import type { User, UserLastChatMessage } from "../../me/model/types";
 
 type AuthStatus = "idle" | "loading" | "success" | "error";
 
@@ -54,6 +54,57 @@ const authSlice = createSlice({
         unreadNotificationsCount: Math.max(0, action.payload | 0),
       };
     },
+    setUnreadChat(state, action: PayloadAction<number>) {
+      if (!state.user) return;
+      const next = Math.max(0, action.payload | 0);
+      const last = state.user.lastChatMessage;
+      state.user = {
+        ...state.user,
+        lastChatMessage: last
+          ? { ...last, unreadCount: next }
+          : last,
+      };
+    },
+    /**
+     * Применяет к пользователю новое сообщение, доставленное по WS, чтобы
+     * меню могло обновить preview-строку и бейдж непрочитанных без перезапроса
+     * `/user/me`. Счётчик растёт только на сообщениях не от самого пользователя
+     * (иначе ответ юзера завышал бы число «непрочитанных»).
+     */
+    applyIncomingChatMessage(
+      state,
+      action: PayloadAction<{
+        chatId: string | null;
+        id: string | null;
+        body: string | null;
+        sender: UserLastChatMessage["sender"];
+        senderName: string | null;
+        hasImage: boolean;
+        hasVoice: boolean;
+        sentAt: string | null;
+      }>,
+    ) {
+      if (!state.user) return;
+      const p = action.payload;
+      const fromUser = p.sender === "user";
+      const prev = state.user.lastChatMessage;
+      const prevUnread = prev?.unreadCount ?? 0;
+      // Дедуп: если то же серверное id уже отражено в preview, ничего не делаем.
+      if (prev && p.id && prev.id === p.id) return;
+      const nextLast: UserLastChatMessage = {
+        chatId: p.chatId ?? prev?.chatId ?? null,
+        id: p.id,
+        body: p.body,
+        sender: p.sender,
+        senderName: p.senderName,
+        fromMe: fromUser,
+        hasImage: p.hasImage,
+        hasVoice: p.hasVoice,
+        sentAt: p.sentAt,
+        unreadCount: fromUser ? 0 : prevUnread + 1,
+      };
+      state.user = { ...state.user, lastChatMessage: nextLast };
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -72,5 +123,11 @@ const authSlice = createSlice({
   },
 });
 
-export const { setUser, clearUser, setUnreadNotifications } = authSlice.actions;
+export const {
+  setUser,
+  clearUser,
+  setUnreadNotifications,
+  setUnreadChat,
+  applyIncomingChatMessage,
+} = authSlice.actions;
 export default authSlice.reducer;

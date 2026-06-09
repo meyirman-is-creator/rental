@@ -1,7 +1,5 @@
 /* Дубликат page-layers/mechanic/chat — собственные стили для /client/chat. */
 
-$bottom-nav-h: 72px;
-
 .headerBackBtn {
   width: 38px;
   height: 38px;
@@ -44,15 +42,41 @@ $bottom-nav-h: 72px;
 }
 
 .wrapper {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100%;
-  background: var(--bg);
   color: var(--text-1);
   overflow: hidden;
-  /* Нижний таб-бар оверлеит контент — освобождаем место под ним. */
-  padding-bottom: calc(#{$bottom-nav-h} + env(safe-area-inset-bottom, 0px));
+  isolation: isolate;
+  background:
+    radial-gradient(
+      120% 60% at 0% 0%,
+      var(--accent-tint, rgba(255, 122, 0, 0.06)) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 100% 100%,
+      rgba(255, 122, 0, 0.04) 0%,
+      transparent 60%
+    ),
+    var(--bg);
+}
+
+:global([data-theme="dark"]) .wrapper {
+  background:
+    radial-gradient(
+      120% 60% at 0% 0%,
+      rgba(255, 122, 0, 0.08) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      90% 70% at 100% 100%,
+      rgba(255, 122, 0, 0.05) 0%,
+      transparent 60%
+    ),
+    #0a0a0a;
 }
 
 .scroll {
@@ -61,7 +85,23 @@ $bottom-nav-h: 72px;
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  background: var(--bg);
+  background: transparent;
+  /* Мягкое фейд-перекрытие к низу — упирающаяся в композер последняя реплика
+     не выглядит обрезанной. */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 14px,
+    #000 calc(100% - 14px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 14px,
+    #000 calc(100% - 14px),
+    transparent 100%
+  );
 
   &::-webkit-scrollbar {
     display: none;
@@ -71,10 +111,15 @@ $bottom-nav-h: 72px;
 
 .composerSlot {
   flex-shrink: 0;
+  position: relative;
   background: var(--bg);
   border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px -16px rgba(0, 0, 0, 0.18);
+  z-index: 1;
 }
 
 :global([data-theme="dark"]) .composerSlot {
+  background: #0d0d0d;
   border-top-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 -8px 24px -16px rgba(0, 0, 0, 0.6);
 }

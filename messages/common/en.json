@@ -85,7 +85,14 @@
     "language": "Language",
     "logout": "Log out",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "chatPreview": {
+      "you": "You",
+      "image": "📷 Photo",
+      "voice": "🎙 Voice message",
+      "empty": "Drop us a message — we'll reply right here"
+    },
+    "chatUnread": "new"
   },
   "registration": {
     "steps": {

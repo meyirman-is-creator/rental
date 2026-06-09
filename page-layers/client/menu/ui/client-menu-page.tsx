@@ -1,20 +1,23 @@
 "use client";
 
-import React, { useLayoutEffect, useMemo } from "react";
+import React, { useEffect, useLayoutEffect, useMemo } from "react";
 import {
   Car,
   ShieldCheck,
   ScrollText,
-  LogOut,
   Bell,
-  MessageCircle,
 } from "lucide-react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
-import { useLogout } from "@/features/auth/logout";
-import { useAppSelector } from "@/shared/lib/hooks";
-import { selectUser } from "@/entities/auth/session";
+import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import {
+  applyIncomingChatMessage,
+  selectUser,
+  setUnreadChat,
+} from "@/entities/auth/session";
 import type { User } from "@/entities/auth/me";
+import { fetchClientChatMessages } from "@/entities/chat-client";
+import { useChatClientNotifications } from "@/features/chat-client";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import { HeaderLangSwitcher } from "@/widgets/shared/header-lang-switcher";
@@ -22,6 +25,7 @@ import {
   MenuProfileCard,
   MenuList,
   MenuHeroStats,
+  MenuChatCard,
   type MenuListItem,
 } from "@/widgets/client/menu";
 import styles from "./client-menu-page.module.scss";
@@ -57,11 +61,74 @@ function guarantorSidebarKey(user: User | null): GuarantorSidebarKey {
   return "guarantor";
 }
 
+/** Превью последнего сообщения чата для строки меню. */
+function chatPreview(
+  user: User | null,
+  fallbacks: { image: string; voice: string; you: string },
+): string | null {
+  const m = user?.lastChatMessage;
+  if (!m) return null;
+  const body = m.body?.trim() || "";
+  let core = body;
+  if (!core) {
+    if (m.hasImage) core = fallbacks.image;
+    else if (m.hasVoice) core = fallbacks.voice;
+    else return null;
+  }
+  const trimmed = core.length > 60 ? `${core.slice(0, 60).trimEnd()}…` : core;
+  return m.fromMe ? `${fallbacks.you}: ${trimmed}` : trimmed;
+}
+
 export function ClientMenuPage() {
   const t = useTranslations("common");
-  const logout = useLogout();
+  const dispatch = useAppDispatch();
   const user = useAppSelector(selectUser);
   const { setHeader } = useClientAppHeader();
+
+  // Пока меню открыто, держим живое соединение с чатом: новые сообщения от
+  // AI/менеджера тут же обновляют превью и бейдж непрочитанных без перезапроса
+  // `/user/me`. На состояние ленты чата хук не влияет.
+  useChatClientNotifications();
+
+  // Подтягиваем последнее сообщение чата напрямую с бэка — `/user/me` может
+  // приехать со stale `last_chat_message: null`, и тогда карточка показывала бы
+  // заглушку «Напишите нам — ответим прямо здесь», даже если переписка есть.
+  // Чтобы placeholder появлялся только для реально пустых чатов, при заходе
+  // на меню делаем мини-запрос `GET /api/app/chat/messages?limit=1` и кладём
+  // ответ через тот же экшен, что и WS, — так превью получает свежий текст.
+  useEffect(() => {
+    const ac = new AbortController();
+    (async () => {
+      try {
+        const snapshot = await fetchClientChatMessages({
+          limit: 1,
+          signal: ac.signal,
+        });
+        if (ac.signal.aborted) return;
+        const latest = snapshot.messages[snapshot.messages.length - 1];
+        if (latest) {
+          dispatch(
+            applyIncomingChatMessage({
+              chatId: snapshot.chatId,
+              id: latest.id,
+              body: latest.body,
+              sender: latest.sender,
+              senderName: latest.senderName,
+              hasImage: latest.imageUrl != null,
+              hasVoice: latest.voiceDurationSeconds != null,
+              sentAt: latest.sentAt,
+            }),
+          );
+        }
+        // Серверный счётчик непрочитанных вытесняет «оптимистичный» инкремент
+        // от WS и согласован с реальным состоянием чата.
+        dispatch(setUnreadChat(snapshot.unreadCount));
+      } catch {
+        // тихо — превью обновится в следующий заход или по WS-событию.
+      }
+    })();
+    return () => ac.abort();
+  }, [dispatch]);
 
   useLayoutEffect(() => {
     setHeader({
@@ -151,11 +218,6 @@ export function ClientMenuPage() {
 
     items.push(
       {
-        label: t("sidebar.chat"),
-        icon: <MessageCircle size={20} strokeWidth={1.8} />,
-        href: "/client/chat",
-      },
-      {
         label: t("sidebar.notifications"),
         icon: <Bell size={20} strokeWidth={1.8} />,
         href: "/client/notifications",
@@ -183,6 +245,17 @@ export function ClientMenuPage() {
   const initials = getInitials(user);
   const subtitle = user?.phone || user?.email || t("sidebar.myProfile");
 
+  const chatSubtitle = useMemo(
+    () =>
+      chatPreview(user, {
+        image: t("sidebar.chatPreview.image"),
+        voice: t("sidebar.chatPreview.voice"),
+        you: t("sidebar.chatPreview.you"),
+      }),
+    [user, t],
+  );
+  const unreadChat = user?.lastChatMessage?.unreadCount ?? 0;
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.scroll}>
@@ -206,14 +279,15 @@ export function ClientMenuPage() {
             <MenuList items={menuItems} />
           </div>
 
-          <button
-            type="button"
-            className={`${styles.logoutBtn} ${styles.rise} ${styles.d4}`}
-            onClick={() => logout()}
-          >
-            <LogOut size={18} strokeWidth={1.8} />
-            <span>{t("sidebar.logout")}</span>
-          </button>
+          <div className={`${styles.rise} ${styles.d4}`}>
+            <MenuChatCard
+              label={t("sidebar.chat")}
+              subtitle={chatSubtitle}
+              unreadCount={unreadChat}
+              emptyHint={t("sidebar.chatPreview.empty")}
+              unreadLabel={t("sidebar.chatUnread")}
+            />
+          </div>
         </div>
       </div>
     </div>

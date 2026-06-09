@@ -89,6 +89,8 @@ export interface UserLastChatMessage {
   hasImage: boolean;
   hasVoice: boolean;
   sentAt: string | null;
+  /** Сколько сообщений от AI/менеджера юзер ещё не прочитал в этом чате. */
+  unreadCount: number;
 }
 
 export interface UserLastTransaction {

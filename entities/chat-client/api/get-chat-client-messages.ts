@@ -1,6 +1,7 @@
 /**
- * Дубликат `entities/chat/api/get-chat-history.ts` — отдельный клиент
- * REST-эндпоинта `/api/app/chat/history` для клиентского чата.
+ * REST-клиент `GET /api/app/chat/messages` — пагинированная история чата
+ * текущего пользователя плюс read-маркер (`last_read_message_id`) и счётчик
+ * непрочитанных от AI/менеджера. Заменяет deprecated `/app/chat/history`.
  */
 
 import { getAccessToken } from "@/entities/auth/session";
@@ -21,18 +22,22 @@ interface RawMessage {
   channel_message_id?: unknown;
 }
 
-interface RawHistoryResponse {
+interface RawMessagesResponse {
   chat_id?: unknown;
   items?: unknown;
   total_count?: unknown;
   has_more?: unknown;
+  last_read_message_id?: unknown;
+  unread_count?: unknown;
 }
 
-export interface ChatClientHistoryResult {
+export interface ChatClientMessagesResult {
   chatId: string | null;
   messages: ChatClientMessage[];
   totalCount: number;
   hasMore: boolean;
+  lastReadMessageId: string | null;
+  unreadCount: number;
 }
 
 function str(v: unknown): string | null {
@@ -71,15 +76,22 @@ function mapMessage(raw: RawMessage): ChatClientMessage | null {
   };
 }
 
-export async function fetchClientChatHistory(
+export async function fetchClientChatMessages(
   options: { limit?: number; offset?: number; signal?: AbortSignal } = {},
-): Promise<ChatClientHistoryResult> {
+): Promise<ChatClientMessagesResult> {
   const token = getAccessToken();
   if (!token) {
-    return { chatId: null, messages: [], totalCount: 0, hasMore: false };
+    return {
+      chatId: null,
+      messages: [],
+      totalCount: 0,
+      hasMore: false,
+      lastReadMessageId: null,
+      unreadCount: 0,
+    };
   }
   const { limit = 50, offset = 0, signal } = options;
-  const url = new URL(`${getAiAgentOrigin()}/app/chat/history`);
+  const url = new URL(`${getAiAgentOrigin()}/app/chat/messages`);
   url.searchParams.set("limit", String(limit));
   url.searchParams.set("offset", String(offset));
 
@@ -92,9 +104,9 @@ export async function fetchClientChatHistory(
     signal,
   });
   if (!res.ok) {
-    throw new Error(`chat history: ${res.status}`);
+    throw new Error(`chat messages: ${res.status}`);
   }
-  const raw = (await res.json()) as RawHistoryResponse;
+  const raw = (await res.json()) as RawMessagesResponse;
   const rawItems = Array.isArray(raw.items) ? (raw.items as RawMessage[]) : [];
   const messages: ChatClientMessage[] = [];
   for (const item of rawItems) {
@@ -106,5 +118,7 @@ export async function fetchClientChatHistory(
     messages,
     totalCount: num(raw.total_count) ?? messages.length,
     hasMore: Boolean(raw.has_more),
+    lastReadMessageId: str(raw.last_read_message_id),
+    unreadCount: Math.max(0, num(raw.unread_count) ?? 0),
   };
 }

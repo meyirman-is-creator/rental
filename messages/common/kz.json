@@ -85,7 +85,14 @@
     "language": "Тіл",
     "logout": "Шығу",
     "openMenu": "Мәзірді ашу",
-    "closeMenu": "Мәзірді жабу"
+    "closeMenu": "Мәзірді жабу",
+    "chatPreview": {
+      "you": "Сіз",
+      "image": "📷 Фото",
+      "voice": "🎙 Дауыстық хабарлама",
+      "empty": "Жазыңыз — осы жерден жауап береміз"
+    },
+    "chatUnread": "жаңа"
   },
   "registration": {
     "steps": {

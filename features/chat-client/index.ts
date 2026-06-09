@@ -1,4 +1,5 @@
 export { useChatClientSocket } from "./connect/hooks/use-chat-client-socket";
+export { useChatClientNotifications } from "./notify/hooks/use-chat-client-notifications";
 export {
   connectChatClientSocket,
   type ChatClientServerMessage,

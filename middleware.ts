@@ -25,14 +25,25 @@ interface MeData {
   isCertificatesUploaded: boolean;
   email: string | null;
   role: string | null;
-  /** transaction_type последней транзакции — нужен чтобы понять, выдан ли бонус. */
+  /**
+   * `transaction_type` последней транзакции — `null`, если в кошельке ещё не
+   * было ни одной операции. Сам тип нас не интересует: важен лишь факт, что
+   * у юзера есть хоть одна транзакция (тогда `/finish` уже пройден).
+   */
   lastTransactionType: string | null;
 }
 
-const DOCS_BONUS_TRANSACTION_TYPE = "support_bonus_granted";
-
-function hasClaimedDocumentsBonus(me: MeData): boolean {
-  return me.lastTransactionType === DOCS_BONUS_TRANSACTION_TYPE;
+/**
+ * True, если юзер уже миновал экран `/auth/upload-document/finish`.
+ *
+ * Сигнал — наличие любой транзакции кошелька. Логика: первой транзакцией
+ * после онбординга бэкенд создаёт `support_bonus_granted`; всё, что после
+ * (`rent_minute_charge`, `wallet_topup`, …), тоже означает, что бонусный
+ * экран был пройден. Поэтому достаточно проверить, что `last_transaction`
+ * вообще есть — конкретный `transaction_type` значения не имеет.
+ */
+function hasMovedPastBonusScreen(me: MeData): boolean {
+  return me.lastTransactionType !== null;
 }
 
 interface MeCacheExtended extends MeData {
@@ -232,7 +243,7 @@ export async function middleware(request: NextRequest) {
 
   if (pathname.startsWith("/auth/upload-document/finish")) {
     // Бонус уже выдан — пользователь не должен попадать обратно на /finish.
-    if (hasClaimedDocumentsBonus(me)) {
+    if (hasMovedPastBonusScreen(me)) {
       const target = isMechanicAreaRole(me.role)
         ? "/mechanic/vehicles/map"
         : "/client/vehicles/map";
@@ -278,7 +289,7 @@ export async function middleware(request: NextRequest) {
 
   if (pathname.startsWith("/auth")) {
     // Если бонус уже забран — не возвращаем пользователя на /finish, ведём в основное приложение.
-    if (hasClaimedDocumentsBonus(me)) {
+    if (hasMovedPastBonusScreen(me)) {
       const target = isMechanicAreaRole(me.role)
         ? "/mechanic/vehicles/map"
         : "/client/vehicles/map";

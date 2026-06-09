@@ -1,0 +1,133 @@
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  padding-bottom: 24px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.row {
+  display: flex;
+  width: 100%;
+}
+
+.rowOwn {
+  justify-content: flex-end;
+}
+
+.rowAi {
+  justify-content: flex-start;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 14px 9px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  min-height: 44px;
+}
+
+.bubbleOwn {
+  background: linear-gradient(
+    100deg,
+    var(--accent-tint, rgba(255, 122, 0, 0.18)) 30%,
+    rgba(255, 122, 0, 0.28) 50%,
+    var(--accent-tint, rgba(255, 122, 0, 0.18)) 70%
+  );
+  background-size: 200% 100%;
+  border-bottom-right-radius: 6px;
+  animation: chatSkeletonShimmer 1.4s ease-in-out infinite;
+}
+
+.bubbleAi {
+  background: linear-gradient(
+    100deg,
+    var(--surface-2) 30%,
+    var(--surface) 50%,
+    var(--surface-2) 70%
+  );
+  background-size: 200% 100%;
+  border-color: var(--line);
+  border-bottom-left-radius: 6px;
+  animation: chatSkeletonShimmer 1.4s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .bubbleAi {
+  background: linear-gradient(
+    100deg,
+    #141414 30%,
+    #1c1c1c 50%,
+    #141414 70%
+  );
+  background-size: 200% 100%;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+:global([data-theme="dark"]) .bubbleOwn {
+  background: linear-gradient(
+    100deg,
+    rgba(255, 122, 0, 0.18) 30%,
+    rgba(255, 122, 0, 0.34) 50%,
+    rgba(255, 122, 0, 0.18) 70%
+  );
+  background-size: 200% 100%;
+}
+
+.sender {
+  display: block;
+  width: 38%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.12);
+}
+
+:global([data-theme="dark"]) .sender {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.line {
+  display: block;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.bubbleOwn .line {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+:global([data-theme="dark"]) .bubbleAi .line {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.meta {
+  display: block;
+  align-self: flex-end;
+  width: 42px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  margin-top: 2px;
+}
+
+.bubbleOwn .meta {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+:global([data-theme="dark"]) .bubbleAi .meta {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes chatSkeletonShimmer {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
