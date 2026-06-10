@@ -1,3 +1,9 @@
+/* Высота фиксированного MechanicBottomNav — composer должен сидеть НАД ним.
+   Синхронно с widgets/mechanic/navbar/.../mechanic-bottom-nav.module.scss
+   (`position: fixed; inset: auto 0 0 0`). У клиентского лейаута navbar
+   живёт в flex-потоке, поэтому там padding не нужен. */
+$bottom-nav-h: 72px;
+
 .headerBackBtn {
   width: 38px;
   height: 38px;
@@ -60,6 +66,9 @@
       transparent 60%
     ),
     var(--bg);
+  /* Резервируем место под фиксированный MechanicBottomNav, иначе composer
+     уходит под него и input не виден (как было на скрине). */
+  padding-bottom: calc(#{$bottom-nav-h} + env(safe-area-inset-bottom, 0px));
 }
 
 :global([data-theme="dark"]) .wrapper {
