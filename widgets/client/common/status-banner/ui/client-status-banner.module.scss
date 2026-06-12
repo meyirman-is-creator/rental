@@ -1,0 +1,441 @@
+/* Высота фиксированного MechanicBottomNav/ClientBottomNav синхронна
+   с widgets/mechanic/navbar и app/client/layout. */
+$bottom-nav-h: 72px;
+
+.wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(#{$bottom-nav-h} + env(safe-area-inset-bottom, 0px));
+  z-index: 49; /* выше контента, ниже navBar (50) */
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 max(8px, env(safe-area-inset-left)) 0 max(8px, env(safe-area-inset-right));
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+/* ─── Strip (свёрнутый) ───────────────────────────────── */
+
+.stripRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  /* Длинный заголовок может занять 2–3 строки. Центруем по вертикали,
+     чтобы при одной строке всё было симметрично, при многих — иконка
+     и CTA визуально удерживали середину текстового блока. */
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 14px 12px 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  color: var(--text-1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 -14px 32px -18px rgba(0, 0, 0, 0.22);
+  transition: background 0.18s ease, border-color 0.18s ease;
+
+  &:hover {
+    background: var(--surface-2);
+  }
+}
+
+:global([data-theme="dark"]) .stripRow {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -16px 38px -20px rgba(0, 0, 0, 0.6);
+
+  &:hover {
+    background: #1c1c1c;
+  }
+}
+
+.strip {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 4px;
+}
+
+.iconPill {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.iconPulse {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: statusBannerPulse 1.6s infinite;
+}
+
+@keyframes statusBannerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iconPulse {
+    animation: none;
+  }
+}
+
+.stripTitle {
+  min-width: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.35;
+  color: var(--text-1);
+  /* Заголовок ВСЕГДА виден целиком — без обрезаний. Полоса (.stripRow)
+     растёт вверх настолько, насколько надо. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+:global([data-theme="dark"]) .stripTitle {
+  color: #fafafa;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  max-width: 44vw;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: -0.005em;
+  text-align: center;
+  /* Длинные CTA («Перезагрузить документы») переносим на 2 строки,
+     чтобы заголовок не сжимался ещё сильнее. */
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.2;
+  transition: background 0.15s ease, transform 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ─── Тона ──────────────────────────────────────────────
+   Каждый тон рисует strip-line, фоновый градиент строки, halo-тень,
+   icon-pill, пульс-точку, заголовок (на цветной поверхности тёмный
+   текст уже даёт нужный контраст) и CTA-кнопку. Тени анимируются
+   через собственный keyframes для каждого тона, чтобы сохранить
+   характер «дышащего» света и в то же время отвечать смыслу варианта. */
+
+/* ── accent — оранжевый (модерация: ждём, но без алармы) ────────────── */
+.tone_accent {
+  .stripRow {
+    border-color: rgba(255, 122, 0, 0.55);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 122, 0, 0.08) 0%,
+        rgba(255, 122, 0, 0) 60%
+      ),
+      var(--surface);
+    box-shadow:
+      0 -14px 36px -16px rgba(255, 122, 0, 0.6),
+      0 -6px 16px -10px rgba(255, 122, 0, 0.5),
+      0 -1px 0 0 rgba(255, 122, 0, 0.3);
+    animation: statusBannerPulseAccent 2.4s ease-in-out infinite;
+  }
+  .strip {
+    background: var(--accent, #ff7a00);
+    box-shadow: 0 0 10px rgba(255, 122, 0, 0.65);
+  }
+  .iconPill {
+    background: var(--accent-tint, rgba(255, 122, 0, 0.12));
+    color: var(--accent, #ff7a00);
+    box-shadow: inset 0 0 0 1px rgba(255, 122, 0, 0.22);
+  }
+  .iconPulse {
+    color: var(--accent, #ff7a00);
+  }
+  .stripTitle {
+    color: #1a1a1a;
+  }
+  .ctaLink {
+    color: #ffffff;
+    background: var(--accent, #ff7a00);
+    box-shadow: 0 6px 18px -8px rgba(255, 122, 0, 0.55);
+
+    &:hover {
+      background: var(--accent-pressed, #e36b00);
+    }
+  }
+}
+
+:global([data-theme="dark"]) .tone_accent {
+  .stripRow {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 122, 0, 0.16) 0%,
+        rgba(255, 122, 0, 0) 60%
+      ),
+      #141414;
+  }
+  .iconPill {
+    background: rgba(255, 122, 0, 0.2);
+  }
+  .stripTitle {
+    color: #fff;
+  }
+}
+
+@keyframes statusBannerPulseAccent {
+  0%,
+  100% {
+    box-shadow:
+      0 -14px 36px -16px rgba(255, 122, 0, 0.6),
+      0 -6px 16px -10px rgba(255, 122, 0, 0.5),
+      0 -1px 0 0 rgba(255, 122, 0, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 -16px 44px -14px rgba(255, 122, 0, 0.8),
+      0 -8px 22px -8px rgba(255, 122, 0, 0.65),
+      0 -1px 0 0 rgba(255, 122, 0, 0.45);
+  }
+}
+
+/* ── danger — красный (REJECTFIRST, REJECTSECOND: «доступ закрыт») ──── */
+.tone_danger {
+  .stripRow {
+    border-color: rgba(255, 26, 26, 0.55);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 26, 26, 0.07) 0%,
+        rgba(255, 26, 26, 0) 60%
+      ),
+      var(--surface);
+    box-shadow:
+      0 -14px 36px -16px rgba(255, 26, 26, 0.6),
+      0 -6px 16px -10px rgba(255, 26, 26, 0.5),
+      0 -1px 0 0 rgba(255, 26, 26, 0.3);
+    animation: statusBannerPulseDanger 2.4s ease-in-out infinite;
+  }
+  .strip {
+    background: #ff1a1a;
+    box-shadow: 0 0 10px rgba(255, 26, 26, 0.65);
+  }
+  .iconPill {
+    background: rgba(255, 26, 26, 0.12);
+    color: #d40000;
+    box-shadow: inset 0 0 0 1px rgba(255, 26, 26, 0.22);
+  }
+  .iconPulse {
+    color: #ff1a1a;
+  }
+  .stripTitle {
+    color: #1a1a1a;
+  }
+  .ctaLink {
+    color: #ffffff;
+    background: #ff1a1a;
+    box-shadow: 0 6px 18px -8px rgba(255, 26, 26, 0.55);
+
+    &:hover {
+      background: #d40000;
+    }
+  }
+}
+
+:global([data-theme="dark"]) .tone_danger {
+  .stripRow {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 51, 51, 0.14) 0%,
+        rgba(255, 51, 51, 0) 60%
+      ),
+      #141414;
+  }
+  .strip {
+    background: #ff3333;
+    box-shadow: 0 0 12px rgba(255, 51, 51, 0.7);
+  }
+  .iconPill {
+    background: rgba(255, 51, 51, 0.2);
+    color: #ffaaaa;
+    box-shadow: inset 0 0 0 1px rgba(255, 51, 51, 0.3);
+  }
+  .iconPulse {
+    color: #ff3333;
+  }
+  .stripTitle {
+    color: #fff;
+  }
+  .ctaLink {
+    background: #ff3333;
+    box-shadow: 0 6px 20px -8px rgba(255, 51, 51, 0.6);
+
+    &:hover {
+      background: #ff1a1a;
+    }
+  }
+}
+
+@keyframes statusBannerPulseDanger {
+  0%,
+  100% {
+    box-shadow:
+      0 -14px 36px -16px rgba(255, 26, 26, 0.6),
+      0 -6px 16px -10px rgba(255, 26, 26, 0.5),
+      0 -1px 0 0 rgba(255, 26, 26, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 -16px 44px -14px rgba(255, 26, 26, 0.8),
+      0 -8px 22px -8px rgba(255, 26, 26, 0.65),
+      0 -1px 0 0 rgba(255, 26, 26, 0.45);
+  }
+}
+
+/* ── info — синий (REJECTFIRSTDOC: исправь и продолжи) ─────────────── */
+.tone_info {
+  .stripRow {
+    border-color: rgba(37, 99, 235, 0.55);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(37, 99, 235, 0.08) 0%,
+        rgba(37, 99, 235, 0) 60%
+      ),
+      var(--surface);
+    box-shadow:
+      0 -14px 36px -16px rgba(37, 99, 235, 0.6),
+      0 -6px 16px -10px rgba(37, 99, 235, 0.5),
+      0 -1px 0 0 rgba(37, 99, 235, 0.3);
+    animation: statusBannerPulseInfo 2.4s ease-in-out infinite;
+  }
+  .strip {
+    background: #2563eb;
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.65);
+  }
+  .iconPill {
+    background: rgba(37, 99, 235, 0.12);
+    color: #1d4ed8;
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.22);
+  }
+  .iconPulse {
+    color: #2563eb;
+  }
+  .stripTitle {
+    color: #1a1a1a;
+  }
+  .ctaLink {
+    color: #ffffff;
+    background: #2563eb;
+    box-shadow: 0 6px 18px -8px rgba(37, 99, 235, 0.55);
+
+    &:hover {
+      background: #1d4ed8;
+    }
+  }
+}
+
+:global([data-theme="dark"]) .tone_info {
+  .stripRow {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(96, 165, 250, 0.16) 0%,
+        rgba(96, 165, 250, 0) 60%
+      ),
+      #141414;
+  }
+  .strip {
+    background: #60a5fa;
+    box-shadow: 0 0 12px rgba(96, 165, 250, 0.7);
+  }
+  .iconPill {
+    background: rgba(96, 165, 250, 0.22);
+    color: #bfdbfe;
+    box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.3);
+  }
+  .iconPulse {
+    color: #60a5fa;
+  }
+  .stripTitle {
+    color: #fff;
+  }
+  .ctaLink {
+    background: #60a5fa;
+    color: #0a0a0a;
+    box-shadow: 0 6px 20px -8px rgba(96, 165, 250, 0.6);
+
+    &:hover {
+      background: #93c5fd;
+    }
+  }
+}
+
+@keyframes statusBannerPulseInfo {
+  0%,
+  100% {
+    box-shadow:
+      0 -14px 36px -16px rgba(37, 99, 235, 0.6),
+      0 -6px 16px -10px rgba(37, 99, 235, 0.5),
+      0 -1px 0 0 rgba(37, 99, 235, 0.3);
+  }
+  50% {
+    box-shadow:
+      0 -16px 44px -14px rgba(37, 99, 235, 0.8),
+      0 -8px 22px -8px rgba(37, 99, 235, 0.65),
+      0 -1px 0 0 rgba(37, 99, 235, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tone_accent .stripRow,
+  .tone_danger .stripRow,
+  .tone_info .stripRow {
+    animation: none;
+  }
+}

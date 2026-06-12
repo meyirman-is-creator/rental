@@ -47,10 +47,14 @@
     "tariff": "Tariff",
     "phone": "Phone",
     "openRental": "Open rental",
-    "photosAfter": "Photos after rental"
+    "photosAfter": "Photos after rental",
+    "endTitle": "Rental ends",
+    "endWithBalance": "Adjusted for remaining balance",
+    "packageEnd": "Package until",
+    "overtime": "Overtime"
   },
   "projection": {
-    "title": "Free at",
+    "title": "Rental ends",
     "freesAt": "Free at {time}"
   },
   "actions": {

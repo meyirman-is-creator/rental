@@ -88,27 +88,15 @@ export function VehicleSheet({
     >
       <div className={styles.top}>
         <div className={styles.dragHandle} aria-hidden />
-        <button
-          type="button"
-          className={styles.expandBtn}
-          onClick={onExpandToggle}
-          aria-label={expanded ? t("collapse") : t("expand")}
-        >
-          {expanded ? (
-            <MdKeyboardArrowDown size={26} aria-hidden />
-          ) : (
-            <MdKeyboardArrowUp size={26} aria-hidden />
-          )}
-        </button>
-        <button
-          type="button"
-          className={styles.closeBtn}
-          onClick={onClose}
-          aria-label={t("close")}
-        >
-          <MdClose size={20} aria-hidden />
-        </button>
       </div>
+      <button
+        type="button"
+        className={styles.closeBtn}
+        onClick={onClose}
+        aria-label={t("close")}
+      >
+        <MdClose size={20} aria-hidden />
+      </button>
 
       <div className={styles.body}>
         <PhotoSlider photos={vehicle.photos} alt={vehicle.name} />
@@ -141,10 +129,14 @@ export function VehicleSheet({
         ) : null}
 
         {vehicle.currentRenterDetails ? (
-          <RenterBlock renter={vehicle.currentRenterDetails} />
-        ) : null}
-
-        {vehicle.rentalProjection ? (
+          <RenterBlock
+            renter={vehicle.currentRenterDetails}
+            projection={vehicle.rentalProjection}
+          />
+        ) : vehicle.rentalProjection ? (
+          /* Аренда без деталей арендатора (старые/неполные данные) —
+             падаем на отдельный блок проекции, чтобы инфо о времени
+             всё равно показывалось. */
           <RentalProjectionBlock projection={vehicle.rentalProjection} />
         ) : null}
 

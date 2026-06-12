@@ -47,10 +47,14 @@
     "tariff": "Тариф",
     "phone": "Телефон",
     "openRental": "Жалдауды ашу",
-    "photosAfter": "Жалдаудан кейінгі суреттер"
+    "photosAfter": "Жалдаудан кейінгі суреттер",
+    "endTitle": "Жалдау аяқталуы",
+    "endWithBalance": "Шоттағы балансты ескере отырып",
+    "packageEnd": "Тариф бойынша",
+    "overtime": "Овертайм"
   },
   "projection": {
-    "title": "Босайды",
+    "title": "Жалдау аяқталуы",
     "freesAt": "{time} босайды"
   },
   "actions": {

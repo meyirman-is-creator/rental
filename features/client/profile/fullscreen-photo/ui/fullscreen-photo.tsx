@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { MdClose } from "react-icons/md";
-import { getImageUrl } from "@/shared/utils/imageUtils";
+import { MdClose, MdOpenInNew } from "react-icons/md";
+import { getImageUrl, isPdfUrl } from "@/shared/utils/imageUtils";
 import styles from "./fullscreen-photo.module.scss";
 
 export interface FullscreenPhotoProps {
@@ -49,6 +49,7 @@ export function FullscreenPhoto({
   if (!open || !url?.trim() || !mounted) return null;
 
   const src = getImageUrl(url) ?? url;
+  const isPdf = isPdfUrl(url);
 
   const node = (
     <div
@@ -64,6 +65,17 @@ export function FullscreenPhoto({
         ) : (
           <span className={styles.title} aria-hidden />
         )}
+        {isPdf ? (
+          <a
+            href={src}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.openExternalBtn}
+            aria-label={closeAriaLabel}
+          >
+            <MdOpenInNew size={22} aria-hidden />
+          </a>
+        ) : null}
         <button
           type="button"
           className={styles.closeBtn}
@@ -73,15 +85,24 @@ export function FullscreenPhoto({
           <MdClose size={26} aria-hidden />
         </button>
       </div>
-      <button
-        type="button"
-        className={styles.body}
-        onClick={onClose}
-        aria-label={closeAriaLabel}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" className={styles.image} draggable={false} />
-      </button>
+      {isPdf ? (
+        /* PDF читается во встроенном viewer'е браузера. Клик-в-сторону
+           закрытия здесь не работает — закрыть можно крестиком или Esc,
+           иначе iframe съел бы клик внутри документа. */
+        <div className={styles.pdfBody}>
+          <iframe src={src} title={title ?? ""} className={styles.pdfFrame} />
+        </div>
+      ) : (
+        <button
+          type="button"
+          className={styles.body}
+          onClick={onClose}
+          aria-label={closeAriaLabel}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt="" className={styles.image} draggable={false} />
+        </button>
+      )}
     </div>
   );
 

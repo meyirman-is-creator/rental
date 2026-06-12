@@ -47,10 +47,14 @@
     "tariff": "费率",
     "phone": "电话",
     "openRental": "打开租赁",
-    "photosAfter": "租赁后照片"
+    "photosAfter": "租赁后照片",
+    "endTitle": "租期结束",
+    "endWithBalance": "已考虑账户余额",
+    "packageEnd": "套餐至",
+    "overtime": "超时"
   },
   "projection": {
-    "title": "可用时间",
+    "title": "租期结束",
     "freesAt": "{time} 可用"
   },
   "actions": {

@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2, Eye } from "lucide-react";
-import { getImageUrl } from "@/shared/utils/imageUtils";
+import { CheckCircle2, Eye, FileText } from "lucide-react";
+import { getImageUrl, isPdfUrl } from "@/shared/utils/imageUtils";
 import styles from "./doc-thumb.module.scss";
 
 export interface DocThumbProps {
@@ -19,14 +19,40 @@ export function DocThumb({
   openPhotoAriaLabel,
 }: DocThumbProps) {
   const src = getImageUrl(url);
+  const isPdf = isPdfUrl(url);
+
+  // PDF-превью: первую страницу показываем через <iframe> с подавленным
+  // PDF-toolbar'ом, плюс ставим бейдж "PDF" сверху. iframe — `aria-hidden`
+  // и без своего фокуса, чтобы по клику отрабатывала кнопка Eye, а не
+  // встроенный PDF-viewer.
+  const renderPreview = () => {
+    if (!src) return <span className={styles.thumbPlaceholder} aria-hidden />;
+    if (isPdf) {
+      return (
+        <>
+          <iframe
+            src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+            title=""
+            className={styles.thumbPdf}
+            aria-hidden
+            tabIndex={-1}
+          />
+          <span className={styles.pdfBadge} aria-hidden>
+            <FileText size={small ? 11 : 12} strokeWidth={2} />
+            PDF
+          </span>
+        </>
+      );
+    }
+    return (
+      /* eslint-disable-next-line @next/next/no-img-element */
+      <img src={src} alt="" className={styles.thumbImg} />
+    );
+  };
+
   return (
     <div className={`${styles.thumb} ${small ? styles.thumbSmall : ""}`}>
-      {src ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={src} alt="" className={styles.thumbImg} />
-      ) : (
-        <span className={styles.thumbPlaceholder} aria-hidden />
-      )}
+      {renderPreview()}
       {url && onOpenClick && (
         <button
           type="button"

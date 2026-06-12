@@ -14,9 +14,25 @@ export {
   mapUserMeToMiddlewareMe,
 } from "./lib/map-user-me";
 
+export {
+  hasAnyGuarantor,
+  isMvdApproved,
+  isMvdPending,
+  hasGuarantorButMvdPending,
+  hasActiveAccess,
+} from "./lib/user-access";
+
+export {
+  connectUserStatusSocket,
+  type UserStatusSocketHandle,
+  type UserStatusSocketHandlers,
+} from "./api/connect-user-status-socket";
+
 export type {
   User,
   Application,
+  ApplicationStageStatus,
+  UserApplicationSnapshot,
   RegistrationInfo,
   GetMeWithServerTimeResult,
   UserLastInspection,
