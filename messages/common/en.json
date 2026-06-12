@@ -94,6 +94,22 @@
     },
     "chatUnread": "new"
   },
+  "statusBanner": {
+    "pendingToFirstStatusBannerTitle": "Your data is under review.",
+    "pendingToFirstStatusBannerSubtitle": "Document verification takes from 5 minutes to 6 hours.",
+    "accelerateVerification": "Speed up verification",
+    "financialRejectionTitle": "Your documents did not pass verification.",
+    "financialRejectionMessage": "Use the Guarantor option",
+    "goToGuarantor": "Go to Guarantor",
+    "documentRejectionTitle": "Document rejection",
+    "documentRejectionMessage": "Your documents did not pass verification. Please upload correct documents.",
+    "documentReuploadCta": "Re-upload documents",
+    "mvdRejectionTitle": "MVD rejection",
+    "mvdRejectionMessage": "You have been denied access to the service. Phone number and IIN are blocked.",
+    "rejectionReason": "Rejection reason",
+    "expand": "Details",
+    "close": "Close"
+  },
   "registration": {
     "steps": {
       "enterPhone": "Phone",

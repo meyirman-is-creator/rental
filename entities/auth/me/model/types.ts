@@ -77,6 +77,25 @@ export interface User {
   lastInspection: UserLastInspection | null;
   /** Последнее сообщение в чате пользователя (из azv-ai-agent). */
   lastChatMessage: UserLastChatMessage | null;
+  /**
+   * «Сырой» снимок заявки из `/api/v2/auth/user/me.application` — нужен
+   * `UserStatusBanner`'у: даёт раздельные `financierStatus` / `mvdStatus`
+   * и причину отказа, которых нет в агрегатах `applicationStatus` и
+   * `applicationRejected` выше.
+   */
+  application: UserApplicationSnapshot | null;
+}
+
+export type ApplicationStageStatus = "pending" | "approved" | "rejected";
+
+export interface UserApplicationSnapshot {
+  financierStatus: ApplicationStageStatus | null;
+  mvdStatus: ApplicationStageStatus | null;
+  financierApprovedAt: string | null;
+  financierRejectedAt: string | null;
+  mvdApprovedAt: string | null;
+  mvdRejectedAt: string | null;
+  reason: string | null;
 }
 
 export interface UserLastChatMessage {

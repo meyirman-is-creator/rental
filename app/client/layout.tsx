@@ -18,6 +18,7 @@ import {
   useClientAppHeader,
 } from "@/shared/lib/client-app-header";
 import { ClientMapSupports } from "@/widgets/client/supports";
+import { ClientStatusBanner } from "@/widgets/client/common/status-banner";
 import styles from "./layout.module.scss";
 
 function ClientAppHeaderBar() {
@@ -63,7 +64,13 @@ export default function ClientLayout({
       <ClientAppHeaderProvider>
         {!isRentalFlow && !isListActive && !isMapActive && <ClientAppHeaderBar />}
 
-        <main className={styles.content}>{children}</main>
+        <main
+          className={`${styles.content} ${isMapActive ? styles.contentOnMap : ""}`}
+        >
+          {children}
+        </main>
+
+        {!isRentalFlow && <ClientStatusBanner />}
 
         {!isRentalFlow && (
           <nav className={styles.bottomNav}>

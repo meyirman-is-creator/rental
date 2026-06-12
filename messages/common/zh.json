@@ -94,6 +94,22 @@
     },
     "chatUnread": "条新消息"
   },
+  "statusBanner": {
+    "pendingToFirstStatusBannerTitle": "您的数据正在审核中。",
+    "pendingToFirstStatusBannerSubtitle": "文件审核大约需要5分钟至6小时。",
+    "accelerateVerification": "加快审核",
+    "financialRejectionTitle": "您的文件未通过审核。",
+    "financialRejectionMessage": "请使用「担保人」选项",
+    "goToGuarantor": "转到担保人",
+    "documentRejectionTitle": "文件拒绝",
+    "documentRejectionMessage": "您的文件未通过验证。请上传正确的文件。",
+    "documentReuploadCta": "重新上传文件",
+    "mvdRejectionTitle": "内务部拒绝",
+    "mvdRejectionMessage": "您被拒绝访问服务。电话号码和个人识别号已被阻止。",
+    "rejectionReason": "拒绝原因",
+    "expand": "详情",
+    "close": "关闭"
+  },
   "registration": {
     "steps": {
       "enterPhone": "手机",

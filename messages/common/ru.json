@@ -94,6 +94,22 @@
     },
     "chatUnread": "новых"
   },
+  "statusBanner": {
+    "pendingToFirstStatusBannerTitle": "Ваши данные проходят модерацию.",
+    "pendingToFirstStatusBannerSubtitle": "Проверка документов занимает от 5 минут до 6 часов.",
+    "accelerateVerification": "Ускорить проверку",
+    "financialRejectionTitle": "Ваши документы не прошли проверку.",
+    "financialRejectionMessage": "Воспользуйтесь опцией «гарант»",
+    "goToGuarantor": "Перейти к Гарант",
+    "documentRejectionTitle": "Отказ по документам",
+    "documentRejectionMessage": "Ваши документы не прошли проверку. Пожалуйста, загрузите корректные документы.",
+    "documentReuploadCta": "Перезагрузить документы",
+    "mvdRejectionTitle": "Отказ МВД",
+    "mvdRejectionMessage": "Вам отказали в доступе к сервису. Номер телефона и ИИН заблокированы.",
+    "rejectionReason": "Причина отказа",
+    "expand": "Подробнее",
+    "close": "Закрыть"
+  },
   "registration": {
     "steps": {
       "enterPhone": "Телефон",

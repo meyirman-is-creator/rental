@@ -60,12 +60,26 @@ export function ClientVehicleDetailSheet({
     [expanded, onExpandToggle, onClose]
   );
 
+  const handleSheetClick = useCallback(
+    (e: React.MouseEvent) => {
+      if (expanded) return;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest("button, label, a, input, select, textarea, [data-no-expand]")) {
+        return;
+      }
+      onExpandToggle();
+    },
+    [expanded, onExpandToggle]
+  );
+
   return (
     <div
       ref={sheetRef}
       className={cn(styles.bottomSheet, expanded && styles.bottomSheetExpanded)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
+      onClick={handleSheetClick}
     >
       <div className={styles.sheetTop}>
         <div className={styles.dragHandle} />
@@ -91,7 +105,7 @@ export function ClientVehicleDetailSheet({
         </button>
       </div>
 
-      <ClientVehicleDetail car={car} layout="sheet" />
+      <ClientVehicleDetail car={car} layout="sheet" expanded={expanded} />
     </div>
   );
 }

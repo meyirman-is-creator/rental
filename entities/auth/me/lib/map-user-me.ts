@@ -1,7 +1,9 @@
 import type {
   Application,
+  ApplicationStageStatus,
   RegistrationInfo,
   User,
+  UserApplicationSnapshot,
   UserLastChatMessage,
   UserLastInspection,
   UserLastInspectionStatus,
@@ -193,6 +195,26 @@ export function mapUserMePayload(raw: Record<string, any>): User {
     lastInspectionEndAt: str(raw.last_inspection_end_at),
     lastInspection: mapLastInspection(raw.last_inspection),
     lastChatMessage: mapLastChatMessage(raw.last_chat_message),
+    application: mapApplicationSnapshot(raw.application),
+  };
+}
+
+function normalizeStage(v: unknown): ApplicationStageStatus | null {
+  const s = (typeof v === "string" ? v : "").toLowerCase();
+  return s === "pending" || s === "approved" || s === "rejected" ? s : null;
+}
+
+function mapApplicationSnapshot(raw: unknown): UserApplicationSnapshot | null {
+  if (raw == null || typeof raw !== "object") return null;
+  const r = raw as Record<string, any>;
+  return {
+    financierStatus: normalizeStage(r.financier_status),
+    mvdStatus: normalizeStage(r.mvd_status),
+    financierApprovedAt: str(r.financier_approved_at),
+    financierRejectedAt: str(r.financier_rejected_at),
+    mvdApprovedAt: str(r.mvd_approved_at),
+    mvdRejectedAt: str(r.mvd_rejected_at),
+    reason: str(r.reason),
   };
 }
 

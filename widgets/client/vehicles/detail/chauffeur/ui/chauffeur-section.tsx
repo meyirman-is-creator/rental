@@ -24,6 +24,7 @@ import styles from "./chauffeur-section.module.scss";
 type Props = {
   car: Car;
   layout: DetailLayout;
+  expanded?: boolean;
 };
 
 function pluralHoursRu(n: number): string {
@@ -43,7 +44,7 @@ function bodyguardNounRu(count: number): string {
   return "телохранителей";
 }
 
-export function ChauffeurSection({ car, layout }: Props) {
+export function ChauffeurSection({ car, layout, expanded = true }: Props) {
   const t = useTranslations("clientMap.chauffeur");
   const locale = useLocale();
   const bill = useChauffeurBill(car);
@@ -72,10 +73,12 @@ export function ChauffeurSection({ car, layout }: Props) {
   if (!pricing.showHourlyTab && !pricing.show12Tab) {
     return (
       <>
-        <div className={styles.section}>
-          <ChauffeurHint text={pricing.ch.chauffeur_detail_hint_text ?? t("calcIntro")} />
-          <ChauffeurIncluded />
-        </div>
+        {expanded && (
+          <div className={styles.section}>
+            <ChauffeurHint text={pricing.ch.chauffeur_detail_hint_text ?? t("calcIntro")} />
+            <ChauffeurIncluded />
+          </div>
+        )}
         <ChauffeurCta
           total={0}
           managerPhone={pricing.ch.chauffeur_manager_phone}
@@ -127,33 +130,37 @@ export function ChauffeurSection({ car, layout }: Props) {
           />
         )}
 
-        <ChauffeurContent>
-          <ChauffeurTimeSelector
-            kind={pricing.effectiveKind}
-            units={bill.units}
-            min={pricing.minUnits}
-            max={pricing.maxUnits}
-            onChange={bill.setUnits}
-          />
+        {expanded && (
+          <>
+            <ChauffeurContent>
+              <ChauffeurTimeSelector
+                kind={pricing.effectiveKind}
+                units={bill.units}
+                min={pricing.minUnits}
+                max={pricing.maxUnits}
+                onChange={bill.setUnits}
+              />
 
-          {pricing.showBodyguardOption && (
-            <ChauffeurBodyguard
-              enabled={bill.bodyguardOn}
-              onToggle={bill.setBodyguardOn}
-              count={bill.bodyguardCount}
-              min={pricing.bgCountMin}
-              max={pricing.bgCountMax}
-              onCountChange={bill.setBodyguardCount}
-            />
-          )}
+              {pricing.showBodyguardOption && (
+                <ChauffeurBodyguard
+                  enabled={bill.bodyguardOn}
+                  onToggle={bill.setBodyguardOn}
+                  count={bill.bodyguardCount}
+                  min={pricing.bgCountMin}
+                  max={pricing.bgCountMax}
+                  onCountChange={bill.setBodyguardCount}
+                />
+              )}
 
-          <ChauffeurPricingCards rows={rows} />
-        </ChauffeurContent>
+              <ChauffeurPricingCards rows={rows} />
+            </ChauffeurContent>
 
-        <ChauffeurIncluded />
+            <ChauffeurIncluded />
 
-        {pricing.ch.chauffeur_detail_hint_text && (
-          <ChauffeurHint text={pricing.ch.chauffeur_detail_hint_text} />
+            {pricing.ch.chauffeur_detail_hint_text && (
+              <ChauffeurHint text={pricing.ch.chauffeur_detail_hint_text} />
+            )}
+          </>
         )}
       </div>
 

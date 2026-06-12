@@ -19,9 +19,16 @@ type Props = {
   layout: DetailLayout;
   forceCalcOpen?: boolean;
   onTariffChange?: (tariff: ClassicTariff) => void;
+  expanded?: boolean;
 };
 
-export function ClassicSection({ car, layout, forceCalcOpen, onTariffChange }: Props) {
+export function ClassicSection({
+  car,
+  layout,
+  forceCalcOpen,
+  onTariffChange,
+  expanded = true,
+}: Props) {
   const [tariff, setTariff] = useClassicTariff();
   const calc = useClassicCalc(car, tariff);
   const book = useBookClassic(car, tariff);
@@ -38,18 +45,22 @@ export function ClassicSection({ car, layout, forceCalcOpen, onTariffChange }: P
     <>
       <div className={styles.section}>
         <TariffSelector car={car} value={tariff} onChange={handleTariff} />
-        <ClassicCalc
-          car={car}
-          tariff={tariff}
-          hours={calc.hours}
-          setHours={calc.setHours}
-          days={calc.days}
-          setDays={calc.setDays}
-          pricing={calc.pricing}
-          forceOpen={forceCalcOpen}
-        />
-        <ClassicActionLinks car={car} />
-        <ClassicIncluded tariff={tariff} />
+        {expanded && (
+          <>
+            <ClassicCalc
+              car={car}
+              tariff={tariff}
+              hours={calc.hours}
+              setHours={calc.setHours}
+              days={calc.days}
+              setDays={calc.setDays}
+              pricing={calc.pricing}
+              forceOpen={forceCalcOpen}
+            />
+            <ClassicActionLinks car={car} />
+            <ClassicIncluded tariff={tariff} />
+          </>
+        )}
       </div>
 
       <ClassicCta total={calc.pricing.total} onBook={book} layout={layout} />

@@ -9,9 +9,9 @@
 }
 
 .header {
-  display: grid;
-  grid-template-columns: 44px 1fr 44px;
+  display: flex;
   align-items: center;
+  gap: 8px;
   padding: max(12px, env(safe-area-inset-top)) 12px 12px;
   flex-shrink: 0;
 }
@@ -19,9 +19,11 @@
 .headerSpacer {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
 }
 
 .title {
+  flex: 1;
   margin: 0;
   font-size: 16px;
   font-weight: 600;
@@ -33,7 +35,8 @@
   white-space: nowrap;
 }
 
-.closeBtn {
+.closeBtn,
+.openExternalBtn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -45,6 +48,7 @@
   color: #fff;
   cursor: pointer;
   flex-shrink: 0;
+  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
   transition: background 0.15s;
 
@@ -76,6 +80,25 @@
   border-radius: 4px;
   pointer-events: none;
   user-select: none;
+}
+
+/* PDF на весь экран. Кликом по затемнению закрыть нельзя — клик уходит
+   внутрь iframe; закрытие через крестик/Esc/openExternalBtn. */
+.pdfBody {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 0 12px max(20px, env(safe-area-inset-bottom));
+}
+
+.pdfFrame {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
 }
 
 @keyframes fadeIn {

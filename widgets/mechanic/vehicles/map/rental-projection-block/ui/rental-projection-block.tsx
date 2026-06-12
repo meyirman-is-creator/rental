@@ -14,32 +14,23 @@ interface Props {
 export function RentalProjectionBlock({ projection }: Props) {
   const t = useTranslations("mechanicVehiclesFleet.projection");
 
+  // Минуты больше не выводим — механику интересно «к когда освободится»,
+  // а не «сколько ещё». Только время с учётом баланса.
   const primary = projection.effectiveRentalEndAt ?? projection.packageEndAt;
   const deadline = formatDeadlineTime(primary);
 
-  if (!deadline && projection.minutesRemainingOnBalance == null) {
-    return null;
-  }
+  if (!deadline) return null;
 
   return (
     <section className={styles.block} aria-label={t("title")}>
       <h3 className={styles.title}>{t("title")}</h3>
 
-      {deadline ? (
-        <span className={styles.deadlinePill}>
-          <span className={styles.deadlineDot} aria-hidden />
-          {t("freesAt", { time: deadline })}
-        </span>
-      ) : null}
-
-      {projection.minutesRemainingOnBalance != null ? (
-        <div className={styles.row}>
-          <span className={styles.rowLabel}>balance</span>
-          <span className={styles.rowValue}>
-            {projection.minutesRemainingOnBalance} min
-          </span>
-        </div>
-      ) : null}
+      <span className={styles.deadlinePill}>
+        <span className={styles.deadlineDot} aria-hidden />
+        {t("freesAt", {
+          time: `${projection.approximate ? "~" : ""}${deadline}`,
+        })}
+      </span>
     </section>
   );
 }

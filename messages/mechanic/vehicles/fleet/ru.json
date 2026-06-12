@@ -46,10 +46,14 @@
     "tariff": "Тариф",
     "phone": "Телефон",
     "openRental": "Открыть аренду",
-    "photosAfter": "Фото после аренды"
+    "photosAfter": "Фото после аренды",
+    "endTitle": "Завершение аренды",
+    "endWithBalance": "С учётом баланса на счёте",
+    "packageEnd": "По тарифу до",
+    "overtime": "Овертайм"
   },
   "projection": {
-    "title": "Освобождение",
+    "title": "Завершение аренды",
     "freesAt": "Освободится в {time}"
   },
   "actions": {

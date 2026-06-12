@@ -25,6 +25,7 @@ type Props = {
   forceCalcOpen?: boolean;
   initialView?: DriverView | null;
   onDriverViewChange?: (view: DriverView) => void;
+  expanded?: boolean;
 };
 
 export function ClientVehicleDetail({
@@ -33,10 +34,13 @@ export function ClientVehicleDetail({
   forceCalcOpen,
   initialView,
   onDriverViewChange,
+  expanded,
 }: Props) {
   const [driverView, setDriverView] = useDriverView(car, initialView);
   const isChauffeur = driverView === "chauffeur";
   const both = isBoth(car);
+  const isSheet = layout === "sheet";
+  const showFull = !isSheet || expanded;
 
   useEffect(() => {
     if (!both) return;
@@ -55,21 +59,32 @@ export function ClientVehicleDetail({
           <VehiclePhotoSlider photos={car.photos} name={car.name} />
         )}
 
-        <div className={styles.stickyHeader}>
-          <VehicleHeader car={car} showChauffeurBadge={isChauffeur} />
-          {both && <DriverModeToggle value={driverView} onChange={setDriverView} />}
-        </div>
-
-        {isChauffeur ? (
-          <ChauffeurSection car={car} layout={layout} />
-        ) : (
-          <ClassicSection car={car} layout={layout} forceCalcOpen={forceCalcOpen} />
+        {showFull && (
+          <div className={styles.stickyHeader}>
+            <VehicleHeader car={car} showChauffeurBadge={isChauffeur} />
+            {both && <DriverModeToggle value={driverView} onChange={setDriverView} />}
+          </div>
         )}
 
-        <VehicleSpecs car={car} />
-        <VehicleRequirements />
-        <VehicleInsurance />
-        <VehicleAdditionalServices />
+        {isChauffeur ? (
+          <ChauffeurSection car={car} layout={layout} expanded={showFull} />
+        ) : (
+          <ClassicSection
+            car={car}
+            layout={layout}
+            forceCalcOpen={forceCalcOpen}
+            expanded={showFull}
+          />
+        )}
+
+        {showFull && (
+          <>
+            <VehicleSpecs car={car} />
+            <VehicleRequirements />
+            <VehicleInsurance />
+            <VehicleAdditionalServices />
+          </>
+        )}
       </div>
     </div>
   );

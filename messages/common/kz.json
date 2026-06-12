@@ -94,6 +94,22 @@
     },
     "chatUnread": "жаңа"
   },
+  "statusBanner": {
+    "pendingToFirstStatusBannerTitle": "Сіздің деректеріңіз тексерілуде.",
+    "pendingToFirstStatusBannerSubtitle": "Құжаттарды тексеру 5 минуттан 6 сағатқа дейін уақыт алады.",
+    "accelerateVerification": "Тексеруді жеделдету",
+    "financialRejectionTitle": "Сіздің құжаттарыңыз тексеруден өткен жоқ.",
+    "financialRejectionMessage": "«Кепіл» опциясын пайдаланыңыз",
+    "goToGuarantor": "Кепілдікке өту",
+    "documentRejectionTitle": "Құжаттар бойынша қабылданбады",
+    "documentRejectionMessage": "Сіздің құжаттарыңыз тексеруден өткен жоқ. Дұрыс құжаттарды жүктеңіз.",
+    "documentReuploadCta": "Құжаттарды қайта жүктеу",
+    "mvdRejectionTitle": "ІІД қабылданбады",
+    "mvdRejectionMessage": "Сізге қызметке кіруге тыйым салынды. Телефон нөмірі және ЖСН бұғатталды.",
+    "rejectionReason": "Қабылданбау себебі",
+    "expand": "Толығырақ",
+    "close": "Жабу"
+  },
   "registration": {
     "steps": {
       "enterPhone": "Телефон",
