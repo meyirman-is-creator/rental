@@ -29,6 +29,11 @@
   flex-shrink: 0;
   display: block;
   object-fit: contain;
+  filter: brightness(0);
+}
+
+:global([data-theme="dark"]) .icon {
+  filter: brightness(0) invert(1);
 }
 
 .title {

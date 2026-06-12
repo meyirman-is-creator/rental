@@ -49,7 +49,7 @@ export function computeClassicPricing(args: {
       ? Math.round((tripBase * dayDiscountPercent) / 100)
       : 0;
   const trip = tripBase - dayDiscountAmount;
-  const total = trip + CLASSIC_DEPOSIT + car.open_price;
+  const total = trip + car.open_price;
 
   return {
     tripBase,

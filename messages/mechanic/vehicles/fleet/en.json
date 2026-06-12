@@ -30,7 +30,8 @@
     "fuel": "Fuel",
     "openPrice": "Opening fee",
     "openOnMap": "Show on map",
-    "startInspection": "Start inspection"
+    "startInspection": "Start inspection",
+    "carLocation": "Car location"
   },
   "inspection": {
     "title": "Inspection",

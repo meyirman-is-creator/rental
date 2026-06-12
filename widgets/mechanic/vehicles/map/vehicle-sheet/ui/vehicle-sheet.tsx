@@ -5,10 +5,12 @@ import {
   MdClose,
   MdKeyboardArrowDown,
   MdKeyboardArrowUp,
+  MdLocationOn,
 } from "react-icons/md";
 import { useTranslations } from "next-intl";
 import {
   formatFuelLevel,
+  vehicleBucket,
   type FleetVehicle,
 } from "@/entities/mechanic/vehicle";
 import {
@@ -36,7 +38,8 @@ export function VehicleSheet({
   extraAction,
 }: Props) {
   const t = useTranslations("mechanicVehiclesFleet.sheet");
-  const [expanded, setExpanded] = useState(false);
+  const bucket = vehicleBucket(vehicle);
+  const [expanded, setExpanded] = useState(bucket === "rental");
   const onExpandToggle = useCallback(() => {
     setExpanded((prev) => !prev);
   }, []);
@@ -145,7 +148,11 @@ export function VehicleSheet({
           <RentalProjectionBlock projection={vehicle.rentalProjection} />
         ) : null}
 
-        {(canStartInspection && onStartInspection) || extraAction ? (
+        {(canStartInspection && onStartInspection) ||
+        extraAction ||
+        (bucket === "occupied" &&
+          vehicle.latitude != null &&
+          vehicle.longitude != null) ? (
           <div className={styles.actions}>
             {canStartInspection && onStartInspection ? (
               <button
@@ -155,6 +162,19 @@ export function VehicleSheet({
               >
                 {t("startInspection")}
               </button>
+            ) : null}
+            {bucket === "occupied" &&
+            vehicle.latitude != null &&
+            vehicle.longitude != null ? (
+              <a
+                className={`${styles.btn} ${styles.btnSecondary}`}
+                href={`https://2gis.kz/almaty/geo/${vehicle.longitude},${vehicle.latitude}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MdLocationOn size={18} aria-hidden />
+                {t("carLocation")}
+              </a>
             ) : null}
             {extraAction}
           </div>

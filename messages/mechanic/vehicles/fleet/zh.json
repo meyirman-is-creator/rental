@@ -30,7 +30,8 @@
     "fuel": "燃油",
     "openPrice": "开锁费",
     "openOnMap": "在地图上显示",
-    "startInspection": "开始检查"
+    "startInspection": "开始检查",
+    "carLocation": "车辆位置"
   },
   "inspection": {
     "title": "检查",

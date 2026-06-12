@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback } from "react";
+import { useTranslations } from "next-intl";
 import type { Car } from "@/entities/client/vehicle";
 import { useBookClassic } from "@/features/client/vehicles/detail/classic/book";
 import type { DetailLayout } from "../../model/detail.types";
@@ -8,7 +9,6 @@ import { useClassicTariff } from "../model/use-classic-tariff";
 import { useClassicCalc } from "../model/use-classic-calc";
 import { TariffSelector } from "./tariff-selector/tariff-selector";
 import { ClassicCalc } from "./classic-calc/classic-calc";
-import { ClassicIncluded } from "./classic-included/classic-included";
 import { ClassicActionLinks } from "./classic-action-links/classic-action-links";
 import { ClassicCta } from "./classic-cta/classic-cta";
 import type { ClassicTariff } from "../model/classic.types";
@@ -19,9 +19,17 @@ type Props = {
   layout: DetailLayout;
   forceCalcOpen?: boolean;
   onTariffChange?: (tariff: ClassicTariff) => void;
+  expanded?: boolean;
 };
 
-export function ClassicSection({ car, layout, forceCalcOpen, onTariffChange }: Props) {
+export function ClassicSection({
+  car,
+  layout,
+  forceCalcOpen,
+  onTariffChange,
+  expanded = true,
+}: Props) {
+  const t = useTranslations("clientMap.calcTrip");
   const [tariff, setTariff] = useClassicTariff();
   const calc = useClassicCalc(car, tariff);
   const book = useBookClassic(car, tariff);
@@ -38,18 +46,26 @@ export function ClassicSection({ car, layout, forceCalcOpen, onTariffChange }: P
     <>
       <div className={styles.section}>
         <TariffSelector car={car} value={tariff} onChange={handleTariff} />
-        <ClassicCalc
-          car={car}
-          tariff={tariff}
-          hours={calc.hours}
-          setHours={calc.setHours}
-          days={calc.days}
-          setDays={calc.setDays}
-          pricing={calc.pricing}
-          forceOpen={forceCalcOpen}
-        />
-        <ClassicActionLinks car={car} />
-        <ClassicIncluded tariff={tariff} />
+        {expanded && tariff === "day" && (
+          <button type="button" className={styles.managerDiscountBtn}>
+            {t("contactManagerDiscount")}
+          </button>
+        )}
+        {expanded && (
+          <>
+            <ClassicCalc
+              car={car}
+              tariff={tariff}
+              hours={calc.hours}
+              setHours={calc.setHours}
+              days={calc.days}
+              setDays={calc.setDays}
+              pricing={calc.pricing}
+              forceOpen={forceCalcOpen}
+            />
+            <ClassicActionLinks car={car} />
+          </>
+        )}
       </div>
 
       <ClassicCta total={calc.pricing.total} onBook={book} layout={layout} />

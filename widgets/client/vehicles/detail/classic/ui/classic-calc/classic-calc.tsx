@@ -6,7 +6,6 @@ import {
   MdRemove,
   MdChevronLeft,
   MdKeyboardArrowDown,
-  MdLocalGasStation,
   MdAccessTime,
   MdInfoOutline,
   MdCreditCard,
@@ -19,7 +18,6 @@ import type { ClassicTariff } from "../../model/classic.types";
 import {
   CLASSIC_DAY_DISCOUNT_TIERS,
   CLASSIC_FREE_WAITING_MIN,
-  CLASSIC_FUEL_PER_LITER,
   type ClassicPricing,
 } from "../../lib/compute-classic-pricing";
 import styles from "./classic-calc.module.scss";
@@ -162,11 +160,6 @@ export function ClassicCalc({
 
               <div className={styles.calcInfoLines}>
                 <span className={styles.calcInfoLine}>
-                  <MdLocalGasStation size={18} aria-hidden />
-                  {t("fuelCost")} — {formatPrice(CLASSIC_FUEL_PER_LITER)}
-                  {t("perLiter")}
-                </span>
-                <span className={styles.calcInfoLine}>
                   <MdAccessTime size={18} aria-hidden />
                   {t("freeWaiting", { minutes: CLASSIC_FREE_WAITING_MIN })}
                 </span>
@@ -191,10 +184,6 @@ export function ClassicCalc({
                     </span>
                   </div>
                 )}
-                <div className={styles.calcRow}>
-                  <span>{t("depositLabel")}</span>
-                  <span className={styles.calcRowValue}>{formatPrice(pricing.deposit)}</span>
-                </div>
                 <div className={styles.calcRow}>
                   <span>{t("doorOpening")}</span>
                   <span className={styles.calcRowValue}>{formatPrice(pricing.openPrice)}</span>
@@ -255,18 +244,6 @@ export function ClassicCalc({
                   <div className={styles.depositBullet}>
                     <span className={styles.depositBulletNum}>2</span>
                     <span>{tariff === "hour" ? t("tripStartHour") : t("tripStartDay")}</span>
-                  </div>
-                  <div className={styles.depositBullet}>
-                    <span className={styles.depositBulletNum}>3</span>
-                    <span>{t("fuelReserve")}</span>
-                  </div>
-                  <div className={styles.depositBullet}>
-                    <span className={styles.depositBulletNum}>4</span>
-                    <span>
-                      {tariff === "hour"
-                        ? t("additionalReserveHour")
-                        : t("additionalReserveDay")}
-                    </span>
                   </div>
                 </div>
               )}

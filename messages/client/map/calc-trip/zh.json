@@ -29,7 +29,7 @@
     "howItWorks": "如何运作？",
     "noDeposit": "无需押金",
     "depositIntro": "但是，要开始行程，您的余额必须至少为：",
-    "minuteTariffBullet1": "按分钟费率两小时的租赁费（租赁费根据实际使用时间从余额中扣除）",
+    "minuteTariffBullet1": "按分钟费率一小时的租赁费（按实际使用时间计费）",
     "tripStartAmount": "«行程启动»金额",
     "selectedTariff": "您选择的费率",
     "tripStartHour": "«行程启动»金额（按分钟和小时费率）",
@@ -38,6 +38,7 @@
     "additionalReserveHour": "额外60分钟汽车租赁储备金",
     "additionalReserveDay": "额外1天汽车租赁储备金",
     "balanceNote": "之前充值的余额在租赁结束后保留在您的账户中。",
-    "backToCalc": "返回计算器"
+    "backToCalc": "返回计算器",
+    "contactManagerDiscount": "联系经理获取折扣"
   }
 }

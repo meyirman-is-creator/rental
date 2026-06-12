@@ -52,11 +52,11 @@
 }
 
 .rental {
-  background: #eff6ff;
-  border-color: #93c5fd;
-  color: #1e3a8a;
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-pressed);
   .dot {
-    background: #2563eb;
+    background: var(--accent);
   }
 }
 
@@ -79,11 +79,11 @@
 }
 
 .occupied {
-  background: var(--surface-2);
-  border-color: var(--line-2);
-  color: var(--text-1);
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-pressed);
   .dot {
-    background: #6b7280;
+    background: var(--accent);
   }
 }
 
@@ -110,11 +110,11 @@
   }
 
   .rental {
-    background: rgba(96, 165, 250, 0.14);
-    border-color: rgba(96, 165, 250, 0.45);
-    color: #c5dafd;
+    background: var(--accent-tint);
+    border-color: var(--accent);
+    color: var(--accent);
     .dot {
-      background: #60a5fa;
+      background: var(--accent);
     }
   }
 
@@ -137,11 +137,11 @@
   }
 
   .occupied {
-    background: var(--surface-2);
-    border-color: var(--line-2);
-    color: var(--text-2);
+    background: var(--accent-tint);
+    border-color: var(--accent);
+    color: var(--accent);
     .dot {
-      background: var(--muted);
+      background: var(--accent);
     }
   }
 }

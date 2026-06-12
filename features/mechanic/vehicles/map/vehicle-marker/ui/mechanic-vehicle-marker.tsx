@@ -42,16 +42,15 @@ export function MechanicVehicleMarker({ vehicle, isSelected, onClick }: Props) {
   }, [mapRef]);
 
   const markerSize = useMemo(() => {
-    // Базовая ширина по zoom: маленький при отдалённом виде, больший — при близком.
-    const baseWidth = zoom < ZOOM.MEDIUM_MARKERS ? 20 : 26;
+    // Совпадает с client-маркерами для единообразия.
+    const baseWidth = zoom < ZOOM.MEDIUM_MARKERS ? 14 : 18;
     const aspectRatio = 29 / 12;
-    const w = Math.max(18, Math.min(34, baseWidth));
+    const w = Math.max(12, Math.min(28, baseWidth));
     const h = w * aspectRatio;
     return { w, h };
   }, [zoom]);
 
-  // Label видна всегда, на любом зуме.
-  const labelFontSize = Math.max(9, Math.min(13, zoom - 2));
+  const labelFontSize = 10;
 
   const statusColor = getMechanicStatusColor(vehicle.status);
   const labelColors = getMarkerLabelColors(statusColor);

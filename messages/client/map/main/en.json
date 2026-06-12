@@ -77,6 +77,7 @@
   "chauffeur": {
     "calcTitle": "Price with driver",
     "calcIntro": "Trip details will be confirmed by the manager. Contact us to book.",
+    "calcHint": "The \"Car rental with driver\" price includes the car and driver. Add a bodyguard if needed — the total will be recalculated. Change the number of hours or 12h periods.",
     "billHourly": "Hourly",
     "bill12h": "12 hours",
     "period12h": "× 12 h",

@@ -11,6 +11,7 @@ export function ChauffeurContent({ children }: Props) {
   return (
     <div className={styles.chauffeurContent}>
       <h4 className={styles.title}>{t("calcTitle")}</h4>
+      <p className={styles.hint}>{t("calcHint")}</p>
       {children}
     </div>
   );

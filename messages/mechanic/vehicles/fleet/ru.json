@@ -30,7 +30,8 @@
     "fuel": "Топливо",
     "openPrice": "Открытие",
     "openOnMap": "Показать на карте",
-    "startInspection": "Начать осмотр"
+    "startInspection": "Начать осмотр",
+    "carLocation": "Точка авто"
   },
   "inspection": {
     "title": "Осмотр",

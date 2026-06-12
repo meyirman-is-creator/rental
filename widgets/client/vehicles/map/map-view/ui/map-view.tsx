@@ -70,7 +70,9 @@ export function MapView({
           dragRotate={false}
         >
           <ClientMapServiceZonePolygonMapbox />
-          <ClientMapUserLocationMarkerMapbox position={userPosition} />
+          {!selectedCar && (
+            <ClientMapUserLocationMarkerMapbox position={userPosition} />
+          )}
           {validCars.map((car) => (
             <ClientMapCarMarkerMapbox
               key={car.id}

@@ -17,7 +17,7 @@ type Result = {
 
 export function useClassicCalc(car: Car, tariff: ClassicTariff): Result {
   const [hours, setHours] = useState(1);
-  const [minutes, setMinutes] = useState(15);
+  const [minutes, setMinutes] = useState(60);
   const [days, setDays] = useState(1);
 
   const pricing = useMemo(

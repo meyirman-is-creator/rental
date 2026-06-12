@@ -3,3 +3,24 @@
   flex-direction: column;
   gap: 14px;
 }
+
+.managerDiscountBtn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--r-lg);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: var(--accent-glow);
+    color: var(--accent-pressed);
+    border-color: var(--accent-pressed);
+    transform: scale(0.98);
+  }
+}

@@ -29,7 +29,7 @@
     "howItWorks": "How does it work?",
     "noDeposit": "No deposit required",
     "depositIntro": "However, to start a trip, your balance must be at least:",
-    "minuteTariffBullet1": "Two hours of rental at the per-minute rate (Charges are deducted from your balance based on actual usage time)",
+    "minuteTariffBullet1": "One hour of rental at the per-minute rate (charged for actual time)",
     "tripStartAmount": "Trip start amount",
     "selectedTariff": "Your selected tariff",
     "tripStartHour": "Trip start amount (for per-minute and hourly tariff)",
@@ -38,6 +38,7 @@
     "additionalReserveHour": "Reserve for additional 60min car rental",
     "additionalReserveDay": "Reserve for additional 1 day car rental",
     "balanceNote": "The remaining balance is kept in your account after the rental ends within the specified period.",
-    "backToCalc": "Back to calculator"
+    "backToCalc": "Back to calculator",
+    "contactManagerDiscount": "Contact manager for a discount"
   }
 }

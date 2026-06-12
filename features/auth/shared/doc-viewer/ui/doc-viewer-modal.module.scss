@@ -122,7 +122,8 @@
   -webkit-transform: translate3d(0, 0, 0);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  color: var(--text-1);
+  background: #fff;
+  color: #000;
 
   img {
     max-width: 100%;
@@ -138,3 +139,4 @@
     user-select: text;
   }
 }
+

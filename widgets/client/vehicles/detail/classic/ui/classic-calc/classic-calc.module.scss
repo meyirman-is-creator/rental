@@ -272,19 +272,20 @@
 .calcWalletBtn {
   width: 100%;
   padding: 14px;
-  background: var(--bg);
-  color: var(--text-1);
-  border: 1.5px solid var(--line-2);
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
   border-radius: var(--r-lg);
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
   -webkit-tap-highlight-color: transparent;
 
   &:active {
-    background: var(--surface-2);
-    border-color: var(--line-3);
+    background: var(--accent-glow);
+    color: var(--accent-pressed);
+    border-color: var(--accent-pressed);
     transform: scale(0.98);
   }
 }
@@ -303,20 +304,20 @@
   border-radius: var(--r-sm);
   font-size: 13px;
   font-weight: 500;
-  color: var(--text-3);
+  color: var(--accent);
   cursor: pointer;
   transition: color 0.2s, background 0.2s;
   -webkit-tap-highlight-color: transparent;
 
   &:active {
-    color: var(--text-1);
+    color: var(--accent-pressed);
     background: var(--surface-2);
   }
 }
 
 .calculatorHowItWorksIcon,
 .calculatorBackBtnIcon {
-  color: var(--muted);
+  color: var(--accent);
   flex-shrink: 0;
 }
 

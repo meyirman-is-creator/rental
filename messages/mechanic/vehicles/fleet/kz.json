@@ -30,7 +30,8 @@
     "fuel": "Жанармай",
     "openPrice": "Ашу",
     "openOnMap": "Картадан көрсету",
-    "startInspection": "Тексеруді бастау"
+    "startInspection": "Тексеруді бастау",
+    "carLocation": "Автокөлік нүктесі"
   },
   "inspection": {
     "title": "Тексеру",
