@@ -52,6 +52,7 @@ export interface FleetRenter {
   selfieUrl: string | null;
   tariff: string | null;
   rentalId: string | null;
+  photosBefore: string[];
   photosAfter: string[];
 }
 
@@ -69,6 +70,10 @@ export interface RentalProjection {
 export interface LastRental {
   endAt: string | null;
   rentalType: string | null;
+  photosBefore: string[];
+  photosAfter: string[];
+  rating: number | null;
+  reviewComment: string | null;
 }
 
 export interface DeliveryCoordinates {
@@ -107,6 +112,7 @@ export interface FleetVehicle {
   underInspection: boolean;
   inspection: FleetInspection | null;
   currentRenterDetails: FleetRenter | null;
+  currentOwnerDetails: FleetRenter | null;
   rentalProjection: RentalProjection | null;
   lastRenter: FleetRenter | null;
   lastRental: LastRental | null;

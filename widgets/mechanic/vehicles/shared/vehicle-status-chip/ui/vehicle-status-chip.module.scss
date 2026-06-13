@@ -19,111 +19,101 @@
   border-radius: 50%;
 }
 
-/* Светлая тема — базовые токены. Каждая роль получает «soft» fill + явный stroke. */
+/* Светлая тема — базовые токены. Каждая роль получает «soft» fill + явный stroke.
+   Цвета сверены с палитрой маркеров на карте (status-color.ts). */
 .inspection {
-  background: #fef2f2;
-  border-color: #fca5a5;
-  color: #991b1b;
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
   .dot {
-    background: #dc2626;
+    background: #f59e0b;
   }
 }
 
-/* PENDING — ждёт механика, янтарный */
+/* PENDING — ждёт механика, янтарный (map PENDING #f59e0b) */
 .inspectionPending {
   background: #fff7ed;
   border-color: #fdba74;
   color: #9a3412;
   .dot {
-    background: #f17c17;
+    background: #f59e0b;
   }
 }
 
-/* SERVICE — осмотр уже идёт, красный */
+/* SERVICE — осмотр уже идёт; янтарный (map SERVICE #f59e0b) */
 .inspectionService {
-  background: #fef2f2;
-  border-color: #fca5a5;
-  color: #991b1b;
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
   text-transform: none;
   letter-spacing: 0;
   .dot {
-    background: #dc2626;
+    background: #f59e0b;
   }
 }
 
+/* IN_USE — в аренде, красный (map IN_USE #991b1b) */
 .rental {
-  background: var(--accent-tint);
-  border-color: var(--accent);
-  color: var(--accent-pressed);
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
   .dot {
-    background: var(--accent);
+    background: #991b1b;
   }
 }
 
+/* DELIVERING — янтарный (map DELIVERING #f59e0b) */
 .delivery {
   background: #fff7ed;
   border-color: #fdba74;
   color: #9a3412;
   .dot {
-    background: #f17c17;
+    background: #f59e0b;
   }
 }
 
+/* FREE — зелёный (map FREE #16a34a) */
 .free {
   background: #ecfdf5;
   border-color: #6ee7b7;
   color: #065f46;
   .dot {
-    background: #10b981;
+    background: #16a34a;
   }
 }
 
+/* OCCUPIED — красный (map OCCUPIED #991b1b) */
 .occupied {
-  background: var(--accent-tint);
-  border-color: var(--accent);
-  color: var(--accent-pressed);
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
   .dot {
-    background: var(--accent);
+    background: #991b1b;
   }
 }
 
 /* Тёмная тема — приглушаем фоны, повышаем контраст текста.
-   Точка остаётся «бренд-цветом» соответствующего статуса. */
+   Точка остаётся «бренд-цветом» соответствующего статуса (как маркер на карте). */
 :global([data-theme="dark"]) {
   .inspection,
-  .inspectionService {
-    background: rgba(255, 107, 128, 0.14);
-    border-color: rgba(255, 107, 128, 0.45);
-    color: #ffb3bd;
-    .dot {
-      background: #ff6b80;
-    }
-  }
-
-  .inspectionPending {
-    background: rgba(247, 143, 48, 0.16);
-    border-color: rgba(247, 143, 48, 0.5);
-    color: #ffc88a;
-    .dot {
-      background: #f78f30;
-    }
-  }
-
-  .rental {
-    background: var(--accent-tint);
-    border-color: var(--accent);
-    color: var(--accent);
-    .dot {
-      background: var(--accent);
-    }
-  }
-
+  .inspectionService,
+  .inspectionPending,
   .delivery {
     background: rgba(247, 143, 48, 0.16);
     border-color: rgba(247, 143, 48, 0.5);
     color: #ffc88a;
     .dot {
-      background: #f78f30;
+      background: #f59e0b;
+    }
+  }
+
+  .rental,
+  .occupied {
+    background: rgba(255, 107, 128, 0.14);
+    border-color: rgba(255, 107, 128, 0.45);
+    color: #ffb3bd;
+    .dot {
+      background: #ef4444;
     }
   }
 
@@ -133,15 +123,6 @@
     color: #a6f0c3;
     .dot {
       background: #3ddc84;
-    }
-  }
-
-  .occupied {
-    background: var(--accent-tint);
-    border-color: var(--accent);
-    color: var(--accent);
-    .dot {
-      background: var(--accent);
     }
   }
 }

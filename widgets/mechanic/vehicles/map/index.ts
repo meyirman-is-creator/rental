@@ -7,6 +7,7 @@ export {
   type MechanicMapViewProps,
 } from "./map-view";
 export { InspectionBlock } from "./inspection-block";
+export { LastRentalBlock } from "./last-rental-block";
 export { RenterBlock } from "./renter-block";
 export { RentalProjectionBlock } from "./rental-projection-block";
 export { VehicleSheet } from "./vehicle-sheet";

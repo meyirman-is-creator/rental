@@ -31,7 +31,8 @@
     "openPrice": "Ашу",
     "openOnMap": "Картадан көрсету",
     "startInspection": "Тексеруді бастау",
-    "carLocation": "Автокөлік нүктесі"
+    "carLocation": "Автокөлік нүктесі",
+    "openIn2gis": "2ГИС"
   },
   "inspection": {
     "title": "Тексеру",
@@ -39,8 +40,19 @@
     "noInspector": "Инспектор тағайындалмаған",
     "startedAt": "Басталды",
     "comment": "Пікір",
-    "photosBefore": "Дейінгі суреттер",
-    "photosAfter": "Кейінгі суреттер"
+    "photosBefore": "Тексеру алдындағы суреттер",
+    "photosAfter": "Тексеруден кейінгі суреттер"
+  },
+  "owner": {
+    "title": "Иесі"
+  },
+  "lastRental": {
+    "title": "Соңғы жалдау",
+    "tariff": "Тариф",
+    "photosBefore": "Жалдау алдындағы суреттер",
+    "photosAfter": "Жалдаудан кейінгі суреттер",
+    "rating": "Бағасы",
+    "review": "Пікір"
   },
   "renter": {
     "title": "Жалдаушы",

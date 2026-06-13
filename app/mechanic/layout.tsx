@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   MechanicAppHeaderProvider,
   useMechanicAppHeader,
@@ -9,6 +10,11 @@ import { useMechanicFleet } from "@/entities/mechanic/vehicle";
 import { MechanicBottomNav } from "@/widgets/mechanic/navbar";
 import { MechanicSupport } from "@/widgets/mechanic/support";
 import styles from "./layout.module.scss";
+
+// Маршруты, где app-header вообще не монтируется (мерцает на карте).
+const HEADER_DISABLED_PATHS = new Set<string>([
+  "/mechanic/vehicles/map",
+]);
 
 function MechanicAppHeaderBar() {
   const { title, left, right, hidden } = useMechanicAppHeader();
@@ -28,12 +34,14 @@ function MechanicAppHeaderBar() {
 
 function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
   const [supportOpen, setSupportOpen] = useState(false);
+  const pathname = usePathname();
+  const headerDisabled = HEADER_DISABLED_PATHS.has(pathname ?? "");
 
   useMechanicFleet();
 
   return (
     <div className={styles.layout}>
-      <MechanicAppHeaderBar />
+      {headerDisabled ? null : <MechanicAppHeaderBar />}
       <main className={styles.content}>{children}</main>
       <MechanicBottomNav onSupportClick={() => setSupportOpen(true)} />
       <MechanicSupport

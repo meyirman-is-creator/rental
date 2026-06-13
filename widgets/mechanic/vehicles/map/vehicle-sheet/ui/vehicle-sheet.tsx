@@ -18,6 +18,7 @@ import {
   VehicleStatusChip,
 } from "@/widgets/mechanic/vehicles/shared";
 import { InspectionBlock } from "../../inspection-block";
+import { LastRentalBlock } from "../../last-rental-block";
 import { RenterBlock } from "../../renter-block";
 import { RentalProjectionBlock } from "../../rental-projection-block";
 import styles from "./vehicle-sheet.module.scss";
@@ -128,10 +129,29 @@ export function VehicleSheet({
           <InspectionBlock inspection={vehicle.inspection} />
         ) : null}
 
+        {/* «Требует осмотра» / уже идёт осмотр (PENDING/SERVICE) — показываем
+           последнего арендатора с фото до/после и его отзывом, чтобы механик
+           видел, в каком состоянии машину сдали. */}
+        {vehicle.statusLabelKey === "requires_inspection" ||
+        vehicle.statusLabelKey === "in_inspection" ? (
+          <LastRentalBlock
+            renter={vehicle.lastRenter}
+            rental={vehicle.lastRental}
+          />
+        ) : null}
+
         {vehicle.currentRenterDetails ? (
           <RenterBlock
             renter={vehicle.currentRenterDetails}
             projection={vehicle.rentalProjection}
+          />
+        ) : vehicle.currentOwnerDetails ? (
+          /* Машина у владельца — показываем только «head» блока (avatar,
+             имя, кнопка звонка), без проекции аренды. */
+          <RenterBlock
+            renter={vehicle.currentOwnerDetails}
+            projection={null}
+            variant="owner"
           />
         ) : vehicle.rentalProjection ? (
           /* Аренда без деталей арендатора (старые/неполные данные) —
@@ -142,9 +162,7 @@ export function VehicleSheet({
 
         {(canStartInspection && onStartInspection) ||
         extraAction ||
-        (bucket === "occupied" &&
-          vehicle.latitude != null &&
-          vehicle.longitude != null) ? (
+        (vehicle.latitude != null && vehicle.longitude != null) ? (
           <div className={styles.actions}>
             {canStartInspection && onStartInspection ? (
               <button
@@ -155,9 +173,7 @@ export function VehicleSheet({
                 {t("startInspection")}
               </button>
             ) : null}
-            {bucket === "occupied" &&
-            vehicle.latitude != null &&
-            vehicle.longitude != null ? (
+            {vehicle.latitude != null && vehicle.longitude != null ? (
               <a
                 className={`${styles.btn} ${styles.btnSecondary}`}
                 href={`https://2gis.kz/almaty/geo/${vehicle.longitude},${vehicle.latitude}`}
@@ -165,7 +181,7 @@ export function VehicleSheet({
                 rel="noopener noreferrer"
               >
                 <MdLocationOn size={18} aria-hidden />
-                {t("carLocation")}
+                {t("openIn2gis")}
               </a>
             ) : null}
             {extraAction}

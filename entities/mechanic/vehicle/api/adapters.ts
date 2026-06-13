@@ -108,6 +108,7 @@ interface RenterRaw {
   selfie_url?: unknown;
   tariff?: unknown;
   rental_id?: unknown;
+  photos_before?: unknown;
   photos_after?: unknown;
 }
 
@@ -124,6 +125,7 @@ function mapRenter(raw: RenterRaw | null | undefined): FleetRenter | null {
     selfieUrl: str(raw.selfie_url),
     tariff: str(raw.tariff),
     rentalId: str(raw.rental_id),
+    photosBefore: parsePhotos(raw.photos_before),
     photosAfter: parsePhotos(raw.photos_after),
   };
 }
@@ -158,6 +160,10 @@ function mapRentalProjection(
 interface LastRentalRaw {
   end_at?: unknown;
   rental_type?: unknown;
+  photos_before?: unknown;
+  photos_after?: unknown;
+  rating?: unknown;
+  review_comment?: unknown;
 }
 
 function mapLastRental(raw: LastRentalRaw | null | undefined): LastRental | null {
@@ -165,6 +171,10 @@ function mapLastRental(raw: LastRentalRaw | null | undefined): LastRental | null
   return {
     endAt: str(raw.end_at),
     rentalType: str(raw.rental_type),
+    photosBefore: parsePhotos(raw.photos_before),
+    photosAfter: parsePhotos(raw.photos_after),
+    rating: num(raw.rating),
+    reviewComment: str(raw.review_comment),
   };
 }
 
@@ -217,6 +227,7 @@ interface VehicleRaw {
   under_inspection?: unknown;
   inspection?: InspectionRaw | null;
   current_renter_details?: RenterRaw | null;
+  current_owner_details?: RenterRaw | null;
   rental_projection?: RentalProjectionRaw | null;
   last_renter?: RenterRaw | null;
   last_rental?: LastRentalRaw | null;
@@ -250,6 +261,7 @@ function mapVehicle(raw: VehicleRaw): FleetVehicle | null {
     underInspection: Boolean(raw.under_inspection),
     inspection: mapInspection(raw.inspection ?? null),
     currentRenterDetails: mapRenter(raw.current_renter_details ?? null),
+    currentOwnerDetails: mapRenter(raw.current_owner_details ?? null),
     rentalProjection: mapRentalProjection(raw.rental_projection ?? null),
     lastRenter: mapRenter(raw.last_renter ?? null),
     lastRental: mapLastRental(raw.last_rental ?? null),

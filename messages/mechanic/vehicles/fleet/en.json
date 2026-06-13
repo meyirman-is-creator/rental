@@ -31,7 +31,8 @@
     "openPrice": "Opening fee",
     "openOnMap": "Show on map",
     "startInspection": "Start inspection",
-    "carLocation": "Car location"
+    "carLocation": "Car location",
+    "openIn2gis": "2GIS"
   },
   "inspection": {
     "title": "Inspection",
@@ -39,8 +40,19 @@
     "noInspector": "No inspector assigned",
     "startedAt": "Started",
     "comment": "Comment",
-    "photosBefore": "Photos before",
-    "photosAfter": "Photos after"
+    "photosBefore": "Photos before inspection",
+    "photosAfter": "Photos after inspection"
+  },
+  "owner": {
+    "title": "Owner"
+  },
+  "lastRental": {
+    "title": "Last rental",
+    "tariff": "Tariff",
+    "photosBefore": "Photos before rental",
+    "photosAfter": "Photos after rental",
+    "rating": "Rating",
+    "review": "Review"
   },
   "renter": {
     "title": "Renter",

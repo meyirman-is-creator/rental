@@ -31,7 +31,8 @@
     "openPrice": "Открытие",
     "openOnMap": "Показать на карте",
     "startInspection": "Начать осмотр",
-    "carLocation": "Точка авто"
+    "carLocation": "Точка авто",
+    "openIn2gis": "2ГИС"
   },
   "inspection": {
     "title": "Осмотр",
@@ -39,8 +40,19 @@
     "noInspector": "Инспектор ещё не назначен",
     "startedAt": "Начат",
     "comment": "Комментарий",
-    "photosBefore": "Фото до",
-    "photosAfter": "Фото после"
+    "photosBefore": "Фото до осмотра",
+    "photosAfter": "Фото после осмотра"
+  },
+  "owner": {
+    "title": "Владелец"
+  },
+  "lastRental": {
+    "title": "Последняя аренда",
+    "tariff": "Тариф",
+    "photosBefore": "Фото до аренды",
+    "photosAfter": "Фото после аренды",
+    "rating": "Оценка",
+    "review": "Отзыв"
   },
   "renter": {
     "title": "Арендатор",

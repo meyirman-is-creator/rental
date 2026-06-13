@@ -19,10 +19,15 @@ import styles from "./renter-block.module.scss";
 interface Props {
   renter: FleetRenter;
   projection?: RentalProjection | null;
+  /** "owner" — машина у владельца: показываем только «head» блока. */
+  variant?: "renter" | "owner";
 }
 
-export function RenterBlock({ renter, projection }: Props) {
+export function RenterBlock({ renter, projection, variant = "renter" }: Props) {
   const t = useTranslations("mechanicVehiclesFleet.renter");
+  const tOwner = useTranslations("mechanicVehiclesFleet.owner");
+  const isOwner = variant === "owner";
+  const title = isOwner ? tOwner("title") : t("title");
   const fullName = formatRenterFullName(renter);
   const avatar = renter.selfieUrl ? getImageUrl(renter.selfieUrl) : null;
   const photoViewer = useMechanicPhotoViewer();
@@ -42,8 +47,8 @@ export function RenterBlock({ renter, projection }: Props) {
   const showEndBlock = !!projection && (!!effectiveEnd || showPackageRow);
 
   return (
-    <section className={styles.block} aria-label={t("title")}>
-      <h3 className={styles.title}>{t("title")}</h3>
+    <section className={styles.block} aria-label={title}>
+      <h3 className={styles.title}>{title}</h3>
 
       <div className={styles.head}>
         {avatar ? (
@@ -53,10 +58,10 @@ export function RenterBlock({ renter, projection }: Props) {
             onClick={() =>
               photoViewer.openPhoto(
                 renter.selfieUrl ?? "",
-                fullName || t("title"),
+                fullName || title,
               )
             }
-            aria-label={`${t("title")}${fullName ? ` — ${fullName}` : ""}`}
+            aria-label={`${title}${fullName ? ` — ${fullName}` : ""}`}
           >
             <img src={avatar} alt="" className={styles.avatarImg} />
             <span className={styles.avatarZoomHint} aria-hidden>
@@ -70,7 +75,7 @@ export function RenterBlock({ renter, projection }: Props) {
         )}
         <div className={styles.info}>
           <span className={styles.name}>{fullName || "—"}</span>
-          {renter.tariff ? (
+          {!isOwner && renter.tariff ? (
             <span className={styles.tariff}>
               {t("tariff")}: {renter.tariff}
             </span>
@@ -79,7 +84,7 @@ export function RenterBlock({ renter, projection }: Props) {
         <CallButton phoneNumber={renter.phoneNumber} />
       </div>
 
-      {showEndBlock ? (
+      {!isOwner && showEndBlock ? (
         <div className={styles.endBlock}>
           <div className={styles.endHeader}>
             <span className={styles.endTitle}>{t("endTitle")}</span>
@@ -113,7 +118,7 @@ export function RenterBlock({ renter, projection }: Props) {
         </div>
       ) : null}
 
-      {renter.photosAfter.length > 0 ? (
+      {!isOwner && renter.photosAfter.length > 0 ? (
         <div>
           <p className={styles.photosTitle}>{t("photosAfter")}</p>
           <div className={styles.photosScroll}>
@@ -123,7 +128,11 @@ export function RenterBlock({ renter, projection }: Props) {
                 type="button"
                 className={styles.thumb}
                 onClick={() =>
-                  photoViewer.openPhoto(url, t("photosAfter"))
+                  photoViewer.openPhotos(
+                    renter.photosAfter,
+                    i,
+                    t("photosAfter"),
+                  )
                 }
                 aria-label={t("photosAfter")}
               >
@@ -140,10 +149,12 @@ export function RenterBlock({ renter, projection }: Props) {
 
       <MechanicPhotoViewer
         open={photoViewer.isOpen}
-        url={photoViewer.viewer?.url ?? null}
+        urls={photoViewer.viewer?.urls}
+        index={photoViewer.viewer?.index}
+        onIndexChange={photoViewer.setIndex}
         title={photoViewer.viewer?.title}
         onClose={photoViewer.closePhoto}
-        closeAriaLabel={t("title")}
+        closeAriaLabel={title}
       />
     </section>
   );

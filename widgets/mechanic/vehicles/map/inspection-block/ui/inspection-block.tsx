@@ -4,6 +4,10 @@ import { useTranslations } from "next-intl";
 import type { FleetInspection } from "@/entities/mechanic/vehicle";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { CallButton } from "@/features/mechanic/vehicles/map";
+import {
+  MechanicPhotoViewer,
+  useMechanicPhotoViewer,
+} from "@/features/mechanic/profile";
 import styles from "./inspection-block.module.scss";
 
 interface Props {
@@ -20,6 +24,7 @@ function formatStartedAt(value: string | null): string | null {
 
 export function InspectionBlock({ inspection, inspectorPhone }: Props) {
   const t = useTranslations("mechanicVehiclesFleet.inspection");
+  const photoViewer = useMechanicPhotoViewer();
 
   const startedAt = formatStartedAt(inspection.startedAt);
   const hasInspector = Boolean(inspection.inspectorId);
@@ -64,13 +69,25 @@ export function InspectionBlock({ inspection, inspectorPhone }: Props) {
           <p className={styles.photosTitle}>{t("photosBefore")}</p>
           <div className={styles.photosScroll}>
             {inspection.photosBefore.map((url, i) => (
-              <div key={`${url}-${i}`} className={styles.thumb}>
+              <button
+                key={`before-${url}-${i}`}
+                type="button"
+                className={styles.thumb}
+                onClick={() =>
+                  photoViewer.openPhotos(
+                    inspection.photosBefore,
+                    i,
+                    t("photosBefore"),
+                  )
+                }
+                aria-label={t("photosBefore")}
+              >
                 <img
                   src={getImageUrl(url) ?? url}
                   alt=""
                   className={styles.thumbImg}
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -81,17 +98,39 @@ export function InspectionBlock({ inspection, inspectorPhone }: Props) {
           <p className={styles.photosTitle}>{t("photosAfter")}</p>
           <div className={styles.photosScroll}>
             {inspection.photosAfter.map((url, i) => (
-              <div key={`${url}-${i}`} className={styles.thumb}>
+              <button
+                key={`after-${url}-${i}`}
+                type="button"
+                className={styles.thumb}
+                onClick={() =>
+                  photoViewer.openPhotos(
+                    inspection.photosAfter,
+                    i,
+                    t("photosAfter"),
+                  )
+                }
+                aria-label={t("photosAfter")}
+              >
                 <img
                   src={getImageUrl(url) ?? url}
                   alt=""
                   className={styles.thumbImg}
                 />
-              </div>
+              </button>
             ))}
           </div>
         </div>
       ) : null}
+
+      <MechanicPhotoViewer
+        open={photoViewer.isOpen}
+        urls={photoViewer.viewer?.urls}
+        index={photoViewer.viewer?.index}
+        onIndexChange={photoViewer.setIndex}
+        title={photoViewer.viewer?.title}
+        onClose={photoViewer.closePhoto}
+        closeAriaLabel={t("title")}
+      />
     </section>
   );
 }

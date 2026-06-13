@@ -1,31 +1,66 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./mechanic-photo-viewer.module.scss";
 
 export interface MechanicPhotoViewerProps {
   open: boolean;
-  url: string | null;
+  /** Одиночное фото (если urls не передан). */
+  url?: string | null;
+  /** Галерея — массив URL. Если длина > 1, показываем prev/next. */
+  urls?: string[];
+  /** Индекс активного фото в галерее. */
+  index?: number;
+  /** Колбэк смены индекса (если контролируется снаружи). */
+  onIndexChange?: (i: number) => void;
   title?: string;
   onClose: () => void;
   closeAriaLabel: string;
+  prevAriaLabel?: string;
+  nextAriaLabel?: string;
 }
 
 export function MechanicPhotoViewer({
   open,
   url,
+  urls,
+  index,
+  onIndexChange,
   title,
   onClose,
   closeAriaLabel,
+  prevAriaLabel = "Previous photo",
+  nextAriaLabel = "Next photo",
 }: MechanicPhotoViewerProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Нормализуем источник: либо галерея, либо одиночный url.
+  const gallery = (urls ?? []).filter((u) => typeof u === "string" && u.trim());
+  const hasGallery = gallery.length > 0;
+  const currentIndex = hasGallery
+    ? Math.max(0, Math.min(index ?? 0, gallery.length - 1))
+    : 0;
+  const currentUrl = hasGallery ? gallery[currentIndex] : (url ?? null);
+  const hasMany = hasGallery && gallery.length > 1;
+  const hasPrev = hasMany && currentIndex > 0;
+  const hasNext = hasMany && currentIndex < gallery.length - 1;
+
+  const goPrev = useCallback(() => {
+    if (!hasPrev || !onIndexChange) return;
+    onIndexChange(currentIndex - 1);
+  }, [hasPrev, currentIndex, onIndexChange]);
+
+  const goNext = useCallback(() => {
+    if (!hasNext || !onIndexChange) return;
+    onIndexChange(currentIndex + 1);
+  }, [hasNext, currentIndex, onIndexChange]);
 
   useEffect(() => {
     if (!open || typeof document === "undefined") return;
@@ -40,14 +75,16 @@ export function MechanicPhotoViewer({
     if (!open) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft") goPrev();
+      else if (e.key === "ArrowRight") goNext();
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [open, onClose]);
+  }, [open, onClose, goPrev, goNext]);
 
-  if (!open || !url?.trim() || !mounted) return null;
+  if (!open || !currentUrl?.trim() || !mounted) return null;
 
-  const src = getImageUrl(url) ?? url;
+  const src = getImageUrl(currentUrl) ?? currentUrl;
 
   const node = (
     <div
@@ -58,11 +95,14 @@ export function MechanicPhotoViewer({
     >
       <div className={styles.header}>
         <span className={styles.headerSpacer} aria-hidden />
-        {title ? (
-          <h2 className={styles.title}>{title}</h2>
-        ) : (
-          <span className={styles.title} aria-hidden />
-        )}
+        <div className={styles.titleWrap}>
+          {title ? <h2 className={styles.title}>{title}</h2> : null}
+          {hasMany ? (
+            <span className={styles.counter} aria-live="polite">
+              {currentIndex + 1} / {gallery.length}
+            </span>
+          ) : null}
+        </div>
         <button
           type="button"
           className={styles.closeBtn}
@@ -72,14 +112,38 @@ export function MechanicPhotoViewer({
           <X size={22} strokeWidth={1.8} aria-hidden />
         </button>
       </div>
-      <button
-        type="button"
-        className={styles.body}
-        onClick={onClose}
-        aria-label={closeAriaLabel}
-      >
-        <img src={src} alt="" className={styles.image} />
-      </button>
+      <div className={styles.body}>
+        <button
+          type="button"
+          className={styles.imageBtn}
+          onClick={onClose}
+          aria-label={closeAriaLabel}
+        >
+          <img src={src} alt="" className={styles.image} />
+        </button>
+        {hasMany ? (
+          <>
+            <button
+              type="button"
+              className={`${styles.navBtn} ${styles.navPrev}`}
+              onClick={goPrev}
+              disabled={!hasPrev}
+              aria-label={prevAriaLabel}
+            >
+              <ChevronLeft size={28} strokeWidth={2} aria-hidden />
+            </button>
+            <button
+              type="button"
+              className={`${styles.navBtn} ${styles.navNext}`}
+              onClick={goNext}
+              disabled={!hasNext}
+              aria-label={nextAriaLabel}
+            >
+              <ChevronRight size={28} strokeWidth={2} aria-hidden />
+            </button>
+          </>
+        ) : null}
+      </div>
     </div>
   );
 

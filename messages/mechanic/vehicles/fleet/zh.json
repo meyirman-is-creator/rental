@@ -31,7 +31,8 @@
     "openPrice": "开锁费",
     "openOnMap": "在地图上显示",
     "startInspection": "开始检查",
-    "carLocation": "车辆位置"
+    "carLocation": "车辆位置",
+    "openIn2gis": "2GIS"
   },
   "inspection": {
     "title": "检查",
@@ -39,8 +40,19 @@
     "noInspector": "尚未指派检查员",
     "startedAt": "开始时间",
     "comment": "备注",
-    "photosBefore": "之前的照片",
-    "photosAfter": "之后的照片"
+    "photosBefore": "检查前照片",
+    "photosAfter": "检查后照片"
+  },
+  "owner": {
+    "title": "车主"
+  },
+  "lastRental": {
+    "title": "上次租赁",
+    "tariff": "费率",
+    "photosBefore": "租赁前照片",
+    "photosAfter": "租赁后照片",
+    "rating": "评分",
+    "review": "评价"
   },
   "renter": {
     "title": "租用人",

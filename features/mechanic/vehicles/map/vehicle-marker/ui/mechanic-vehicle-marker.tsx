@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Marker, useMap } from "react-map-gl/mapbox";
+import { Marker } from "react-map-gl/mapbox";
 import { useTheme } from "@/shared/lib/theme";
 import type { FleetVehicle } from "@/entities/mechanic/vehicle";
 import {
@@ -10,10 +9,6 @@ import {
 } from "../lib/status-color";
 import styles from "./mechanic-vehicle-marker.module.scss";
 
-const ZOOM = {
-  MEDIUM_MARKERS: 13,
-} as const;
-
 interface Props {
   vehicle: FleetVehicle;
   isSelected: boolean;
@@ -21,34 +16,13 @@ interface Props {
 }
 
 export function MechanicVehicleMarker({ vehicle, isSelected, onClick }: Props) {
-  const { "mechanic-vehicles-map": mapRef } = useMap();
-  const [zoom, setZoom] = useState(13);
   const { resolved } = useTheme();
   const markerImg =
     resolved === "dark" ? "/carmarker_dark.png" : "/carmarker_light.png";
 
-  useEffect(() => {
-    const map = mapRef?.getMap();
-    if (!map) return;
-    const update = () => {
-      const z = map.getZoom();
-      if (z !== undefined) setZoom(Math.round(z));
-    };
-    update();
-    map.on("zoom", update);
-    return () => {
-      map.off("zoom", update);
-    };
-  }, [mapRef]);
-
-  const markerSize = useMemo(() => {
-    // Совпадает с client-маркерами для единообразия.
-    const baseWidth = zoom < ZOOM.MEDIUM_MARKERS ? 14 : 18;
-    const aspectRatio = 29 / 12;
-    const w = Math.max(12, Math.min(28, baseWidth));
-    const h = w * aspectRatio;
-    return { w, h };
-  }, [zoom]);
+  // Фиксированный размер маркера — не зависит от зума, чтобы машины
+  // оставались видимыми при отдалении карты.
+  const markerSize = { w: 20, h: 20 * (29 / 12) };
 
   const labelFontSize = 10;
 
