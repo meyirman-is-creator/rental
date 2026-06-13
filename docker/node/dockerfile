@@ -19,7 +19,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 ENV NEXT_PUBLIC_POSTHOG_KEY=phc_zBCSI9yLi4CWjNTFyydEl3ze3NlMeKHGeYl8GRA4U51
 ENV NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN_MECHANIC_MAP=pk.eyJ1IjoiZGVtb2JhZ2EiLCJhIjoiY21tNWV2eGQzMDR5NjJzcXVwYzh5eGt3ZyJ9.-sAYH-Ede3uia8suJcYV7g
-ENV NEXT_PUBLIC_MAPBOX_DIRECTORY_ACCESS_TOKEN=pk.eyJ1IjoiZGVtb2JhZ2EiLCJhIjoiY21tNWV2eGQzMDR5NjJzcXVwYzh5eGt3ZyJ9.-sAYH-Ede3uia8suJcYV7g
+# Directions/Matrix-токен Mapbox теперь живёт на бэке (см. бэк env
+# MAPBOX_DIRECTORY_ACCESS_TOKEN). Во фронт-бандл его не пускаем — иначе
+# любой пользователь вытащит ключ из JS-чанка.
 ENV NEXT_PUBLIC_AI_AGENT_URL=https://ai-agent.azvmotors.kz
 RUN pnpm run build
 
@@ -43,7 +45,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 ENV NEXT_PUBLIC_POSTHOG_KEY=phc_zBCSI9yLi4CWjNTFyydEl3ze3NlMeKHGeYl8GRA4U51
 ENV NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN_MECHANIC_MAP=pk.eyJ1IjoiZGVtb2JhZ2EiLCJhIjoiY21tNWV2eGQzMDR5NjJzcXVwYzh5eGt3ZyJ9.-sAYH-Ede3uia8suJcYV7g
-ENV NEXT_PUBLIC_MAPBOX_DIRECTORY_ACCESS_TOKEN=pk.eyJ1IjoiZGVtb2JhZ2EiLCJhIjoiY21tNWV2eGQzMDR5NjJzcXVwYzh5eGt3ZyJ9.-sAYH-Ede3uia8suJcYV7g
+# Directions/Matrix-токен Mapbox теперь на бэке — фронту он не нужен.
 ENV NEXT_PUBLIC_AI_AGENT_URL=https://ai-agent.azvmotors.kz
 USER nextjs
 
