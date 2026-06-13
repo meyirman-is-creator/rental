@@ -51,7 +51,11 @@ export interface User {
   ownedCarsCount: number;
   completedTripsCount: number;
   unreadNotificationsCount: number;
-  /** Активные гаранты, где пользователь — клиент. */
+  /**
+   * Полностью подписанные гаранты со стороны клиента (оба гарантовских договора).
+   * Связи на стадии «гарант принял заявку, но не подписал» сюда не входят —
+   * для них есть `guarantor.hasAcceptedRelationship`.
+   */
   guarantorsForMeCount: number;
   /** Активные гаранты, где пользователь — гарант для других. */
   clientsIGuaranteeCount: number;
@@ -84,6 +88,44 @@ export interface User {
    * `applicationRejected` выше.
    */
   application: UserApplicationSnapshot | null;
+  /**
+   * Сводка по гарантам со стороны клиента — нужна status-banner'у, чтобы
+   * различить промежуточные стадии: гарант принял заявку, но не подписал /
+   * подписал один из двух / оба подписаны.
+   */
+  guarantor: UserGuarantorSummary;
+  /**
+   * Состояние бонуса «10 000 ₸ за загрузку документов» — нужно экрану
+   * /auth/upload-document/finish и middleware'у, чтобы не зацикливать
+   * пользователя без транзакций на бонус-экране после истечения окна.
+   */
+  earlyDocsBonus: UserEarlyDocsBonus;
+}
+
+export interface UserGuarantorContractSummary {
+  guarantorRelationshipId: string | null;
+  guarantorContractSigned: boolean;
+  mainContractSigned: boolean;
+  fullySigned: boolean;
+}
+
+export interface UserGuarantorSummary {
+  hasAcceptedRelationship: boolean;
+  fullySignedCount: number;
+  contract: UserGuarantorContractSummary;
+}
+
+export interface UserEarlyDocsBonus {
+  /** Бонус уже зачислен (EARLY_DOCS_BONUS или legacy SUPPORT_BONUS). */
+  granted: boolean;
+  /** Прошло больше `windowHours` с момента регистрации — выдать уже нельзя. */
+  windowExpired: boolean;
+  /** Сумма бонуса (тенге). */
+  amount: number;
+  /** Окно с момента регистрации, в которое доступна выдача. */
+  windowHours: number;
+  /** Срок жизни бонуса после выдачи. */
+  ttlHours: number;
 }
 
 export type ApplicationStageStatus = "pending" | "approved" | "rejected";

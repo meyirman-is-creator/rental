@@ -16,6 +16,7 @@ export {
 
 export {
   hasAnyGuarantor,
+  hasAcceptedGuarantorRelationship,
   isMvdApproved,
   isMvdPending,
   hasGuarantorButMvdPending,
@@ -33,6 +34,9 @@ export type {
   Application,
   ApplicationStageStatus,
   UserApplicationSnapshot,
+  UserEarlyDocsBonus,
+  UserGuarantorSummary,
+  UserGuarantorContractSummary,
   RegistrationInfo,
   GetMeWithServerTimeResult,
   UserLastInspection,

@@ -9,6 +9,7 @@
 
 import {
   Clock,
+  FileSignature,
   FileWarning,
   ShieldOff,
   Users,
@@ -16,6 +17,7 @@ import {
 import type { useTranslations } from "next-intl";
 import type { User } from "@/entities/auth/me";
 import {
+  hasAcceptedGuarantorRelationship,
   hasActiveAccess,
   hasGuarantorButMvdPending,
 } from "@/entities/auth/me";
@@ -50,6 +52,51 @@ export function pickVariant(user: User | null, t: T): BannerVariant | null {
         label: t("accelerateVerification"),
       },
     };
+  }
+
+  // ── Гарант принят, договоры в процессе подписания ─────────────────────
+  // Эти ветки идут раньше «отказа финансиста», потому что у REJECTFIRST
+  // с принятой заявкой именно подписи — следующий шаг, а не поиск гаранта.
+  if (role === "REJECTFIRST" && hasAcceptedGuarantorRelationship(user)) {
+    const contract = user.guarantor.contract;
+    const signedCount =
+      (contract.guarantorContractSigned ? 1 : 0) +
+      (contract.mainContractSigned ? 1 : 0);
+
+    if (signedCount === 0) {
+      // Заявка принята, ни один договор не подписан.
+      return {
+        key: "guarantorAcceptedUnsigned",
+        tone: "accent",
+        icon: FileSignature,
+        title: t("guarantorAcceptedUnsignedTitle"),
+        description: t("guarantorAcceptedUnsignedMessage"),
+        action: {
+          kind: "route",
+          href: "/client/guarantor/my-guarantors",
+          label: t("openGuarantor"),
+        },
+      };
+    }
+
+    if (signedCount === 1) {
+      // Один из двух подписан — ждём второй.
+      return {
+        key: "guarantorPartialSigned",
+        tone: "accent",
+        icon: FileSignature,
+        title: t("guarantorPartialSignedTitle"),
+        description: t("guarantorPartialSignedMessage"),
+        action: {
+          kind: "route",
+          href: "/client/guarantor/my-guarantors",
+          label: t("openGuarantor"),
+        },
+      };
+    }
+    // signedCount === 2 → оба подписаны. Дальше падаем в обычные ветки
+    // («модерация» если решение модерации не вынесено, либо hasActiveAccess
+    // уже отрубил баннер выше).
   }
 
   // ── Отказ финансиста по финансовой части ──────────────────────────────
@@ -87,10 +134,12 @@ export function pickVariant(user: User | null, t: T): BannerVariant | null {
     };
   }
 
-  // ── Отказ МВД — полный блок, без CTA ─────────────────────────────────
+  // ── Отказ модерации — финальное состояние, без CTA ───────────────────
+  // (Сам экран остаётся как safety-net: основной поток — авто-выход в
+  // middleware/AuthProvider при role === REJECTSECOND.)
   if (role === "REJECTSECOND") {
     return {
-      key: "rejectmvd",
+      key: "rejectmoderation",
       tone: "danger",
       icon: ShieldOff,
       title: t("mvdRejectionTitle"),

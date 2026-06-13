@@ -4,7 +4,10 @@ export {
   claimDocumentsBonus,
   claimDocumentsBonusSilent,
 } from "./api/claim-documents-bonus";
-export type { ClaimDocumentsBonusResponse } from "./api/claim-documents-bonus";
+export type {
+  ClaimDocumentsBonusResponse,
+  ClaimDocumentsBonusReason,
+} from "./api/claim-documents-bonus";
 
 export {
   FILE_KEY_TO_FIELD,

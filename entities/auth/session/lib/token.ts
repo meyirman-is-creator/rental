@@ -56,6 +56,14 @@ export interface MeCacheData {
   isCertificatesUploaded: boolean;
   email: string | null;
   role: string | null;
+  /**
+   * Поля, читаемые middleware'ом для решения «возвращать ли юзера на /finish».
+   * Должны переживать SPA-навигации: иначе кэш отстаёт от реального /me,
+   * и юзер либо застревает на бонус-экране, либо проскакивает мимо.
+   */
+  lastTransactionType?: string | null;
+  earlyDocsBonusGranted?: boolean;
+  earlyDocsBonusWindowExpired?: boolean;
   firstName?: string | null;
   lastName?: string | null;
   patronymic?: string | null;

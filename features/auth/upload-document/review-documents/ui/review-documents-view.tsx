@@ -6,10 +6,18 @@ import { useTranslations } from "next-intl";
 import { Pencil } from "lucide-react";
 import { DocumentGrid } from "@/widgets/auth/upload-document/document-grid";
 import { getMe, getMyApplication } from "@/entities/auth/me";
-import { getMeCache } from "@/entities/auth/session";
-import { claimDocumentsBonus } from "@/entities/auth/kyc";
+import { clearMeCache, getMeCache } from "@/entities/auth/session";
+import {
+  claimDocumentsBonus,
+  type ClaimDocumentsBonusReason,
+} from "@/entities/auth/kyc";
 import type { User, Application } from "@/entities/auth/me";
 import styles from "./review-documents-view.module.scss";
+
+type BonusHint =
+  | { kind: "success"; text: string }
+  | { kind: "warn"; text: string }
+  | null;
 
 interface PhotoDocumentItem {
   label: string;
@@ -32,23 +40,78 @@ export function ReviewDocumentsView({ topSlot }: ReviewDocumentsViewProps = {}) 
   const [application, setApplication] = useState<Application | null>(null);
   const [loading, setLoading] = useState(true);
   const [claimingBonus, setClaimingBonus] = useState(false);
+  const [bonusHint, setBonusHint] = useState<BonusHint>(null);
 
-  const handleClaimBonus = useCallback(async () => {
+  const bonus = user?.earlyDocsBonus ?? null;
+  // Бонус можно ещё получить только если он не выдан и окно не истекло.
+  // Этот же предикат определяет копирайт CTA и сам факт вызова claim.
+  const bonusClaimable = Boolean(bonus && !bonus.granted && !bonus.windowExpired);
+
+  const targetPathAfterClaim = useMemo(() => {
+    return (user?.role ?? "").toLowerCase() === "mechanic"
+      ? "/mechanic/vehicles/map"
+      : "/client/vehicles/map";
+  }, [user?.role]);
+
+  const formatReasonHint = useCallback(
+    (reason: ClaimDocumentsBonusReason, ttlHours: number): BonusHint => {
+      if (reason === "ok") {
+        return {
+          kind: "success",
+          text: t("bonusGranted", { hours: ttlHours }),
+        };
+      }
+      if (reason === "already_granted") {
+        return { kind: "warn", text: t("bonusAlreadyGranted") };
+      }
+      if (reason === "window_expired") {
+        return {
+          kind: "warn",
+          text: t("bonusWindowExpired", { hours: bonus?.windowHours ?? 24 }),
+        };
+      }
+      return { kind: "warn", text: t("bonusError") };
+    },
+    [t, bonus?.windowHours],
+  );
+
+  const handlePrimaryAction = useCallback(async () => {
     if (claimingBonus) return;
+    // Бонус недоступен — просто уходим в приложение, без сетевого вызова.
+    if (!bonusClaimable) {
+      router.push(targetPathAfterClaim);
+      return;
+    }
+
     setClaimingBonus(true);
     try {
-      // Idempotent: бэк сам решит, выдавать бонус или нет (уже выдан / истекло 24 ч).
-      await claimDocumentsBonus();
+      const result = await claimDocumentsBonus();
+      setBonusHint(formatReasonHint(result.reason, result.ttlHours));
+      // После claim'а кэш middleware ещё думает «бонус не выдан». Чистим его
+      // явно — Auth-провайдер при следующем рендере перезапишет свежими
+      // данными из /me, а middleware на следующей навигации сделает
+      // fresh-fetch (нет earlyDocsBonusGranted в куки → принудительный re-fetch).
+      clearMeCache();
+      window.setTimeout(() => {
+        router.push(targetPathAfterClaim);
+      }, 1200);
     } catch {
-      // Ошибка не должна блокировать переход в основное приложение.
+      // Сеть упала — не блокируем переход. Хинт оставляем, чтобы юзер понял.
+      setBonusHint({ kind: "warn", text: t("bonusError") });
+      window.setTimeout(() => {
+        router.push(targetPathAfterClaim);
+      }, 1200);
     } finally {
-      const target =
-        (user?.role ?? "").toLowerCase() === "mechanic"
-          ? "/mechanic/vehicles/map"
-          : "/client/vehicles/map";
-      router.push(target);
+      setClaimingBonus(false);
     }
-  }, [claimingBonus, router, user?.role]);
+  }, [
+    bonusClaimable,
+    claimingBonus,
+    formatReasonHint,
+    router,
+    t,
+    targetPathAfterClaim,
+  ]);
 
   useEffect(() => {
     let cancelled = false;
@@ -246,13 +309,51 @@ export function ReviewDocumentsView({ topSlot }: ReviewDocumentsViewProps = {}) 
 
       <div className={styles.bottomActions}>
         <div className={styles.bottomActionsInner}>
+          {(() => {
+            // Превентивная подсказка: если бонус заведомо не выдадут — сразу
+            // объясняем почему. После клика её заменяет bonusHint с реальным
+            // результатом claim'а.
+            const hint =
+              bonusHint ??
+              (bonus && bonus.granted
+                ? ({
+                    kind: "warn",
+                    text: t("bonusAlreadyGranted"),
+                  } as const)
+                : bonus && bonus.windowExpired
+                  ? ({
+                      kind: "warn",
+                      text: t("bonusWindowExpired", {
+                        hours: bonus.windowHours,
+                      }),
+                    } as const)
+                  : null);
+            if (!hint) return null;
+            return (
+              <p
+                className={`${styles.bonusHint} ${
+                  hint.kind === "success"
+                    ? styles.bonusHintSuccess
+                    : styles.bonusHintWarn
+                }`}
+                role="status"
+                aria-live="polite"
+              >
+                {hint.text}
+              </p>
+            );
+          })()}
           <button
             type="button"
             className={styles.viewCarsBtn}
             disabled={claimingBonus}
-            onClick={handleClaimBonus}
+            onClick={handlePrimaryAction}
           >
-            {claimingBonus ? "…" : t("claimBonusTenge")}
+            {claimingBonus
+              ? "…"
+              : bonusClaimable
+                ? t("claimBonusTenge")
+                : t("claimBonusGo")}
           </button>
         </div>
       </div>

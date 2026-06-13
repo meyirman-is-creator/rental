@@ -160,6 +160,41 @@
   width: 100%;
 }
 
+.bonusHint {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--line);
+}
+
+.bonusHintSuccess {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #166534;
+}
+
+.bonusHintWarn {
+  background: rgba(241, 124, 23, 0.08);
+  border-color: rgba(241, 124, 23, 0.3);
+  color: #9a3412;
+}
+
+:global([data-theme="dark"]) .bonusHintSuccess {
+  background: rgba(61, 220, 132, 0.10);
+  border-color: rgba(61, 220, 132, 0.30);
+  color: #a6f0c3;
+}
+
+:global([data-theme="dark"]) .bonusHintWarn {
+  background: rgba(247, 143, 48, 0.10);
+  border-color: rgba(247, 143, 48, 0.30);
+  color: #ffc88a;
+}
+
 .viewCarsBtn {
   width: 100%;
   min-height: 52px;

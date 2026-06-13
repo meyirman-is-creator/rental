@@ -4,6 +4,8 @@ import type {
   RegistrationInfo,
   User,
   UserApplicationSnapshot,
+  UserEarlyDocsBonus,
+  UserGuarantorSummary,
   UserLastChatMessage,
   UserLastInspection,
   UserLastInspectionStatus,
@@ -196,6 +198,56 @@ export function mapUserMePayload(raw: Record<string, any>): User {
     lastInspection: mapLastInspection(raw.last_inspection),
     lastChatMessage: mapLastChatMessage(raw.last_chat_message),
     application: mapApplicationSnapshot(raw.application),
+    guarantor: mapGuarantorSummary(raw.guarantor),
+    earlyDocsBonus: mapEarlyDocsBonus(raw.early_docs_bonus),
+  };
+}
+
+function mapEarlyDocsBonus(raw: unknown): UserEarlyDocsBonus {
+  const empty: UserEarlyDocsBonus = {
+    granted: false,
+    windowExpired: false,
+    amount: 0,
+    windowHours: 0,
+    ttlHours: 0,
+  };
+  if (raw == null || typeof raw !== "object") return empty;
+  const r = raw as Record<string, any>;
+  return {
+    granted: Boolean(r.granted),
+    windowExpired: Boolean(r.window_expired),
+    amount: Math.max(0, Math.floor(num(r.amount, 0))),
+    windowHours: Math.max(0, Math.floor(num(r.window_hours, 0))),
+    ttlHours: Math.max(0, Math.floor(num(r.ttl_hours, 0))),
+  };
+}
+
+function mapGuarantorSummary(raw: unknown): UserGuarantorSummary {
+  const empty: UserGuarantorSummary = {
+    hasAcceptedRelationship: false,
+    fullySignedCount: 0,
+    contract: {
+      guarantorRelationshipId: null,
+      guarantorContractSigned: false,
+      mainContractSigned: false,
+      fullySigned: false,
+    },
+  };
+  if (raw == null || typeof raw !== "object") return empty;
+  const r = raw as Record<string, any>;
+  const rawContract =
+    r.contract && typeof r.contract === "object"
+      ? (r.contract as Record<string, any>)
+      : {};
+  return {
+    hasAcceptedRelationship: Boolean(r.has_accepted_relationship),
+    fullySignedCount: Math.max(0, Math.floor(num(r.fully_signed_count, 0))),
+    contract: {
+      guarantorRelationshipId: str(rawContract.guarantor_relationship_id),
+      guarantorContractSigned: Boolean(rawContract.guarantor_contract_signed),
+      mainContractSigned: Boolean(rawContract.main_contract_signed),
+      fullySigned: Boolean(rawContract.fully_signed),
+    },
   };
 }
 
@@ -385,6 +437,10 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
    * чтобы не возвращать пользователя на `/auth/upload-document/finish` повторно.
    */
   lastTransactionType: string | null;
+  /** Бонус «10 000 ₸ за документы» уже зачислен. */
+  earlyDocsBonusGranted: boolean;
+  /** Окно выдачи бонуса (24 ч с регистрации) истекло. */
+  earlyDocsBonusWindowExpired: boolean;
 } {
   const u = mapUserMePayload(raw);
   const lastTx = raw?.last_transaction;
@@ -392,6 +448,7 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
     lastTx && typeof lastTx === "object" && typeof lastTx.transaction_type === "string"
       ? (lastTx.transaction_type as string)
       : null;
+  const bonus = mapEarlyDocsBonus(raw?.early_docs_bonus);
   return {
     id: u.id,
     isEmailVerified: u.isEmailVerified,
@@ -404,5 +461,7 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
     email: u.email,
     role: u.role,
     lastTransactionType,
+    earlyDocsBonusGranted: bonus.granted,
+    earlyDocsBonusWindowExpired: bonus.windowExpired,
   };
 }

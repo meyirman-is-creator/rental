@@ -31,19 +31,29 @@ interface MeData {
    * у юзера есть хоть одна транзакция (тогда `/finish` уже пройден).
    */
   lastTransactionType: string | null;
+  /** Бонус «10 000 ₸ за документы» уже зачислен (UserBonus в БД). */
+  earlyDocsBonusGranted: boolean;
+  /** Окно выдачи (24 ч с created_at) истекло — бонус уже не дадут. */
+  earlyDocsBonusWindowExpired: boolean;
 }
 
 /**
  * True, если юзер уже миновал экран `/auth/upload-document/finish`.
  *
- * Сигнал — наличие любой транзакции кошелька. Логика: первой транзакцией
- * после онбординга бэкенд создаёт `support_bonus_granted`; всё, что после
- * (`rent_minute_charge`, `wallet_topup`, …), тоже означает, что бонусный
- * экран был пройден. Поэтому достаточно проверить, что `last_transaction`
- * вообще есть — конкретный `transaction_type` значения не имеет.
+ * Возвращаем true в трёх случаях:
+ *   1. Есть хоть одна транзакция в кошельке — `/finish` пройден ранее.
+ *   2. Бонус зачислен (`earlyDocsBonusGranted`) — на тот же экран возвращать
+ *      бессмысленно, даже если транзакция ещё не дошла из-за WS-задержки.
+ *   3. Окно выдачи истекло (`earlyDocsBonusWindowExpired`) и бонус так и не
+ *      получили — иначе пользователь без транзакций застрял бы в цикле
+ *      «/finish → клик → ничего не выдали → снова /finish».
  */
 function hasMovedPastBonusScreen(me: MeData): boolean {
-  return me.lastTransactionType !== null;
+  return (
+    me.lastTransactionType !== null ||
+    me.earlyDocsBonusGranted ||
+    me.earlyDocsBonusWindowExpired
+  );
 }
 
 interface MeCacheExtended extends MeData {
@@ -187,6 +197,15 @@ function isMechanicAreaRole(role: string | null): boolean {
   );
 }
 
+/**
+ * Второй отказ МВД — конечное состояние заявки: дальше юзеру делать в
+ * приложении нечего. Авто-выход: чистим токены и уводим на /auth, чтобы
+ * не залипал на заблокированных экранах.
+ */
+function isSecondMvdReject(role: string | null): boolean {
+  return (role ?? "").toUpperCase() === "REJECTSECOND";
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -210,7 +229,14 @@ export async function middleware(request: NextRequest) {
   let me: MeData | null = cachedMe;
   let meFetched = false;
 
-  if (!me) {
+  // Кэш считаем устаревшим, если в нём нет ключевых полей, добавленных в
+  // новых релизах (бонус-флагов). Иначе на старых cookie middleware решает
+  // по undefined → false и неправильно гоняет юзера на /finish.
+  const cacheHasBonusFields =
+    me != null &&
+    typeof (me as Record<string, unknown>).earlyDocsBonusGranted === "boolean";
+
+  if (!me || !cacheHasBonusFields) {
     me = await fetchMe(accessToken);
     meFetched = true;
   }
@@ -226,6 +252,19 @@ export async function middleware(request: NextRequest) {
   }
 
   const meForCookie = meFetched ? me : null;
+
+  // Авто-выход при втором отказе МВД — раньше остальных проверок,
+  // чтобы пользователь не успел уйти на онбординг/upload-document/finish.
+  if (isSecondMvdReject(me.role)) {
+    if (pathname.startsWith("/auth") && !isProtectedAuthPath(pathname)) {
+      // Уже на публичной странице авторизации — даём дойти, но всё равно
+      // вычищаем сессию, чтобы при возврате он начал с чистого листа.
+      return clearTokenCookies(NextResponse.next());
+    }
+    return clearTokenCookies(
+      NextResponse.redirect(new URL("/auth", request.url)),
+    );
+  }
 
   if (me.isContractsSigned !== true) {
     if (pathname.startsWith("/auth/registration/finish")) {
@@ -295,6 +334,16 @@ export async function middleware(request: NextRequest) {
         : "/client/vehicles/map";
       return makeResponse(request, target, meForCookie);
     }
+    const url = buildFinishRedirectUrl(request, me, cachedMe);
+    return makeResponse(request, url, meForCookie);
+  }
+
+  // Юзер с уже подписанными договорами и загруженными документами, но без
+  // транзакций / без выданного бонуса / в пределах окна выдачи — должен
+  // вернуться на /finish, чтобы забрать бонус. Без этой ветки юзер,
+  // попавший на /client/* или /mechanic/* напрямую (deep link, рефреш после
+  // первого редиректа), мимо бонус-экрана уже не вернётся.
+  if (!hasMovedPastBonusScreen(me)) {
     const url = buildFinishRedirectUrl(request, me, cachedMe);
     return makeResponse(request, url, meForCookie);
   }

@@ -12,9 +12,20 @@ import type { User } from "../model/types";
 const ROLE_USER = "user";
 const ROLE_REJECT_FIRST = "REJECTFIRST";
 
+/**
+ * Есть полностью подписанная связь — оба гарантовских договора. После фикса
+ * `guarantorsForMeCount` теперь считает только такие связи, поэтому семантика
+ * совпадает с `user.guarantor.fullySignedCount > 0`.
+ */
 export function hasAnyGuarantor(user: User | null): boolean {
   if (!user) return false;
   return (user.guarantorsForMeCount ?? 0) > 0;
+}
+
+/** Гарант принял заявку — связь активна, но подписи могут быть ещё не сделаны. */
+export function hasAcceptedGuarantorRelationship(user: User | null): boolean {
+  if (!user) return false;
+  return Boolean(user.guarantor?.hasAcceptedRelationship);
 }
 
 export function isMvdApproved(user: User | null): boolean {
@@ -35,8 +46,10 @@ export function isMvdPending(user: User | null): boolean {
 }
 
 /**
- * REJECTFIRST уже привёл гаранта, но МВД ещё не вынес решение —
- * показываем «модерация» вместо «отказ финансиста».
+ * REJECTFIRST уже привёл гаранта (оба договора подписаны), но модерация ещё
+ * не вынесла решение — показываем «модерация» вместо «отказ финансиста».
+ * Если гарант только принял заявку или подписал один из двух договоров —
+ * это отдельные баннеры (guarantorAcceptedUnsigned / guarantorPartialSigned).
  */
 export function hasGuarantorButMvdPending(user: User | null): boolean {
   if (!user || user.role !== ROLE_REJECT_FIRST) return false;
