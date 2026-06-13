@@ -9,6 +9,14 @@
   }
 }
 
+/* Отступ между карточками внутри секции. Без этого правила .card-элементы
+   склеиваются (родителю без gap у себя нечего раздвинуть). */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .header {
   display: flex;
   align-items: center;
