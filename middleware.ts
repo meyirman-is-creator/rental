@@ -231,10 +231,11 @@ export async function middleware(request: NextRequest) {
 
   // Кэш считаем устаревшим, если в нём нет ключевых полей, добавленных в
   // новых релизах (бонус-флагов). Иначе на старых cookie middleware решает
-  // по undefined → false и неправильно гоняет юзера на /finish.
+  // по undefined → false и неправильно гоняет юзера на /finish. Проверяем
+  // через `in`, т.к. в куках теоретически может лежать legacy-JSON без
+  // этого ключа — типизация MeData это не отражает.
   const cacheHasBonusFields =
-    me != null &&
-    typeof (me as Record<string, unknown>).earlyDocsBonusGranted === "boolean";
+    me != null && "earlyDocsBonusGranted" in me;
 
   if (!me || !cacheHasBonusFields) {
     me = await fetchMe(accessToken);
