@@ -1,0 +1,93 @@
+// Дубль `widgets/mechanic/inspection/flow/step-footer` под active-страницу.
+// Структура та же (hint → progress → primary). На active-странице
+// `ActionFooter` сидит full-width над MechanicBottomNav (page-layout
+// делает `position: fixed; bottom: navHeight`). Тонкая верхняя черта
+// `border-top` отделяет от скролла основного контента.
+//
+// Цвета — через CSS-переменные темы (`globals.css`): footer работает
+// и в light, и в dark без переопределений.
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+// Progress-блок (дубль ProgressHeader инлайном): подпись + счётчик
+// одной строкой, под ними трек 4px с заливкой `--text-1` по `--line-2`.
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progressLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.progressCounter {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  position: relative;
+  height: 4px;
+  background: var(--line-2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--text-1);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+// Primary кнопка инвертируется относительно фона страницы:
+//   light: фон #1a1a1a (text-1) + текст #fafafa (bg);
+//   dark:  фон #fafafa (text-1) + текст #0a0a0a (bg).
+// На обоих фонах кнопка читается как доминирующее действие.
+.primary {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--text-1);
+  color: var(--bg);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

@@ -79,6 +79,13 @@ export interface User {
   lastInspectionEndAt: string | null;
   /** Краткая сводка по последнему осмотру механика. */
   lastInspection: UserLastInspection | null;
+  /**
+   * Текущий активный осмотр механика (PENDING/IN_PROGRESS). null, если
+   * активного нет или пользователь не механик. Источник правды для
+   * middleware-редиректа на /mechanic/inspection/{id} — отдельно от
+   * lastInspection, который может быть и COMPLETED/CANCELLED.
+   */
+  activeInspection: UserLastInspection | null;
   /** Последнее сообщение в чате пользователя (из azv-ai-agent). */
   lastChatMessage: UserLastChatMessage | null;
   /**
@@ -183,6 +190,12 @@ export interface UserLastInspection {
   finishedAt: string | null;
   carName: string | null;
   carPlateNumber: string | null;
+  /**
+   * URL первого фото машины (front_1 после sort_car_photos на бэке).
+   * Используется как аватар в bottom-nav и виджете «Осмотры». null —
+   * у машины нет фото, фронт показывает фоллбэк-иконку.
+   */
+  carPhotoUrl: string | null;
 }
 
 /** Matches bff identity.py Application */

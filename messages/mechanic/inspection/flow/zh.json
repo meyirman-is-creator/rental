@@ -10,13 +10,13 @@
   },
   "steps": {
     "contract": {
-      "main": "租赁合同",
+      "main": "签署合同",
       "handover": "交接证书",
       "return": "归还证书"
     },
     "photos": {
       "before": {
-        "selfie": "技师自拍",
+        "selfie": "自拍",
         "exterior": "车身照片",
         "interior": "内饰照片"
       },
@@ -32,22 +32,25 @@
   "contract": {
     "main": {
       "title": "租赁合同",
-      "desc": "AZV Motors 与租户之间的主合同。由技师检查员代表公司签署。"
+      "desc": "请阅读租赁合同条款,确认同意以继续"
     },
     "handover": {
       "title": "交接证书(附录 7.1)",
-      "desc": "记录交付前车辆状况:里程、油量、损伤。"
+      "desc": "记录交付前车辆状况:里程、油量、损伤。请阅读并确认。"
     },
     "return": {
       "title": "归还证书(附录 7.2)",
-      "desc": "记录归还后车辆状况。"
+      "desc": "记录归还后车辆状况。请阅读并确认。"
+    },
+    "step": {
+      "agree": "我已阅读租赁合同条款,并完全接受其全部内容",
+      "signAndContinue": "签署并继续"
     },
     "viewer": {
       "loading": "加载合同中…",
       "open": "打开合同",
       "close": "关闭",
-      "agree": "我已阅读条款并同意签署",
-      "sign": "签署"
+      "done": "完成"
     }
   },
   "photo": {

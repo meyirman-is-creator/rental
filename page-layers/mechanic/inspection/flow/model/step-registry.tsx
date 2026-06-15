@@ -5,7 +5,8 @@ import { useTranslations } from "next-intl";
 import type {
   InspectionState,
   NextStep,
-} from "@/entities/mechanic/inspection/v2";
+} from "@/entities/mechanic/inspection/flow";
+import type { StepFooterProgress } from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import { ContractStep } from "../ui/steps/contract-step";
 import { PhotoStep } from "../ui/steps/photo-step";
 import { StartStep } from "../ui/steps/start-step";
@@ -13,17 +14,18 @@ import { CompleteStep } from "../ui/steps/complete-step";
 import { DoneStep } from "../ui/steps/done-step";
 
 // Контракт компонента шага: вход state + onContinue для «Далее»
-// в фото-шагах.
+// в фото-шагах + progress для нижней прогресс-шапки (фаза before/after).
 export interface StepProps {
   state: InspectionState;
   onContinue: () => void;
+  progress: StepFooterProgress | null;
 }
 
 // Каждый шаг — это обёртка под `StepProps`. Реестр типизирован как
 // Record<NextStep, ComponentType<StepProps>>: пропущенный шаг
 // невозможен — компилятор не пропустит.
 
-function ContractMain({ state }: StepProps) {
+function ContractMain({ state, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.contract.main");
   return (
     <ContractStep
@@ -31,11 +33,12 @@ function ContractMain({ state }: StepProps) {
       contractType="rental_main_contract"
       title={t("title")}
       description={t("desc")}
+      progress={progress}
     />
   );
 }
 
-function ContractHandover({ state }: StepProps) {
+function ContractHandover({ state, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.contract.handover");
   return (
     <ContractStep
@@ -43,11 +46,12 @@ function ContractHandover({ state }: StepProps) {
       contractType="appendix_7_1"
       title={t("title")}
       description={t("desc")}
+      progress={progress}
     />
   );
 }
 
-function ContractReturn({ state }: StepProps) {
+function ContractReturn({ state, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.contract.return");
   return (
     <ContractStep
@@ -55,11 +59,12 @@ function ContractReturn({ state }: StepProps) {
       contractType="appendix_7_2"
       title={t("title")}
       description={t("desc")}
+      progress={progress}
     />
   );
 }
 
-function BeforeSelfie({ state, onContinue }: StepProps) {
+function BeforeSelfie({ state, onContinue, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.before.selfie");
   return (
     <PhotoStep
@@ -69,11 +74,12 @@ function BeforeSelfie({ state, onContinue }: StepProps) {
       title={t("title")}
       description={t("desc")}
       onContinue={onContinue}
+      progress={progress}
     />
   );
 }
 
-function BeforeExterior({ state, onContinue }: StepProps) {
+function BeforeExterior({ state, onContinue, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.before.exterior");
   return (
     <PhotoStep
@@ -84,11 +90,12 @@ function BeforeExterior({ state, onContinue }: StepProps) {
       description={t("desc")}
       showOpenRetry
       onContinue={onContinue}
+      progress={progress}
     />
   );
 }
 
-function BeforeInterior({ state, onContinue }: StepProps) {
+function BeforeInterior({ state, onContinue, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.before.interior");
   return (
     <PhotoStep
@@ -99,11 +106,12 @@ function BeforeInterior({ state, onContinue }: StepProps) {
       description={t("desc")}
       showGiveKeyRetry
       onContinue={onContinue}
+      progress={progress}
     />
   );
 }
 
-function AfterSelfie({ state, onContinue }: StepProps) {
+function AfterSelfie({ state, onContinue, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.after.selfie");
   return (
     <PhotoStep
@@ -113,11 +121,12 @@ function AfterSelfie({ state, onContinue }: StepProps) {
       title={t("title")}
       description={t("desc")}
       onContinue={onContinue}
+      progress={progress}
     />
   );
 }
 
-function AfterInterior({ state, onContinue }: StepProps) {
+function AfterInterior({ state, onContinue, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.after.interior");
   return (
     <PhotoStep
@@ -127,11 +136,12 @@ function AfterInterior({ state, onContinue }: StepProps) {
       title={t("title")}
       description={t("desc")}
       onContinue={onContinue}
+      progress={progress}
     />
   );
 }
 
-function AfterExterior({ state, onContinue }: StepProps) {
+function AfterExterior({ state, onContinue, progress }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.after.exterior");
   return (
     <PhotoStep
@@ -141,6 +151,7 @@ function AfterExterior({ state, onContinue }: StepProps) {
       title={t("title")}
       description={t("desc")}
       onContinue={onContinue}
+      progress={progress}
     />
   );
 }

@@ -196,6 +196,7 @@ export function mapUserMePayload(raw: Record<string, any>): User {
     ),
     lastInspectionEndAt: str(raw.last_inspection_end_at),
     lastInspection: mapLastInspection(raw.last_inspection),
+    activeInspection: mapLastInspection(raw.active_inspection),
     lastChatMessage: mapLastChatMessage(raw.last_chat_message),
     application: mapApplicationSnapshot(raw.application),
     guarantor: mapGuarantorSummary(raw.guarantor),
@@ -345,6 +346,7 @@ function mapLastInspection(raw: unknown): UserLastInspection | null {
     finishedAt: str(r.finished_at),
     carName: str(r.car_name),
     carPlateNumber: str(r.car_plate_number),
+    carPhotoUrl: str(r.car_photo_url),
   };
 }
 
@@ -419,8 +421,17 @@ export function mapUserMeToRegistrationInfo(
   };
 }
 
+/**
+ * Версия схемы me-кэша (см. `ME_CACHE_SCHEMA_VERSION` в middleware.ts).
+ * Должна совпадать со значением в middleware — экспорта во внешний модуль
+ * нет специально, чтобы не плодить кольцевые импорты `entities → app`.
+ * При бампе на стороне middleware — менять и здесь.
+ */
+const ME_CACHE_SCHEMA_VERSION = 4;
+
 /** Minimal профиля для Next.js middleware cookie + redirects. */
 export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
+  schemaVersion: number;
   id: string;
   isEmailVerified: boolean;
   isDocumentsUploaded: boolean;
@@ -456,12 +467,19 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
       ? (lastTx.transaction_type as string)
       : null;
   const bonus = mapEarlyDocsBonus(raw?.early_docs_bonus);
-  const li = u.lastInspection;
+  // active_inspection в /me — источник правды: PENDING/IN_PROGRESS из БД,
+  // конкретно для редиректа. lastInspection может быть и COMPLETED, поэтому
+  // по нему ориентироваться нельзя. На случай отсутствия поля (стейджи на
+  // старой ручке) — fallback на эвристику по lastInspection.status.
   const activeInspectionId =
-    li && (li.status === "PENDING" || li.status === "IN_PROGRESS")
-      ? li.id
-      : null;
+    u.activeInspection?.id ??
+    (u.lastInspection &&
+    (u.lastInspection.status === "PENDING" ||
+      u.lastInspection.status === "IN_PROGRESS")
+      ? u.lastInspection.id
+      : null);
   return {
+    schemaVersion: ME_CACHE_SCHEMA_VERSION,
     id: u.id,
     isEmailVerified: u.isEmailVerified,
     isDocumentsUploaded: u.isDocumentsUploaded,

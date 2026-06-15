@@ -1,0 +1,97 @@
+// Hero-блок active-страницы. Без верхнего скругления — фото идёт прямо
+// от safe-area-top (или 0 на десктопе), нижнее скругление 20px образует
+// «полочку», на которую `CarInfoHeader` садится через свой отрицательный
+// margin-top.
+//
+// Высота подобрана так, чтобы:
+//   - на iPhone с notch (~44–47px) визуально видимая часть фото была
+//     ~265–280px — машина читается;
+//   - на Android/desktop (notch=0) фото не «давило» весь скролл —
+//     остаётся место для CarInfoHeader без жеста.
+.wrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+  background: var(--surface-2);
+  flex-shrink: 0;
+  // Под notch фон слайдера тянется в safe-area-top; сама картинка
+  // остаётся под notch'ем, но низ фото (где обычно центр кузова машины)
+  // полностью виден.
+  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.18);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-2);
+  background: var(--surface-2);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111827;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    background: rgba(255, 255, 255, 1);
+  }
+}
+
+.arrowLeft {
+  left: 10px;
+}
+
+.arrowRight {
+  right: 10px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dotActive {
+  background: #ffffff;
+}

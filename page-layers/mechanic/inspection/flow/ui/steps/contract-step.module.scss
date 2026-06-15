@@ -8,29 +8,30 @@
 .body {
   flex: 1;
   overflow-y: auto;
-  padding: 20px;
+  padding: 12px 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
+// По макету карточка договора центрированная: иконка по центру в светлом
+// квадрате, под ней — крупный заголовок и серый параграф-описание.
 .docCard {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  align-items: flex-start;
-  padding: 20px;
-  background: #f8f8fa;
-  border: 1px solid #ebebec;
-  border-radius: 16px;
+  align-items: center;
+  text-align: center;
+  padding: 28px 20px 24px;
+  background: #f4f4f6;
+  border-radius: 18px;
 }
 
 .icon {
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid #ebebec;
+  background: #ebebee;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,30 +39,62 @@
 }
 
 .title {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   color: #1a1a1a;
-  margin: 0;
+  margin: 4px 0 0;
 }
 
 .desc {
-  font-size: 13px;
+  font-size: 14px;
   color: #6a6a6e;
   line-height: 1.5;
   margin: 0;
+  max-width: 320px;
 }
 
+// «Открыть договор» — outline-кнопка между карточкой и чекбоксом.
+// Не primary в footer'е специально: в фокусе у механика — финальное
+// «Подписать и продолжить», а просмотр договора это вспомогательное
+// действие.
+.openBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  background: #ffffff;
+  border: 1.5px solid #1a1a1a;
+  border-radius: 14px;
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.98);
+    background: #f5f5f5;
+  }
+}
+
+// Светло-серая «капсула» с галочкой согласия. Чекбокс крупный (22px),
+// чтобы по нему было удобно попадать на мобильном.
 .check {
   display: flex;
   align-items: flex-start;
   gap: 12px;
   padding: 14px;
-  background: #f8f8fa;
-  border: 1px solid #ebebec;
+  background: #f4f4f6;
   border-radius: 14px;
   font-size: 13px;
   color: #1a1a1a;
-  line-height: 1.5;
+  line-height: 1.45;
+  cursor: pointer;
 
   input {
     width: 22px;
@@ -69,6 +102,7 @@
     accent-color: #1a1a1a;
     cursor: pointer;
     margin-top: 1px;
+    flex-shrink: 0;
   }
 }
 

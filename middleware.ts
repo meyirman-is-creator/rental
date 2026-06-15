@@ -7,6 +7,20 @@ const REFRESH_TOKEN_KEY = "azv_refresh_token";
 const ME_CACHE_KEY = "azv_me_cache";
 /** 1 год — срок жизни access / refresh / me cache cookie */
 const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
+/**
+ * Версия схемы me-кэша. Бампать при изменении семантики любого поля
+ * MeData. Бамп → старый кэш отбраковывается через `schemaVersion !== ...`,
+ * middleware форс-рефетчит /user/me и пишет уже актуальный снимок.
+ *
+ * v2: `activeInspectionId` теперь берётся из бэкового `active_inspection`,
+ * а не из эвристики по `lastInspection.status`. У старых кук это поле
+ * могло быть посчитано по другому источнику.
+ * v3: редирект на активный осмотр теперь ведёт на `/mechanic/inspection`
+ * (без id) — id зашит в page-layer через `user.activeInspection`.
+ * v4: `/mechanic/inspection/{id}` снова стал основным таргетом (теперь
+ * это overview-карточка); пошаговый flow переехал на `/{id}/flow`.
+ */
+const ME_CACHE_SCHEMA_VERSION = 4;
 
 function getApiOrigin(): string {
   const raw =
@@ -15,6 +29,11 @@ function getApiOrigin(): string {
 }
 
 interface MeData {
+  /**
+   * Версия схемы кэша; в куке используется для отбраковки старого снимка
+   * при изменении семантики полей (см. `ME_CACHE_SCHEMA_VERSION`).
+   */
+  schemaVersion: number;
   id: string;
   isEmailVerified: boolean;
   isDocumentsUploaded: boolean;
@@ -37,8 +56,10 @@ interface MeData {
   earlyDocsBonusWindowExpired: boolean;
   /**
    * SID активного осмотра механика (PENDING/IN_PROGRESS) или null.
-   * Берётся из me.last_inspection — отдельной ручки не дёргаем,
-   * чтобы не делать второй HTTP-запрос из middleware.
+   * Берётся из me.active_inspection (бэк отдаёт только реально активный
+   * осмотр; last_inspection включает и COMPLETED, поэтому по нему
+   * нельзя ориентироваться). Отдельной ручки my-active не дёргаем —
+   * middleware и так уже фетчит me.
    */
   activeInspectionId: string | null;
 }
@@ -250,16 +271,21 @@ export async function middleware(request: NextRequest) {
   let me: MeData | null = cachedMe;
   let meFetched = false;
 
-  // Кэш считаем устаревшим, если в нём нет ключевых полей, добавленных в
-  // новых релизах (бонус-флагов, активной инспекции). Иначе на старых cookie
-  // middleware решает по undefined → false и неправильно гоняет юзера на
-  // /finish либо игнорирует активный осмотр. Проверяем через `in`, т.к. в
-  // куках теоретически может лежать legacy-JSON без этих ключей — типизация
-  // MeData это не отражает.
+  // Кэш считаем устаревшим в двух случаях:
+  //   1. В нём нет ключевых полей, добавленных в новых релизах — иначе на
+  //      старых cookie middleware решает по undefined → false и неправильно
+  //      гоняет юзера на /finish либо игнорирует активный осмотр.
+  //   2. `schemaVersion` отстаёт от `ME_CACHE_SCHEMA_VERSION` — значит,
+  //      поменялась семантика какого-то поля (не имя/тип), и старый
+  //      снимок мог быть посчитан по другой логике.
+  // Проверяем через `in`, т.к. в куках теоретически может лежать legacy-JSON
+  // без этих ключей — типизация MeData это не отражает.
   const cacheHasRequiredFields =
     me != null &&
     "earlyDocsBonusGranted" in me &&
-    "activeInspectionId" in me;
+    "activeInspectionId" in me &&
+    "schemaVersion" in me &&
+    me.schemaVersion === ME_CACHE_SCHEMA_VERSION;
 
   if (!me || !cacheHasRequiredFields) {
     me = await fetchMe(accessToken);
@@ -375,11 +401,13 @@ export async function middleware(request: NextRequest) {
 
   // Активный осмотр перекрывает все mechanic-маршруты раньше остальных
   // development-веток. Источник правды — me.activeInspectionId (приходит
-  // из last_inspection в /me). Отдельной ручки и отдельного cookie не
-  // надо: middleware и так уже фетчит me и пишет его в кэш.
+  // из active_inspection в /me). Таргет — overview-карточка
+  // `/mechanic/inspection/{id}`; пошаговый pipeline сидит на
+  // `/mechanic/inspection/{id}/flow`. `onTarget` пускает оба, чтобы
+  // механик не вылетал из flow назад на overview.
   if (isMechanicAreaRole(me.role) && me.activeInspectionId) {
     const target = `/mechanic/inspection/${me.activeInspectionId}`;
-    const onTarget = pathname === target || pathname.startsWith(target + "/");
+    const onTarget = pathname === target || pathname.startsWith(`${target}/`);
     const onAllowlist = isInspectionAllowlistPath(pathname);
     if (!onTarget && !onAllowlist && !pathname.startsWith("/auth")) {
       return makeResponse(request, target, meForCookie);

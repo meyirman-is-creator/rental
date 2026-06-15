@@ -3,8 +3,8 @@
 import { CheckCircle2, XCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import type { InspectionState } from "@/entities/mechanic/inspection/v2";
-import { StepFooter } from "@/widgets/mechanic/inspection/step-footer/ui/step-footer";
+import type { InspectionState } from "@/entities/mechanic/inspection/flow";
+import { StepFooter } from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import styles from "./done-step.module.scss";
 
 // Финальный экран: COMPLETED или CANCELLED.

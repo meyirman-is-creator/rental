@@ -5,11 +5,14 @@ import type {
   InspectionState,
   PhotoCategory,
   PhotoPhase,
-} from "@/entities/mechanic/inspection/v2";
-import { useUploadStep } from "@/features/mechanic/inspection/photos/hooks/use-upload-step";
-import { PhotoGrid } from "@/widgets/mechanic/inspection/photo-grid/ui/photo-grid";
-import { StepFooter } from "@/widgets/mechanic/inspection/step-footer/ui/step-footer";
-import { RetryButton } from "@/features/mechanic/inspection/command/ui/retry-button";
+} from "@/entities/mechanic/inspection/flow";
+import { useUploadStep } from "@/features/mechanic/inspection/flow/photos/hooks/use-upload-step";
+import { PhotoGrid } from "@/widgets/mechanic/inspection/flow/photo-grid/ui/photo-grid";
+import {
+  StepFooter,
+  type StepFooterProgress,
+} from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
+import { RetryButton } from "@/features/mechanic/inspection/flow/command/ui/retry-button";
 import styles from "./photo-step.module.scss";
 
 interface Props {
@@ -24,6 +27,8 @@ interface Props {
   showGiveKeyRetry?: boolean;
   /** Кнопка «Далее» в футере (доступна когда шаг ok). */
   onContinue: () => void;
+  /** Фазовый прогресс для шапки в StepFooter. */
+  progress: StepFooterProgress | null;
 }
 
 // Общий компонент-фотошаг. Читает счётчик из state.checklist, шлёт фото,
@@ -105,6 +110,7 @@ export function PhotoStep(props: Props) {
         primaryLabel={tFlow("next")}
         onPrimary={props.onContinue}
         primaryDisabled={!ok}
+        progress={props.progress ?? undefined}
         hint={error ? <span className={styles.err}>{error}</span> : null}
       />
     </div>

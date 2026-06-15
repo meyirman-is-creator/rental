@@ -1,11 +1,10 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useInspectionState } from "@/features/mechanic/inspection/state/hooks/use-inspection-state";
-import { ProgressHeader } from "@/widgets/mechanic/inspection/progress-header/ui/progress-header";
-import { STEP_ORDER, stepIndex } from "../model/step-meta";
+import { useInspectionState } from "@/features/mechanic/inspection/flow/state/hooks/use-inspection-state";
+import { STEP_ORDER, stepProgress } from "../model/step-meta";
 import { useStepperPosition } from "../model/use-stepper-position";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
 import styles from "./inspection-flow.module.scss";
@@ -38,11 +37,18 @@ export function InspectionFlow({ rentalId }: Props) {
   const isDone =
     state.status === "COMPLETED" || state.status === "CANCELLED" || !current;
 
-  const total = STEP_ORDER.length;
-  const idx = current ? stepIndex(current) + 1 : total;
   const Step = current ? STEP_REGISTRY[current] : null;
   const stepLabelKey = (current ?? "complete") as
     | (typeof STEP_ORDER)[number];
+  // Прогресс считается фазами (before / after) — `step-meta.stepProgress`.
+  // На «Завершении» (done-стейте) прогресс не показываем — экран
+  // финальный, шкала ни к чему.
+  const progress = current
+    ? {
+        label: t(`steps.${stepLabelKey}`),
+        ...stepProgress(current),
+      }
+    : null;
 
   // Колбэк «Далее» в фото-шагах: после успешного шага бэк уже отдал
   // свежий state с обновлённым next_step. Локальное наложение надо
@@ -58,20 +64,19 @@ export function InspectionFlow({ rentalId }: Props) {
           onClick={() => router.back()}
           aria-label={t("back")}
         >
-          <ArrowLeft size={20} aria-hidden />
+          <ChevronLeft size={20} aria-hidden />
         </button>
-        <ProgressHeader
-          label={t(`steps.${stepLabelKey}`)}
-          current={idx}
-          total={total}
-        />
       </header>
 
       <main className={styles.main}>
         {isDone ? (
           <DONE_COMPONENT state={state} />
         ) : Step ? (
-          <Step state={state} onContinue={handleContinue} />
+          <Step
+            state={state}
+            onContinue={handleContinue}
+            progress={progress}
+          />
         ) : null}
       </main>
     </div>

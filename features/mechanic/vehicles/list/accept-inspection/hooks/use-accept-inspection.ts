@@ -2,9 +2,9 @@
 
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { postAcceptInspection } from "@/entities/mechanic/inspection/v2";
+import { postAcceptInspection } from "@/entities/mechanic/inspection/flow";
 import { useAppDispatch } from "@/shared/lib/hooks";
-import { setInspectionState } from "@/entities/mechanic/inspection/v2";
+import { setInspectionState } from "@/entities/mechanic/inspection/flow";
 import { useRefreshFleet } from "../../refresh";
 
 // Принять машину на осмотр и сразу уехать в pipeline-экран.

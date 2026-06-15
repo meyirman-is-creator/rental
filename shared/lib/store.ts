@@ -5,8 +5,8 @@ import {
   selectedVehicleReducer,
 } from "@/entities/client/vehicle";
 import rentalReducer from "@/entities/client/rental/model/rentalSlice";
-import { inspectionsReducer } from "@/entities/mechanic/inspection";
-import { inspectionV2Reducer } from "@/entities/mechanic/inspection/v2";
+import { inspectionsReducer } from "@/entities/mechanic/inspection/list";
+import { inspectionV2Reducer } from "@/entities/mechanic/inspection/flow";
 import {
   mechanicFleetReducer,
   selectedMechanicVehicleReducer,

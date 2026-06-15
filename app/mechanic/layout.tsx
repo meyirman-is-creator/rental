@@ -11,10 +11,16 @@ import { MechanicBottomNav } from "@/widgets/mechanic/navbar";
 import { MechanicSupport } from "@/widgets/mechanic/support";
 import styles from "./layout.module.scss";
 
-// Маршруты, где app-header вообще не монтируется (мерцает на карте).
+// Маршруты, где app-header вообще не монтируется (мерцает на карте,
+// перекрывает свой собственный шаг-хедер на странице осмотра).
 const HEADER_DISABLED_PATHS = new Set<string>([
   "/mechanic/vehicles/map",
 ]);
+// Префиксы динамических маршрутов, где app-header тоже не нужен.
+// /mechanic/inspection/{id} (active overview) и /{id}/flow (шаги)
+// рисуют собственный хедер/back-кнопку — глобальный app-header
+// дублирует и мерцает поверх них при loading-стейтах.
+const HEADER_DISABLED_PREFIXES = ["/mechanic/inspection/"];
 
 function MechanicAppHeaderBar() {
   const { title, left, right, hidden } = useMechanicAppHeader();
@@ -35,7 +41,9 @@ function MechanicAppHeaderBar() {
 function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const pathname = usePathname();
-  const headerDisabled = HEADER_DISABLED_PATHS.has(pathname ?? "");
+  const headerDisabled =
+    HEADER_DISABLED_PATHS.has(pathname ?? "") ||
+    HEADER_DISABLED_PREFIXES.some((p) => (pathname ?? "").startsWith(p));
 
   useMechanicFleet();
 

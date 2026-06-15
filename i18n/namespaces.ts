@@ -42,6 +42,7 @@ export const NAMESPACES: Record<string, string | string[]> = {
   mechanicInspections:            "mechanic/inspections/list",
   mechanicInspectionDetail:       "mechanic/inspections/detail",
   mechanicInspectionFlow:         "mechanic/inspection/flow",
+  mechanicInspectionActive:       "mechanic/inspection/active",
   mechanicNotifications:          "mechanic/notifications",
   mechanicTerms:                  "mechanic/terms",
   pay:                            "pay",

@@ -1,0 +1,60 @@
+{
+  "back": "Back",
+  "loading": "Loading inspection…",
+  "loadError": "Failed to load inspection.",
+  "photosBefore": "Photos before rental",
+  "photosAfter": "Photos after rental",
+  "openIn2gis": "Open in 2GIS",
+  "fuel": "Fuel",
+  "openPrice": "Open price",
+  "continueInspection": "Continue inspection",
+  "startInspection": "Start inspection",
+  "completeInspection": "Complete inspection",
+  "backToList": "Back to vehicles",
+  "cta": {
+    "continue": "Continue inspection",
+    "contract": {
+      "main": "Sign contract",
+      "handover": "Sign handover act",
+      "return": "Sign return act"
+    },
+    "photos": {
+      "before": {
+        "selfie": "Take selfie",
+        "exterior": "Photograph exterior",
+        "interior": "Photograph interior"
+      },
+      "after": {
+        "selfie": "Selfie after",
+        "interior": "Interior after",
+        "exterior": "Exterior after"
+      }
+    },
+    "start": "Start inspection",
+    "complete": "Complete inspection"
+  },
+  "lastRenter": {
+    "title": "Previous renter",
+    "tariff": "Tariff",
+    "noReview": "No review"
+  },
+  "status": {
+    "PENDING": "Needs inspection",
+    "IN_PROGRESS": "Inspection started",
+    "COMPLETED": "Inspection completed",
+    "CANCELLED": "Inspection cancelled"
+  },
+  "timer": {
+    "title": "Inspection timer",
+    "phase": {
+      "accepted": "Accepted",
+      "running": "Inspection running"
+    },
+    "limit": "Limit",
+    "remaining": "Remaining",
+    "over": "Over limit",
+    "hms": "{h}h {m}m {s}s",
+    "ms": "{m}m {s}s",
+    "s": "{s}s"
+  }
+}

@@ -3,13 +3,21 @@
 import { useState } from "react";
 import { AlertTriangle, Star } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { InspectionState } from "@/entities/mechanic/inspection/v2";
-import { useCompleteInspection } from "@/features/mechanic/inspection/complete/hooks/use-complete-inspection";
-import { useTelemetryWarning } from "@/features/mechanic/inspection/complete/hooks/use-telemetry-warning";
-import { StepFooter } from "@/widgets/mechanic/inspection/step-footer/ui/step-footer";
+import type { InspectionState } from "@/entities/mechanic/inspection/flow";
+import { useCompleteInspection } from "@/features/mechanic/inspection/flow/complete/hooks/use-complete-inspection";
+import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
+import {
+  StepFooter,
+  type StepFooterProgress,
+} from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import styles from "./complete-step.module.scss";
 
-export function CompleteStep({ state }: { state: InspectionState }) {
+interface Props {
+  state: InspectionState;
+  progress: StepFooterProgress | null;
+}
+
+export function CompleteStep({ state, progress }: Props) {
   const t = useTranslations("mechanicInspectionFlow.complete");
   const [rating, setRating] = useState<number>(5);
   const [comment, setComment] = useState<string>("");
@@ -71,6 +79,7 @@ export function CompleteStep({ state }: { state: InspectionState }) {
           void complete({ rating, comment: comment.trim() || undefined })
         }
         primaryLoading={pending}
+        progress={progress ?? undefined}
         hint={error ? <span className={styles.err}>{error}</span> : null}
       />
     </div>

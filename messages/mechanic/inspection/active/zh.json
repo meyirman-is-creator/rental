@@ -1,0 +1,60 @@
+{
+  "back": "返回",
+  "loading": "正在加载检查…",
+  "loadError": "无法加载检查。",
+  "photosBefore": "租赁前照片",
+  "photosAfter": "租赁后照片",
+  "openIn2gis": "在 2ГИС 中打开",
+  "fuel": "油量",
+  "openPrice": "开门价",
+  "continueInspection": "继续检查",
+  "startInspection": "开始检查",
+  "completeInspection": "完成检查",
+  "backToList": "返回车辆列表",
+  "cta": {
+    "continue": "继续检查",
+    "contract": {
+      "main": "签署合同",
+      "handover": "签署交接证书",
+      "return": "签署归还证书"
+    },
+    "photos": {
+      "before": {
+        "selfie": "自拍",
+        "exterior": "拍摄车身",
+        "interior": "拍摄内饰"
+      },
+      "after": {
+        "selfie": "检查后自拍",
+        "interior": "检查后内饰",
+        "exterior": "检查后车身"
+      }
+    },
+    "start": "开始检查",
+    "complete": "完成检查"
+  },
+  "lastRenter": {
+    "title": "上一位租户",
+    "tariff": "套餐",
+    "noReview": "没有评价"
+  },
+  "status": {
+    "PENDING": "需要检查",
+    "IN_PROGRESS": "检查开始",
+    "COMPLETED": "检查已完成",
+    "CANCELLED": "检查已取消"
+  },
+  "timer": {
+    "title": "检查计时器",
+    "phase": {
+      "accepted": "已接受",
+      "running": "检查进行中"
+    },
+    "limit": "限时",
+    "remaining": "剩余",
+    "over": "超时",
+    "hms": "{h}小时 {m}分 {s}秒",
+    "ms": "{m}分 {s}秒",
+    "s": "{s}秒"
+  }
+}

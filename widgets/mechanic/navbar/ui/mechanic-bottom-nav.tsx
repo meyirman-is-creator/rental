@@ -11,6 +11,7 @@ import {
   Menu as MenuIcon,
 } from "lucide-react";
 import { useAppSelector } from "@/shared/lib/hooks";
+import { getImageUrl } from "@/shared/utils/imageUtils";
 import { selectUser } from "@/entities/auth/session";
 import {
   selectFleetHasDelivery,
@@ -29,32 +30,81 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
   const hasInspection = useAppSelector(selectFleetHasInspectionPending);
   const user = useAppSelector(selectUser);
   const hasUnreadNotifications = (user?.unreadNotificationsCount ?? 0) > 0;
+  const activeInspection = user?.activeInspection ?? null;
 
   const isActive = (path: string) => pathname === path;
   const startsWith = (prefix: string) => pathname.startsWith(prefix);
 
+  // Если у механика есть активный осмотр — первый пункт превращается
+  // в быстрый возврат на overview-карточку `/mechanic/inspection/{id}`:
+  // круглый аватар с фото машины + название/номер. Сегмент с id нужен —
+  // пошаговый flow живёт на `/{id}/flow`, и оба отрабатываются одним
+  // и тем же middleware-allowlist'ом. Иначе показываем обычный пункт
+  // «Доставка». Это и шорткат к незавершённому осмотру, и страховка от
+  // ситуации, когда механик ушёл через allowlist-пути (профиль, меню,
+  // чат) и забыл вернуться.
+  const inspectionHref = activeInspection
+    ? `/mechanic/inspection/${activeInspection.id}`
+    : null;
+  const inspectionLabel =
+    activeInspection?.carName ||
+    activeInspection?.carPlateNumber ||
+    t("mechanic.nav.inspection");
+  // Бэк отдаёт либо абсолютный URL, либо относительный `/uploads/...`.
+  // Используем общий `getImageUrl` — он же резолвит фото в галереях
+  // машин (`shared/utils/imageUtils`) и подставляет правильный MinIO-
+  // origin (`NEXT_PUBLIC_MINIO_API`).
+  const inspectionPhotoUrl = getImageUrl(activeInspection?.carPhotoUrl ?? null);
+
   return (
     <nav className={styles.bottomNav}>
-      <Link
-        href="/mechanic/vehicles/delivery"
-        className={`${styles.navItem} ${startsWith("/mechanic/vehicles/delivery") ? styles.navItemActive : ""}`}
-        aria-current={
-          startsWith("/mechanic/vehicles/delivery") ? "page" : undefined
-        }
-        aria-label={
-          hasDelivery
-            ? `${t("mechanic.nav.delivery")}, ${t("mechanic.nav.deliveryDot")}`
-            : undefined
-        }
-      >
-        <span className={styles.navItemIconWrap}>
-          <Truck size={22} strokeWidth={1.8} aria-hidden />
-          {hasDelivery ? (
-            <span className={styles.navUnreadDot} aria-hidden />
-          ) : null}
-        </span>
-        <span>{t("mechanic.nav.delivery")}</span>
-      </Link>
+      {inspectionHref ? (
+        <Link
+          href={inspectionHref}
+          className={`${styles.navItem} ${startsWith("/mechanic/inspection") ? styles.navItemActive : ""}`}
+          aria-current={
+            startsWith("/mechanic/inspection") ? "page" : undefined
+          }
+          aria-label={`${t("mechanic.nav.inspection")}: ${inspectionLabel}`}
+        >
+          <span
+            className={`${styles.navItemIconWrap} ${styles.navInspectionAvatar}`}
+          >
+            {inspectionPhotoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={inspectionPhotoUrl}
+                alt=""
+                className={styles.navInspectionAvatarImg}
+              />
+            ) : (
+              <Car size={18} strokeWidth={2} aria-hidden />
+            )}
+          </span>
+          <span className={styles.navInspectionLabel}>{inspectionLabel}</span>
+        </Link>
+      ) : (
+        <Link
+          href="/mechanic/vehicles/delivery"
+          className={`${styles.navItem} ${startsWith("/mechanic/vehicles/delivery") ? styles.navItemActive : ""}`}
+          aria-current={
+            startsWith("/mechanic/vehicles/delivery") ? "page" : undefined
+          }
+          aria-label={
+            hasDelivery
+              ? `${t("mechanic.nav.delivery")}, ${t("mechanic.nav.deliveryDot")}`
+              : undefined
+          }
+        >
+          <span className={styles.navItemIconWrap}>
+            <Truck size={22} strokeWidth={1.8} aria-hidden />
+            {hasDelivery ? (
+              <span className={styles.navUnreadDot} aria-hidden />
+            ) : null}
+          </span>
+          <span>{t("mechanic.nav.delivery")}</span>
+        </Link>
+      )}
 
       <Link
         href="/mechanic/vehicles/list"

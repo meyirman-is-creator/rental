@@ -1,0 +1,52 @@
+// Active-страница — full-screen layout с собственным скроллом основного
+// контента и зафиксированным внизу ActionFooter над MechanicBottomNav.
+//   .page    — фикс. высота viewport'а (минус layout-header'a), без
+//              внешнего скролла.
+//   .main    — скроллящийся контейнер с фото/инфо/отзывом/2ГИС.
+//   .footer  — fixed снизу, full-width; высота навбара компенсируется
+//              padding-bottom'ом у `.main`.
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  // ActionFooter + MechanicBottomNav съедают низ страницы; 230px
+  // гарантированно покрывают обе фиксированные полосы и оставляют
+  // комфортный воздух под последним блоком даже на iPhone с notch.
+  padding-bottom: 230px;
+}
+
+// `MechanicBottomNav` высокий из-за внутреннего padding-bottom
+// `max(8px, env(safe-area-inset-bottom))`. Полная высота навбара =
+// 8 (padding-top) + ~56 (контент) + max(8, safe-area) = 64 + max(8, safe-area).
+// Ставим футер ровно над ним: `bottom` = высоте навбара.
+.stickyFooter {
+  position: fixed;
+  bottom: calc(64px + max(8px, env(safe-area-inset-bottom, 0px)));
+  left: 0;
+  right: 0;
+  z-index: 51;
+}
+
+.loader {
+  padding: 80px 20px 40px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted-2);
+}
+
+.err {
+  margin-top: 8px;
+  color: var(--danger);
+}

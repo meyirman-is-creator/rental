@@ -22,7 +22,7 @@ import {
   useMechanicInspectionRoute,
   type MechanicInspectionContractInfo,
   type MechanicInspectionStatus,
-} from "@/entities/mechanic/inspection/detail";
+} from "@/entities/mechanic/inspection/list";
 import type {
   ClientTripDetailRoutePreview,
   ClientTripRouteCoordinate,

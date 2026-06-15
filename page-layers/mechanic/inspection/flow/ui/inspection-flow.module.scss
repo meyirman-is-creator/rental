@@ -2,15 +2,24 @@
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  // MechanicBottomNav фиксирован поверх контента; без поправки на его высоту
+  // StepFooter (кнопка "Открыть договор" и т.д.) уезжает за нижний навбар.
+  // padding-bottom сжимает content-box: при box-sizing: border-box
+  // флексовый child (StepFooter) рендерится ровно над навбаром после
+  // прокрутки. 64px ≈ высота MechanicBottomNav; отдельной CSS-переменной
+  // под него в проекте нет.
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   background: #ffffff;
 }
 
+// Шапка теперь только кнопка «Назад» — заголовок и прогресс ушли в
+// StepFooter ближе к primary-кнопке (см. макет: первое, что должно быть
+// под палцем — это «Подписать и продолжить», над ним — прогресс).
 .head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   padding: max(12px, env(safe-area-inset-top)) 20px 12px;
-  border-bottom: 1px solid #f0f0f0;
 }
 
 .back {
@@ -25,13 +34,6 @@
   cursor: pointer;
   flex-shrink: 0;
   color: #1a1a1a;
-}
-
-.head > :global(.wrap),
-.head > div {
-  flex: 1;
-  min-width: 0;
-  padding-top: 6px;
 }
 
 .main {

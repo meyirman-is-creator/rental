@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type {
   InspectionState,
   NextStep,
-} from "@/entities/mechanic/inspection/v2";
+} from "@/entities/mechanic/inspection/flow";
 import { BEFORE_STEPS } from "./step-meta";
 
 // UI-позиция степпера. Это НЕ источник истины: серверный next_step

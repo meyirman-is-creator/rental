@@ -10,13 +10,13 @@
   },
   "steps": {
     "contract": {
-      "main": "Rental contract",
+      "main": "Sign contract",
       "handover": "Handover act",
       "return": "Return act"
     },
     "photos": {
       "before": {
-        "selfie": "Mechanic selfie",
+        "selfie": "Selfie",
         "exterior": "Exterior photos",
         "interior": "Interior photos"
       },
@@ -32,22 +32,25 @@
   "contract": {
     "main": {
       "title": "Rental contract",
-      "desc": "Main contract between AZV Motors and renter. Signed by the mechanic inspector on behalf of the company."
+      "desc": "Read the rental agreement terms and confirm your consent to continue"
     },
     "handover": {
       "title": "Handover act (Appendix 7.1)",
-      "desc": "Records vehicle condition before handover: mileage, fuel, damages."
+      "desc": "Records vehicle condition before handover: mileage, fuel, damages. Read and confirm."
     },
     "return": {
       "title": "Return act (Appendix 7.2)",
-      "desc": "Records vehicle condition after return."
+      "desc": "Records vehicle condition after return. Read and confirm."
+    },
+    "step": {
+      "agree": "I have read the rental agreement terms and accept them in full",
+      "signAndContinue": "Sign and continue"
     },
     "viewer": {
       "loading": "Loading contract…",
       "open": "Open contract",
       "close": "Close",
-      "agree": "I have read the terms and agree to sign",
-      "sign": "Sign"
+      "done": "Done"
     }
   },
   "photo": {

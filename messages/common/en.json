@@ -134,6 +134,7 @@
       "map": "Map",
       "support": "Support",
       "menu": "Menu",
+      "inspection": "Inspection",
       "deliveryDot": "you have cars for delivery",
       "carsDot": "you have cars for inspection"
     },
