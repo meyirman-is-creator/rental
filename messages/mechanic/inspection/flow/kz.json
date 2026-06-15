@@ -9,16 +9,24 @@
     "uploadFailed": "Фотоны жүктеу мүмкін болмады."
   },
   "steps": {
-    "contract.main": "Жалдау шарты",
-    "photos.before.selfie": "Механик селфиі",
-    "photos.before.exterior": "Шанақ фотолары",
-    "photos.before.interior": "Салон фотолары",
-    "contract.handover": "Қабылдау-беру актісі",
+    "contract": {
+      "main": "Жалдау шарты",
+      "handover": "Қабылдау-беру актісі",
+      "return": "Қайтару актісі"
+    },
+    "photos": {
+      "before": {
+        "selfie": "Механик селфиі",
+        "exterior": "Шанақ фотолары",
+        "interior": "Салон фотолары"
+      },
+      "after": {
+        "selfie": "Тексеруден кейінгі селфи",
+        "interior": "Салон фотолары",
+        "exterior": "Шанақ фотолары"
+      }
+    },
     "start": "Тексеруді бастау",
-    "photos.after.selfie": "Тексеруден кейінгі селфи",
-    "photos.after.interior": "Салон фотолары",
-    "photos.after.exterior": "Шанақ фотолары",
-    "contract.return": "Қайтару актісі",
     "complete": "Аяқтау"
   },
   "contract": {

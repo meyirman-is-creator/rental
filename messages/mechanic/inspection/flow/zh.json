@@ -9,16 +9,24 @@
     "uploadFailed": "照片上传失败。"
   },
   "steps": {
-    "contract.main": "租赁合同",
-    "photos.before.selfie": "技师自拍",
-    "photos.before.exterior": "车身照片",
-    "photos.before.interior": "内饰照片",
-    "contract.handover": "交接证书",
+    "contract": {
+      "main": "租赁合同",
+      "handover": "交接证书",
+      "return": "归还证书"
+    },
+    "photos": {
+      "before": {
+        "selfie": "技师自拍",
+        "exterior": "车身照片",
+        "interior": "内饰照片"
+      },
+      "after": {
+        "selfie": "检查后自拍",
+        "interior": "内饰照片",
+        "exterior": "车身照片"
+      }
+    },
     "start": "开始检查",
-    "photos.after.selfie": "检查后自拍",
-    "photos.after.interior": "内饰照片",
-    "photos.after.exterior": "车身照片",
-    "contract.return": "归还证书",
     "complete": "完成"
   },
   "contract": {

@@ -9,16 +9,24 @@
     "uploadFailed": "Failed to upload photo."
   },
   "steps": {
-    "contract.main": "Rental contract",
-    "photos.before.selfie": "Mechanic selfie",
-    "photos.before.exterior": "Exterior photos",
-    "photos.before.interior": "Interior photos",
-    "contract.handover": "Handover act",
+    "contract": {
+      "main": "Rental contract",
+      "handover": "Handover act",
+      "return": "Return act"
+    },
+    "photos": {
+      "before": {
+        "selfie": "Mechanic selfie",
+        "exterior": "Exterior photos",
+        "interior": "Interior photos"
+      },
+      "after": {
+        "selfie": "Selfie after",
+        "interior": "Interior photos",
+        "exterior": "Exterior photos"
+      }
+    },
     "start": "Start inspection",
-    "photos.after.selfie": "Selfie after",
-    "photos.after.interior": "Interior photos",
-    "photos.after.exterior": "Exterior photos",
-    "contract.return": "Return act",
     "complete": "Complete"
   },
   "contract": {

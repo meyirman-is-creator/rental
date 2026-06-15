@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { cancelInspection } from "@/entities/mechanic/inspection/v2";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { setInspectionState } from "@/entities/mechanic/inspection/v2";
+import { clearActiveInspectionCookie } from "@/entities/mechanic/inspection/v2/lib/active-inspection-cookie";
 
 export function useCancelInspection(rentalId: string) {
   const dispatch = useAppDispatch();
@@ -17,6 +18,9 @@ export function useCancelInspection(rentalId: string) {
       try {
         const fresh = await cancelInspection(rentalId, { reason });
         dispatch(setInspectionState(fresh));
+        // Снимаем cookie — иначе middleware на следующем переходе
+        // снова отправит механика в эту инспекцию.
+        clearActiveInspectionCookie();
         return fresh;
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));

@@ -9,16 +9,24 @@
     "uploadFailed": "Не удалось загрузить фото."
   },
   "steps": {
-    "contract.main": "Договор аренды",
-    "photos.before.selfie": "Селфи механика",
-    "photos.before.exterior": "Фото кузова",
-    "photos.before.interior": "Фото салона",
-    "contract.handover": "Акт приёма-передачи",
+    "contract": {
+      "main": "Договор аренды",
+      "handover": "Акт приёма-передачи",
+      "return": "Акт возврата"
+    },
+    "photos": {
+      "before": {
+        "selfie": "Селфи механика",
+        "exterior": "Фото кузова",
+        "interior": "Фото салона"
+      },
+      "after": {
+        "selfie": "Селфи после осмотра",
+        "interior": "Фото салона",
+        "exterior": "Фото кузова"
+      }
+    },
     "start": "Начало осмотра",
-    "photos.after.selfie": "Селфи после осмотра",
-    "photos.after.interior": "Фото салона",
-    "photos.after.exterior": "Фото кузова",
-    "contract.return": "Акт возврата",
     "complete": "Завершение"
   },
   "contract": {
