@@ -1,0 +1,120 @@
+{
+  "loading": "Loading inspection state…",
+  "loadError": "Failed to load inspection.",
+  "back": "Back",
+  "next": "Next",
+  "submitting": "…",
+  "errors": {
+    "cameraUnavailable": "Camera unavailable outside the app. Open AZV Motors on your phone.",
+    "uploadFailed": "Failed to upload photo."
+  },
+  "steps": {
+    "contract.main": "Rental contract",
+    "photos.before.selfie": "Mechanic selfie",
+    "photos.before.exterior": "Exterior photos",
+    "photos.before.interior": "Interior photos",
+    "contract.handover": "Handover act",
+    "start": "Start inspection",
+    "photos.after.selfie": "Selfie after",
+    "photos.after.interior": "Interior photos",
+    "photos.after.exterior": "Exterior photos",
+    "contract.return": "Return act",
+    "complete": "Complete"
+  },
+  "contract": {
+    "main": {
+      "title": "Rental contract",
+      "desc": "Main contract between AZV Motors and renter. Signed by the mechanic inspector on behalf of the company."
+    },
+    "handover": {
+      "title": "Handover act (Appendix 7.1)",
+      "desc": "Records vehicle condition before handover: mileage, fuel, damages."
+    },
+    "return": {
+      "title": "Return act (Appendix 7.2)",
+      "desc": "Records vehicle condition after return."
+    },
+    "viewer": {
+      "loading": "Loading contract…",
+      "open": "Open contract",
+      "close": "Close",
+      "agree": "I have read the terms and agree to sign",
+      "sign": "Sign"
+    }
+  },
+  "photo": {
+    "before": {
+      "selfie": {
+        "title": "Mechanic selfie",
+        "desc": "Take a selfie next to the car. It confirms that you personally run the inspection."
+      },
+      "exterior": {
+        "title": "Exterior photos",
+        "desc": "At least 6 photos from all sides. Locks open automatically after the first shot. If doors did not open — tap «Open again»."
+      },
+      "interior": {
+        "title": "Interior photos",
+        "desc": "At least 4 photos: dashboard, seats, trunk, odometer. The key is already issued with the door open. If there is no key — tap «Hand out key again»."
+      }
+    },
+    "after": {
+      "selfie": {
+        "title": "Selfie after",
+        "desc": "Final selfie before locking the car."
+      },
+      "interior": {
+        "title": "Interior after",
+        "desc": "At least 4 interior photos. After upload the engine is locked and the key is taken back."
+      },
+      "exterior": {
+        "title": "Exterior after",
+        "desc": "At least 6 photos. After upload the doors lock."
+      }
+    },
+    "capture": "Take photo",
+    "addMore": "Add more",
+    "reshoot": "Reshoot",
+    "reshootSelfie": "Reshoot selfie",
+    "uploading": "Uploading…"
+  },
+  "start": {
+    "title": "Start inspection",
+    "desc": "All contracts are signed, photos uploaded. Tap «Start inspection» — engine unlocks and the inspection becomes active.",
+    "primary": "Start inspection"
+  },
+  "complete": {
+    "title": "Complete inspection",
+    "desc": "Rate the vehicle condition and leave a comment if needed.",
+    "warn": "Before completing, close the car:",
+    "ratingAriaLabel": "{value} out of 5",
+    "commentLabel": "Comment (optional)",
+    "commentPlaceholder": "For example, body remarks",
+    "primary": "Complete"
+  },
+  "done": {
+    "completedTitle": "Inspection completed",
+    "completedDesc": "All steps are done. You can go back to the list of cars.",
+    "cancelledTitle": "Inspection cancelled",
+    "cancelledDesc": "Vehicle returned to the queue. You may accept it again.",
+    "backToList": "Back to vehicles"
+  },
+  "checklist": {
+    "contract_main": "Rental contract",
+    "before_selfie": "Mechanic selfie",
+    "before_exterior": "Exterior (before)",
+    "before_interior": "Interior (before)",
+    "contract_handover": "Handover act",
+    "after_selfie": "Selfie (after)",
+    "after_interior": "Interior (after)",
+    "after_exterior": "Exterior (after)",
+    "contract_return": "Return act",
+    "ready": "Done",
+    "notSigned": "Not signed"
+  },
+  "retry": {
+    "open_doors": "Open again",
+    "give_key": "Hand out key again",
+    "lock": "Lock",
+    "sending": "Sending…"
+  }
+}

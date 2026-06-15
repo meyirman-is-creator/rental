@@ -1,0 +1,48 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #f8f8fa;
+  border: 1px solid #ebebec;
+  border-radius: 12px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #d1d5db;
+  background: #ffffff;
+}
+.dotOk {
+  border-color: #1a1a1a;
+  background: #1a1a1a;
+}
+.dotIdle {
+}
+
+.label {
+  font-size: 14px;
+  color: #1a1a1a;
+}
+
+.right {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  font-variant-numeric: tabular-nums;
+}
+.rightOk {
+  color: #1a1a1a;
+}

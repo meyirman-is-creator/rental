@@ -35,6 +35,7 @@ import {
   useSelectVehicleOnMap,
   type FleetFilter,
 } from "@/features/mechanic/vehicles/map";
+import { useAcceptInspection } from "@/features/mechanic/vehicles/list/accept-inspection/hooks/use-accept-inspection";
 import {
   MECHANIC_MAP_DEFAULT_VIEW_STATE,
   MECHANIC_MAP_ZOOM,
@@ -227,6 +228,14 @@ export function MechanicVehiclesMapPage() {
     selectedVehicle?.underInspection === true &&
     !selectedVehicle?.inspection?.inspectorId;
 
+  // Accept-инспекции из bottom-sheet: тот же поток, что и в карточке
+  // списка машин — после успеха pushает на /mechanic/inspection/{id}.
+  const acceptInspection = useAcceptInspection();
+  const handleAcceptFromSheet = useCallback(() => {
+    if (!selectedVehicle) return;
+    void acceptInspection.accept(selectedVehicle.id);
+  }, [acceptInspection, selectedVehicle]);
+
   const findStage = findNearest.state.stage;
   const drawStage = drawRouteState.stage;
   const showFab =
@@ -397,6 +406,7 @@ export function MechanicVehiclesMapPage() {
           vehicle={selectedVehicle}
           onClose={handleClose}
           canStartInspection={canStartInspection}
+          onStartInspection={handleAcceptFromSheet}
           extraAction={
             <DrawRouteButton
               onClick={handleDrawRouteStart}

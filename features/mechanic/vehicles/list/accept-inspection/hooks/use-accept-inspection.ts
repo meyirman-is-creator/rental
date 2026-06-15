@@ -1,9 +1,16 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { checkCar } from "@/entities/mechanic/vehicle";
+import { useRouter } from "next/navigation";
+import { postAcceptInspection } from "@/entities/mechanic/inspection/v2";
+import { useAppDispatch } from "@/shared/lib/hooks";
+import { setInspectionState } from "@/entities/mechanic/inspection/v2";
 import { useRefreshFleet } from "../../refresh";
 
+// Принять машину на осмотр и сразу уехать в pipeline-экран.
+// Поверх POST /api/v2/mechanic-inspections/accept:
+//  - идемпотентно для того же механика (повтор 200, тот же rental_id);
+//  - 409, если машина занята другим механиком — выводим в state.error.
 export type AcceptInspectionState =
   | { stage: "idle" }
   | { stage: "sending"; carId: string }
@@ -14,6 +21,8 @@ export function useAcceptInspection() {
   const [state, setState] = useState<AcceptInspectionState>({ stage: "idle" });
   const abortRef = useRef<AbortController | null>(null);
   const { refresh } = useRefreshFleet();
+  const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const reset = useCallback(() => {
     abortRef.current?.abort();
@@ -29,17 +38,23 @@ export function useAcceptInspection() {
 
       setState({ stage: "sending", carId });
       try {
-        const result = await checkCar(carId, ctrl.signal);
+        const fresh = await postAcceptInspection({ car_id: carId });
         if (ctrl.signal.aborted) return;
-        setState({ stage: "ok", carId, rentalId: result.rentalId });
+        // Кладём свежий InspectionState в slice, чтобы экран осмотра
+        // открылся уже с готовым состоянием (без отдельного GET /state).
+        dispatch(setInspectionState(fresh));
+        setState({ stage: "ok", carId, rentalId: fresh.rental_id });
         await refresh();
+        if (fresh.rental_id) {
+          router.push(`/mechanic/inspection/${fresh.rental_id}`);
+        }
       } catch (e) {
         if (e instanceof DOMException && e.name === "AbortError") return;
         const message = e instanceof Error ? e.message : "Failed";
         setState({ stage: "error", carId, message });
       }
     },
-    [refresh],
+    [dispatch, refresh, router],
   );
 
   return { state, accept, reset };

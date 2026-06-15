@@ -1,0 +1,120 @@
+{
+  "loading": "正在加载检查状态…",
+  "loadError": "无法加载检查。",
+  "back": "返回",
+  "next": "下一步",
+  "submitting": "…",
+  "errors": {
+    "cameraUnavailable": "应用外无法使用相机。请在手机上打开 AZV Motors。",
+    "uploadFailed": "照片上传失败。"
+  },
+  "steps": {
+    "contract.main": "租赁合同",
+    "photos.before.selfie": "技师自拍",
+    "photos.before.exterior": "车身照片",
+    "photos.before.interior": "内饰照片",
+    "contract.handover": "交接证书",
+    "start": "开始检查",
+    "photos.after.selfie": "检查后自拍",
+    "photos.after.interior": "内饰照片",
+    "photos.after.exterior": "车身照片",
+    "contract.return": "归还证书",
+    "complete": "完成"
+  },
+  "contract": {
+    "main": {
+      "title": "租赁合同",
+      "desc": "AZV Motors 与租户之间的主合同。由技师检查员代表公司签署。"
+    },
+    "handover": {
+      "title": "交接证书(附录 7.1)",
+      "desc": "记录交付前车辆状况:里程、油量、损伤。"
+    },
+    "return": {
+      "title": "归还证书(附录 7.2)",
+      "desc": "记录归还后车辆状况。"
+    },
+    "viewer": {
+      "loading": "加载合同中…",
+      "open": "打开合同",
+      "close": "关闭",
+      "agree": "我已阅读条款并同意签署",
+      "sign": "签署"
+    }
+  },
+  "photo": {
+    "before": {
+      "selfie": {
+        "title": "技师自拍",
+        "desc": "在车旁自拍。这确认由您亲自进行检查。"
+      },
+      "exterior": {
+        "title": "车身照片",
+        "desc": "各方向至少 6 张照片。第一张后车锁自动打开。如门未打开,请点击「再次开门」。"
+      },
+      "interior": {
+        "title": "内饰照片",
+        "desc": "至少 4 张:仪表盘、座椅、后备箱、里程表。开门时已发放钥匙。如无钥匙,请点击「再次发放钥匙」。"
+      }
+    },
+    "after": {
+      "selfie": {
+        "title": "检查后自拍",
+        "desc": "锁车前的最终自拍。"
+      },
+      "interior": {
+        "title": "检查后内饰",
+        "desc": "至少 4 张。上传后将熄火并收回钥匙。"
+      },
+      "exterior": {
+        "title": "检查后车身",
+        "desc": "至少 6 张。上传后车门将上锁。"
+      }
+    },
+    "capture": "拍照",
+    "addMore": "再加一张",
+    "reshoot": "重拍",
+    "reshootSelfie": "重拍自拍",
+    "uploading": "上传中…"
+  },
+  "start": {
+    "title": "开始检查",
+    "desc": "所有合同已签署,照片已上传。点击「开始检查」即可解锁发动机。",
+    "primary": "开始检查"
+  },
+  "complete": {
+    "title": "完成检查",
+    "desc": "为车辆状况评分并在需要时留言。",
+    "warn": "完成前请关闭车辆:",
+    "ratingAriaLabel": "{value}/5",
+    "commentLabel": "评论(可选)",
+    "commentPlaceholder": "例如,车身备注",
+    "primary": "完成"
+  },
+  "done": {
+    "completedTitle": "检查完成",
+    "completedDesc": "所有步骤已完成。可返回车辆列表。",
+    "cancelledTitle": "检查已取消",
+    "cancelledDesc": "车辆已退回队列。您可再次接收。",
+    "backToList": "返回车辆列表"
+  },
+  "checklist": {
+    "contract_main": "主合同",
+    "before_selfie": "技师自拍",
+    "before_exterior": "车身(前)",
+    "before_interior": "内饰(前)",
+    "contract_handover": "交接证书",
+    "after_selfie": "自拍(后)",
+    "after_interior": "内饰(后)",
+    "after_exterior": "车身(后)",
+    "contract_return": "归还证书",
+    "ready": "完成",
+    "notSigned": "未签署"
+  },
+  "retry": {
+    "open_doors": "再次开门",
+    "give_key": "再次发放钥匙",
+    "lock": "上锁",
+    "sending": "发送中…"
+  }
+}
