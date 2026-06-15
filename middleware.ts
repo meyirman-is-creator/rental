@@ -8,19 +8,6 @@ const ME_CACHE_KEY = "azv_me_cache";
 /** 1 год — срок жизни access / refresh / me cache cookie */
 const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
-/**
- * Кэш активного осмотра механика. Короткий TTL — чтобы после
- * /complete или /cancel cookie не залип на старом rental_id и
- * не загонял механика обратно в завершённый осмотр.
- *
- * Клиент-сайд после complete/cancel сам стирает этот cookie
- * (см. useCompleteInspection / useCancelInspection), но мы всё
- * равно держим TTL как страховку.
- */
-const ACTIVE_INSPECTION_KEY = "azv_active_inspection";
-const ACTIVE_INSPECTION_TTL_MS = 60_000; // 1 минута
-const ACTIVE_INSPECTION_COOKIE_MAX_AGE = 120; // 2 минуты на куку (с запасом)
-
 function getApiOrigin(): string {
   const raw =
     process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://api.azvmotors.kz/";
@@ -48,6 +35,12 @@ interface MeData {
   earlyDocsBonusGranted: boolean;
   /** Окно выдачи (24 ч с created_at) истекло — бонус уже не дадут. */
   earlyDocsBonusWindowExpired: boolean;
+  /**
+   * SID активного осмотра механика (PENDING/IN_PROGRESS) или null.
+   * Берётся из me.last_inspection — отдельной ручки не дёргаем,
+   * чтобы не делать второй HTTP-запрос из middleware.
+   */
+  activeInspectionId: string | null;
 }
 
 /**
@@ -177,53 +170,7 @@ function clearTokenCookies(response: NextResponse): NextResponse {
   response.cookies.set(ACCESS_TOKEN_KEY, "", { maxAge: 0, path: "/" });
   response.cookies.set(REFRESH_TOKEN_KEY, "", { maxAge: 0, path: "/" });
   clearMeCacheCookie(response);
-  response.cookies.set(ACTIVE_INSPECTION_KEY, "", { maxAge: 0, path: "/" });
   return response;
-}
-
-interface ActiveInspectionCache {
-  rentalId: string | null;
-  at: number;
-}
-
-async function fetchActiveInspection(token: string): Promise<string | null> {
-  try {
-    const res = await fetch(
-      `${getApiOrigin()}/api/v2/mechanic-inspections/my-active`,
-      { headers: { Authorization: `Bearer ${token}` } },
-    );
-    if (!res.ok) return null;
-    const data = (await res.json()) as { rental_id: string | null };
-    return data.rental_id ?? null;
-  } catch {
-    return null;
-  }
-}
-
-function readActiveInspectionCache(
-  request: NextRequest,
-): ActiveInspectionCache | null {
-  const raw = request.cookies.get(ACTIVE_INSPECTION_KEY)?.value;
-  if (!raw) return null;
-  try {
-    const parsed = JSON.parse(raw) as ActiveInspectionCache;
-    if (typeof parsed.at !== "number") return null;
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-function setActiveInspectionCookie(
-  response: NextResponse,
-  rentalId: string | null,
-): void {
-  const payload: ActiveInspectionCache = { rentalId, at: Date.now() };
-  response.cookies.set(ACTIVE_INSPECTION_KEY, JSON.stringify(payload), {
-    maxAge: ACTIVE_INSPECTION_COOKIE_MAX_AGE,
-    path: "/",
-    sameSite: "lax",
-  });
 }
 
 /**
@@ -304,14 +251,17 @@ export async function middleware(request: NextRequest) {
   let meFetched = false;
 
   // Кэш считаем устаревшим, если в нём нет ключевых полей, добавленных в
-  // новых релизах (бонус-флагов). Иначе на старых cookie middleware решает
-  // по undefined → false и неправильно гоняет юзера на /finish. Проверяем
-  // через `in`, т.к. в куках теоретически может лежать legacy-JSON без
-  // этого ключа — типизация MeData это не отражает.
-  const cacheHasBonusFields =
-    me != null && "earlyDocsBonusGranted" in me;
+  // новых релизах (бонус-флагов, активной инспекции). Иначе на старых cookie
+  // middleware решает по undefined → false и неправильно гоняет юзера на
+  // /finish либо игнорирует активный осмотр. Проверяем через `in`, т.к. в
+  // куках теоретически может лежать legacy-JSON без этих ключей — типизация
+  // MeData это не отражает.
+  const cacheHasRequiredFields =
+    me != null &&
+    "earlyDocsBonusGranted" in me &&
+    "activeInspectionId" in me;
 
-  if (!me || !cacheHasBonusFields) {
+  if (!me || !cacheHasRequiredFields) {
     me = await fetchMe(accessToken);
     meFetched = true;
   }
@@ -423,6 +373,19 @@ export async function middleware(request: NextRequest) {
     return makeResponse(request, url, meForCookie);
   }
 
+  // Активный осмотр перекрывает все mechanic-маршруты раньше остальных
+  // development-веток. Источник правды — me.activeInspectionId (приходит
+  // из last_inspection в /me). Отдельной ручки и отдельного cookie не
+  // надо: middleware и так уже фетчит me и пишет его в кэш.
+  if (isMechanicAreaRole(me.role) && me.activeInspectionId) {
+    const target = `/mechanic/inspection/${me.activeInspectionId}`;
+    const onTarget = pathname === target || pathname.startsWith(target + "/");
+    const onAllowlist = isInspectionAllowlistPath(pathname);
+    if (!onTarget && !onAllowlist && !pathname.startsWith("/auth")) {
+      return makeResponse(request, target, meForCookie);
+    }
+  }
+
   if (isMechanicAreaRole(me.role)) {
     if (pathname === "/" || pathname.startsWith("/client")) {
       return makeResponse(request, "/mechanic/vehicles/map", meForCookie);
@@ -430,50 +393,6 @@ export async function middleware(request: NextRequest) {
   } else {
     if (pathname.startsWith("/mechanic")) {
       return makeResponse(request, "/client/vehicles/map", meForCookie);
-    }
-  }
-
-  // Активный осмотр перекрывает обычные mechanic-маршруты.
-  // Идём СЮДА только если выше /auth-редиректы и client↔mechanic
-  // развилка уже отработали — иначе перехватим что-то лишнее.
-  if (isMechanicAreaRole(me.role) && pathname.startsWith("/mechanic")) {
-    const onInspectionScreen = pathname.startsWith("/mechanic/inspection/");
-    const onAllowlist = isInspectionAllowlistPath(pathname);
-
-    // На самой инспекции и в allowlist-разделах /my-active не дёргаем —
-    // пользователь уже там, где надо, или сознательно ушёл в профиль.
-    if (!onInspectionScreen && !onAllowlist) {
-      const cache = readActiveInspectionCache(request);
-      const isCacheFresh =
-        cache && Date.now() - cache.at < ACTIVE_INSPECTION_TTL_MS;
-
-      let activeId: string | null;
-      let cookieNeedsUpdate: boolean;
-      if (isCacheFresh) {
-        activeId = cache!.rentalId;
-        cookieNeedsUpdate = false;
-      } else {
-        activeId = await fetchActiveInspection(accessToken);
-        cookieNeedsUpdate = true;
-      }
-
-      if (activeId) {
-        const target = `/mechanic/inspection/${activeId}`;
-        // Защита от deep-link на чужой/старый осмотр: если URL уже
-        // ведёт на /mechanic/inspection/X, X != active — гоним на active.
-        if (!pathname.startsWith(target)) {
-          const res = NextResponse.redirect(new URL(target, request.url));
-          if (meForCookie) setMeCacheCookie(res, meForCookie, request);
-          if (cookieNeedsUpdate) setActiveInspectionCookie(res, activeId);
-          return res;
-        }
-      } else if (cookieNeedsUpdate) {
-        // Активной нет — обновим cookie на финальном ответе ниже.
-        const res = NextResponse.next();
-        if (meForCookie) setMeCacheCookie(res, meForCookie, request);
-        setActiveInspectionCookie(res, null);
-        return res;
-      }
     }
   }
 

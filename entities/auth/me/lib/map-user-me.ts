@@ -441,6 +441,13 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
   earlyDocsBonusGranted: boolean;
   /** Окно выдачи бонуса (24 ч с регистрации) истекло. */
   earlyDocsBonusWindowExpired: boolean;
+  /**
+   * Активный осмотр механика (если есть). Middleware использует его,
+   * чтобы редиректить механика на /mechanic/inspection/{id}, пока он
+   * не завершит/не отменит. Только PENDING/IN_PROGRESS — COMPLETED и
+   * CANCELLED не считаются активными.
+   */
+  activeInspectionId: string | null;
 } {
   const u = mapUserMePayload(raw);
   const lastTx = raw?.last_transaction;
@@ -449,6 +456,11 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
       ? (lastTx.transaction_type as string)
       : null;
   const bonus = mapEarlyDocsBonus(raw?.early_docs_bonus);
+  const li = u.lastInspection;
+  const activeInspectionId =
+    li && (li.status === "PENDING" || li.status === "IN_PROGRESS")
+      ? li.id
+      : null;
   return {
     id: u.id,
     isEmailVerified: u.isEmailVerified,
@@ -463,5 +475,6 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
     lastTransactionType,
     earlyDocsBonusGranted: bonus.granted,
     earlyDocsBonusWindowExpired: bonus.windowExpired,
+    activeInspectionId,
   };
 }

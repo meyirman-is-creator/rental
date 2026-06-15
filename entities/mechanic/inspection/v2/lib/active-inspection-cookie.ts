@@ -1,15 +1,16 @@
-// Cookie с серверным TTL живёт в middleware (azv_active_inspection).
-// Здесь — клиент-сайд хелперы для синхронной инвалидации после
-// /complete и /cancel: middleware следующим запросом не должен
-// слать механика обратно в только что закрытый осмотр.
+// После /complete или /cancel сервер уже обновил last_inspection.status
+// в /me, но middleware всё ещё имеет старый me в cookie azv_me_cache
+// (TTL — 1 год). Стираем кэш, чтобы следующий же запрос рефетчил me и
+// больше не редиректил в только что закрытую инспекцию.
 //
-// Имя ключа должно совпадать с константой ACTIVE_INSPECTION_KEY в
-// middleware.ts. Дублируем строкой, чтобы клиентский хелпер не тянул
-// серверный middleware-модуль в бандл.
+// Имя ключа должно совпадать с константой ME_CACHE_KEY в middleware.ts.
 
-const ACTIVE_INSPECTION_COOKIE = "azv_active_inspection";
+const ME_CACHE_COOKIE = "azv_me_cache";
 
-export function clearActiveInspectionCookie(): void {
+export function invalidateMeCacheCookie(): void {
   if (typeof document === "undefined") return;
-  document.cookie = `${ACTIVE_INSPECTION_COOKIE}=; Max-Age=0; path=/; SameSite=Lax`;
+  document.cookie = `${ME_CACHE_COOKIE}=; Max-Age=0; path=/; SameSite=Lax`;
 }
+
+/** Совместимый алиас под старое имя — используется в хуках complete/cancel. */
+export const clearActiveInspectionCookie = invalidateMeCacheCookie;
