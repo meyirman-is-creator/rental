@@ -103,6 +103,7 @@
     "stencilInstruction": "Align the frame with the guide",
     "reviewSelfieHint": "Check the shot. If something is off — retake it. Tap «Next» when ready.",
     "alreadyUploaded": "Selfie already uploaded",
+    "selfieTip": "Take a selfie like the profile one, with the car clearly visible",
     "exterior": {
       "remaining": "Remaining: {count}",
       "slots": {

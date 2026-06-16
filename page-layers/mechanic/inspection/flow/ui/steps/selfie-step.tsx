@@ -189,6 +189,11 @@ export function SelfieStep({
                 className={styles.illustrationImg}
               />
             </div>
+
+            {/* Tip-card с инструкцией под иллюстрацией: «как в профиле +
+                чтобы хорошо было видно автомобиль». */}
+            <p className={styles.tip}>{tPhoto("selfieTip")}</p>
+
             <button
               type="button"
               className={styles.captureBtn}

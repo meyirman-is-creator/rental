@@ -103,6 +103,7 @@
     "stencilInstruction": "将画面与取景框对齐",
     "reviewSelfieHint": "检查照片。如有问题请重拍。准备好后点击「下一步」。",
     "alreadyUploaded": "自拍已上传",
+    "selfieTip": "像个人资料里那样自拍,让车辆清晰可见",
     "exterior": {
       "remaining": "剩余:{count}",
       "slots": {

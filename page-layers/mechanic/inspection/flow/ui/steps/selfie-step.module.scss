@@ -42,6 +42,27 @@
   margin: 0;
 }
 
+// Подсказка-инструкция перед кнопкой «Сфотографировать»: мягкая плашка
+// на акценте, чтобы выделялась, но не перекрикивала иллюстрацию.
+.tip {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+:global([data-theme="dark"]) .tip {
+  color: var(--text-1);
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.55);
+}
+
 // Иллюстрация-подсказка «SELFIE!» (PNG чёрный силуэт на прозрачном).
 // На тёмной теме инвертируем, чтобы силуэт читался.
 .illustration {
