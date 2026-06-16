@@ -1,0 +1,122 @@
+@keyframes photoStepShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+// «Кость» — линейный градиент с shimmer. На светлой теме идёт по
+// surface-2 → surface; на тёмной — чуть светлее `--bg`, чтобы кости
+// читались на чёрном.
+.bone {
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 0%,
+    var(--surface) 45%,
+    var(--surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: photoStepShimmer 1.35s ease-in-out infinite;
+}
+
+:global([data-theme="dark"]) .bone {
+  background: linear-gradient(
+    90deg,
+    #1c1c1c 0%,
+    #242424 45%,
+    #1c1c1c 100%
+  );
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+  }
+}
+
+// Повторяет .body у photo-step: тот же padding/gap, чтобы при подмене
+// контента layout не дёргался.
+.body {
+  flex: 1;
+  overflow-y: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  height: 22px;
+  width: 60%;
+  max-width: 260px;
+}
+
+.desc {
+  height: 14px;
+  width: 95%;
+}
+
+.descShort {
+  height: 14px;
+  width: 70%;
+}
+
+// Иллюстрация selfie-шага: 240×240 (≈ min(240, 60vw)) внутри плашки на
+// `--accent-tint`, чтобы фон совпадал с реальным `.illustration`.
+.illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--accent-tint);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.illustrationImg {
+  width: min(240px, 60vw);
+  height: min(240px, 60vw);
+  max-height: 240px;
+  border-radius: 16px;
+}
+
+// PhotoGrid: 3×2 сетка + CTA-плитка под ней. Размеры совпадают с
+// реальным `.cell` (aspect 1/1, radius 12) и `.cta` (height 48).
+.gridWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+}
+
+.cta {
+  height: 48px;
+  border-radius: 12px;
+}
+
+// Ссылка «Переснять селфи» — узкая полоса.
+.reshoot {
+  align-self: flex-start;
+  height: 14px;
+  width: 140px;
+}

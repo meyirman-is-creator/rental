@@ -26,6 +26,10 @@ export interface ChecklistCountEntry {
   have: number;
   need: number;
   ok: boolean;
+  /** Имена снятых ракурсов. Непусто только для slot-категорий
+   * (before_exterior, before_damage_exterior, after_exterior,
+   * after_damage_exterior). Для остальных — пустой массив. */
+  slots: string[];
 }
 
 export interface ChecklistFlagEntry {
@@ -37,10 +41,14 @@ export interface InspectionChecklist {
   before_selfie: ChecklistCountEntry;
   before_exterior: ChecklistCountEntry;
   before_interior: ChecklistCountEntry;
+  before_damage_exterior: ChecklistCountEntry;
+  before_damage_interior: ChecklistCountEntry;
   contract_handover: ChecklistFlagEntry;
   after_selfie: ChecklistCountEntry;
   after_interior: ChecklistCountEntry;
   after_exterior: ChecklistCountEntry;
+  after_damage_exterior: ChecklistCountEntry;
+  after_damage_interior: ChecklistCountEntry;
   contract_return: ChecklistFlagEntry;
 }
 
@@ -58,7 +66,12 @@ export type ContractType =
   | "appendix_7_2";
 
 export type PhotoPhase = "before" | "after";
-export type PhotoCategory = "selfie" | "exterior" | "interior";
+export type PhotoCategory =
+  | "selfie"
+  | "exterior"
+  | "interior"
+  | "damage_exterior"
+  | "damage_interior";
 
 export interface InspectionTelemetry {
   available: boolean;

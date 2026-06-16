@@ -52,6 +52,13 @@ export function stepIndex(step: NextStep): number {
   return STEP_ORDER.indexOf(step);
 }
 
+// Какой массив шагов показывать в ProgressHeader для текущего шага.
+// `start` входит в before-фазу (последний шаг), `complete` — в after.
+export function getPhaseSteps(step: NextStep): NextStep[] {
+  if (BEFORE_PHASE_STEPS.includes(step)) return BEFORE_PHASE_STEPS;
+  return AFTER_PHASE_STEPS;
+}
+
 // Прогресс шага в рамках текущей фазы (до/после старта осмотра).
 // Шкала 6/6 на «Начало осмотра» и 5/5 на «Завершение» — отдельные
 // прогресс-бары, чтобы ожидание не выглядело огромным (11 шагов).

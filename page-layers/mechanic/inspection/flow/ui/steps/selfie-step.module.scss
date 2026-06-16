@@ -1,0 +1,221 @@
+// Скролл-контейнер — сам .wrap. Внутри тело без overflow, а StepFooter
+// делает `position: sticky; bottom: 0` (см. step-footer.module.scss).
+.wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// StepFooter — `position: fixed` снизу экрана; компенсируем его высоту
+// внизу тела, иначе контент уезжает под primary-кнопку. 180px ≈
+// progress 32 + primary 52 + padding 32 + воздух — с запасом на secondary.
+.body {
+  padding: 20px;
+  padding-bottom: calc(290px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.desc {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.5;
+  margin: 0;
+}
+
+// Иллюстрация-подсказка «SELFIE!» (PNG чёрный силуэт на прозрачном).
+// На тёмной теме инвертируем, чтобы силуэт читался.
+.illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--accent-tint);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.illustrationImg {
+  width: min(240px, 60vw);
+  height: auto;
+  display: block;
+}
+
+:global([data-theme="dark"]) .illustrationImg {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+// Первичная кнопка «Сфотографировать» — заливка `--accent`, в одном
+// тоне с primary StepFooter.
+.captureBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -10px var(--accent-glow);
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-pressed);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    background: var(--accent-pressed);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+// Превью после съёмки.
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+// Рамка-кнопка — тап открывает фуллскрин-вьювер. Не должна выглядеть
+// как «кнопка действия», но cursor: pointer и лёгкая reaction на active
+// сразу подсказывают, что кликабельна.
+.previewFrame {
+  width: min(360px, 72vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 2px solid var(--accent);
+  box-shadow: 0 12px 28px -16px var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.previewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.previewPlaceholder {
+  font-size: 13px;
+  color: var(--text-3);
+  text-align: center;
+  padding: 0 16px;
+}
+
+.previewHint {
+  font-size: 13px;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 320px;
+}
+
+.reshootBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-tint);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    background: var(--accent-tint);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.err {
+  color: var(--danger);
+}
+
+// Спиннер кнопок (Capture / Reshoot) — крутится во время аплоада,
+// замещает текст кнопки. Остальной UI шага остаётся видимым.
+@keyframes selfieBtnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: selfieBtnSpin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2s;
+  }
+}
+
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}

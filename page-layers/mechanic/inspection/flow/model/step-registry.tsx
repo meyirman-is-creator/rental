@@ -8,17 +8,27 @@ import type {
 } from "@/entities/mechanic/inspection/flow";
 import type { StepFooterProgress } from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import { ContractStep } from "../ui/steps/contract-step";
-import { PhotoStep } from "../ui/steps/photo-step";
+import { SelfieStep } from "../ui/steps/selfie-step";
+import { ExteriorStep } from "../ui/steps/exterior-step";
+import { InteriorStep } from "../ui/steps/interior-step";
 import { StartStep } from "../ui/steps/start-step";
 import { CompleteStep } from "../ui/steps/complete-step";
 import { DoneStep } from "../ui/steps/done-step";
 
 // Контракт компонента шага: вход state + onContinue для «Далее»
-// в фото-шагах + progress для нижней прогресс-шапки (фаза before/after).
+// в фото-шагах + onUploadDone для фиксации UI-позиции после каждого
+// PATCH /photos (чтобы бэк со свежим next_step не утаскивал вперёд)
+// + progress для нижней прогресс-шапки.
 export interface StepProps {
   state: InspectionState;
   onContinue: () => void;
+  onUploadDone: () => void;
   progress: StepFooterProgress | null;
+  /** Все URL-ы фото механика в before-фазе. Шаг сам фильтрует по
+   * своей подкатегории для панели «Мои фото». */
+  photosBefore: string[];
+  /** То же для after-фазы. */
+  photosAfter: string[];
 }
 
 // Каждый шаг — это обёртка под `StepProps`. Реестр типизирован как
@@ -64,94 +74,134 @@ function ContractReturn({ state, progress }: StepProps) {
   );
 }
 
-function BeforeSelfie({ state, onContinue, progress }: StepProps) {
+function BeforeSelfie({
+  state,
+  onContinue,
+  onUploadDone,
+  progress,
+  photosBefore,
+}: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.before.selfie");
   return (
-    <PhotoStep
+    <SelfieStep
       state={state}
       phase="before"
-      category="selfie"
       title={t("title")}
       description={t("desc")}
       onContinue={onContinue}
+      onUploadDone={onUploadDone}
       progress={progress}
+      photos={photosBefore}
     />
   );
 }
 
-function BeforeExterior({ state, onContinue, progress }: StepProps) {
+function BeforeExterior({
+  state,
+  onContinue,
+  onUploadDone,
+  progress,
+  photosBefore,
+}: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.before.exterior");
   return (
-    <PhotoStep
+    <ExteriorStep
       state={state}
       phase="before"
-      category="exterior"
       title={t("title")}
       description={t("desc")}
-      showOpenRetry
       onContinue={onContinue}
+      onUploadDone={onUploadDone}
       progress={progress}
+      photos={photosBefore}
     />
   );
 }
 
-function BeforeInterior({ state, onContinue, progress }: StepProps) {
+function BeforeInterior({
+  state,
+  onContinue,
+  onUploadDone,
+  progress,
+  photosBefore,
+}: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.before.interior");
   return (
-    <PhotoStep
+    <InteriorStep
       state={state}
       phase="before"
-      category="interior"
       title={t("title")}
       description={t("desc")}
-      showGiveKeyRetry
       onContinue={onContinue}
+      onUploadDone={onUploadDone}
       progress={progress}
+      photos={photosBefore}
     />
   );
 }
 
-function AfterSelfie({ state, onContinue, progress }: StepProps) {
+function AfterSelfie({
+  state,
+  onContinue,
+  onUploadDone,
+  progress,
+  photosAfter,
+}: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.after.selfie");
   return (
-    <PhotoStep
+    <SelfieStep
       state={state}
       phase="after"
-      category="selfie"
       title={t("title")}
       description={t("desc")}
       onContinue={onContinue}
+      onUploadDone={onUploadDone}
       progress={progress}
+      photos={photosAfter}
     />
   );
 }
 
-function AfterInterior({ state, onContinue, progress }: StepProps) {
+function AfterInterior({
+  state,
+  onContinue,
+  onUploadDone,
+  progress,
+  photosAfter,
+}: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.after.interior");
   return (
-    <PhotoStep
+    <InteriorStep
       state={state}
       phase="after"
-      category="interior"
       title={t("title")}
       description={t("desc")}
       onContinue={onContinue}
+      onUploadDone={onUploadDone}
       progress={progress}
+      photos={photosAfter}
     />
   );
 }
 
-function AfterExterior({ state, onContinue, progress }: StepProps) {
+function AfterExterior({
+  state,
+  onContinue,
+  onUploadDone,
+  progress,
+  photosAfter,
+}: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.photo.after.exterior");
   return (
-    <PhotoStep
+    <ExteriorStep
       state={state}
       phase="after"
-      category="exterior"
       title={t("title")}
       description={t("desc")}
       onContinue={onContinue}
+      onUploadDone={onUploadDone}
       progress={progress}
+      photos={photosAfter}
     />
   );
 }

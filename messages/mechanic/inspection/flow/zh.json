@@ -4,6 +4,19 @@
   "back": "返回",
   "next": "下一步",
   "submitting": "…",
+  "phaseLabels": {
+    "contract-main": "签署合同",
+    "photos-before-selfie": "拍自拍",
+    "photos-before-exterior": "拍车身照片",
+    "photos-before-interior": "拍内饰照片",
+    "contract-handover": "签署交接证书",
+    "start": "开始检查",
+    "photos-after-selfie": "拍结束自拍",
+    "photos-after-interior": "拍内饰照片",
+    "photos-after-exterior": "拍车身照片",
+    "contract-return": "签署归还证书",
+    "complete": "完成检查"
+  },
   "errors": {
     "cameraUnavailable": "应用外无法使用相机。请在手机上打开 AZV Motors。",
     "uploadFailed": "照片上传失败。"
@@ -61,11 +74,11 @@
       },
       "exterior": {
         "title": "车身照片",
-        "desc": "各方向至少 6 张照片。第一张后车锁自动打开。如门未打开,请点击「再次开门」。"
+        "desc": "请从车辆各个方向拍照。"
       },
       "interior": {
         "title": "内饰照片",
-        "desc": "至少 4 张:仪表盘、座椅、后备箱、里程表。开门时已发放钥匙。如无钥匙,请点击「再次发放钥匙」。"
+        "desc": "至少 4 张:仪表盘、座椅、后备箱、里程表。"
       }
     },
     "after": {
@@ -86,7 +99,40 @@
     "addMore": "再加一张",
     "reshoot": "重拍",
     "reshootSelfie": "重拍自拍",
-    "uploading": "上传中…"
+    "uploading": "上传中…",
+    "stencilInstruction": "将画面与取景框对齐",
+    "reviewSelfieHint": "检查照片。如有问题请重拍。准备好后点击「下一步」。",
+    "alreadyUploaded": "自拍已上传",
+    "exterior": {
+      "remaining": "剩余:{count}",
+      "slots": {
+        "front": "引擎盖 / 前方",
+        "front-left": "前左角",
+        "front-right": "前右角",
+        "rear-left": "后左角",
+        "rear-right": "后右角",
+        "rear": "后备箱 / 后方"
+      }
+    },
+    "damages": {
+      "title": "发现损坏了吗?",
+      "hint": "可选 · 最多 6 张照片",
+      "addAria": "添加损坏照片",
+      "captureTitle": "车身损坏照片"
+    },
+    "damagesInterior": {
+      "title": "发现内饰损坏了吗?",
+      "hint": "可选 · 最多 6 张照片",
+      "addAria": "添加内饰损坏照片",
+      "captureTitle": "内饰损坏照片"
+    }
+  },
+  "myPhotos": {
+    "title": "我的照片",
+    "close": "关闭",
+    "prev": "上一张",
+    "next": "下一张",
+    "photo": "第 {current} 张 / 共 {total} 张"
   },
   "start": {
     "title": "开始检查",

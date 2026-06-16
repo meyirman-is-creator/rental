@@ -14,14 +14,22 @@
   aspect-ratio: 1 / 1;
   border-radius: 12px;
 }
+
+// Заполненная ячейка — акцент. Так глаз сразу видит «прогресс»: чем
+// больше оранжевых плашек, тем ближе к концу шага.
 .cellHave {
-  background: #1a1a1a;
-}
-.cellEmpty {
-  background: #f0f0f2;
-  border: 1px dashed #d0d0d4;
+  background: var(--accent);
+  box-shadow: 0 4px 12px -6px var(--accent-glow);
 }
 
+.cellEmpty {
+  background: var(--surface-2);
+  border: 1px dashed var(--line-3);
+}
+
+// CTA-плитка: outline на акценте, hover/pressed — заполненный акцент.
+// Один цвет с primary-кнопкой в StepFooter, чтобы шаг читался как
+// «два уровня одного действия» (выбрать фото → подтвердить «Далее»).
 .cta {
   display: inline-flex;
   align-items: center;
@@ -29,12 +37,25 @@
   gap: 8px;
   height: 48px;
   border-radius: 12px;
-  border: 1.5px solid #1a1a1a;
-  background: #ffffff;
-  color: #1a1a1a;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-tint);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    background: var(--accent-tint);
+  }
 
   &:disabled {
     opacity: 0.5;

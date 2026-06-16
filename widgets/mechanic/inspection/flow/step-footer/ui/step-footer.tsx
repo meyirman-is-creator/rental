@@ -1,13 +1,17 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ProgressHeader } from "@/widgets/mechanic/inspection/flow/progress-header/ui/progress-header";
+import {
+  ProgressHeader,
+  type ProgressHeaderStep,
+} from "@/widgets/mechanic/inspection/flow/progress-header/ui/progress-header";
 import styles from "./step-footer.module.scss";
 
 export interface StepFooterProgress {
-  label: string;
-  current: number;
-  total: number;
+  /** Все шаги текущей фазы в порядке исполнения. */
+  steps: ProgressHeaderStep[];
+  /** 0-based индекс текущего шага в `steps`. */
+  currentIndex: number;
 }
 
 export interface StepFooterProps {
@@ -21,16 +25,16 @@ export interface StepFooterProps {
   /** Доп. блок над кнопками: подсказка, ошибка, телеметрия. */
   hint?: ReactNode;
   /**
-   * Фазовый прогресс. Рендерится прямо над primary-кнопкой —
-   * специально, чтобы пользователь видел и «на каком шаге», и сразу
-   * кнопку действия в одном фокусе внимания (см. дизайн в макете).
+   * Чек-лист фазы. Рендерится прямо над primary-кнопкой —
+   * специально, чтобы пользователь видел и «где он в потоке», и
+   * сразу кнопку действия в одном фокусе внимания.
    */
   progress?: StepFooterProgress;
 }
 
-// Футер шага: hint сверху, ProgressHeader, primary-кнопка #1a1a1a,
-// под ней опциональная secondary (белая с бордером). Безопасная зона
-// снизу — env(safe-area).
+// Футер шага: hint сверху, ProgressHeader (вертикальный мини-чек-лист
+// всей фазы), primary-кнопка на `--accent`, под ней опциональная
+// secondary. Sticky к нижнему краю экрана (см. .module.scss).
 export function StepFooter({
   primaryLabel,
   onPrimary,
@@ -45,12 +49,11 @@ export function StepFooter({
   return (
     <div className={styles.footer}>
       {hint ? <div className={styles.hint}>{hint}</div> : null}
-      {progress && progress.total > 0 ? (
+      {progress && progress.steps.length > 0 ? (
         <div className={styles.progress}>
           <ProgressHeader
-            label={progress.label}
-            current={progress.current}
-            total={progress.total}
+            steps={progress.steps}
+            currentIndex={progress.currentIndex}
           />
         </div>
       ) : null}

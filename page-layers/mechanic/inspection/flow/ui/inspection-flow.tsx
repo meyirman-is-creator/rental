@@ -4,7 +4,8 @@ import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useInspectionState } from "@/features/mechanic/inspection/flow/state/hooks/use-inspection-state";
-import { STEP_ORDER, stepProgress } from "../model/step-meta";
+import { useInspectionOverviewData } from "@/entities/mechanic/inspection/active/overview";
+import { getPhaseSteps } from "../model/step-meta";
 import { useStepperPosition } from "../model/use-stepper-position";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
 import styles from "./inspection-flow.module.scss";
@@ -19,7 +20,12 @@ export function InspectionFlow({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("mechanicInspectionFlow");
   const { state, loading, error } = useInspectionState(rentalId);
-  const { current, clearOverride } = useStepperPosition(state);
+  // Overview — нужен для панели «Мои фото» на фото-шагах. Бьётся в
+  // фоне, не блокирует UI. `refetch` дёргаем после каждого PATCH /photos,
+  // чтобы новая фотка появилась в панели сразу, без перезагрузки.
+  const { data: overview, refetch: refetchOverview } =
+    useInspectionOverviewData(rentalId);
+  const { current, clearOverride, lockHere } = useStepperPosition(state);
 
   if (loading && !state) {
     return <div className={styles.loader}>{t("loading")}</div>;
@@ -38,22 +44,36 @@ export function InspectionFlow({ rentalId }: Props) {
     state.status === "COMPLETED" || state.status === "CANCELLED" || !current;
 
   const Step = current ? STEP_REGISTRY[current] : null;
-  const stepLabelKey = (current ?? "complete") as
-    | (typeof STEP_ORDER)[number];
-  // Прогресс считается фазами (before / after) — `step-meta.stepProgress`.
-  // На «Завершении» (done-стейте) прогресс не показываем — экран
-  // финальный, шкала ни к чему.
+  // Прогресс — вертикальный чек-лист всей фазы (before/after). Берём
+  // массив шагов фазы из step-meta и резолвим лейблы через i18n;
+  // currentIndex — позиция текущего шага в этом массиве. На done-стейте
+  // прогресс не показываем — экран финальный.
   const progress = current
-    ? {
-        label: t(`steps.${stepLabelKey}`),
-        ...stepProgress(current),
-      }
+    ? (() => {
+        const phaseSteps = getPhaseSteps(current);
+        return {
+          steps: phaseSteps.map((s) => ({
+            key: s,
+            label: t(`phaseLabels.${s.replace(/\./g, "-")}`),
+          })),
+          currentIndex: Math.max(0, phaseSteps.indexOf(current)),
+        };
+      })()
     : null;
 
-  // Колбэк «Далее» в фото-шагах: после успешного шага бэк уже отдал
-  // свежий state с обновлённым next_step. Локальное наложение надо
-  // сбросить, чтобы степпер уехал вперёд.
+  // «Далее» в фото-шагах: после успешного шага бэк уже отдал свежий
+  // state с обновлённым next_step. Лок и наложение сбрасываем —
+  // степпер уезжает вперёд.
   const handleContinue = () => clearOverride();
+  // Колбэк, который сам фото-шаг дёргает после успешного PATCH /photos.
+  // Без `lockHere` бэк может вернуть свежий `next_step` сразу (например,
+  // после 6-го фото кузова), и UI улетит вперёд раньше, чем механик
+  // успеет посмотреть превью. `refetchOverview` подтягивает свежий
+  // массив `mechanic_photos_before/after` для панели «Мои фото».
+  const handleUploadDone = () => {
+    lockHere();
+    refetchOverview();
+  };
 
   return (
     <div className={styles.screen}>
@@ -75,7 +95,10 @@ export function InspectionFlow({ rentalId }: Props) {
           <Step
             state={state}
             onContinue={handleContinue}
+            onUploadDone={handleUploadDone}
             progress={progress}
+            photosBefore={overview?.mechanicPhotosBefore ?? []}
+            photosAfter={overview?.mechanicPhotosAfter ?? []}
           />
         ) : null}
       </main>

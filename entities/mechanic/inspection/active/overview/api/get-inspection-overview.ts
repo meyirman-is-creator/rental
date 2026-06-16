@@ -47,6 +47,8 @@ export async function getInspectionOverview(
       Number.isFinite(raw.inspection_limit_seconds)
         ? raw.inspection_limit_seconds
         : 5400,
+    mechanicPhotosBefore: toStringArray(raw?.mechanic_photos_before),
+    mechanicPhotosAfter: toStringArray(raw?.mechanic_photos_after),
   };
 }
 

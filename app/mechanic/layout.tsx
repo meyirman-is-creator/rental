@@ -22,6 +22,13 @@ const HEADER_DISABLED_PATHS = new Set<string>([
 // дублирует и мерцает поверх них при loading-стейтах.
 const HEADER_DISABLED_PREFIXES = ["/mechanic/inspection/"];
 
+// Регекспы маршрутов, где скрываем нижний нав. На пошаговом flow осмотра
+// нужен фокусный полноэкранный режим: primary-кнопка шага должна быть
+// под пальцем, а не уезжать за фиксированный MechanicBottomNav.
+const BOTTOM_NAV_DISABLED_PATTERNS: RegExp[] = [
+  /^\/mechanic\/inspection\/[^/]+\/flow(?:\/|$)/,
+];
+
 function MechanicAppHeaderBar() {
   const { title, left, right, hidden } = useMechanicAppHeader();
 
@@ -44,6 +51,9 @@ function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
   const headerDisabled =
     HEADER_DISABLED_PATHS.has(pathname ?? "") ||
     HEADER_DISABLED_PREFIXES.some((p) => (pathname ?? "").startsWith(p));
+  const bottomNavDisabled = BOTTOM_NAV_DISABLED_PATTERNS.some((re) =>
+    re.test(pathname ?? "")
+  );
 
   useMechanicFleet();
 
@@ -51,7 +61,9 @@ function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
     <div className={styles.layout}>
       {headerDisabled ? null : <MechanicAppHeaderBar />}
       <main className={styles.content}>{children}</main>
-      <MechanicBottomNav onSupportClick={() => setSupportOpen(true)} />
+      {bottomNavDisabled ? null : (
+        <MechanicBottomNav onSupportClick={() => setSupportOpen(true)} />
+      )}
       <MechanicSupport
         open={supportOpen}
         onClose={() => setSupportOpen(false)}

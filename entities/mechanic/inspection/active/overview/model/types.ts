@@ -51,4 +51,8 @@ export interface InspectionOverview {
   acceptedAt: string | null;
   startedAt: string | null;
   inspectionLimitSeconds: number;
+  /** Все URL фото механика для этого осмотра. Категория и slot вшиты
+   * в путь (`/mechanic/{phase}/{category}/slot_<name>_<n>__*.jpg`). */
+  mechanicPhotosBefore: string[];
+  mechanicPhotosAfter: string[];
 }

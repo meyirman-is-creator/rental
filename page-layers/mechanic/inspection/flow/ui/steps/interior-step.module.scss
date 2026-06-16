@@ -1,0 +1,215 @@
+// Скролл — на .wrap, StepFooter sticky к нижнему краю.
+.wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// padding-bottom компенсирует `position: fixed` футер.
+.body {
+  padding: 20px;
+  padding-bottom: calc(290px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.desc {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+}
+
+.cellHave {
+  background: var(--accent);
+  box-shadow: 0 4px 12px -6px var(--accent-glow);
+}
+
+.cellEmpty {
+  background: var(--surface-2);
+  border: 1px dashed var(--line-3);
+}
+
+.captureBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-tint);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    background: var(--accent-tint);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.err {
+  color: var(--danger);
+}
+
+// Блок «Заметили повреждение в салоне?» — копирует структуру кузова,
+// чтобы UX был одинаковый. category=damage_interior, лимит 6.
+.damages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+:global([data-theme="dark"]) .damages {
+  background: var(--surface);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.damagesHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.damagesText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.damagesTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.damagesHint {
+  font-size: 12px;
+  color: var(--text-3);
+  margin: 0;
+}
+
+.damagesCounter {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.damagesRow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.damageAdd {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: transparent;
+  border: 2px dashed var(--line-3);
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-tint);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.96);
+    background: var(--accent-tint);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.damageDone {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: var(--accent);
+  box-shadow: 0 6px 16px -8px var(--accent-glow);
+}
+
+.damageSlot {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: var(--surface-3);
+  opacity: 0.6;
+}
+
+:global([data-theme="dark"]) .damageSlot {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}

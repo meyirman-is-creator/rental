@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   InspectionState,
   NextStep,
@@ -9,20 +9,28 @@ import { BEFORE_STEPS } from "./step-meta";
 
 // UI-позиция степпера. Это НЕ источник истины: серверный next_step
 // рулит, какой шаг релевантен; локальная позиция — только наложение
-// поверх него для кнопки «Назад» на закрытые before-шаги.
+// поверх него.
 //
 // Правила:
-//  - При входе/смене next_step фиксируем UI-позицию = next_step.
+//  - При входе/смене next_step фиксируем UI-позицию = next_step,
+//    кроме случая "залочено" (`lockedRef`). Лок ставит сам шаг после
+//    успешного PATCH /photos: бэк уже переключил next_step, но
+//    механику нужно остаться, посмотреть превью/догрузить повреждения
+//    и нажать «Далее» сам.
 //  - «Назад» разрешено только пока status === 'PENDING' и только на
 //    шаги из BEFORE_STEPS, которые идут до текущего серверного next.
-//  - Любой submit на шаге снимает локальное наложение (после refetch).
+//  - `clearOverride` снимает и наложение, и лок — это делает primary
+//    «Далее» в StepFooter.
 export function useStepperPosition(state: InspectionState | null) {
   const serverNext = state?.next_step ?? null;
   const [override, setOverride] = useState<NextStep | null>(null);
+  const lockedRef = useRef(false);
 
   // Если серверный шаг сменился (после команды + refetch) — сбрасываем
-  // локальное наложение.
+  // локальное наложение, кроме случая, когда мы явно залочили текущий
+  // шаг через `lockHere()`.
   useEffect(() => {
+    if (lockedRef.current) return;
     setOverride(null);
   }, [serverNext]);
 
@@ -42,12 +50,29 @@ export function useStepperPosition(state: InspectionState | null) {
 
   const goBackTo = useCallback(
     (target: NextStep) => {
-      if (canGoBack(target)) setOverride(target);
+      if (canGoBack(target)) {
+        lockedRef.current = false;
+        setOverride(target);
+      }
     },
     [canGoBack],
   );
 
-  const clearOverride = useCallback(() => setOverride(null), []);
+  // Зафиксировать текущий UI-шаг, даже если бэк уехал на next.
+  // Использует фото-шаг сразу после успешного аплоада: без лока
+  // серверный next_step переключил бы экран на следующий шаг, и
+  // механик не успел бы посмотреть превью.
+  const lockHere = useCallback(() => {
+    const target = override ?? serverNext;
+    if (!target) return;
+    lockedRef.current = true;
+    setOverride(target);
+  }, [override, serverNext]);
 
-  return { current, canGoBack, goBackTo, clearOverride };
+  const clearOverride = useCallback(() => {
+    lockedRef.current = false;
+    setOverride(null);
+  }, []);
+
+  return { current, canGoBack, goBackTo, clearOverride, lockHere };
 }

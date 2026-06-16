@@ -4,6 +4,19 @@
   "back": "Back",
   "next": "Next",
   "submitting": "…",
+  "phaseLabels": {
+    "contract-main": "Sign the contract",
+    "photos-before-selfie": "Take a selfie",
+    "photos-before-exterior": "Take exterior photos",
+    "photos-before-interior": "Take interior photos",
+    "contract-handover": "Sign handover act",
+    "start": "Start the inspection",
+    "photos-after-selfie": "Take a final selfie",
+    "photos-after-interior": "Take interior photos",
+    "photos-after-exterior": "Take exterior photos",
+    "contract-return": "Sign return act",
+    "complete": "Finish inspection"
+  },
   "errors": {
     "cameraUnavailable": "Camera unavailable outside the app. Open AZV Motors on your phone.",
     "uploadFailed": "Failed to upload photo."
@@ -61,11 +74,11 @@
       },
       "exterior": {
         "title": "Exterior photos",
-        "desc": "At least 6 photos from all sides. Locks open automatically after the first shot. If doors did not open — tap «Open again»."
+        "desc": "Photograph the car from all sides."
       },
       "interior": {
         "title": "Interior photos",
-        "desc": "At least 4 photos: dashboard, seats, trunk, odometer. The key is already issued with the door open. If there is no key — tap «Hand out key again»."
+        "desc": "At least 4 photos: dashboard, seats, trunk, odometer."
       }
     },
     "after": {
@@ -86,7 +99,40 @@
     "addMore": "Add more",
     "reshoot": "Reshoot",
     "reshootSelfie": "Reshoot selfie",
-    "uploading": "Uploading…"
+    "uploading": "Uploading…",
+    "stencilInstruction": "Align the frame with the guide",
+    "reviewSelfieHint": "Check the shot. If something is off — retake it. Tap «Next» when ready.",
+    "alreadyUploaded": "Selfie already uploaded",
+    "exterior": {
+      "remaining": "Remaining: {count}",
+      "slots": {
+        "front": "Hood / front",
+        "front-left": "Front-left corner",
+        "front-right": "Front-right corner",
+        "rear-left": "Rear-left corner",
+        "rear-right": "Rear-right corner",
+        "rear": "Trunk / rear"
+      }
+    },
+    "damages": {
+      "title": "Notice any damage?",
+      "hint": "Optional · up to 6 photos",
+      "addAria": "Add damage photo",
+      "captureTitle": "Body damage photo"
+    },
+    "damagesInterior": {
+      "title": "Notice any interior damage?",
+      "hint": "Optional · up to 6 photos",
+      "addAria": "Add interior damage photo",
+      "captureTitle": "Interior damage photo"
+    }
+  },
+  "myPhotos": {
+    "title": "My photos",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "photo": "Photo {current} of {total}"
   },
   "start": {
     "title": "Start inspection",

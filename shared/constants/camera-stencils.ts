@@ -34,3 +34,14 @@ export const SELFIE_WITH_DOCUMENT_STENCIL: StencilConfig = {
     offsetYPct: -8,
   },
 };
+
+/** Selfie стенсил для механика при осмотре. Слегка крупнее auth-овала
+ * (face + плечи, не только лицо) — фон видим, чтобы было понятно, что
+ * селфи именно на фоне машины. */
+export const MECHANIC_SELFIE_STENCIL: StencilConfig = {
+  type: "circle",
+  circle: {
+    diameterPct: 70,
+    offsetYPct: -4,
+  },
+};
