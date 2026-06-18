@@ -6,6 +6,7 @@ import type {
   InspectionState,
   NextStep,
 } from "@/entities/mechanic/inspection/flow";
+import type { InspectionOverview } from "@/entities/mechanic/inspection/active/overview";
 import type { StepFooterProgress } from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import { ContractStep } from "../ui/steps/contract-step";
 import { SelfieStep } from "../ui/steps/selfie-step";
@@ -29,13 +30,25 @@ export interface StepProps {
   photosBefore: string[];
   /** То же для after-фазы. */
   photosAfter: string[];
+  /** Карточка машины из overview — нужна ContractStep'у для пре-филла
+   *  HTML-шаблонов договоров (Приложение 7.1/7.2). null до первой
+   *  подгрузки overview — договор всё равно показывается, плейсхолдеры
+   *  остаются пустыми. */
+  car: InspectionOverview["car"] | null;
+  /** Данные арендатора из overview.lastRenter — нужны ContractStep'у
+   *  для пре-филла `${full_name}`, `${login}`, `${client_id}`,
+   *  `${digital_signature}` во всех трёх договорах. */
+  renter: InspectionOverview["lastRenter"] | null;
+  /** SID активного осмотра — для `${rental_id}` / `${rent_id}`.
+   *  Берётся из `state.rental_id`, доступен сразу. */
+  rentalId: string | null;
 }
 
 // Каждый шаг — это обёртка под `StepProps`. Реестр типизирован как
 // Record<NextStep, ComponentType<StepProps>>: пропущенный шаг
 // невозможен — компилятор не пропустит.
 
-function ContractMain({ state, progress }: StepProps) {
+function ContractMain({ state, progress, car, renter, rentalId }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.contract.main");
   return (
     <ContractStep
@@ -44,11 +57,14 @@ function ContractMain({ state, progress }: StepProps) {
       title={t("title")}
       description={t("desc")}
       progress={progress}
+      car={car}
+      renter={renter}
+      rentalId={rentalId}
     />
   );
 }
 
-function ContractHandover({ state, progress }: StepProps) {
+function ContractHandover({ state, progress, car, renter, rentalId }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.contract.handover");
   return (
     <ContractStep
@@ -57,11 +73,14 @@ function ContractHandover({ state, progress }: StepProps) {
       title={t("title")}
       description={t("desc")}
       progress={progress}
+      car={car}
+      renter={renter}
+      rentalId={rentalId}
     />
   );
 }
 
-function ContractReturn({ state, progress }: StepProps) {
+function ContractReturn({ state, progress, car, renter, rentalId }: StepProps) {
   const t = useTranslations("mechanicInspectionFlow.contract.return");
   return (
     <ContractStep
@@ -70,6 +89,9 @@ function ContractReturn({ state, progress }: StepProps) {
       title={t("title")}
       description={t("desc")}
       progress={progress}
+      car={car}
+      renter={renter}
+      rentalId={rentalId}
     />
   );
 }

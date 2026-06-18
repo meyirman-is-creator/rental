@@ -127,12 +127,10 @@ export function SelfieStep({
   const showPreview = have > 0 || !!displayUrl;
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} data-scroll-container>
       <div className={styles.body}>
-        <header className={styles.header}>
-          <h2 className={styles.title}>{title}</h2>
-          <p className={styles.desc}>{description}</p>
-        </header>
+        {/* title/desc теперь рендерятся в page-header (inspection-flow),
+            рядом с кнопкой «Назад» — не дублируем здесь. */}
 
         {showPreview ? (
           <div className={styles.preview}>

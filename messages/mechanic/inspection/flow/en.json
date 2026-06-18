@@ -4,6 +4,7 @@
   "back": "Back",
   "next": "Next",
   "submitting": "…",
+  "scrollDown": "Scroll down",
   "phaseLabels": {
     "contract-main": "Sign the contract",
     "photos-before-selfie": "Take a selfie",
@@ -78,7 +79,7 @@
       },
       "interior": {
         "title": "Interior photos",
-        "desc": "At least 4 photos: dashboard, seats, trunk, odometer."
+        "desc": "Photograph all 4 seats."
       }
     },
     "after": {
@@ -88,7 +89,7 @@
       },
       "interior": {
         "title": "Interior after",
-        "desc": "At least 4 interior photos. After upload the engine is locked and the key is taken back."
+        "desc": "Photograph all 4 seats. After upload the engine is locked and the key is taken back."
       },
       "exterior": {
         "title": "Exterior after",
@@ -113,6 +114,14 @@
         "rear-left": "Rear-left corner",
         "rear-right": "Rear-right corner",
         "rear": "Trunk / rear"
+      }
+    },
+    "interior": {
+      "slots": {
+        "seat-front-left": "Front-left seat",
+        "seat-front-right": "Front-right seat",
+        "seat-rear-left": "Rear-left seat",
+        "seat-rear-right": "Rear-right seat"
       }
     },
     "damages": {
@@ -143,11 +152,55 @@
   "complete": {
     "title": "Complete inspection",
     "desc": "Rate the vehicle condition and leave a comment if needed.",
-    "warn": "Before completing, close the car:",
-    "ratingAriaLabel": "{value} out of 5",
+    "ratingLabel": "Rate the vehicle state",
+    "like": "Good",
+    "dislike": "Bad",
     "commentLabel": "Comment (optional)",
     "commentPlaceholder": "For example, body remarks",
-    "primary": "Complete"
+    "primary": "Complete",
+    "primaryDisabledHint": "Tap like or dislike to continue"
+  },
+  "vehicleState": {
+    "title": "Vehicle state",
+    "refresh": "Refresh",
+    "status": {
+      "ok": "All clear",
+      "warn": "Need attention: {count}",
+      "loading": "Loading…",
+      "unavailable": "No data"
+    },
+    "rows": {
+      "engine": "Engine and ignition",
+      "doors": "Doors closed and locked",
+      "windows": "Windows closed",
+      "hood": "Hood closed",
+      "trunk": "Trunk closed",
+      "handbrake": "Handbrake engaged",
+      "lights": "Lights off or AUTO"
+    },
+    "doorNames": {
+      "frontLeft": "front-left",
+      "frontRight": "front-right",
+      "rearLeft": "rear-left",
+      "rearRight": "rear-right"
+    },
+    "windowNames": {
+      "frontLeft": "front-left",
+      "frontRight": "front-right",
+      "rearLeft": "rear-left",
+      "rearRight": "rear-right"
+    },
+    "details": {
+      "engineOn": "engine is running",
+      "ignitionOn": "ignition is on",
+      "doorOpen": "open: {values}",
+      "centralUnlocked": "central lock is unlocked",
+      "windowOpen": "open: {values}",
+      "hoodOpen": "open",
+      "trunkOpen": "open",
+      "handbrakeOff": "released",
+      "lightsOn": "on"
+    }
   },
   "done": {
     "completedTitle": "Inspection completed",

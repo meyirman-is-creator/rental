@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ContractType } from "@/entities/mechanic/inspection/flow";
+import {
+  applyContractReplacements,
+  todayKzDate,
+  type ContractCarData,
+  type ContractRenterData,
+} from "@/features/mechanic/inspection/flow/sign/lib";
 import styles from "./contract-viewer.module.scss";
 
 export interface ContractViewerProps {
@@ -11,6 +17,19 @@ export interface ContractViewerProps {
   contractType: ContractType;
   title: string;
   onClose: () => void;
+  /**
+   * Данные машины из overview-эндпоинта для пре-филла HTML-шаблона
+   * договоров «Акт приёма-передачи» / «Акт возврата». null до подгрузки —
+   * договор всё равно покажется, плейсхолдеры останутся пустыми
+   * (лучше, чем не показывать договор вообще).
+   */
+  car: ContractCarData | null;
+  /** Данные арендатора из overview (`last_renter`) — для `${full_name}`,
+   *  `${login}`, `${client_id}`, `${digital_signature}` и
+   *  `${user.first_name}/${user.last_name}` в теле договора. */
+  renter: ContractRenterData | null;
+  /** SID осмотра — для `${rental_id}` / `${rent_id}`. */
+  rentalId: string | null;
 }
 
 // Маппинг типа договора на статичный шаблон в /public/docs/html.
@@ -37,10 +56,21 @@ export function ContractViewer({
   contractType,
   title,
   onClose,
+  car,
+  renter,
+  rentalId,
 }: ContractViewerProps) {
   const t = useTranslations("mechanicInspectionFlow.contract.viewer");
   const [html, setHtml] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  // Перетягиваем HTML заново при изменении car/renter/rentalId — пока
+  // overview не подгружен, поля null и в шаблоне будут пустые места;
+  // как только данные пришли, пере-выполняем replace и srcDoc обновляется.
+  // Берём id (стабильные ключи) — `applyContractReplacements` чистая,
+  // на других мутациях полей не нужно дёргать fetch заново.
+  const carKey = car?.id ?? null;
+  const renterKey = renter?.id ?? null;
 
   useEffect(() => {
     if (!open) return;
@@ -58,7 +88,15 @@ export function ContractViewer({
         return res.text();
       })
       .then((text) => {
-        if (alive) setHtml(text);
+        if (!alive) return;
+        setHtml(
+          applyContractReplacements(text, {
+            car,
+            renter,
+            rentalId,
+            date: todayKzDate(),
+          }),
+        );
       })
       .catch((e: unknown) => {
         if (alive)
@@ -67,7 +105,11 @@ export function ContractViewer({
     return () => {
       alive = false;
     };
-  }, [open, contractType]);
+    // car/renter — стабильные ключи (id); applyContractReplacements чистая;
+    // rentalId сам стабилен. todayKzDate — момент-открытия даты, достаточно
+    // один раз за сессию viewer'а.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, contractType, carKey, renterKey, rentalId]);
 
   if (!open) return null;
 

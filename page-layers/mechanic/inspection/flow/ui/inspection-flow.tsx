@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useInspectionState } from "@/features/mechanic/inspection/flow/state/hooks/use-inspection-state";
 import { useInspectionOverviewData } from "@/entities/mechanic/inspection/active/overview";
-import { getPhaseSteps } from "../model/step-meta";
+import { ScrollDownHint } from "@/shared/ui/scroll-down-hint";
+import { getPhaseSteps, stepHeaderKeys } from "../model/step-meta";
 import { useStepperPosition } from "../model/use-stepper-position";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
 import styles from "./inspection-flow.module.scss";
@@ -75,6 +76,12 @@ export function InspectionFlow({ rentalId }: Props) {
     refetchOverview();
   };
 
+  // Заголовок страницы: title/desc текущего фото-шага рендерится рядом
+  // с кнопкой «Назад». Раньше каждый шаг рисовал их в своём body, что
+  // занимало вертикальное место и дублировалось через 3 файла. Теперь —
+  // в одном месте, шаг получает чистое тело без header'а.
+  const headerKeys = current ? stepHeaderKeys(current) : null;
+
   return (
     <div className={styles.screen}>
       <header className={styles.head}>
@@ -86,6 +93,12 @@ export function InspectionFlow({ rentalId }: Props) {
         >
           <ChevronLeft size={20} aria-hidden />
         </button>
+        {headerKeys ? (
+          <div className={styles.titleBlock}>
+            <h1 className={styles.title}>{t(headerKeys.title)}</h1>
+            <p className={styles.desc}>{t(headerKeys.desc)}</p>
+          </div>
+        ) : null}
       </header>
 
       <main className={styles.main}>
@@ -99,9 +112,17 @@ export function InspectionFlow({ rentalId }: Props) {
             progress={progress}
             photosBefore={overview?.mechanicPhotosBefore ?? []}
             photosAfter={overview?.mechanicPhotosAfter ?? []}
+            car={overview?.car ?? null}
+            renter={overview?.lastRenter ?? null}
+            rentalId={state.rental_id}
           />
         ) : null}
       </main>
+
+      {/* Подсказка «снизу есть ещё контент» — слева снизу, над StepFooter.
+          Сама находит `.wrap` активного шага по `data-scroll-container`
+          и подстраивает bottom-офсет по высоте `data-step-footer-root`. */}
+      <ScrollDownHint ariaLabel={t("scrollDown")} />
     </div>
   );
 }

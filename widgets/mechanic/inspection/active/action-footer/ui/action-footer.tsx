@@ -1,12 +1,17 @@
 "use client";
 
 import type { ReactNode } from "react";
+import {
+  ProgressHeader,
+  type ProgressHeaderStep,
+} from "@/widgets/mechanic/inspection/flow/progress-header/ui/progress-header";
 import styles from "./action-footer.module.scss";
 
 export interface ActionFooterProgress {
-  label: string;
-  current: number;
-  total: number;
+  /** Все шаги текущей фазы в порядке исполнения. */
+  steps: ProgressHeaderStep[];
+  /** 0-based индекс текущего шага в `steps`. */
+  currentIndex: number;
 }
 
 export interface ActionFooterProps {
@@ -16,15 +21,19 @@ export interface ActionFooterProps {
   primaryLoading?: boolean;
   /** Доп. блок над кнопкой: подсказка, ошибка. */
   hint?: ReactNode;
-  /** Фазовый прогресс (1/6 — 6/6, 1/5 — 5/5). */
+  /**
+   * Чек-лист фазы. Рендерится ровно так же, как в StepFooter — общий
+   * `ProgressHeader`, чтобы механик видел все этапы осмотра и свою
+   * позицию ещё до входа в /flow.
+   */
   progress?: ActionFooterProgress | null;
 }
 
 // Дубль `widgets/mechanic/inspection/flow/step-footer` под active-страницу.
-// Структура та же: hint (опц.) → ProgressHeader (опц., дублированный
-// инлайном) → primary 52px #1a1a1a. На active-странице это последний
-// блок основного flow — sticky-низа здесь нет (общий padding-bottom
-// корневой страницы клиренсит MechanicBottomNav).
+// Структура та же: hint (опц.) → ProgressHeader (опц.) → primary 52px.
+// На active-странице это последний блок основного flow — sticky-низа
+// здесь нет (общий padding-bottom корневой страницы клиренсит
+// MechanicBottomNav).
 export function ActionFooter({
   primaryLabel,
   onPrimary,
@@ -36,22 +45,12 @@ export function ActionFooter({
   return (
     <div className={styles.footer}>
       {hint ? <div className={styles.hint}>{hint}</div> : null}
-      {progress && progress.total > 0 ? (
+      {progress && progress.steps.length > 0 ? (
         <div className={styles.progress}>
-          <div className={styles.progressRow}>
-            <span className={styles.progressLabel}>{progress.label}</span>
-            <span className={styles.progressCounter}>
-              {progress.current} / {progress.total}
-            </span>
-          </div>
-          <div className={styles.progressTrack}>
-            <div
-              className={styles.progressFill}
-              style={{
-                width: `${pct(progress.current, progress.total)}%`,
-              }}
-            />
-          </div>
+          <ProgressHeader
+            steps={progress.steps}
+            currentIndex={progress.currentIndex}
+          />
         </div>
       ) : null}
       <button
@@ -64,9 +63,4 @@ export function ActionFooter({
       </button>
     </div>
   );
-}
-
-function pct(current: number, total: number): number {
-  if (total <= 0) return 0;
-  return Math.min(100, Math.max(0, (current / total) * 100));
 }

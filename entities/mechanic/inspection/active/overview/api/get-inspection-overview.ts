@@ -30,6 +30,14 @@ export async function getInspectionOverview(
       name: String(raw?.car?.name ?? ""),
       plateNumber: str(raw?.car?.plate_number),
       photos: toStringArray(raw?.car?.photos),
+      year:
+        typeof raw?.car?.year === "number" && Number.isFinite(raw.car.year)
+          ? raw.car.year
+          : null,
+      bodyType: str(raw?.car?.body_type),
+      vin: str(raw?.car?.vin),
+      color: str(raw?.car?.color),
+      insurancePolicyNumber: str(raw?.car?.insurance_policy_number),
     },
     coords:
       raw?.coords && typeof raw.coords.latitude === "number"
@@ -64,6 +72,7 @@ function mapRenter(
     phoneNumber: str(raw.phone_number),
     selfieUrl: str(raw.selfie_url),
     tariff: str(raw.tariff),
+    digitalSignature: str(raw.digital_signature),
   };
 }
 

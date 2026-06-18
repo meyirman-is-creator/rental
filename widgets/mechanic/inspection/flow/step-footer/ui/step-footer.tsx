@@ -47,7 +47,7 @@ export function StepFooter({
   progress,
 }: StepFooterProps) {
   return (
-    <div className={styles.footer}>
+    <div className={styles.footer} data-step-footer-root>
       {hint ? <div className={styles.hint}>{hint}</div> : null}
       {progress && progress.steps.length > 0 ? (
         <div className={styles.progress}>

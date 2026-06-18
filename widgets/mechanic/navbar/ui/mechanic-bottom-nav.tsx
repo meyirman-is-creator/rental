@@ -17,6 +17,7 @@ import {
   selectFleetHasDelivery,
   selectFleetHasInspectionPending,
 } from "@/entities/mechanic/vehicle";
+import { useInspectionOverviewData } from "@/entities/mechanic/inspection/active/overview";
 import styles from "./mechanic-bottom-nav.module.scss";
 
 interface MechanicBottomNavProps {
@@ -43,18 +44,44 @@ export function MechanicBottomNav({ onSupportClick }: MechanicBottomNavProps) {
   // «Доставка». Это и шорткат к незавершённому осмотру, и страховка от
   // ситуации, когда механик ушёл через allowlist-пути (профиль, меню,
   // чат) и забыл вернуться.
-  const inspectionHref = activeInspection
-    ? `/mechanic/inspection/${activeInspection.id}`
+  //
+  // Fallback: если механик уже стоит на `/mechanic/inspection/{id}`, а
+  // `user.activeInspection` ещё пустой (стар user-me, гонка после старта
+  // осмотра), берём id прямо из URL — иначе на самой странице активного
+  // осмотра нижний навбар продолжал бы показывать «Доставка», что
+  // выглядит как баг.
+  const pathInspectionId =
+    pathname.match(/^\/mechanic\/inspection\/([^/?#]+)/)?.[1] ?? null;
+  const effectiveInspectionId = activeInspection?.id ?? pathInspectionId;
+  const inspectionHref = effectiveInspectionId
+    ? `/mechanic/inspection/${effectiveInspectionId}`
     : null;
+
+  // Подгружаем overview только если `user.activeInspection` пустой, но
+  // мы знаем id из URL — этот же эндпоинт уже бьёт страница осмотра,
+  // ради аватара бэк дёргается повторно только в фоне один раз. Когда
+  // me-данные подтянутся, fallback отключается сам собой.
+  const needsOverviewFallback = !activeInspection && !!pathInspectionId;
+  const { data: overviewFallback } = useInspectionOverviewData(
+    needsOverviewFallback ? pathInspectionId : null,
+  );
+
+  const fallbackPhotoUrl = overviewFallback?.car.photos[0] ?? null;
+  const fallbackCarName =
+    overviewFallback?.car.name || overviewFallback?.car.plateNumber || null;
+
   const inspectionLabel =
     activeInspection?.carName ||
     activeInspection?.carPlateNumber ||
+    fallbackCarName ||
     t("mechanic.nav.inspection");
   // Бэк отдаёт либо абсолютный URL, либо относительный `/uploads/...`.
   // Используем общий `getImageUrl` — он же резолвит фото в галереях
   // машин (`shared/utils/imageUtils`) и подставляет правильный MinIO-
   // origin (`NEXT_PUBLIC_MINIO_API`).
-  const inspectionPhotoUrl = getImageUrl(activeInspection?.carPhotoUrl ?? null);
+  const inspectionPhotoUrl = getImageUrl(
+    activeInspection?.carPhotoUrl ?? fallbackPhotoUrl,
+  );
 
   return (
     <nav className={styles.bottomNav}>

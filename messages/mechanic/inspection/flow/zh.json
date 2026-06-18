@@ -4,6 +4,7 @@
   "back": "返回",
   "next": "下一步",
   "submitting": "…",
+  "scrollDown": "向下滚动",
   "phaseLabels": {
     "contract-main": "签署合同",
     "photos-before-selfie": "拍自拍",
@@ -78,7 +79,7 @@
       },
       "interior": {
         "title": "内饰照片",
-        "desc": "至少 4 张:仪表盘、座椅、后备箱、里程表。"
+        "desc": "请拍下全部 4 个座椅。"
       }
     },
     "after": {
@@ -88,7 +89,7 @@
       },
       "interior": {
         "title": "检查后内饰",
-        "desc": "至少 4 张。上传后将熄火并收回钥匙。"
+        "desc": "请拍下全部 4 个座椅。上传后将熄火并收回钥匙。"
       },
       "exterior": {
         "title": "检查后车身",
@@ -113,6 +114,14 @@
         "rear-left": "后左角",
         "rear-right": "后右角",
         "rear": "后备箱 / 后方"
+      }
+    },
+    "interior": {
+      "slots": {
+        "seat-front-left": "前左座椅",
+        "seat-front-right": "前右座椅",
+        "seat-rear-left": "后左座椅",
+        "seat-rear-right": "后右座椅"
       }
     },
     "damages": {
@@ -143,11 +152,55 @@
   "complete": {
     "title": "完成检查",
     "desc": "为车辆状况评分并在需要时留言。",
-    "warn": "完成前请关闭车辆:",
-    "ratingAriaLabel": "{value}/5",
+    "ratingLabel": "评估车辆状态",
+    "like": "好",
+    "dislike": "差",
     "commentLabel": "评论(可选)",
     "commentPlaceholder": "例如,车身备注",
-    "primary": "完成"
+    "primary": "完成",
+    "primaryDisabledHint": "请先点赞或踩"
+  },
+  "vehicleState": {
+    "title": "车辆状态",
+    "refresh": "刷新",
+    "status": {
+      "ok": "一切正常",
+      "warn": "需要注意:{count}",
+      "loading": "加载中…",
+      "unavailable": "无数据"
+    },
+    "rows": {
+      "engine": "发动机和点火",
+      "doors": "车门关闭并锁定",
+      "windows": "车窗关闭",
+      "hood": "引擎盖关闭",
+      "trunk": "后备箱关闭",
+      "handbrake": "手刹已拉起",
+      "lights": "大灯关闭或 AUTO"
+    },
+    "doorNames": {
+      "frontLeft": "前左",
+      "frontRight": "前右",
+      "rearLeft": "后左",
+      "rearRight": "后右"
+    },
+    "windowNames": {
+      "frontLeft": "前左",
+      "frontRight": "前右",
+      "rearLeft": "后左",
+      "rearRight": "后右"
+    },
+    "details": {
+      "engineOn": "发动机运转中",
+      "ignitionOn": "点火已打开",
+      "doorOpen": "打开:{values}",
+      "centralUnlocked": "中控未锁",
+      "windowOpen": "打开:{values}",
+      "hoodOpen": "打开",
+      "trunkOpen": "打开",
+      "handbrakeOff": "已释放",
+      "lightsOn": "已打开"
+    }
   },
   "done": {
     "completedTitle": "检查完成",

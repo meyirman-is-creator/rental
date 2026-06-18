@@ -1,8 +1,13 @@
+// Скролл — на .wrap; StepFooter sticky к низу. Цвета — через CSS-токены,
+// чтобы и light, и dark тема работали без переопределений (раньше были
+// хардкод hex'ы, в dark тексты сливались с фоном — отсюда «main не видно»).
 .wrap {
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  background: var(--bg);
+  color: var(--text-1);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -18,48 +23,93 @@
 .title {
   font-size: 18px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--text-1);
   margin: 0;
 }
 
 .desc {
   font-size: 13px;
-  color: #6a6a6e;
+  color: var(--text-3);
   line-height: 1.5;
   margin: 0;
 }
 
-.warn {
+// Подпись над like/dislike — «Оцените состояние машины *». Целиком
+// красная (var(--danger)) — обязательное поле читается сразу, не нужно
+// глазами искать звёздочку.
+.ratingLabel {
   display: flex;
-  gap: 12px;
-  padding: 14px;
-  background: #fffbeb;
-  border: 1px solid #fde68a;
-  border-radius: 12px;
-  color: #92400e;
+  align-items: center;
+  gap: 4px;
   font-size: 13px;
-  line-height: 1.5;
+  font-weight: 600;
+  color: var(--danger);
+  // gap к самим кнопкам — через flex .body, отдельный margin не нужен.
+}
 
-  ul {
-    margin: 4px 0 0;
-    padding-left: 18px;
+.required {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+// Like / Dislike вместо прежних 5 звёзд. Две одинаковые кнопки
+// flex:1 (заполняют доступную ширину), активное состояние — мягкая
+// заливка с акцентом (зелёный для лайка, красный для дизлайка).
+// Цвета через rgba-микс, работают и в light, и в dark — точечные
+// dark-overrides только для большей насыщенности.
+.rating {
+  display: flex;
+  gap: 10px;
+}
+
+.thumbBtn {
+  flex: 1;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line-2);
+  background: var(--bg);
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--line-3);
+    color: var(--text-1);
+  }
+
+  &:active {
+    transform: scale(0.98);
   }
 }
 
-.rating {
-  display: flex;
-  gap: 6px;
+.thumbBtnLike.thumbBtnActive {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(34, 197, 94, 0.12);
+  color: rgb(22, 163, 74);
+}
+:global([data-theme="dark"]) .thumbBtnLike.thumbBtnActive {
+  background: rgba(34, 197, 94, 0.18);
+  color: rgb(74, 222, 128);
 }
 
-.star {
-  background: transparent;
-  border: none;
-  padding: 4px;
-  color: #d1d5db;
-  cursor: pointer;
+.thumbBtnDislike.thumbBtnActive {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.12);
+  color: rgb(220, 38, 38);
 }
-.starOn {
-  color: #f59e0b;
+:global([data-theme="dark"]) .thumbBtnDislike.thumbBtnActive {
+  background: rgba(239, 68, 68, 0.18);
+  color: rgb(248, 113, 113);
 }
 
 .field {
@@ -71,20 +121,32 @@
 .fieldLabel {
   font-size: 13px;
   font-weight: 600;
-  color: #1a1a1a;
+  color: var(--text-1);
 }
 
 .field textarea {
   width: 100%;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 14px;
   font-size: 14px;
   line-height: 1.5;
   resize: vertical;
   font-family: inherit;
+  background: var(--bg);
+  color: var(--text-1);
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+}
+
+:global([data-theme="dark"]) .field textarea {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .err {
-  color: #b91c1c;
+  color: var(--danger);
 }

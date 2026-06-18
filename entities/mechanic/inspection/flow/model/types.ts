@@ -78,6 +78,35 @@ export interface InspectionTelemetry {
   ok: boolean;
   errors: string[];
   error: string | null;
+
+  // Сырые поля состояния машины — отдаются бэком в дополнение к
+  // агрегированным `ok/errors`. Фронт `complete-step` рисует по ним
+  // карточку «Состояние машины» (см. widgets/.../vehicle-state).
+  // null = нет данных (available=false / bypass / fetch failed).
+  is_engine_on: boolean | null;
+  is_ignition_on: boolean | null;
+  is_hood_open: boolean | null;
+
+  front_right_door_open: boolean | null;
+  front_left_door_open: boolean | null;
+  rear_left_door_open: boolean | null;
+  rear_right_door_open: boolean | null;
+
+  front_right_door_locked: boolean | null;
+  front_left_door_locked: boolean | null;
+  rear_left_door_locked: boolean | null;
+  rear_right_door_locked: boolean | null;
+  central_locks_locked: boolean | null;
+
+  front_left_window_closed: boolean | null;
+  front_right_window_closed: boolean | null;
+  rear_left_window_closed: boolean | null;
+  rear_right_window_closed: boolean | null;
+
+  is_trunk_open: boolean | null;
+  is_handbrake_on: boolean | null;
+  are_lights_on: boolean | null;
+  is_light_auto_mode_on: boolean | null;
 }
 
 export interface PatchPhotosResult {

@@ -21,16 +21,19 @@ export const STEP_ORDER: NextStep[] = [
   "complete",
 ];
 
-// Шаги до момента, когда «осмотр пошёл» — клиент получает машину после
-// `start`. Включает сам `start`, поэтому ProgressHeader на нём показывает
-// 6/6 — финальное действие перед физической передачей машины.
+// Шаги до момента, когда «осмотр пошёл». Раньше последним шагом был
+// явный `start` (кнопка «Начать осмотр»), но с auto-start'ом на бэке
+// (см. `operations.sign_contract` + APPENDIX_7_1) подпись акта приёма-
+// передачи сама транзитит осмотр в IN_USE — отдельный шаг не нужен.
+// `start` оставлен в `STEP_REGISTRY` как safety-fallback на случай,
+// когда preconditions auto-старта не выполнились (редко) — там есть
+// special-case в `getPhaseSteps` и `stepProgress` ниже.
 export const BEFORE_PHASE_STEPS: NextStep[] = [
   "contract.main",
   "photos.before.selfie",
   "photos.before.exterior",
   "photos.before.interior",
   "contract.handover",
-  "start",
 ];
 
 // Шаги после возврата машины: финальные фото, акт возврата, оценка.
@@ -42,29 +45,66 @@ export const AFTER_PHASE_STEPS: NextStep[] = [
   "complete",
 ];
 
-// Куда механик может вернуться кнопкой «Назад» внутри before-фазы.
-// Это подмножество BEFORE_PHASE_STEPS без `start`, потому что кнопка
-// «Начать осмотр» — конечная точка пред-фазы и шагать дальше неё назад
-// не имеет смысла.
-export const BEFORE_STEPS: NextStep[] = BEFORE_PHASE_STEPS.slice(0, -1);
+// Куда механик может вернуться кнопкой «Назад» внутри before-фазы —
+// все 5 шагов before-фазы. Раньше `start` был отдельной (последней)
+// точкой и его исключали `.slice(0, -1)`; теперь он убран из самого
+// массива (auto-start), так что slice не нужен.
+export const BEFORE_STEPS: NextStep[] = [...BEFORE_PHASE_STEPS];
 
 export function stepIndex(step: NextStep): number {
   return STEP_ORDER.indexOf(step);
 }
 
 // Какой массив шагов показывать в ProgressHeader для текущего шага.
-// `start` входит в before-фазу (последний шаг), `complete` — в after.
+// `start` сейчас не должен встречаться (auto-start), но если бэк-гонка
+// всё же его вернул — относим к before-фазе, чтобы прогресс не сошёл
+// с ума.
 export function getPhaseSteps(step: NextStep): NextStep[] {
+  if (step === "start") return BEFORE_PHASE_STEPS;
   if (BEFORE_PHASE_STEPS.includes(step)) return BEFORE_PHASE_STEPS;
   return AFTER_PHASE_STEPS;
 }
 
+// Карта «текущий шаг → i18n-ключи `title/desc`». Используется
+// `inspection-flow.tsx` для рендера заголовка шага в шапке страницы
+// (рядом с кнопкой «Назад») — фото-шаги больше не дублируют title/desc
+// в своём `<header>` внутри body. Возвращает `null` для шагов, где
+// заголовок не нужен в page-header (контракты — свой docCard, start/
+// complete/done — финальные экраны).
+export function stepHeaderKeys(
+  step: NextStep,
+): { title: string; desc: string } | null {
+  switch (step) {
+    case "photos.before.selfie":
+      return { title: "photo.before.selfie.title", desc: "photo.before.selfie.desc" };
+    case "photos.before.exterior":
+      return { title: "photo.before.exterior.title", desc: "photo.before.exterior.desc" };
+    case "photos.before.interior":
+      return { title: "photo.before.interior.title", desc: "photo.before.interior.desc" };
+    case "photos.after.selfie":
+      return { title: "photo.after.selfie.title", desc: "photo.after.selfie.desc" };
+    case "photos.after.exterior":
+      return { title: "photo.after.exterior.title", desc: "photo.after.exterior.desc" };
+    case "photos.after.interior":
+      return { title: "photo.after.interior.title", desc: "photo.after.interior.desc" };
+    default:
+      return null;
+  }
+}
+
 // Прогресс шага в рамках текущей фазы (до/после старта осмотра).
-// Шкала 6/6 на «Начало осмотра» и 5/5 на «Завершение» — отдельные
-// прогресс-бары, чтобы ожидание не выглядело огромным (11 шагов).
+// Шкала 5/5 на последнем шаге before-фазы и на «Завершении» after-фазы —
+// отдельные прогресс-бары, чтобы ожидание не выглядело огромным.
+// `start` как safety-fallback идёт в конец before (5/5).
 export function stepProgress(
   step: NextStep,
 ): { current: number; total: number } {
+  if (step === "start") {
+    return {
+      current: BEFORE_PHASE_STEPS.length,
+      total: BEFORE_PHASE_STEPS.length,
+    };
+  }
   const beforeIdx = BEFORE_PHASE_STEPS.indexOf(step);
   if (beforeIdx >= 0) {
     return { current: beforeIdx + 1, total: BEFORE_PHASE_STEPS.length };

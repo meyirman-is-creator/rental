@@ -21,48 +21,11 @@
   line-height: 1.45;
 }
 
-// Progress-блок (дубль ProgressHeader инлайном): подпись + счётчик
-// одной строкой, под ними трек 4px с заливкой `--accent` по `--surface-3`.
+// Чек-лист фазы (общий ProgressHeader из flow). Внешний padding-bottom
+// чтобы лейбл текущего шага не сливался с primary-кнопкой — внутри
+// ProgressHeader уже есть gap между строкой и треком/списком.
 .progress {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   padding-bottom: 4px;
-}
-
-.progressRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.progressLabel {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-1);
-}
-
-.progressCounter {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.progressTrack {
-  position: relative;
-  height: 4px;
-  background: var(--surface-3);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.progressFill {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--accent);
-  border-radius: 2px;
-  transition: width 0.4s ease;
 }
 
 // Primary CTA активного осмотра — единый бренд-акцент с pressed-стейтом

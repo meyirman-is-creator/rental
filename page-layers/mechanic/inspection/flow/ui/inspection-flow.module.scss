@@ -10,9 +10,11 @@
   color: var(--text-1);
 }
 
-// Шапка теперь только кнопка «Назад» — заголовок и прогресс ушли в
-// StepFooter ближе к primary-кнопке (см. макет: первое, что должно быть
-// под палцем — это «Подписать и продолжить», над ним — прогресс).
+// Шапка: «Назад» + title/desc текущего фото-шага (если есть).
+// Title/desc раньше рисовались в body каждого фото-шага — теперь они
+// здесь, в page-header, рядом с кнопкой возврата. На контракт-шагах
+// и start/complete/done — title-блок не рендерится (headerKeys=null),
+// шапка остаётся как раньше с одной кнопкой.
 .head {
   display: flex;
   align-items: center;
@@ -41,6 +43,39 @@
     color: var(--accent);
     border-color: var(--accent);
   }
+}
+
+// Заголовок текущего шага. min-width:0 нужен, чтобы flex-children
+// могли уменьшаться ниже своего content-size (без него длинный title
+// расширит контейнер за экран).
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.25;
+  margin: 0;
+  // На узких экранах — однострочный ellipsis, чтобы хедер не раздувался.
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desc {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.35;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .main {

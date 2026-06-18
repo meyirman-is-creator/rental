@@ -9,6 +9,10 @@ import type {
 } from "@/entities/mechanic/inspection/flow";
 import { useSignContract } from "@/features/mechanic/inspection/flow/sign/hooks/use-sign-contract";
 import { ContractViewer } from "@/features/mechanic/inspection/flow/sign/ui/contract-viewer";
+import type {
+  ContractCarData,
+  ContractRenterData,
+} from "@/features/mechanic/inspection/flow/sign/lib";
 import {
   StepFooter,
   type StepFooterProgress,
@@ -21,6 +25,15 @@ export interface ContractStepProps {
   title: string;
   description: string;
   progress: StepFooterProgress | null;
+  /** Данные машины из overview для пре-филла HTML-шаблона договора.
+   *  Используется только Прил. 7.1 и 7.2 — основной договор не имеет
+   *  {___car_*___}-плейсхолдеров (no-op). */
+  car: ContractCarData | null;
+  /** Данные арендатора из overview (last_renter) — для `${...}`-плейсхолдеров
+   *  клиента в теле всех трёх договоров. */
+  renter: ContractRenterData | null;
+  /** SID активного осмотра — для `${rental_id}` / `${rent_id}`. */
+  rentalId: string | null;
 }
 
 // Шаг подписания договора. Структура по макету:
@@ -45,7 +58,7 @@ export function ContractStep(props: ContractStepProps) {
   };
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} data-scroll-container>
       <div className={styles.body}>
         <div className={styles.docCard}>
           <div className={styles.icon}>
@@ -88,6 +101,9 @@ export function ContractStep(props: ContractStepProps) {
         contractType={props.contractType}
         title={props.title}
         onClose={() => setOpen(false)}
+        car={props.car}
+        renter={props.renter}
+        rentalId={props.rentalId}
       />
     </div>
   );

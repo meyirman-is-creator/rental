@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { AlertTriangle, Star } from "lucide-react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { InspectionState } from "@/entities/mechanic/inspection/flow";
 import { useCompleteInspection } from "@/features/mechanic/inspection/flow/complete/hooks/use-complete-inspection";
 import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
+import { VehicleStateCard } from "@/widgets/mechanic/inspection/flow/vehicle-state";
 import {
   StepFooter,
   type StepFooterProgress,
@@ -19,46 +20,57 @@ interface Props {
 
 export function CompleteStep({ state, progress }: Props) {
   const t = useTranslations("mechanicInspectionFlow.complete");
-  const [rating, setRating] = useState<number>(5);
+  // Like/Dislike вместо прежних 5 звёзд:
+  //   like → rating=5, dislike → rating=1.
+  // Дефолт null — механик обязан выбрать. Primary «Завершить» disabled,
+  // пока null; в подсказке footer'а — короткая инструкция, что выбрать.
+  // Бэк `/complete` всё так же принимает int 1..5 — серёдка не нужна.
+  const [rating, setRating] = useState<number | null>(null);
   const [comment, setComment] = useState<string>("");
   const { complete, pending, error } = useCompleteInspection(state.rental_id);
-  const telemetry = useTelemetryWarning(state.rental_id, true);
-
-  const telemetryWarn =
-    telemetry.data && telemetry.data.available && !telemetry.data.ok;
+  // Polling 2 с по умолчанию (см. use-telemetry-warning). VehicleStateCard
+  // сама считает 7 проверок из data.* и красит pill.
+  const telemetry = useTelemetryWarning(state.rental_id, { enabled: true });
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} data-scroll-container>
       <div className={styles.body}>
         <h2 className={styles.title}>{t("title")}</h2>
         <p className={styles.desc}>{t("desc")}</p>
 
-        {telemetryWarn ? (
-          <div className={styles.warn}>
-            <AlertTriangle size={18} aria-hidden />
-            <div>
-              <strong>{t("warn")}</strong>
-              <ul>
-                {(telemetry.data?.errors ?? []).map((e) => (
-                  <li key={e}>{e}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : null}
+        <VehicleStateCard
+          data={telemetry.data}
+          pending={telemetry.pending}
+          onRefresh={() => void telemetry.refresh()}
+        />
 
+        <div className={styles.ratingLabel}>
+          <span>{t("ratingLabel")}</span>
+          <span className={styles.required} aria-hidden>
+            *
+          </span>
+        </div>
         <div className={styles.rating}>
-          {[1, 2, 3, 4, 5].map((v) => (
-            <button
-              key={v}
-              type="button"
-              className={`${styles.star} ${v <= rating ? styles.starOn : ""}`}
-              onClick={() => setRating(v)}
-              aria-label={t("ratingAriaLabel", { value: v })}
-            >
-              <Star size={28} aria-hidden />
-            </button>
-          ))}
+          <button
+            type="button"
+            className={`${styles.thumbBtn} ${styles.thumbBtnLike} ${rating === 5 ? styles.thumbBtnActive : ""}`}
+            onClick={() => setRating(5)}
+            aria-pressed={rating === 5}
+            aria-label={t("like")}
+          >
+            <ThumbsUp size={22} strokeWidth={2.2} aria-hidden />
+            <span>{t("like")}</span>
+          </button>
+          <button
+            type="button"
+            className={`${styles.thumbBtn} ${styles.thumbBtnDislike} ${rating === 1 ? styles.thumbBtnActive : ""}`}
+            onClick={() => setRating(1)}
+            aria-pressed={rating === 1}
+            aria-label={t("dislike")}
+          >
+            <ThumbsDown size={22} strokeWidth={2.2} aria-hidden />
+            <span>{t("dislike")}</span>
+          </button>
         </div>
 
         <label className={styles.field}>
@@ -74,10 +86,15 @@ export function CompleteStep({ state, progress }: Props) {
       </div>
 
       <StepFooter
-        primaryLabel={t("primary")}
-        onPrimary={() =>
-          void complete({ rating, comment: comment.trim() || undefined })
-        }
+        // Пока рейтинг не выбран — на кнопке стоит короткая инструкция
+        // («Поставьте лайк или дизлайк»), сама кнопка disabled. После
+        // выбора лейбл переключается на нормальный «Завершить».
+        primaryLabel={rating == null ? t("primaryDisabledHint") : t("primary")}
+        onPrimary={() => {
+          if (rating == null) return;
+          void complete({ rating, comment: comment.trim() || undefined });
+        }}
+        primaryDisabled={rating == null}
         primaryLoading={pending}
         progress={progress ?? undefined}
         hint={error ? <span className={styles.err}>{error}</span> : null}

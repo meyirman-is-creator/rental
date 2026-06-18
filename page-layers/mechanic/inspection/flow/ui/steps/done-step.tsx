@@ -14,7 +14,7 @@ export function DoneStep({ state }: { state: InspectionState }) {
   const cancelled = state.status === "CANCELLED";
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} data-scroll-container>
       <div className={styles.body}>
         <div className={cancelled ? styles.iconBad : styles.iconGood}>
           {cancelled ? (

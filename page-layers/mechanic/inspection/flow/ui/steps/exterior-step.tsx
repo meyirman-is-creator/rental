@@ -433,16 +433,98 @@ export function ExteriorStep({
   const primaryDisabled = baseRemaining > 0 || !exteriorEntry.ok;
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} data-scroll-container>
       {/* Floating-pill «Мои фото» в правом верхнем углу вьюпорта.
           Включает фото кузова и фото повреждений — с подписями. */}
       <MyPhotosPanel items={panelItems} />
 
       <div className={styles.body}>
-        <header className={styles.header}>
-          <h2 className={styles.title}>{title}</h2>
-          <p className={styles.desc}>{description}</p>
-        </header>
+        {/* title/desc вынесены в page-header (inspection-flow). */}
+
+        {/* Блок «Заметили повреждение?» — необязательная докрутка до 6 фото.
+            По UX-просьбе стоит ВЫШЕ карточки с ракурсами кузова: механик
+            сначала фиксирует замеченные дефекты, потом снимает 6 базовых
+            ракурсов. Это же поведение симметрично в interior-step. */}
+        <section className={styles.damages}>
+          <div className={styles.damagesHead}>
+            <div className={styles.damagesText}>
+              <h3 className={styles.damagesTitle}>{tDamages("title")}</h3>
+              <p className={styles.damagesHint}>{tDamages("hint")}</p>
+            </div>
+            <span className={styles.damagesCounter}>
+              {damageDone} / {DAMAGE_LIMIT}
+            </span>
+          </div>
+
+          <div className={styles.damagesRow}>
+            {Array.from({ length: DAMAGE_LIMIT }).map((_, i) => {
+              const done = isDamageSlotDone(i);
+              if (done) {
+                // Если URL-а ещё нет (только что сняли, overview не успел
+                // обновиться) — рендерим плашку как fallback. Иначе —
+                // тапабельная миниатюра, которая открывает фуллскрин.
+                const item = damageViewerItems[i];
+                const photoUrl = item?.url;
+                if (!photoUrl) {
+                  return (
+                    <div
+                      key={i}
+                      className={styles.damageDone}
+                      aria-hidden
+                    />
+                  );
+                }
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={styles.damageThumb}
+                    onClick={() => setDamageViewerIndex(i)}
+                    aria-label={`${tDamages("captureTitle")} ${i + 1}`}
+                  >
+                    <RetryImage
+                      src={photoUrl}
+                      className={styles.damageThumbImg}
+                      loading="lazy"
+                      onFinalError={(e) => {
+                        // Все ретраи исчерпаны — прячем <img>, фон
+                        // `.damageThumb` (акцент) даёт визуальный
+                        // сигнал «фото есть».
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </button>
+                );
+              }
+              if (i === damageDone) {
+                const isLoading = loadingDamageSlots.has(i);
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
+                    onClick={() => void fireDamage()}
+                    disabled={isLoading}
+                    aria-label={tDamages("addAria")}
+                    aria-busy={isLoading || undefined}
+                  >
+                    {isLoading ? (
+                      <Loader2
+                        size={22}
+                        strokeWidth={2}
+                        aria-hidden
+                        className={styles.spin}
+                      />
+                    ) : (
+                      <Plus size={22} strokeWidth={2} aria-hidden />
+                    )}
+                  </button>
+                );
+              }
+              return <div key={i} className={styles.damageSlot} aria-hidden />;
+            })}
+          </div>
+        </section>
 
         <div className={styles.carCard}>
           <Image
@@ -539,88 +621,6 @@ export function ExteriorStep({
             );
           })}
         </div>
-
-        {/* Блок «Заметили повреждение?» — необязательная докрутка до 6 фото. */}
-        <section className={styles.damages}>
-          <div className={styles.damagesHead}>
-            <div className={styles.damagesText}>
-              <h3 className={styles.damagesTitle}>{tDamages("title")}</h3>
-              <p className={styles.damagesHint}>{tDamages("hint")}</p>
-            </div>
-            <span className={styles.damagesCounter}>
-              {damageDone} / {DAMAGE_LIMIT}
-            </span>
-          </div>
-
-          <div className={styles.damagesRow}>
-            {Array.from({ length: DAMAGE_LIMIT }).map((_, i) => {
-              const done = isDamageSlotDone(i);
-              if (done) {
-                // Если URL-а ещё нет (только что сняли, overview не успел
-                // обновиться) — рендерим плашку как fallback. Иначе —
-                // тапабельная миниатюра, которая открывает фуллскрин.
-                const item = damageViewerItems[i];
-                const photoUrl = item?.url;
-                if (!photoUrl) {
-                  return (
-                    <div
-                      key={i}
-                      className={styles.damageDone}
-                      aria-hidden
-                    />
-                  );
-                }
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className={styles.damageThumb}
-                    onClick={() => setDamageViewerIndex(i)}
-                    aria-label={`${tDamages("captureTitle")} ${i + 1}`}
-                  >
-                    <RetryImage
-                      src={photoUrl}
-                      className={styles.damageThumbImg}
-                      loading="lazy"
-                      onFinalError={(e) => {
-                        // Все ретраи исчерпаны — прячем <img>, фон
-                        // `.damageThumb` (акцент) даёт визуальный
-                        // сигнал «фото есть».
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
-                  </button>
-                );
-              }
-              if (i === damageDone) {
-                const isLoading = loadingDamageSlots.has(i);
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
-                    onClick={() => void fireDamage()}
-                    disabled={isLoading}
-                    aria-label={tDamages("addAria")}
-                    aria-busy={isLoading || undefined}
-                  >
-                    {isLoading ? (
-                      <Loader2
-                        size={22}
-                        strokeWidth={2}
-                        aria-hidden
-                        className={styles.spin}
-                      />
-                    ) : (
-                      <Plus size={22} strokeWidth={2} aria-hidden />
-                    )}
-                  </button>
-                );
-              }
-              return <div key={i} className={styles.damageSlot} aria-hidden />;
-            })}
-          </div>
-        </section>
       </div>
 
       <StepFooter

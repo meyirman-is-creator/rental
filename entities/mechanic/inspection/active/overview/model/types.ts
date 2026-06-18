@@ -3,6 +3,16 @@ export interface InspectionOverviewCar {
   name: string;
   plateNumber: string | null;
   photos: string[];
+  // Поля для пре-филла HTML-шаблонов договоров на флоу-странице
+  // (Приложение 7.1 — acceptance_certificate.html, Приложение 7.2 —
+  // return_certificate.html). Бэк отдаёт их в overview-эндпоинте,
+  // отдельный запрос на /admin/cars не нужен. null — у машины поле
+  // в БД не заполнено; в договоре оставляем место пустым.
+  year: number | null;
+  bodyType: string | null;
+  vin: string | null;
+  color: string | null;
+  insurancePolicyNumber: string | null;
 }
 
 export interface InspectionOverviewCoords {
@@ -18,6 +28,9 @@ export interface InspectionOverviewLastRenter {
   phoneNumber: string | null;
   selfieUrl: string | null;
   tariff: string | null;
+  /** Цифровая подпись клиента (UUID-формат). Нужна для пре-филла
+   *  `${digital_signature}` в HTML-шаблонах договоров. */
+  digitalSignature: string | null;
 }
 
 export interface InspectionOverviewLastRental {

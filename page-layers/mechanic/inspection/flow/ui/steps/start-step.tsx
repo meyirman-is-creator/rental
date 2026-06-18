@@ -20,7 +20,7 @@ export function StartStep({ state, progress }: Props) {
   const { start, pending, error } = useStartInspectionV2(state.rental_id);
 
   return (
-    <div className={styles.wrap}>
+    <div className={styles.wrap} data-scroll-container>
       <div className={styles.body}>
         <div className={styles.icon}>
           <Wrench size={28} aria-hidden />

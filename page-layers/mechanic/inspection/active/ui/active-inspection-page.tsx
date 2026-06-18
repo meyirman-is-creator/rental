@@ -13,7 +13,7 @@ import {
   LastRenterReview,
   TwoGisLink,
 } from "@/widgets/mechanic/inspection/active";
-import { stepProgress } from "@/page-layers/mechanic/inspection/flow/model/step-meta";
+import { getPhaseSteps } from "@/page-layers/mechanic/inspection/flow/model/step-meta";
 import { useInspectionOverview } from "../model/use-inspection-overview";
 import styles from "./active-inspection-page.module.scss";
 
@@ -73,11 +73,20 @@ export function ActiveInspectionPage({ rentalId }: Props) {
   if (!hasData) return null;
 
   const cta = ctaFor(status, nextStep, t);
+  // Чек-лист фазы для footer'а — те же before/after-массивы, что во
+  // flow, лейблы из `phaseLabels.*`. На терминальных статусах
+  // (COMPLETED/CANCELLED) progress скрываем — pipeline пройден.
   const progress = cta.progressStep
-    ? {
-        label: tFlow(`steps.${cta.progressStep}`),
-        ...stepProgress(cta.progressStep),
-      }
+    ? (() => {
+        const phaseSteps = getPhaseSteps(cta.progressStep);
+        return {
+          steps: phaseSteps.map((s) => ({
+            key: s,
+            label: tFlow(`phaseLabels.${s.replace(/\./g, "-")}`),
+          })),
+          currentIndex: Math.max(0, phaseSteps.indexOf(cta.progressStep)),
+        };
+      })()
     : null;
 
   const onPrimary = () => {
