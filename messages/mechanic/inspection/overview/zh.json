@@ -26,9 +26,12 @@
       },
       "after": {
         "selfie": "检查后自拍",
-        "interior": "检查后内饰",
-        "exterior": "检查后车身"
+        "interior": "上传内饰照片",
+        "exterior": "上传车身照片"
       }
+    },
+    "guide": {
+      "read": "阅读指南并完成检查"
     },
     "start": "开始检查",
     "complete": "完成检查"

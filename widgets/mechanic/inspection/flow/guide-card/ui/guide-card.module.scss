@@ -1,0 +1,120 @@
+// Гайд «Завершение аренды» — обязательный шаг pipeline между after-
+// селфи и фото салона. Title/subtitle живут в page-header
+// (`inspection-flow.head`), здесь рендерим только список 5 пунктов
+// и блок «Важно!» — так же, как делают фото-шаги.
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+// Шаг гайда: тёмный круг с цифрой + текст справа на surface-2 плашке.
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border-radius: 14px;
+}
+
+:global([data-theme="dark"]) .step {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1f2937;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+:global([data-theme="dark"]) .stepNumber {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+.stepText {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.35;
+}
+
+// Блок «Важно!» — на акцентной плашке (тёплый surface), внутри тёмный
+// кружок с «!», заголовок и развёрнутый текст. Не использует accent
+// цвет, чтобы не путать с кнопкой «Далее».
+.important {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: var(--surface-2);
+  border-radius: 14px;
+  margin-top: 4px;
+}
+
+:global([data-theme="dark"]) .important {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.importantIcon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1f2937;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+:global([data-theme="dark"]) .importantIcon {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+.importantBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.importantTitle {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.005em;
+}
+
+.importantText {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  line-height: 1.5;
+}

@@ -194,6 +194,26 @@
   }
 }
 
+/* «У механика уже идёт активный осмотр» — кнопка приёма видна, но
+   залочена и в нейтрально-сером стиле, чтобы не путать с pending. */
+.btnDisabled {
+  background: var(--surface-3);
+  color: var(--muted);
+  border-color: var(--line-2);
+  cursor: not-allowed;
+  pointer-events: none;
+
+  &:active {
+    transform: none;
+  }
+}
+
+:global([data-theme="dark"]) .btnDisabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 @media (min-width: 768px) {
   .bottomSheet {
     max-width: 420px;

@@ -4,23 +4,21 @@ import { useTranslations } from "next-intl";
 import { vehicleBucket, type FleetVehicle } from "@/entities/mechanic/vehicle";
 import {
   VEHICLES_FILTERS,
-  VehiclesSearch,
   type VehiclesFilter,
 } from "@/features/mechanic/vehicles/list";
 import styles from "./mechanic-vehicle-toolbar.module.scss";
 
 interface Props {
-  search: string;
-  onSearchChange: (next: string) => void;
   filter: VehiclesFilter;
   onFilterChange: (next: VehiclesFilter) => void;
   vehicles: FleetVehicle[];
   filteredCount: number;
 }
 
+// Поисковая строка убрана: на странице `/mechanic/vehicles/list` она
+// больше не нужна. Toолбар сводится к чипам-фильтрам и итоговому
+// счётчику.
 export function MechanicVehicleToolbar({
-  search,
-  onSearchChange,
   filter,
   onFilterChange,
   vehicles,
@@ -44,7 +42,6 @@ export function MechanicVehicleToolbar({
 
   return (
     <div className={styles.wrapper}>
-      <VehiclesSearch value={search} onChange={onSearchChange} />
       <div className={styles.filters} role="tablist">
         {VEHICLES_FILTERS.map((key) => {
           const active = filter === key;

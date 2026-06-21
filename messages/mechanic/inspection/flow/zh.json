@@ -13,6 +13,7 @@
     "contract-handover": "签署交接证书",
     "start": "开始检查",
     "photos-after-selfie": "拍结束自拍",
+    "guide-read": "阅读指南",
     "photos-after-interior": "拍内饰照片",
     "photos-after-exterior": "拍车身照片",
     "contract-return": "签署归还证书",
@@ -148,6 +149,31 @@
     "title": "开始检查",
     "desc": "所有合同已签署,照片已上传。点击「开始检查」即可解锁发动机。",
     "primary": "开始检查"
+  },
+  "guide": {
+    "title": "租赁结束",
+    "subtitle": "请遵循说明以正确结束租赁",
+    "steps": {
+      "1": "关闭所有车窗",
+      "2": "熄火",
+      "3": "带走您在车内的所有物品",
+      "4": "离开车辆",
+      "5": "关闭所有车门"
+    },
+    "important": {
+      "title": "重要!",
+      "body": "点击「下一步」后,所有车门将自动锁闭,您将无法再使用该车辆。请仔细检查您没有遗忘任何物品在车内。"
+    },
+    "next": "下一步"
+  },
+  "lockStatus": {
+    "title": "车门锁",
+    "statusClosed": "已锁",
+    "statusOpen": "未锁",
+    "statusUnknown": "暂无数据",
+    "hint": "继续之前请确认车辆已锁好。",
+    "action": "锁定车门",
+    "actionPending": "上锁中…"
   },
   "complete": {
     "title": "完成检查",

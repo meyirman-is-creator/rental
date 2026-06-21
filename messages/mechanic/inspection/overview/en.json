@@ -25,10 +25,13 @@
         "interior": "Photograph interior"
       },
       "after": {
-        "selfie": "Selfie after",
-        "interior": "Interior after",
-        "exterior": "Exterior after"
+        "selfie": "Take selfie after",
+        "interior": "Upload interior photos",
+        "exterior": "Upload exterior photos"
       }
+    },
+    "guide": {
+      "read": "Read the guide and finish inspection"
     },
     "start": "Start inspection",
     "complete": "Complete inspection"

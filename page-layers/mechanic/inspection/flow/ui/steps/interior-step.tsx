@@ -455,85 +455,6 @@ export function InteriorStep({
           />
         ) : null}
 
-        {/* Блок «Заметили повреждение в салоне?» — необязательная докрутка
-            до 6 фото в category=damage_interior. По UX-просьбе стоит
-            ВЫШЕ карточки с сиденьями: механик сначала отметит замеченные
-            дефекты, потом спокойно отснимет 4 ракурса салона. */}
-        <section className={styles.damages}>
-          <div className={styles.damagesHead}>
-            <div className={styles.damagesText}>
-              <h3 className={styles.damagesTitle}>{tDamages("title")}</h3>
-              <p className={styles.damagesHint}>{tDamages("hint")}</p>
-            </div>
-            <span className={styles.damagesCounter}>
-              {damageDone} / {DAMAGE_LIMIT}
-            </span>
-          </div>
-
-          <div className={styles.damagesRow}>
-            {Array.from({ length: DAMAGE_LIMIT }).map((_, i) => {
-              const done = isDamageSlotDone(i);
-              if (done) {
-                const item = damageViewerItems[i];
-                const photoUrl = item?.url;
-                if (!photoUrl) {
-                  return (
-                    <div
-                      key={i}
-                      className={styles.damageDone}
-                      aria-hidden
-                    />
-                  );
-                }
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className={styles.damageThumb}
-                    onClick={() => setDamageViewerIndex(i)}
-                    aria-label={`${tDamages("captureTitle")} ${i + 1}`}
-                  >
-                    <RetryImage
-                      src={photoUrl}
-                      className={styles.damageThumbImg}
-                      loading="lazy"
-                      onFinalError={(e) => {
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
-                  </button>
-                );
-              }
-              if (i === damageDone) {
-                const isLoading = loadingDamageSlots.has(i);
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
-                    onClick={() => void fireDamage()}
-                    disabled={isLoading}
-                    aria-label={tDamages("addAria")}
-                    aria-busy={isLoading || undefined}
-                  >
-                    {isLoading ? (
-                      <Loader2
-                        size={22}
-                        strokeWidth={2}
-                        aria-hidden
-                        className={styles.spin}
-                      />
-                    ) : (
-                      <Plus size={22} strokeWidth={2} aria-hidden />
-                    )}
-                  </button>
-                );
-              }
-              return <div key={i} className={styles.damageSlot} aria-hidden />;
-            })}
-          </div>
-        </section>
-
         <div className={styles.carCard}>
           <Image
             src="/pipeline/car_interior.png"
@@ -614,6 +535,86 @@ export function InteriorStep({
             );
           })}
         </div>
+
+        {/* Блок «Заметили повреждение в салоне?» — необязательная докрутка
+            до 6 фото в category=damage_interior. Раньше стоял выше
+            carCard'а, переехал НИЖЕ: основная задача шага — отснять 4
+            ракурса сидений, поэтому карточка с сиденьями идёт первой,
+            а доп. снимки повреждений — после неё. */}
+        <section className={styles.damages}>
+          <div className={styles.damagesHead}>
+            <div className={styles.damagesText}>
+              <h3 className={styles.damagesTitle}>{tDamages("title")}</h3>
+              <p className={styles.damagesHint}>{tDamages("hint")}</p>
+            </div>
+            <span className={styles.damagesCounter}>
+              {damageDone} / {DAMAGE_LIMIT}
+            </span>
+          </div>
+
+          <div className={styles.damagesRow}>
+            {Array.from({ length: DAMAGE_LIMIT }).map((_, i) => {
+              const done = isDamageSlotDone(i);
+              if (done) {
+                const item = damageViewerItems[i];
+                const photoUrl = item?.url;
+                if (!photoUrl) {
+                  return (
+                    <div
+                      key={i}
+                      className={styles.damageDone}
+                      aria-hidden
+                    />
+                  );
+                }
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={styles.damageThumb}
+                    onClick={() => setDamageViewerIndex(i)}
+                    aria-label={`${tDamages("captureTitle")} ${i + 1}`}
+                  >
+                    <RetryImage
+                      src={photoUrl}
+                      className={styles.damageThumbImg}
+                      loading="lazy"
+                      onFinalError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </button>
+                );
+              }
+              if (i === damageDone) {
+                const isLoading = loadingDamageSlots.has(i);
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
+                    onClick={() => void fireDamage()}
+                    disabled={isLoading}
+                    aria-label={tDamages("addAria")}
+                    aria-busy={isLoading || undefined}
+                  >
+                    {isLoading ? (
+                      <Loader2
+                        size={22}
+                        strokeWidth={2}
+                        aria-hidden
+                        className={styles.spin}
+                      />
+                    ) : (
+                      <Plus size={22} strokeWidth={2} aria-hidden />
+                    )}
+                  </button>
+                );
+              }
+              return <div key={i} className={styles.damageSlot} aria-hidden />;
+            })}
+          </div>
+        </section>
       </div>
 
       <StepFooter

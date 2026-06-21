@@ -1,0 +1,25 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+// StepFooter — fixed снизу; компенсируем его высоту, чтобы блок
+// «Важно!» не уезжал под кнопку «Далее».
+.body {
+  padding: 20px;
+  padding-bottom: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.err {
+  color: var(--danger);
+  font-size: 13px;
+}

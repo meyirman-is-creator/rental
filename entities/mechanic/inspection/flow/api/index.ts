@@ -8,3 +8,4 @@ export { completeInspection } from "./complete";
 export { cancelInspection } from "./cancel";
 export { sendCommand, type CommandResult } from "./send-command";
 export { getContractHtml } from "./get-contract-html";
+export { ackInspectionGuide } from "./ack-guide";

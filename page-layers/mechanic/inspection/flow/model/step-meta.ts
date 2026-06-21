@@ -16,6 +16,7 @@ export const STEP_ORDER: NextStep[] = [
   "start",
   "photos.after.selfie",
   "photos.after.interior",
+  "guide.read",
   "photos.after.exterior",
   "contract.return",
   "complete",
@@ -36,10 +37,16 @@ export const BEFORE_PHASE_STEPS: NextStep[] = [
   "contract.handover",
 ];
 
-// Шаги после возврата машины: финальные фото, акт возврата, оценка.
+// Шаги после возврата машины: финальные фото, гайд, акт возврата, оценка.
+// `guide.read` встаёт между фото салона и кузова — обязательное чтение
+// инструкции «Завершение аренды» + автоматическое close_locks с бэка.
+// Сценарий: механик фотографирует селфи, залезает в машину снимать
+// сидения (двери открыты), затем выходит, читает гайд, по «Далее»
+// двери закрываются, после этого снимает кузов.
 export const AFTER_PHASE_STEPS: NextStep[] = [
   "photos.after.selfie",
   "photos.after.interior",
+  "guide.read",
   "photos.after.exterior",
   "contract.return",
   "complete",
@@ -87,6 +94,11 @@ export function stepHeaderKeys(
       return { title: "photo.after.exterior.title", desc: "photo.after.exterior.desc" };
     case "photos.after.interior":
       return { title: "photo.after.interior.title", desc: "photo.after.interior.desc" };
+    case "guide.read":
+      // Title/subtitle гайда «Завершение аренды» — те же ключи, что
+      // были внутри GuideCard'а. Здесь подняли их в page-header, чтобы
+      // карточка не дублировала заголовок (как сделано в фото-шагах).
+      return { title: "guide.title", desc: "guide.subtitle" };
     default:
       return null;
   }

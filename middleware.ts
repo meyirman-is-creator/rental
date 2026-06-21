@@ -197,7 +197,10 @@ function clearTokenCookies(response: NextResponse): NextResponse {
 /**
  * Пути, которые НЕ перекрываются редиректом на активный осмотр,
  * даже если у механика он есть. Профиль, меню, чат, уведомления —
- * это критичные «всегда-доступные» экраны.
+ * это критичные «всегда-доступные» экраны. Список машин и карта
+ * (vehicles/list, vehicles/map) тоже разрешены: механику бывает
+ * нужно посмотреть свой автопарк или ситуацию на карте, не выходя
+ * из активного осмотра — нижний навбар явно ведёт на эти страницы.
  */
 function isInspectionAllowlistPath(pathname: string): boolean {
   return (
@@ -205,7 +208,9 @@ function isInspectionAllowlistPath(pathname: string): boolean {
     pathname.startsWith("/mechanic/menu") ||
     pathname.startsWith("/mechanic/chat") ||
     pathname.startsWith("/mechanic/notifications") ||
-    pathname.startsWith("/mechanic/terms")
+    pathname.startsWith("/mechanic/terms") ||
+    pathname.startsWith("/mechanic/vehicles/list") ||
+    pathname.startsWith("/mechanic/vehicles/map")
   );
 }
 

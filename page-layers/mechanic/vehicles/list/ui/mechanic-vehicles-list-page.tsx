@@ -1,16 +1,15 @@
 "use client";
 
 import { useCallback, useLayoutEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
 import { useMechanicAppHeader } from "@/shared/lib/mechanic-app-header";
 import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
 import {
   selectFleetVehicles,
   type FleetVehicle,
 } from "@/entities/mechanic/vehicle";
 import {
   applyVehiclesFilter,
-  applyVehiclesSearch,
   useAcceptInspection,
   useHandoffToMap,
   useRefreshFleet,
@@ -36,10 +35,15 @@ import {
 import styles from "./mechanic-vehicles-list-page.module.scss";
 
 export function MechanicVehiclesListPage() {
-  const t = useTranslations("mechanicVehiclesList");
   const { setHeader } = useMechanicAppHeader();
 
   const vehicles = useAppSelector(selectFleetVehicles);
+  const user = useAppSelector(selectUser);
+  // У механика уже есть активный осмотр? Бэк отдаёт его в
+  // `user.activeInspection` (см. middleware/v3-логику навбара).
+  // Пока он не закрыт, новый осмотр принять нельзя — кнопки приёма
+  // на карточках видны, но залочены в сером стиле.
+  const hasActiveInspection = !!user?.activeInspection?.id;
   const selectFromList = useSelectVehicleFromList();
   const handoffToMap = useHandoffToMap();
   const acceptInspection = useAcceptInspection();
@@ -64,7 +68,6 @@ export function MechanicVehiclesListPage() {
       ? acceptInspection.state.carId
       : null;
 
-  const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<VehiclesFilter>("all");
 
   // delivery handlers (карточки доставки в списке)
@@ -91,15 +94,20 @@ export function MechanicVehiclesListPage() {
 
   const findNearestPicker = useListFindNearestPicker(setFilter);
 
+  // Список машин — full-bleed экран, app-header не нужен. Гасим его на
+  // время монтирования (тот же приём, что у map-страницы). На unmount
+  // возвращаем дефолтное состояние, чтобы соседние страницы получили
+  // привычный header.
   useLayoutEffect(() => {
-    setHeader({ title: t("title"), left: <></>, right: <></> });
-    return () => setHeader({ title: null, left: null, right: null });
-  }, [t, setHeader]);
+    setHeader({ title: null, left: null, right: null, hidden: true });
+    return () =>
+      setHeader({ title: null, left: null, right: null, hidden: false });
+  }, [setHeader]);
 
-  const filtered = useMemo(() => {
-    const byFilter = applyVehiclesFilter(vehicles, filter);
-    return applyVehiclesSearch(byFilter, search);
-  }, [vehicles, filter, search]);
+  const filtered = useMemo(
+    () => applyVehiclesFilter(vehicles, filter),
+    [vehicles, filter],
+  );
 
   const handleRetry = useCallback(() => {
     void refresh();
@@ -108,8 +116,6 @@ export function MechanicVehiclesListPage() {
   return (
     <div className={styles.container}>
       <MechanicVehicleToolbar
-        search={search}
-        onSearchChange={setSearch}
         filter={filter}
         onFilterChange={setFilter}
         vehicles={vehicles}
@@ -125,6 +131,7 @@ export function MechanicVehiclesListPage() {
           onDrawRoute={handleDrawRoute}
           onAcceptInspection={handleAccept}
           acceptPendingId={acceptPendingId}
+          acceptDisabled={hasActiveInspection}
           delivery={{
             pendingId: deliveryPendingId,
             onAccept: handleDeliveryAccept,

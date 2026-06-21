@@ -222,10 +222,14 @@ export function SelfieStep({
         hint={error ? <span className={styles.err}>{error}</span> : null}
       />
 
+      {/* Принимаем популярные форматы фото явно: JPEG/JPG, PNG, WebP,
+          HEIC/HEIF (дефолтный формат iOS-камеры), AVIF, GIF, BMP.
+          `image/*` оставляем фоллбеком — некоторые Android-обёртки
+          возвращают неизвестный MIME, но расширение совпадает. */}
       <input
         ref={fallbackInputRef}
         type="file"
-        accept="image/*"
+        accept="image/jpeg,image/jpg,image/pjpeg,image/png,image/webp,image/heic,image/heif,image/heic-sequence,image/heif-sequence,image/avif,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.gif,.bmp,image/*"
         capture="user"
         className={styles.hiddenInput}
         onChange={handleFallbackChange}
@@ -245,6 +249,28 @@ export function SelfieStep({
           onIndexChange={() => {}}
         />
       ) : null}
+
+      {/* Невидимый прелоад иллюстраций exterior/interior шагов —
+          Next.js-оптимизатор успевает обработать оба ассета во время
+          селфи, и на шагах фото кузова/салона они появляются мгновенно.
+          aria-hidden + off-screen контейнер: ассистивные технологии и
+          верстка их не видят. */}
+      <div className={styles.preloadHidden} aria-hidden>
+        <Image
+          src="/pipeline/car_exterior.png"
+          alt=""
+          width={680}
+          height={1000}
+          priority
+        />
+        <Image
+          src="/pipeline/car_interior.png"
+          alt=""
+          width={680}
+          height={1000}
+          priority
+        />
+      </div>
     </div>
   );
 }

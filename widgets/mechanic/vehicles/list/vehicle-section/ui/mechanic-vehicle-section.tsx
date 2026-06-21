@@ -15,6 +15,8 @@ interface Props {
   onDrawRoute: (vehicle: FleetVehicle) => void;
   onAcceptInspection?: (vehicle: FleetVehicle) => void;
   acceptPendingId?: string | null;
+  /** Залочить кнопку приёма осмотра (у механика уже есть активный осмотр). */
+  acceptDisabled?: boolean;
   renderCard?: (vehicle: FleetVehicle) => ReactNode;
 }
 
@@ -26,6 +28,7 @@ export function MechanicVehicleSection({
   onDrawRoute,
   onAcceptInspection,
   acceptPendingId,
+  acceptDisabled,
   renderCard,
 }: Props) {
   if (vehicles.length === 0) return null;
@@ -49,6 +52,7 @@ export function MechanicVehicleSection({
               onDrawRoute={onDrawRoute}
               onAcceptInspection={onAcceptInspection}
               acceptPending={acceptPendingId === v.id}
+              acceptDisabled={acceptDisabled}
             />
           ),
         )}

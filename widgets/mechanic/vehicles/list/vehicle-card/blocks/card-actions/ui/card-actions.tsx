@@ -9,6 +9,9 @@ interface Props {
   onDrawRoute: () => void;
   onAcceptInspection?: () => void;
   acceptPending?: boolean;
+  /** true — у механика уже есть активный осмотр; кнопка показывается,
+   *  но disabled и в сером стиле. */
+  acceptDisabled?: boolean;
 }
 
 export function CardActions({
@@ -16,6 +19,7 @@ export function CardActions({
   onDrawRoute,
   onAcceptInspection,
   acceptPending,
+  acceptDisabled,
 }: Props) {
   const t = useTranslations("mechanicVehiclesList.card");
 
@@ -48,12 +52,13 @@ export function CardActions({
       {onAcceptInspection ? (
         <button
           type="button"
-          className={styles.acceptInspection}
+          className={`${styles.acceptInspection} ${acceptDisabled ? styles.acceptInspectionDisabled : ""}`}
           onClick={(e) => {
             stop(e);
+            if (acceptDisabled) return;
             onAcceptInspection();
           }}
-          disabled={acceptPending}
+          disabled={acceptPending || acceptDisabled}
         >
           {acceptPending ? (
             <span className={styles.spinner} aria-hidden />

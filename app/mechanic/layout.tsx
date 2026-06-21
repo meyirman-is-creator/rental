@@ -9,6 +9,7 @@ import {
 import { useMechanicFleet } from "@/entities/mechanic/vehicle";
 import { MechanicBottomNav } from "@/widgets/mechanic/navbar";
 import { MechanicSupport } from "@/widgets/mechanic/support";
+import { useSwipeUpToReload } from "@/shared/hooks/useSwipeUpToReload";
 import styles from "./layout.module.scss";
 
 // Маршруты, где app-header вообще не монтируется (мерцает на карте,
@@ -56,6 +57,10 @@ function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
   );
 
   useMechanicFleet();
+  // Глобальный жест «свайп снизу-вверх → reload страницы». Удобный
+  // ручной refresh без отдельной кнопки (полезен после редкого
+  // расхождения /me или fleet-кэша).
+  useSwipeUpToReload();
 
   return (
     <div className={styles.layout}>

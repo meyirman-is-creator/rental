@@ -22,6 +22,10 @@ export type NextStep =
   | "start"
   | "photos.after.selfie"
   | "photos.after.interior"
+  // Обязательный гайд «Завершение аренды» — после фото салона и до
+  // фото кузова. POST /guide/ack пишет timestamp в БД и шлёт
+  // close_locks (двери закрываются перед съёмкой кузова снаружи).
+  | "guide.read"
   | "photos.after.exterior"
   | "contract.return"
   | "complete";
@@ -50,6 +54,10 @@ export interface InspectionChecklist {
   contract_handover: ChecklistFlagEntry;
   after_selfie: ChecklistCountEntry;
   after_interior: ChecklistCountEntry;
+  /** Прочтение шага «Завершение аренды» — обязательный гайд между
+   *  фото салона и фото кузова. Источник правды: бэковое
+   *  `mechanic_inspection_guide_read_at`. */
+  guide_read: ChecklistFlagEntry;
   after_exterior: ChecklistCountEntry;
   after_damage_exterior: ChecklistCountEntry;
   after_damage_interior: ChecklistCountEntry;

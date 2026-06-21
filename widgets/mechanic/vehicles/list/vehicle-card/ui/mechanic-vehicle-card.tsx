@@ -27,6 +27,8 @@ interface Props {
   onDrawRoute: (vehicle: FleetVehicle) => void;
   onAcceptInspection?: (vehicle: FleetVehicle) => void;
   acceptPending?: boolean;
+  /** У механика уже идёт активный осмотр — кнопка видна, но залочена. */
+  acceptDisabled?: boolean;
 }
 
 type Mode = "in_use" | "service_other" | "pending" | "fleet";
@@ -70,6 +72,7 @@ export function MechanicVehicleCard({
   onDrawRoute,
   onAcceptInspection,
   acceptPending,
+  acceptDisabled,
 }: Props) {
   const t = useTranslations("mechanicVehiclesFleet");
   const tCard = useTranslations("mechanicVehiclesList.card");
@@ -188,6 +191,7 @@ export function MechanicVehicleCard({
           showAccept ? () => onAcceptInspection?.(vehicle) : undefined
         }
         acceptPending={acceptPending}
+        acceptDisabled={acceptDisabled}
       />
     </div>
   );

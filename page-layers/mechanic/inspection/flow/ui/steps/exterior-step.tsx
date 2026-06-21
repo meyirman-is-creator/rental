@@ -9,6 +9,8 @@ import type {
   PhotoPhase,
 } from "@/entities/mechanic/inspection/flow";
 import { useUploadStep } from "@/features/mechanic/inspection/flow/photos/hooks/use-upload-step";
+import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
+import { useSendCommand } from "@/features/mechanic/inspection/flow/command/hooks/use-send-command";
 import {
   StepFooter,
   type StepFooterProgress,
@@ -19,6 +21,8 @@ import {
   PhotoViewer,
   type MyPhotoItem,
 } from "@/widgets/mechanic/inspection/flow/my-photos";
+import { VehicleStateCard } from "@/widgets/mechanic/inspection/flow/vehicle-state";
+import { LockStatusBar } from "@/widgets/mechanic/inspection/flow/lock-status-bar";
 import { RetryImage } from "@/shared/ui/retry-image";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./exterior-step.module.scss";
@@ -220,6 +224,20 @@ export function ExteriorStep({
     photoTitle: tDamages("captureTitle"),
     onUploadDone,
   });
+
+  // Polling состояния машины: только на after-фазе (механик готовит
+  // машину к закрытию и должен видеть, всё ли заперто). На before —
+  // машина в SERVICE, статус замков не релевантен для UX.
+  const telemetry = useTelemetryWarning(state.rental_id, {
+    enabled: phase === "after",
+  });
+
+  // На after-фазе: после фото кузова при переходе «Далее» бэк ждёт
+  // закрытые замки. Закрытие управляется руками через LockStatusBar
+  // (кнопка «Закрыть двери», когда замки открыты) — на «Далее» команду
+  // не дублируем, чтобы избежать двойного POST /command.
+  const cmd = useSendCommand(state.rental_id);
+  const closeLocksPending = cmd.pending === "close_locks";
 
   // pending больше не блокирует клики (камера сериализуется через
   // cameraBusyRef, PATCH'ы летят параллельно). Оставлен только для
@@ -441,90 +459,26 @@ export function ExteriorStep({
       <div className={styles.body}>
         {/* title/desc вынесены в page-header (inspection-flow). */}
 
-        {/* Блок «Заметили повреждение?» — необязательная докрутка до 6 фото.
-            По UX-просьбе стоит ВЫШЕ карточки с ракурсами кузова: механик
-            сначала фиксирует замеченные дефекты, потом снимает 6 базовых
-            ракурсов. Это же поведение симметрично в interior-step. */}
-        <section className={styles.damages}>
-          <div className={styles.damagesHead}>
-            <div className={styles.damagesText}>
-              <h3 className={styles.damagesTitle}>{tDamages("title")}</h3>
-              <p className={styles.damagesHint}>{tDamages("hint")}</p>
-            </div>
-            <span className={styles.damagesCounter}>
-              {damageDone} / {DAMAGE_LIMIT}
-            </span>
-          </div>
-
-          <div className={styles.damagesRow}>
-            {Array.from({ length: DAMAGE_LIMIT }).map((_, i) => {
-              const done = isDamageSlotDone(i);
-              if (done) {
-                // Если URL-а ещё нет (только что сняли, overview не успел
-                // обновиться) — рендерим плашку как fallback. Иначе —
-                // тапабельная миниатюра, которая открывает фуллскрин.
-                const item = damageViewerItems[i];
-                const photoUrl = item?.url;
-                if (!photoUrl) {
-                  return (
-                    <div
-                      key={i}
-                      className={styles.damageDone}
-                      aria-hidden
-                    />
-                  );
-                }
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className={styles.damageThumb}
-                    onClick={() => setDamageViewerIndex(i)}
-                    aria-label={`${tDamages("captureTitle")} ${i + 1}`}
-                  >
-                    <RetryImage
-                      src={photoUrl}
-                      className={styles.damageThumbImg}
-                      loading="lazy"
-                      onFinalError={(e) => {
-                        // Все ретраи исчерпаны — прячем <img>, фон
-                        // `.damageThumb` (акцент) даёт визуальный
-                        // сигнал «фото есть».
-                        e.currentTarget.style.display = "none";
-                      }}
-                    />
-                  </button>
-                );
-              }
-              if (i === damageDone) {
-                const isLoading = loadingDamageSlots.has(i);
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
-                    onClick={() => void fireDamage()}
-                    disabled={isLoading}
-                    aria-label={tDamages("addAria")}
-                    aria-busy={isLoading || undefined}
-                  >
-                    {isLoading ? (
-                      <Loader2
-                        size={22}
-                        strokeWidth={2}
-                        aria-hidden
-                        className={styles.spin}
-                      />
-                    ) : (
-                      <Plus size={22} strokeWidth={2} aria-hidden />
-                    )}
-                  </button>
-                );
-              }
-              return <div key={i} className={styles.damageSlot} aria-hidden />;
-            })}
-          </div>
-        </section>
+        {/* На after-фазе: телеметрия + явная полоса замков. Замки —
+            приоритетный индикатор перед фото кузова: они должны быть
+            закрыты к моменту перехода на contract.return. LockStatusBar
+            показывает крупный статус и кнопку «Закрыть замки», когда
+            двери открыты; VehicleStateCard дублирует другие проверки
+            в горизонтальной авто-marquee. */}
+        {phase === "after" ? (
+          <>
+            <LockStatusBar
+              data={telemetry.data}
+              pending={closeLocksPending}
+              onClose={() => void cmd.send("close_locks")}
+            />
+            <VehicleStateCard
+              data={telemetry.data}
+              pending={telemetry.pending}
+              onRefresh={() => void telemetry.refresh()}
+            />
+          </>
+        ) : null}
 
         <div className={styles.carCard}>
           <Image
@@ -621,11 +575,99 @@ export function ExteriorStep({
             );
           })}
         </div>
+
+        {/* Блок «Заметили повреждение?» — необязательная докрутка до 6 фото.
+            Раньше стоял ВЫШЕ carCard'а; переехал НИЖЕ: основная задача
+            шага — 6 базовых ракурсов кузова, поэтому карточка с машиной
+            идёт первой, а доп. снимки повреждений — после неё. Симметрично
+            с interior-step. */}
+        <section className={styles.damages}>
+          <div className={styles.damagesHead}>
+            <div className={styles.damagesText}>
+              <h3 className={styles.damagesTitle}>{tDamages("title")}</h3>
+              <p className={styles.damagesHint}>{tDamages("hint")}</p>
+            </div>
+            <span className={styles.damagesCounter}>
+              {damageDone} / {DAMAGE_LIMIT}
+            </span>
+          </div>
+
+          <div className={styles.damagesRow}>
+            {Array.from({ length: DAMAGE_LIMIT }).map((_, i) => {
+              const done = isDamageSlotDone(i);
+              if (done) {
+                // Если URL-а ещё нет (только что сняли, overview не успел
+                // обновиться) — рендерим плашку как fallback. Иначе —
+                // тапабельная миниатюра, которая открывает фуллскрин.
+                const item = damageViewerItems[i];
+                const photoUrl = item?.url;
+                if (!photoUrl) {
+                  return (
+                    <div
+                      key={i}
+                      className={styles.damageDone}
+                      aria-hidden
+                    />
+                  );
+                }
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={styles.damageThumb}
+                    onClick={() => setDamageViewerIndex(i)}
+                    aria-label={`${tDamages("captureTitle")} ${i + 1}`}
+                  >
+                    <RetryImage
+                      src={photoUrl}
+                      className={styles.damageThumbImg}
+                      loading="lazy"
+                      onFinalError={(e) => {
+                        // Все ретраи исчерпаны — прячем <img>, фон
+                        // `.damageThumb` (акцент) даёт визуальный
+                        // сигнал «фото есть».
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </button>
+                );
+              }
+              if (i === damageDone) {
+                const isLoading = loadingDamageSlots.has(i);
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
+                    onClick={() => void fireDamage()}
+                    disabled={isLoading}
+                    aria-label={tDamages("addAria")}
+                    aria-busy={isLoading || undefined}
+                  >
+                    {isLoading ? (
+                      <Loader2
+                        size={22}
+                        strokeWidth={2}
+                        aria-hidden
+                        className={styles.spin}
+                      />
+                    ) : (
+                      <Plus size={22} strokeWidth={2} aria-hidden />
+                    )}
+                  </button>
+                );
+              }
+              return <div key={i} className={styles.damageSlot} aria-hidden />;
+            })}
+          </div>
+        </section>
+
       </div>
 
       <StepFooter
         primaryLabel={primaryLabel}
         onPrimary={onContinue}
+        primaryLoading={closeLocksPending}
         primaryDisabled={primaryDisabled}
         progress={progress ?? undefined}
         hint={error ? <span className={styles.err}>{error}</span> : null}

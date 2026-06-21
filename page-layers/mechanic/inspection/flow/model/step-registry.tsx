@@ -13,6 +13,7 @@ import { SelfieStep } from "../ui/steps/selfie-step";
 import { ExteriorStep } from "../ui/steps/exterior-step";
 import { InteriorStep } from "../ui/steps/interior-step";
 import { StartStep } from "../ui/steps/start-step";
+import { GuideStep } from "../ui/steps/guide-step";
 import { CompleteStep } from "../ui/steps/complete-step";
 import { DoneStep } from "../ui/steps/done-step";
 
@@ -228,6 +229,13 @@ function AfterExterior({
   );
 }
 
+// Обёртка для шага `guide.read` под StepProps-контракт. Сам шаг не
+// нуждается в photos/onUploadDone (нет загрузок), но интерфейс единый
+// для всех шагов реестра.
+function GuideRead({ state, progress }: StepProps) {
+  return <GuideStep state={state} progress={progress} />;
+}
+
 export const STEP_REGISTRY: Record<NextStep, ComponentType<StepProps>> = {
   "contract.main": ContractMain,
   "photos.before.selfie": BeforeSelfie,
@@ -237,6 +245,7 @@ export const STEP_REGISTRY: Record<NextStep, ComponentType<StepProps>> = {
   start: StartStep,
   "photos.after.selfie": AfterSelfie,
   "photos.after.interior": AfterInterior,
+  "guide.read": GuideRead,
   "photos.after.exterior": AfterExterior,
   "contract.return": ContractReturn,
   complete: CompleteStep,

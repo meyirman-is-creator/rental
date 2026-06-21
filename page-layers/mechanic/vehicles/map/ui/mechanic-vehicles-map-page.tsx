@@ -407,6 +407,7 @@ export function MechanicVehiclesMapPage() {
           onClose={handleClose}
           canStartInspection={canStartInspection}
           onStartInspection={handleAcceptFromSheet}
+          acceptDisabled={!!user?.activeInspection?.id}
           extraAction={
             <DrawRouteButton
               onClick={handleDrawRouteStart}

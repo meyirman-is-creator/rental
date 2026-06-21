@@ -9,6 +9,8 @@ import { VehicleStateCard } from "@/widgets/mechanic/inspection/flow/vehicle-sta
 import { InspectionRouteSheet } from "@/widgets/mechanic/inspection/control/route-sheet";
 import { LastRenterBlock } from "@/widgets/mechanic/inspection/control/last-renter-block";
 import { KeyRemoteCard } from "@/widgets/mechanic/inspection/control/key-remote-card";
+import { ProgressHeader } from "@/widgets/mechanic/inspection/flow/progress-header/ui/progress-header";
+import { getPhaseSteps } from "@/page-layers/mechanic/inspection/flow/model/step-meta";
 import styles from "./control-inspection-page.module.scss";
 
 interface Props {
@@ -24,19 +26,31 @@ interface Props {
 //   2) InspectionRouteSheet — путевой лист + кнопка «Открыть акт».
 //   3) VehicleStateCard    — горизонтальная лента телеметрии (авто-скролл).
 //   4) LastRenterBlock     — предыдущий клиент + фото до/после аренды.
-//   5) Sticky CTA          — «Начать завершение осмотра» → /flow.
+//   5) Sticky CTA          — «Начать завершение осмотра» → /flow с
+//                            прогресс-шапкой текущей фазы сверху.
+//
+// Telemetry опрашивается здесь раз в 12 c — пульт даёт механику живое
+// состояние машины (статус замков для брелка + лента VehicleStateCard).
+// На остальных страницах вне /flow telemetry отключена.
 //
 // Все read-only данные берутся из useInspectionOverview — он шарит кэш
 // со status-роутером, второй сетевой запрос не делается.
 export function ControlInspectionPage({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("mechanicInspectionControl");
+  // Адаптивный label CTA — берём из overview-namespace'а, чтобы не
+  // дублировать переводы pipeline-шагов («Загрузить фото кузова»,
+  // «Прочитать гайд и завершить осмотр» и т.д.). Прогресс-лейблы
+  // (для ProgressHeader) живут во flow-namespace'е.
+  const tOverview = useTranslations("mechanicInspectionOverview");
+  const tFlow = useTranslations("mechanicInspectionFlow");
   const overview = useInspectionOverview(rentalId);
   const {
     car,
     acceptedAt,
     startedAt,
     inspectionLimitSeconds,
+    nextStep,
     lastRenter,
     lastRenterRaw,
     lastRental,
@@ -83,6 +97,7 @@ export function ControlInspectionPage({ rentalId }: Props) {
           acceptedAt={acceptedAt}
           startedAt={startedAt}
           inspectionLimitSeconds={inspectionLimitSeconds}
+          nextStep={nextStep}
         />
 
         <InspectionRouteSheet
@@ -103,12 +118,30 @@ export function ControlInspectionPage({ rentalId }: Props) {
       </main>
 
       <div className={styles.stickyFooter}>
+        {/* Прогресс фазы — тот же ProgressHeader, что в overview/flow:
+            свёрнутый вид показывает «Текущий шаг · N/total · ▾» с тонкой
+            полосой; разворачивается тапом в полный чек-лист. На IN_USE
+            это всегда after-фаза. */}
+        {nextStep ? (
+          <div className={styles.progress}>
+            <ProgressHeader
+              steps={getPhaseSteps(nextStep).map((s) => ({
+                key: s,
+                label: tFlow(`phaseLabels.${s.replace(/\./g, "-")}`),
+              }))}
+              currentIndex={Math.max(
+                0,
+                getPhaseSteps(nextStep).indexOf(nextStep),
+              )}
+            />
+          </div>
+        ) : null}
         <button
           type="button"
           className={styles.primary}
           onClick={() => router.push(`/mechanic/inspection/${rentalId}/flow`)}
         >
-          {t("goToFlow")}
+          {tOverview(`cta.${nextStep ?? "continue"}`)}
         </button>
       </div>
     </div>

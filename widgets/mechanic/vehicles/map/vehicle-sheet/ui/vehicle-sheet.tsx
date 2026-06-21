@@ -28,6 +28,9 @@ interface Props {
   onClose: () => void;
   onStartInspection?: () => void;
   canStartInspection?: boolean;
+  /** У механика уже идёт активный осмотр — кнопка «Принять на осмотр»
+   *  показывается, но залочена в нейтрально-сером стиле. */
+  acceptDisabled?: boolean;
   extraAction?: React.ReactNode;
 }
 
@@ -36,6 +39,7 @@ export function VehicleSheet({
   onClose,
   onStartInspection,
   canStartInspection,
+  acceptDisabled,
   extraAction,
 }: Props) {
   const t = useTranslations("mechanicVehiclesFleet.sheet");
@@ -167,8 +171,12 @@ export function VehicleSheet({
             {canStartInspection && onStartInspection ? (
               <button
                 type="button"
-                className={`${styles.btn} ${styles.btnPrimary}`}
-                onClick={onStartInspection}
+                className={`${styles.btn} ${styles.btnPrimary} ${acceptDisabled ? styles.btnDisabled : ""}`}
+                onClick={() => {
+                  if (acceptDisabled) return;
+                  onStartInspection();
+                }}
+                disabled={acceptDisabled}
               >
                 {t("startInspection")}
               </button>

@@ -26,6 +26,8 @@ interface Props {
   onDrawRoute: (vehicle: FleetVehicle) => void;
   onAcceptInspection?: (vehicle: FleetVehicle) => void;
   acceptPendingId?: string | null;
+  /** У механика уже идёт активный осмотр — кнопки приёма залочены. */
+  acceptDisabled?: boolean;
   delivery?: DeliveryHandlers;
 }
 
@@ -43,6 +45,7 @@ export function MechanicVehicleList({
   onDrawRoute,
   onAcceptInspection,
   acceptPendingId,
+  acceptDisabled,
   delivery,
 }: Props) {
   const t = useTranslations("mechanicVehiclesList");
@@ -109,6 +112,7 @@ export function MechanicVehicleList({
             onDrawRoute={onDrawRoute}
             onAcceptInspection={onAcceptInspection}
             acceptPendingId={acceptPendingId}
+            acceptDisabled={acceptDisabled}
           />
         );
       })}

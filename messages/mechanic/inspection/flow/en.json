@@ -13,6 +13,7 @@
     "contract-handover": "Sign handover act",
     "start": "Start the inspection",
     "photos-after-selfie": "Take a final selfie",
+    "guide-read": "Read the guide",
     "photos-after-interior": "Take interior photos",
     "photos-after-exterior": "Take exterior photos",
     "contract-return": "Sign return act",
@@ -148,6 +149,31 @@
     "title": "Start inspection",
     "desc": "All contracts are signed, photos uploaded. Tap «Start inspection» — engine unlocks and the inspection becomes active.",
     "primary": "Start inspection"
+  },
+  "guide": {
+    "title": "End of rental",
+    "subtitle": "Follow the instructions to properly complete the rental",
+    "steps": {
+      "1": "Close all windows",
+      "2": "Turn off the engine",
+      "3": "Take all your belongings from the cabin",
+      "4": "Leave the vehicle",
+      "5": "Close all doors"
+    },
+    "important": {
+      "title": "Important!",
+      "body": "After pressing «Next» all doors will lock automatically, and you will no longer be able to use the vehicle. Please double-check that you didn’t forget anything inside."
+    },
+    "next": "Next"
+  },
+  "lockStatus": {
+    "title": "Door locks",
+    "statusClosed": "Locked",
+    "statusOpen": "Unlocked",
+    "statusUnknown": "No data",
+    "hint": "Make sure the car is locked before moving on.",
+    "action": "Lock doors",
+    "actionPending": "Locking…"
   },
   "complete": {
     "title": "Complete inspection",

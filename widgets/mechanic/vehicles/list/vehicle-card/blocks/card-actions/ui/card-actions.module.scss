@@ -89,6 +89,28 @@
   }
 }
 
+/* «У механика уже идёт активный осмотр» — кнопка видна, но залочена и в
+   нейтрально-сером стиле, чтобы не путаться с pending-состоянием
+   (оранжевый+spinner). */
+.acceptInspectionDisabled {
+  background: var(--surface-3);
+  color: var(--muted);
+  border-color: var(--line-2);
+  box-shadow: none;
+  cursor: not-allowed;
+
+  &:hover {
+    background: var(--surface-3);
+    border-color: var(--line-2);
+  }
+}
+
+:global([data-theme="dark"]) .acceptInspectionDisabled {
+  background: var(--surface-2);
+  color: var(--muted);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
 .spinner {
   width: 14px;
   height: 14px;

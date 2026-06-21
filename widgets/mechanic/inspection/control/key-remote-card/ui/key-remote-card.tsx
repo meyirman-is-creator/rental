@@ -2,7 +2,10 @@
 
 import { LuCar } from "react-icons/lu";
 import { useTranslations } from "next-intl";
-import type { InspectionTelemetry } from "@/entities/mechanic/inspection/flow";
+import type {
+  InspectionTelemetry,
+  NextStep,
+} from "@/entities/mechanic/inspection/flow";
 import { useKeyRemoteState } from "@/features/mechanic/inspection/control/key/use-key-remote-state";
 import { InspectionTimer } from "@/widgets/mechanic/inspection/overview";
 import { getImageUrl } from "@/shared/utils/imageUtils";
@@ -19,6 +22,15 @@ interface Props {
   startedAt: string | null;
   /** Серверный лимит на осмотр (сек). */
   inspectionLimitSeconds: number;
+  /**
+   * Текущий next_step из /overview — нужен, чтобы понять, какие команды
+   * пульта уже отработали автоматически:
+   *   - после `photos.after.selfie` бэк отправил `take_key` →
+   *     запрещаем toggle ключа;
+   *   - после `guide.read` ack-эндпоинт отправил `close_locks` →
+   *     запрещаем open_locks / close_locks.
+   */
+  nextStep: NextStep | null;
 }
 
 // Пульт ключа — стилизованный брелок с тремя кликабельными зонами и
@@ -39,7 +51,11 @@ interface Props {
 // Состояние:
 //   - issued — последнее `give_key`/`take_key` из `/events`, optimistic
 //     при отправке команды.
-//   - locked — `central_locks_locked` из telemetry (поллинг 12c).
+//   - locked — если в проп `telemetry` пришло значение, выводим из
+//     `central_locks_locked` (или агрегата по 4 дверям); если null
+//     (как сейчас на control-page, где `/telemetry` отключён) — берём
+//     оптимистичный локальный state из `useKeyRemoteState`, который
+//     синхронно переключается при close_locks / open_locks.
 //
 // Команды через `useKeyRemoteState` → `POST /command`. Бэк сам ставит
 // атомарную Celery-таску (`send_give_key_task` и т.д.).
@@ -51,14 +67,30 @@ export function KeyRemoteCard({
   acceptedAt,
   startedAt,
   inspectionLimitSeconds,
+  nextStep,
 }: Props) {
   const t = useTranslations("mechanicInspectionControl.keyRemote");
-  const { issued, locked, pending, error, toggleKey, lock, unlock } =
-    useKeyRemoteState(rentalId, telemetry);
+  const {
+    issued,
+    locked,
+    pending,
+    error,
+    toggleKey,
+    lock,
+    unlock,
+    toggleKeyDisabled,
+    locksDisabled,
+  } = useKeyRemoteState(rentalId, telemetry, nextStep);
 
   const toggleBusy = pending === "give_key" || pending === "take_key";
   const lockBusy = pending === "close_locks";
   const unlockBusy = pending === "open_locks";
+
+  // Полная блокировка действия = pending ИЛИ progress-flag (бэк уже
+  // отработал эту команду автоматически).
+  const toggleLocked = toggleBusy || toggleKeyDisabled;
+  const lockLocked = lockBusy || locksDisabled;
+  const unlockLocked = unlockBusy || locksDisabled;
 
   const photoSrc = carPhoto ? getImageUrl(carPhoto) ?? carPhoto : null;
 
@@ -124,67 +156,96 @@ export function KeyRemoteCard({
               className={styles.zones}
               aria-hidden
             >
-              <circle
-                cx="89"
-                cy="45"
-                r="46"
-                className={`${styles.zone} ${issued ? styles.zoneRoundActive : styles.zoneRoundIdle}`}
-                onClick={() => void toggleKey()}
-              />
-              <circle
-                cx="133"
-                cy="167"
-                r="49"
-                className={`${styles.zone} ${locked ? styles.zoneClosedActive : styles.zoneClosedIdle}`}
-                onClick={() => void lock()}
-              />
-              <circle
-                cx="137"
-                cy="314"
-                r="49"
-                className={`${styles.zone} ${!locked ? styles.zoneOpenActive : styles.zoneOpenIdle}`}
-                onClick={() => void unlock()}
-              />
+              {toggleKeyDisabled ? null : (
+                <circle
+                  cx="89"
+                  cy="45"
+                  r="46"
+                  className={`${styles.zone} ${issued ? styles.zoneRoundActive : styles.zoneRoundIdle}`}
+                  onClick={() => {
+                    if (toggleLocked) return;
+                    void toggleKey();
+                  }}
+                />
+              )}
+              {locksDisabled ? null : (
+                <>
+                  <circle
+                    cx="133"
+                    cy="167"
+                    r="49"
+                    className={`${styles.zone} ${locked ? styles.zoneClosedActive : styles.zoneClosedIdle}`}
+                    onClick={() => {
+                      if (lockLocked) return;
+                      void lock();
+                    }}
+                  />
+                  <circle
+                    cx="137"
+                    cy="314"
+                    r="49"
+                    className={`${styles.zone} ${!locked ? styles.zoneOpenActive : styles.zoneOpenIdle}`}
+                    onClick={() => {
+                      if (unlockLocked) return;
+                      void unlock();
+                    }}
+                  />
+                </>
+              )}
             </svg>
 
-            {/* Dotted-leader-линии от каждой зоны к лейблу справа. */}
-            <div
-              className={`${styles.leader} ${styles.leaderToggle}`}
-              aria-hidden
-            />
-            <div
-              className={`${styles.leader} ${styles.leaderClose}`}
-              aria-hidden
-            />
-            <div
-              className={`${styles.leader} ${styles.leaderOpen}`}
-              aria-hidden
-            />
+            {/* Dotted-leader-линии от каждой зоны к лейблу справа.
+                Скрываем вместе с соответствующей зоной/лейблом — иначе
+                болтаются «вникуда» после blocking-шагов. */}
+            {toggleKeyDisabled ? null : (
+              <div
+                className={`${styles.leader} ${styles.leaderToggle}`}
+                aria-hidden
+              />
+            )}
+            {locksDisabled ? null : (
+              <>
+                <div
+                  className={`${styles.leader} ${styles.leaderClose}`}
+                  aria-hidden
+                />
+                <div
+                  className={`${styles.leader} ${styles.leaderOpen}`}
+                  aria-hidden
+                />
+              </>
+            )}
 
-            <button
-              type="button"
-              className={`${styles.label} ${styles.labelToggle}`}
-              onClick={() => void toggleKey()}
-              disabled={toggleBusy}
-            >
-              {issued ? t("labels.hideKey") : t("labels.showKey")}
-            </button>
-            <button
-              type="button"
-              className={`${styles.label} ${styles.labelClose}`}
-              onClick={() => void lock()}
-              disabled={lockBusy}
-            >
-              {t("labels.lock")}
-            </button>
-            <button
-              type="button"
-              className={`${styles.label} ${styles.labelOpen}`}
-              onClick={() => void unlock()}
-              disabled={unlockBusy}
-            >
-              {t("labels.unlock")}
-            </button>
+            {toggleKeyDisabled ? null : (
+              <button
+                type="button"
+                className={`${styles.label} ${styles.labelToggle}`}
+                onClick={() => void toggleKey()}
+                disabled={toggleLocked}
+              >
+                {issued ? t("labels.hideKey") : t("labels.showKey")}
+              </button>
+            )}
+            {locksDisabled ? null : (
+              <>
+                <button
+                  type="button"
+                  className={`${styles.label} ${styles.labelClose}`}
+                  onClick={() => void lock()}
+                  disabled={lockLocked}
+                >
+                  {t("labels.lock")}
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.label} ${styles.labelOpen}`}
+                  onClick={() => void unlock()}
+                  disabled={unlockLocked}
+                >
+                  {t("labels.unlock")}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
