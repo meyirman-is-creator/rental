@@ -23,7 +23,7 @@ export function serializeUserForCache(user: User): MeCacheData {
     user.activeInspection?.id ??
     (user.lastInspection &&
     (user.lastInspection.status === "PENDING" ||
-      user.lastInspection.status === "IN_PROGRESS")
+      user.lastInspection.status === "IN_USE")
       ? user.lastInspection.id
       : null);
 

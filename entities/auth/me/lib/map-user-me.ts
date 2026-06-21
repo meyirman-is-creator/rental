@@ -473,15 +473,16 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
       ? (lastTx.transaction_type as string)
       : null;
   const bonus = mapEarlyDocsBonus(raw?.early_docs_bonus);
-  // active_inspection в /me — источник правды: PENDING/IN_PROGRESS из БД,
+  // active_inspection в /me — источник правды: PENDING/IN_USE из БД,
   // конкретно для редиректа. lastInspection может быть и COMPLETED, поэтому
   // по нему ориентироваться нельзя. На случай отсутствия поля (стейджи на
   // старой ручке) — fallback на эвристику по lastInspection.status.
+  // Legacy `IN_PROGRESS` бэка уже схлопывается в `IN_USE` в mapLastInspection.
   const activeInspectionId =
     u.activeInspection?.id ??
     (u.lastInspection &&
     (u.lastInspection.status === "PENDING" ||
-      u.lastInspection.status === "IN_PROGRESS")
+      u.lastInspection.status === "IN_USE")
       ? u.lastInspection.id
       : null);
   return {
