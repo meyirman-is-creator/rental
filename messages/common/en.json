@@ -59,7 +59,7 @@
     "noInspectionsHint": "Run your first inspection",
     "inspectionStatus": {
       "PENDING": "pending",
-      "IN_PROGRESS": "in progress",
+      "IN_USE": "in progress",
       "COMPLETED": "completed",
       "CANCELLED": "cancelled"
     }

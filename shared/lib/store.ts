@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { authReducer } from "@/entities/auth/session";
+import { authReducer, meCacheSyncMiddleware } from "@/entities/auth/session";
 import {
   vehiclesReducer,
   selectedVehicleReducer,
@@ -27,6 +27,13 @@ export const store = configureStore({
     chat: chatReducer,
     chatClient: chatClientReducer,
   },
+  // `meCacheSyncMiddleware` слушает мутации `auth.user` и пишет cookie
+  // `azv_me_cache` → middleware и SSR-стэк всегда видят свежий снимок
+  // без ожидания следующего fetchMe (см. `entities/auth/session/model/
+  // me-cache-sync.ts`). `prepend` важен — listener должен видеть action
+  // до того, как ReduxDevTools/serializableCheck его перехватят.
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().prepend(meCacheSyncMiddleware.middleware),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

@@ -31,7 +31,7 @@ function filterInspections(
   }
   if (filter === "inProgress") {
     return items.filter(
-      (it) => it.status === "IN_PROGRESS" || it.status === "PENDING",
+      (it) => it.status === "IN_USE" || it.status === "PENDING",
     );
   }
   return items;

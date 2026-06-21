@@ -1,15 +1,20 @@
-import { ActiveInspectionPage } from "@/page-layers/mechanic/inspection/active";
+import { InspectionStatusRouter } from "@/page-layers/mechanic/inspection/router";
 
 interface PageProps {
   params: Promise<{ rentalId: string }>;
 }
 
-// /mechanic/inspection/{rentalId} — обзорная карточка активного осмотра:
-// фото, инфо, отзыв предыдущего арендатора, фото до/после, 2ГИС и CTA
-// в пошаговый pipeline (/{rentalId}/flow).
-export default async function MechanicInspectionActiveRoute({
-  params,
-}: PageProps) {
+// `/mechanic/inspection/{rentalId}` — status-роутер.
+//
+// PENDING            → Overview (карточка осмотра + CTA в /flow)
+// IN_USE             → Control  (пульт механика)
+// COMPLETED|CANCELLED → редирект на /mechanic/vehicles/list
+//
+// Бэк V2 единообразно отдаёт публичный статус во всех ручках
+// (см. `inspection_public_status`). Роутер опирается на `/overview`
+// (тот же запрос, что используется самой overview-страницей — не
+// прибавляет лишних round-trip'ов).
+export default async function MechanicInspectionRoute({ params }: PageProps) {
   const { rentalId } = await params;
-  return <ActiveInspectionPage rentalId={rentalId} />;
+  return <InspectionStatusRouter rentalId={rentalId} />;
 }

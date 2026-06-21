@@ -333,12 +333,18 @@ function mapLastInspection(raw: unknown): UserLastInspection | null {
   const id = str(r.id);
   if (!id) return null;
   const statusRaw = String(r.status ?? "").toUpperCase();
-  const status: UserLastInspectionStatus =
-    statusRaw === "IN_PROGRESS" ||
+  // Legacy-вход IN_PROGRESS/SERVICE сворачиваем в IN_USE — старые
+  // ответы из кэша/прокси не сломают UI.
+  let status: UserLastInspectionStatus = "PENDING";
+  if (
+    statusRaw === "IN_USE" ||
     statusRaw === "COMPLETED" ||
     statusRaw === "CANCELLED"
-      ? (statusRaw as UserLastInspectionStatus)
-      : "PENDING";
+  ) {
+    status = statusRaw as UserLastInspectionStatus;
+  } else if (statusRaw === "IN_PROGRESS" || statusRaw === "SERVICE") {
+    status = "IN_USE";
+  }
   return {
     id,
     status,
@@ -423,11 +429,11 @@ export function mapUserMeToRegistrationInfo(
 
 /**
  * Версия схемы me-кэша (см. `ME_CACHE_SCHEMA_VERSION` в middleware.ts).
- * Должна совпадать со значением в middleware — экспорта во внешний модуль
- * нет специально, чтобы не плодить кольцевые импорты `entities → app`.
+ * Должна совпадать со значением в middleware — middleware читает напрямую
+ * (там копия константы), а внутри клиентского кода используем эту.
  * При бампе на стороне middleware — менять и здесь.
  */
-const ME_CACHE_SCHEMA_VERSION = 4;
+export const ME_CACHE_SCHEMA_VERSION = 4;
 
 /** Minimal профиля для Next.js middleware cookie + redirects. */
 export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {

@@ -63,7 +63,7 @@ function statusClassName(status: UserLastInspectionStatus): string {
   switch (status) {
     case "COMPLETED":
       return styles.subStatusCompleted;
-    case "IN_PROGRESS":
+    case "IN_USE":
       return styles.subStatusInProgress;
     case "PENDING":
       return styles.subStatusPending;

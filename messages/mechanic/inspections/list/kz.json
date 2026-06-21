@@ -21,7 +21,7 @@
     "photos": "{count} фото",
     "status": {
       "PENDING": "Күтілуде",
-      "IN_PROGRESS": "Жүруде",
+      "IN_USE": "Жүруде",
       "COMPLETED": "Аяқталды",
       "CANCELLED": "Бас тартылды"
     }

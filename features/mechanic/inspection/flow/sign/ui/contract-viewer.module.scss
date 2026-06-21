@@ -9,7 +9,11 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  z-index: 50;
+  // Поверх всего: фиксированный footer пульта (z-index: 51) и
+  // MechanicBottomNav (z-index: 50) при открытом viewer'е не должны
+  // выглядывать. 10000 — тот же уровень, что у ActivePhotoViewer,
+  // никаких других модалок выше у нас нет.
+  z-index: 10000;
 }
 
 :global([data-theme="dark"]) .backdrop {

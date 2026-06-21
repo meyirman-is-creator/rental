@@ -177,9 +177,12 @@ export interface UserLastTrip {
   totalPrice: number | null;
 }
 
+// Канон публичного статуса осмотра — общий для всего V2 (см.
+// `inspection_public_status` на бэке). До v3 user_me отдавал
+// `IN_PROGRESS`, теперь — `IN_USE`.
 export type UserLastInspectionStatus =
   | "PENDING"
-  | "IN_PROGRESS"
+  | "IN_USE"
   | "COMPLETED"
   | "CANCELLED";
 

@@ -1,0 +1,54 @@
+{
+  "loading": "Loading panel…",
+  "fallbackTitle": "Vehicle under inspection",
+  "goToFlow": "Start inspection finish",
+  "keyRemote": {
+    "eyebrow": "Mechanic panel",
+    "fallbackCar": "Vehicle under inspection",
+    "status": {
+      "issued": "Key issued",
+      "hidden": "Key hidden"
+    },
+    "labels": {
+      "showKey": "Show key",
+      "hideKey": "Hide key",
+      "lock": "Lock doors",
+      "unlock": "Unlock doors"
+    },
+    "state": {
+      "issuedTitle": "Key handed to vehicle",
+      "issuedSub": "Engine can be started",
+      "hiddenTitle": "Key hidden",
+      "hiddenSub": "Engine start is blocked"
+    },
+    "hint": "Key controls engine start · locks only unlock doors"
+  },
+  "route": {
+    "title": "Trip sheet",
+    "subtitle": "Inspection route",
+    "statusLive": "Moving",
+    "statusEmpty": "Parked",
+    "metrics": {
+      "points": "GPS points",
+      "pointsUnit": "",
+      "distance": "Distance",
+      "km": "km",
+      "elapsed": "On the road",
+      "days": "Days",
+      "fuel": "Fuel",
+      "minutes": "{value} min",
+      "hours": "{value} h",
+      "hoursMinutes": "{hours} h {minutes} min"
+    },
+    "openAct": "Open acceptance certificate",
+    "actTitle": "Acceptance certificate (Appendix 7.1)"
+  },
+  "lastRenter": {
+    "title": "Previous renter",
+    "anonymous": "Unnamed",
+    "tariff": "Plan",
+    "photosBefore": "Before rental",
+    "photosAfter": "After rental",
+    "emptyHint": "No completed rentals for this vehicle yet."
+  }
+}

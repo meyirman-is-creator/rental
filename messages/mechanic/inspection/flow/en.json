@@ -223,9 +223,10 @@
     "notSigned": "Not signed"
   },
   "retry": {
-    "open_doors": "Open again",
-    "give_key": "Hand out key again",
-    "lock": "Lock",
+    "open_locks": "Unlock doors again",
+    "close_locks": "Lock doors",
+    "give_key": "Show key",
+    "take_key": "Hide key",
     "sending": "Sending…"
   }
 }

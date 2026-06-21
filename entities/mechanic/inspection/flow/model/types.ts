@@ -2,10 +2,14 @@
 // NextStep — enum-граница: переименование шага на бэке должно ронять
 // сборку фронта (несуществующий ключ STEP_REGISTRY), а не падать в проде.
 
+// Публичный статус осмотра. Бэк (V2) канонизирует все варианты в эти 4
+// значения через `inspection_public_status` (см. azv_motors_backend_v2/
+// app/api_v2/mechanic_inspections/pipeline.py). До v3 бэк отдавал IN_USE из
+// /state и IN_PROGRESS из /overview/list — теперь везде один и тот же
+// статус, фронт может строить роутер прямо по этому полю.
 export type InspectionStatus =
   | "PENDING"
   | "IN_USE"
-  | "SERVICE"
   | "COMPLETED"
   | "CANCELLED";
 
@@ -118,4 +122,16 @@ export interface PatchPhotosResult {
   state: InspectionState;
 }
 
-export type ManualCommand = "open_doors" | "give_key" | "lock";
+// Канон пульта механика. Лейблы на фронте != имена команд:
+//   "Открыть замки" → open_locks  (одиночный `open`)
+//   "Закрыть замки" → close_locks (одиночный `close`, требует confirm)
+//   "Показать ключ" → give_key    (одиночный `give_key`)
+//   "Забрать ключ"  → take_key    (одиночный `take_key`)
+// Бэк маппит каждую в атомарную Celery-таску, никаких серверных
+// последовательностей. Legacy-имена `open_doors`/`lock` бэк всё ещё
+// принимает (alias на open_locks/close_locks), но новый фронт их не шлёт.
+export type ManualCommand =
+  | "open_locks"
+  | "close_locks"
+  | "give_key"
+  | "take_key";

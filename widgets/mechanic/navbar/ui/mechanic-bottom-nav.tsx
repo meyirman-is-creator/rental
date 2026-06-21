@@ -17,7 +17,7 @@ import {
   selectFleetHasDelivery,
   selectFleetHasInspectionPending,
 } from "@/entities/mechanic/vehicle";
-import { useInspectionOverviewData } from "@/entities/mechanic/inspection/active/overview";
+import { useInspectionOverviewData } from "@/entities/mechanic/inspection/overview";
 import styles from "./mechanic-bottom-nav.module.scss";
 
 interface MechanicBottomNavProps {

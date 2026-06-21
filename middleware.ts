@@ -55,11 +55,11 @@ interface MeData {
   /** Окно выдачи (24 ч с created_at) истекло — бонус уже не дадут. */
   earlyDocsBonusWindowExpired: boolean;
   /**
-   * SID активного осмотра механика (PENDING/IN_PROGRESS) или null.
-   * Берётся из me.active_inspection (бэк отдаёт только реально активный
-   * осмотр; last_inspection включает и COMPLETED, поэтому по нему
-   * нельзя ориентироваться). Отдельной ручки my-active не дёргаем —
-   * middleware и так уже фетчит me.
+   * SID активного осмотра механика (публичный статус PENDING / IN_USE)
+   * или null. Берётся из me.active_inspection (бэк отдаёт только реально
+   * активный осмотр; last_inspection включает и COMPLETED, поэтому по
+   * нему нельзя ориентироваться). Отдельной ручки my-active не дёргаем
+   * — middleware и так уже фетчит me.
    */
   activeInspectionId: string | null;
 }

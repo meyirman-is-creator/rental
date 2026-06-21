@@ -6,7 +6,7 @@ import type {
   InspectionState,
   NextStep,
 } from "@/entities/mechanic/inspection/flow";
-import type { InspectionOverview } from "@/entities/mechanic/inspection/active/overview";
+import type { InspectionOverview } from "@/entities/mechanic/inspection/overview";
 import type { StepFooterProgress } from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import { ContractStep } from "../ui/steps/contract-step";
 import { SelfieStep } from "../ui/steps/selfie-step";

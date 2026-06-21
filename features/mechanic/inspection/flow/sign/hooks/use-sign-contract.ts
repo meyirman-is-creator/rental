@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   signContract,
   startInspection,
@@ -11,6 +12,7 @@ import { setInspectionState } from "@/entities/mechanic/inspection/flow";
 
 export function useSignContract(rentalId: string) {
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,20 +26,28 @@ export function useSignContract(rentalId: string) {
         });
         dispatch(setInspectionState(fresh));
 
-        // Acceptance act → auto-start. После 200 от /contracts/sign для
-        // `appendix_7_1` сразу дёргаем POST /start: подпись акта приёма-
-        // передачи и начало осмотра выполняются один за другим без
-        // отдельного шага «Начать осмотр».
+        // Acceptance act → auto-start → pult.
+        // После 200 от /contracts/sign для `appendix_7_1` сразу дёргаем
+        // POST /start: подпись акта приёма-передачи и начало осмотра
+        // идут одним шагом, без отдельного «Начать осмотр».
         //
-        // Если /start вернёт 400/409 (preconditions не готовы — фото
-        // не докручены и т.п.) — глотаем ошибку: подпись акта уже
-        // сохранена (fresh), а next_step с бэка покажет, что доделать.
-        // Сообщение об ошибке не показываем, чтобы UX не выглядел как
-        // «подпись не прошла» — она прошла.
+        // После успешного /start (status=IN_USE) уводим механика на
+        // `/mechanic/inspection/{id}` — это статус-роутер, который
+        // покажет пульт. Раньше степпер сразу показывал
+        // `photos.after.selfie`; теперь after-фото — отдельный заход в
+        // /flow с пульта.
+        //
+        // Если /start вернёт 400/409 (фото before не докручены и т.п.)
+        // — глотаем ошибку: подпись акта уже сохранена (fresh), а
+        // степпер ведёт дальше по новому next_step. Редирект не
+        // делаем — механик остаётся в текущем шаге.
         if (contractType === "appendix_7_1") {
           try {
             const started = await startInspection(rentalId);
             dispatch(setInspectionState(started));
+            if (started.status === "IN_USE") {
+              router.push(`/mechanic/inspection/${rentalId}`);
+            }
             return started;
           } catch {
             // intentional ignore — см. комментарий выше
@@ -52,7 +62,7 @@ export function useSignContract(rentalId: string) {
         setPending(false);
       }
     },
-    [dispatch, rentalId],
+    [dispatch, rentalId, router],
   );
 
   return { sign, pending, error };

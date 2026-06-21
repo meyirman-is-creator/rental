@@ -1,6 +1,9 @@
+// V2 list эндпоинт (`/api/v2/mechanic-inspections/list`) теперь отдаёт
+// канонический статус, общий для всего V2: PENDING / IN_USE / COMPLETED
+// / CANCELLED (см. `inspection_public_status` на бэке).
 export type MechanicInspectionStatus =
   | "PENDING"
-  | "IN_PROGRESS"
+  | "IN_USE"
   | "COMPLETED"
   | "CANCELLED";
 

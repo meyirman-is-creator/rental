@@ -46,6 +46,15 @@ export function isAuthenticated(): boolean {
 }
 
 export interface MeCacheData {
+  /**
+   * Версия схемы кэша — должна совпадать с `ME_CACHE_SCHEMA_VERSION`
+   * в `middleware.ts` (там копия константы). На несовпадении middleware
+   * инвалидирует cookie и перевыгружает `/user/me`. Поле опционально
+   * для совместимости со старыми клиентскими callsite'ами
+   * `updateMeCachePartial({...})` без schemaVersion — там значение
+   * подмёрджится из prev.
+   */
+  schemaVersion?: number;
   id: string;
   isEmailVerified: boolean;
   isDocumentsUploaded: boolean;
@@ -64,6 +73,12 @@ export interface MeCacheData {
   lastTransactionType?: string | null;
   earlyDocsBonusGranted?: boolean;
   earlyDocsBonusWindowExpired?: boolean;
+  /**
+   * Активный осмотр механика (PENDING/IN_PROGRESS) — нужен middleware'у
+   * для редиректа на `/mechanic/inspection/{id}` и MechanicBottomNav для
+   * шортката-аватара. null — нет активного.
+   */
+  activeInspectionId?: string | null;
   firstName?: string | null;
   lastName?: string | null;
   patronymic?: string | null;

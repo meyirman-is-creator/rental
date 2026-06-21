@@ -18,19 +18,18 @@ export interface ProgressHeaderProps {
   currentIndex: number;
 }
 
-// Свёрнутый/развёрнутый прогресс. Дефолт зависит от позиции в фазе:
-// на первом шаге (currentIndex === 0 — «Подписать договор» в before,
-// «Сделать селфи» в after) развёрнут, чтобы пользователь сразу видел
-// маршрут целиком. На последующих шагах — свёрнут, чтобы не загромождать
-// футер. Пользователь может развернуть/свернуть вручную; при переходе
-// на следующий шаг (смена currentIndex) состояние сбрасывается к
-// дефолту нового шага.
+// Свёрнутый/развёрнутый прогресс. По умолчанию ВСЕГДА свёрнут
+// (тонкая прогресс-полоска + лейбл-счётчик), чтобы не загромождать
+// футер и одинаково смотрелся и в /flow, и в overview-странице
+// (`/mechanic/inspection/{id}` — ActionFooter использует тот же
+// ProgressHeader). Пользователь сам раскрывает чек-лист тапом по
+// шапке; при переходе на следующий шаг (смена currentIndex)
+// состояние снова закрывается.
 export function ProgressHeader({ steps, currentIndex }: ProgressHeaderProps) {
-  const defaultCollapsed = currentIndex !== 0;
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);
+  const [collapsed, setCollapsed] = useState(true);
 
   useEffect(() => {
-    setCollapsed(currentIndex !== 0);
+    setCollapsed(true);
   }, [currentIndex]);
 
   if (!steps.length) return null;

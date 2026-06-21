@@ -1,0 +1,105 @@
+// Пульт механика IN_USE.
+// Тематика — целиком через CSS-переменные из app/globals.css (`--bg`,
+// `--surface`, `--accent`, `--text-1`, `--line` и т.д.). Светлая/тёмная
+// темы переключаются автоматически через [data-theme="dark"] у root —
+// никаких отдельных media-query или ручных override'ов.
+
+// Layout как у overview-страницы: `.page` фикс. высота viewport'а,
+// `.main` собственный скролл, `.stickyFooter` — fixed снизу над
+// MechanicBottomNav. Это даёт «Завершить» как постоянно видимую
+// привязку, а не sticky-полосу, которая уезжает при коротком контенте.
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow: hidden;
+}
+
+.main {
+  flex: auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  // 170px — клиренс ровно под fixed-футер пульта + MechanicBottomNav
+  // + safe-area, без лишнего «воздуха» под последним блоком.
+  padding: 16px 16px 170px;
+}
+
+
+// ─── Error (под основным состоянием загрузки) ────────────────────────
+
+.error {
+  font-size: 13px;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}
+
+// ─── Fixed footer (переход в flow) ───────────────────────────────────
+// Зеркалит overview: footer всегда над MechanicBottomNav. Высота нав-
+// бара = 64 + max(8, safe-area), поэтому bottom этой полосы — ровно
+// её высоте.
+.stickyFooter {
+  position: fixed;
+  bottom: calc(64px + max(8px, env(safe-area-inset-bottom, 0px)));
+  left: 0;
+  right: 0;
+  z-index: 51;
+  padding: 14px 16px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+// Primary CTA — 1-в-1 как `ActionFooter.primary` на overview:
+// 52px / 14px радиус / 16px/600 текст / accent-glow тень / accent-pressed
+// на hover/active. Один и тот же бренд-акцент с шагами /flow и нижним
+// навом — у механика «продолжить осмотр» читается как одно сквозное
+// действие на любой странице.
+.primary {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -10px var(--accent-glow);
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-pressed);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    background: var(--accent-pressed);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+// ─── Loader fallback ──────────────────────────────────────────────────
+
+.loaderState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50dvh;
+  color: var(--muted-2);
+  font-size: 14px;
+}
+

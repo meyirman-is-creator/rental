@@ -12,7 +12,10 @@ export {
   mapUserMeToApplication,
   mapUserMeToRegistrationInfo,
   mapUserMeToMiddlewareMe,
+  ME_CACHE_SCHEMA_VERSION,
 } from "./lib/map-user-me";
+
+export { serializeUserForCache } from "./lib/serialize-user-for-cache";
 
 export {
   hasAnyGuarantor,

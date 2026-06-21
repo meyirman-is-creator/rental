@@ -59,7 +59,7 @@
     "noInspectionsHint": "Проведите первый осмотр",
     "inspectionStatus": {
       "PENDING": "ожидает",
-      "IN_PROGRESS": "в процессе",
+      "IN_USE": "в процессе",
       "COMPLETED": "завершён",
       "CANCELLED": "отменён"
     }

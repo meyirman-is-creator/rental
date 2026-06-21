@@ -133,22 +133,78 @@
   }
 }
 
-// 7 строк проверок: компактный список с круглой иконкой-статусом,
-// лейблом, опц. деталью при BAD.
-.list {
+// 7 проверок — горизонтальная лента-чипов. Авто-скролл считается в JS
+// (`vehicle-state-card.tsx` крутит `scrollLeft` через rAF) — это даёт
+// ручной свайп параллельно: на touchstart/wheel/pointerdown JS ставит
+// анимацию на паузу, через 2 с возобновляет. Лента дублируется в JSX,
+// чтобы зацикливание `scrollLeft → 0` было бесшовным.
+.marquee {
+  position: relative;
+  margin: 0 -14px;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  // Без `scroll-behavior: smooth` — иначе incremental scrollLeft в rAF
+  // даст дёрганный кадр на каждое прибавление.
+  scroll-behavior: auto;
+  // Лёгкий fade-mask по бокам — края ленты растворяются, маркируя
+  // «лента продолжается». Работает и в светлой, и в тёмной теме.
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.track {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 14px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: stretch;
   gap: 8px;
+  width: max-content;
 }
 
 .row {
-  display: grid;
-  grid-template-columns: 20px 1fr auto;
+  flex: 0 0 auto;
+  min-width: 200px;
+  display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .row {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 .icon {
@@ -187,13 +243,14 @@
 .label {
   font-size: 13px;
   color: var(--text-1);
-  line-height: 1.35;
+  line-height: 1.25;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .detail {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
-  line-height: 1.35;
-  text-align: right;
-  max-width: 60%;
+  line-height: 1.25;
+  white-space: nowrap;
 }

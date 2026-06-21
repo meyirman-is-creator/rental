@@ -223,9 +223,10 @@
     "notSigned": "未签署"
   },
   "retry": {
-    "open_doors": "再次开门",
-    "give_key": "再次发放钥匙",
-    "lock": "上锁",
+    "open_locks": "再次开锁",
+    "close_locks": "上锁",
+    "give_key": "显示钥匙",
+    "take_key": "收回钥匙",
     "sending": "发送中…"
   }
 }

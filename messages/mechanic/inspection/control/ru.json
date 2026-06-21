@@ -1,0 +1,54 @@
+{
+  "loading": "Загружаем пульт…",
+  "fallbackTitle": "Машина на осмотре",
+  "goToFlow": "Начать завершение осмотра",
+  "keyRemote": {
+    "eyebrow": "Пульт механика",
+    "fallbackCar": "Машина на осмотре",
+    "status": {
+      "issued": "Ключ выдан",
+      "hidden": "Ключ скрыт"
+    },
+    "labels": {
+      "showKey": "Показать ключ",
+      "hideKey": "Скрыть ключ",
+      "lock": "Закрыть замки",
+      "unlock": "Открыть замки"
+    },
+    "state": {
+      "issuedTitle": "Ключ выдан машине",
+      "issuedSub": "Двигатель можно завести",
+      "hiddenTitle": "Ключ скрыт",
+      "hiddenSub": "Запуск двигателя заблокирован"
+    },
+    "hint": "Ключ управляет запуском двигателя · замки открывают только двери"
+  },
+  "route": {
+    "title": "Путевой лист",
+    "subtitle": "Маршрут осмотра",
+    "statusLive": "В движении",
+    "statusEmpty": "Стоит",
+    "metrics": {
+      "points": "Точек GPS",
+      "pointsUnit": "",
+      "distance": "Пробег",
+      "km": "км",
+      "elapsed": "Время в пути",
+      "days": "Дней",
+      "fuel": "Топливо",
+      "minutes": "{value} мин",
+      "hours": "{value} ч",
+      "hoursMinutes": "{hours} ч {minutes} мин"
+    },
+    "openAct": "Открыть акт приёма-передачи",
+    "actTitle": "Акт приёма-передачи (Приложение 7.1)"
+  },
+  "lastRenter": {
+    "title": "Предыдущий клиент",
+    "anonymous": "Без имени",
+    "tariff": "Тариф",
+    "photosBefore": "Фото до аренды",
+    "photosAfter": "Фото после аренды",
+    "emptyHint": "По этой машине ещё не было завершённых аренд."
+  }
+}

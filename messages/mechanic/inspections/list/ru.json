@@ -21,7 +21,7 @@
     "photos": "{count} фото",
     "status": {
       "PENDING": "Ожидает",
-      "IN_PROGRESS": "В процессе",
+      "IN_USE": "В процессе",
       "COMPLETED": "Завершён",
       "CANCELLED": "Отменён"
     }

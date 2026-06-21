@@ -59,7 +59,7 @@
     "noInspectionsHint": "进行首次检查",
     "inspectionStatus": {
       "PENDING": "等待中",
-      "IN_PROGRESS": "进行中",
+      "IN_USE": "进行中",
       "COMPLETED": "已完成",
       "CANCELLED": "已取消"
     }

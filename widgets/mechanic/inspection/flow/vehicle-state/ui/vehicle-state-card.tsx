@@ -1,10 +1,17 @@
 "use client";
 
+import { useCallback, useEffect, useRef } from "react";
 import { Check, Minus, RotateCcw, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { InspectionTelemetry } from "@/entities/mechanic/inspection/flow";
 import { computeChecks, summarize, type VehicleCheck } from "../lib/checks";
 import styles from "./vehicle-state-card.module.scss";
+
+// Скорость авто-скролла в пикселях на кадр (~60fps → ~30px/с). Тех самых,
+// что хватает прочитать каждую плашку, но не «убегает».
+const AUTOSCROLL_PX_PER_FRAME = 0.5;
+// Сколько ждать после последнего касания/wheel'а, чтобы вернуть авто-скролл.
+const AUTOSCROLL_RESUME_MS = 2000;
 
 export interface VehicleStateCardProps {
   data: InspectionTelemetry | null;
@@ -47,6 +54,45 @@ export function VehicleStateCard({
           ? t("status.loading")
           : t("status.unavailable");
 
+  const marqueeRef = useRef<HTMLDivElement | null>(null);
+  const pausedRef = useRef(false);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Авто-скролл по requestAnimationFrame. Лента дублируется в JSX —
+  // когда scrollLeft проезжает половину ширины (конец первого набора),
+  // мгновенно сбрасываемся на 0: дубль второй половины совпадает с
+  // началом, стык не виден.
+  useEffect(() => {
+    let rafId = 0;
+    const tick = () => {
+      const el = marqueeRef.current;
+      if (el && !pausedRef.current) {
+        const half = el.scrollWidth / 2;
+        if (half > 0) {
+          const next = el.scrollLeft + AUTOSCROLL_PX_PER_FRAME;
+          el.scrollLeft = next >= half ? next - half : next;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  // Пауза при пользовательском взаимодействии (touch / wheel / pointer-
+  // drag / hover). Через AUTOSCROLL_RESUME_MS после последнего события
+  // авто-скролл возобновляется.
+  const pauseAutoscroll = useCallback(() => {
+    pausedRef.current = true;
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      pausedRef.current = false;
+    }, AUTOSCROLL_RESUME_MS);
+  }, []);
+
   return (
     <section className={styles.card} aria-label={t("title")}>
       <header className={styles.head}>
@@ -72,22 +118,44 @@ export function VehicleStateCard({
         </button>
       </header>
 
-      <ul className={styles.list}>
-        {checks.map((c) => (
-          <CheckRow key={c.key} check={c} translate={(k) => t(k)} />
-        ))}
-      </ul>
+      <div
+        className={styles.marquee}
+        ref={marqueeRef}
+        aria-label={t("title")}
+        onTouchStart={pauseAutoscroll}
+        onPointerDown={pauseAutoscroll}
+        onWheel={pauseAutoscroll}
+        onMouseEnter={pauseAutoscroll}
+      >
+        <ul className={styles.track}>
+          {checks.map((c) => (
+            <CheckRow key={`a-${c.key}`} check={c} translate={(k) => t(k)} />
+          ))}
+          {checks.map((c) => (
+            <CheckRow
+              key={`b-${c.key}`}
+              check={c}
+              translate={(k) => t(k)}
+              ariaHidden
+            />
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
 
-// Один ряд: иконка-статус + лейбл (+ деталь при BAD).
+// Один ряд: иконка-статус + лейбл (+ деталь при BAD) горизонтально.
+// ariaHidden=true передаётся дубликату для marquee — скринридеры
+// не должны читать одно и то же дважды.
 function CheckRow({
   check,
   translate,
+  ariaHidden,
 }: {
   check: VehicleCheck;
   translate: (key: string) => string;
+  ariaHidden?: boolean;
 }) {
   const Icon =
     check.status === "ok" ? Check : check.status === "bad" ? X : Minus;
@@ -106,12 +174,14 @@ function CheckRow({
       : null;
 
   return (
-    <li className={styles.row}>
+    <li className={styles.row} aria-hidden={ariaHidden || undefined}>
       <span className={`${styles.icon} ${iconCls}`} aria-hidden>
         <Icon size={12} strokeWidth={3} />
       </span>
-      <span className={styles.label}>{translate(`rows.${check.key}`)}</span>
-      {detail ? <span className={styles.detail}>{detail}</span> : null}
+      <span className={styles.rowText}>
+        <span className={styles.label}>{translate(`rows.${check.key}`)}</span>
+        {detail ? <span className={styles.detail}>{detail}</span> : null}
+      </span>
     </li>
   );
 }

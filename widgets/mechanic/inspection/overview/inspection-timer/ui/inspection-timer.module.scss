@@ -1,0 +1,133 @@
+// Таймер «принят X минут назад / процент / осталось». Карточка-капсула
+// с акцентным шрифтом для процентов; при превышении лимита процент и
+// заливка перекрашиваются в `--danger`.
+//
+// Темы — целиком через CSS-переменные `globals.css`, отдельных
+// dark-override'ов нет.
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--surface-2);
+  border-radius: 14px;
+}
+
+// «Inline»-вариант — без фона/padding/радиуса, чтобы таймер вписывался
+// в произвольный контейнер (напр. внутри KeyRemoteCard). Высота тоже
+// чуть меньше: track 5px, head/elapsed/counter подтянуты к компактному
+// формату.
+.blockCompact {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  gap: 6px;
+}
+
+.blockCompact .iconWrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.blockCompact .elapsedText {
+  font-size: 14px;
+}
+
+.blockCompact .counter {
+  font-size: 16px;
+}
+
+.blockCompact .track {
+  height: 5px;
+}
+
+.blockCompact .meta {
+  font-size: 11.5px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconWrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.phaseLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted-2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.elapsedText {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.counterOver {
+  color: var(--danger);
+}
+
+.track {
+  position: relative;
+  height: 6px;
+  background: var(--line-2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+.fillOver {
+  background: var(--danger);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+
+.metaOver {
+  color: var(--danger);
+  font-weight: 600;
+}

@@ -4,7 +4,7 @@ import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useInspectionState } from "@/features/mechanic/inspection/flow/state/hooks/use-inspection-state";
-import { useInspectionOverviewData } from "@/entities/mechanic/inspection/active/overview";
+import { useInspectionOverviewData } from "@/entities/mechanic/inspection/overview";
 import { ScrollDownHint } from "@/shared/ui/scroll-down-hint";
 import { getPhaseSteps, stepHeaderKeys } from "../model/step-meta";
 import { useStepperPosition } from "../model/use-stepper-position";

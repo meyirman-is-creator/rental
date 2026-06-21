@@ -39,6 +39,7 @@ export {
   setUnreadChat,
   applyIncomingChatMessage,
 } from "./model/auth.slice";
+export { meCacheSyncMiddleware } from "./model/me-cache-sync";
 export {
   selectUser,
   selectAuthStatus,

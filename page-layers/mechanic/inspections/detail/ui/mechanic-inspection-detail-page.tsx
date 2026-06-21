@@ -60,7 +60,7 @@ function statusClassName(status: MechanicInspectionStatus): string {
   switch (status) {
     case "COMPLETED":
       return styles.statusCompleted;
-    case "IN_PROGRESS":
+    case "IN_USE":
       return styles.statusInProgress;
     case "PENDING":
       return styles.statusPending;

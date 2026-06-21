@@ -1,0 +1,54 @@
+{
+  "loading": "正在加载面板…",
+  "fallbackTitle": "正在检查的车辆",
+  "goToFlow": "开始完成检查",
+  "keyRemote": {
+    "eyebrow": "机械师面板",
+    "fallbackCar": "正在检查的车辆",
+    "status": {
+      "issued": "钥匙已发放",
+      "hidden": "钥匙已隐藏"
+    },
+    "labels": {
+      "showKey": "显示钥匙",
+      "hideKey": "隐藏钥匙",
+      "lock": "锁定车门",
+      "unlock": "解锁车门"
+    },
+    "state": {
+      "issuedTitle": "钥匙已交给车辆",
+      "issuedSub": "可以启动发动机",
+      "hiddenTitle": "钥匙已隐藏",
+      "hiddenSub": "发动机启动已被阻止"
+    },
+    "hint": "钥匙控制发动机启动 · 锁仅控制车门"
+  },
+  "route": {
+    "title": "行车记录",
+    "subtitle": "检查路线",
+    "statusLive": "移动中",
+    "statusEmpty": "停止",
+    "metrics": {
+      "points": "GPS 点",
+      "pointsUnit": "",
+      "distance": "距离",
+      "km": "公里",
+      "elapsed": "在路上",
+      "days": "天",
+      "fuel": "燃油",
+      "minutes": "{value} 分钟",
+      "hours": "{value} 小时",
+      "hoursMinutes": "{hours} 小时 {minutes} 分钟"
+    },
+    "openAct": "打开交接证书",
+    "actTitle": "交接证书(附录 7.1)"
+  },
+  "lastRenter": {
+    "title": "上一位租客",
+    "anonymous": "未命名",
+    "tariff": "套餐",
+    "photosBefore": "租赁前照片",
+    "photosAfter": "租赁后照片",
+    "emptyHint": "此车辆尚未有已完成的租赁。"
+  }
+}

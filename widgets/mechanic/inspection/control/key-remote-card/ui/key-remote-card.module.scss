@@ -1,0 +1,456 @@
+// Пульт ключа — стилизованный брелок с тремя кликабельными зонами.
+// Композиция 1-в-1 с макетом `Пульт ключа (offline).html`.
+// Тематика — через CSS-переменные `globals.css`; bg карточки чуть
+// тёплый (теплая бежевая палитра макета). В тёмной теме переключаемся
+// на тёмную базу без потери семантики цветов состояний.
+
+.card {
+  background: #f6f3f0;
+  border: 1px solid #ebe6e1;
+  border-radius: 24px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+:global([data-theme="dark"]) .card {
+  background: var(--surface);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+// ─── Header ───────────────────────────────────────────────────────────
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #1b1a18;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.headerIconImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+:global([data-theme="dark"]) .headerIcon {
+  background: var(--surface-3);
+  color: var(--text-1);
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  color: #aba399;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+:global([data-theme="dark"]) .eyebrow {
+  color: var(--muted);
+}
+
+.carName {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1b1a18;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:global([data-theme="dark"]) .carName {
+  color: var(--text-1);
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #ece7e2;
+  padding: 5px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+:global([data-theme="dark"]) .statusPill {
+  background: var(--bg);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.statusIssued {
+  color: #1f8a57;
+}
+.statusIssued .statusDot {
+  background: #2e9d67;
+}
+
+.statusHidden {
+  color: #b33a38;
+}
+.statusHidden .statusDot {
+  background: #cf5b57;
+}
+
+:global([data-theme="dark"]) .statusIssued {
+  color: #4ade80;
+}
+:global([data-theme="dark"]) .statusIssued .statusDot {
+  background: #4ade80;
+}
+:global([data-theme="dark"]) .statusHidden {
+  color: #ff7e8e;
+}
+:global([data-theme="dark"]) .statusHidden .statusDot {
+  background: #ff7e8e;
+}
+
+// ─── Key stage ────────────────────────────────────────────────────────
+
+.stage {
+  position: relative;
+  background: #fff;
+  border: 1px solid #ece7e2;
+  border-radius: 20px;
+  padding: 18px;
+  overflow: hidden;
+}
+
+:global([data-theme="dark"]) .stage {
+  background: var(--bg);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+// Размеры сцены подняты ~×1.4 относительно макета — на пульте брелок
+// должен быть «осязаемый», а не миниатюра. Все координаты ниже
+// (zones, leader-линии, label-плашки) выведены пропорционально.
+.scene {
+  position: relative;
+  height: 470px;
+  margin-bottom: 10px;
+}
+
+// Брелок — НИЖНИЙ ЛЕВЫЙ край сцены, фиксированная ширина. Раньше был
+// центрирован; теперь освобождает правую сторону под колонку лейблов
+// и leader-линий, ассиметричная композиция читается компактнее.
+.fob {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 138px;
+  z-index: 2;
+  user-select: none;
+  pointer-events: none;
+}
+
+// Лезвие — выезжает из верха брелока. Центр лезвия = центр fob'а
+// (fob_half - blade_half = 69 - 16.5 = 52.5).
+.blade {
+  position: absolute;
+  left: 52.5px;
+  top: 34px;
+  width: 33px;
+  z-index: 1;
+  transform: translateY(124px);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  user-select: none;
+  pointer-events: none;
+}
+
+.bladeOut {
+  transform: translateY(0);
+}
+
+// Слой с кликабельными зонами и лейблами поверх брелока.
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+// SVG с тремя <circle> точно над физическими кнопками брелока.
+// viewBox 266×614 не менялся — SVG масштабируется по ширине контейнера.
+// Контейнер на той же ширине, что fob (138×319), прижат к левому краю.
+.zones {
+  position: absolute;
+  left: 0;
+  top: 154px;
+  width: 138px;
+  height: 319px;
+  overflow: visible;
+}
+
+.zone {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.12s ease, filter 0.15s ease;
+  outline: none;
+}
+
+.zone:hover {
+  transform: scale(1.05);
+  filter: brightness(1.13);
+}
+
+.zone:active {
+  transform: scale(0.96);
+}
+
+// Outline-стили: активное состояние закрашено + жирный stroke;
+// неактивное — полупрозрачный dashed-контур.
+.zoneRoundActive {
+  fill: rgba(221, 138, 51, 0.32);
+  stroke: #ffc983;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.zoneRoundIdle {
+  fill: rgba(0, 0, 0, 0.04);
+  stroke: rgba(120, 120, 120, 0.6);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 8;
+}
+
+.zoneClosedActive {
+  fill: rgba(207, 91, 87, 0.34);
+  stroke: #ea918d;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.zoneClosedIdle {
+  fill: rgba(0, 0, 0, 0.04);
+  stroke: rgba(120, 120, 120, 0.6);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 8;
+}
+
+.zoneOpenActive {
+  fill: rgba(46, 157, 103, 0.34);
+  stroke: #7fcba0;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.zoneOpenIdle {
+  fill: rgba(0, 0, 0, 0.04);
+  stroke: rgba(120, 120, 120, 0.6);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  stroke-dasharray: 10 8;
+}
+
+:global([data-theme="dark"]) .zoneRoundIdle,
+:global([data-theme="dark"]) .zoneClosedIdle,
+:global([data-theme="dark"]) .zoneOpenIdle {
+  fill: rgba(255, 255, 255, 0.06);
+  stroke: rgba(255, 255, 255, 0.5);
+}
+
+// Dotted-leader: каждая линия идёт строго от правого края своей
+// кнопки на брелке к её лейблу справа. Высота (top) совпадает с
+// центром кнопки в сцене (cy*319/614 + 154 px от верха), правый
+// конец прижат через `right: 130px` ≈ ширина лейбла + небольшой gap,
+// так что линия аккуратно подходит к началу шилдика.
+.leader {
+  position: absolute;
+  height: 0;
+  border-top: 1.5px dotted #d7d1c9;
+  pointer-events: none;
+}
+
+:global([data-theme="dark"]) .leader {
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+
+// Координаты left = (cx + r) * 138 / 266 + ~6px gap от правого края
+// кнопки. Сами зоны SVG: cy 45 / 167 / 314 в viewBox 614 → scene-y
+// 177 / 241 / 317 (плюс top:154 SVG-контейнера).
+.leaderToggle {
+  left: 78px;
+  right: 132px;
+  top: 177px;
+}
+
+.leaderClose {
+  left: 101px;
+  right: 132px;
+  top: 241px;
+}
+
+.leaderOpen {
+  left: 103px;
+  right: 132px;
+  top: 317px;
+}
+
+// Текстовые лейблы рядом с каждой зоной. Совмещение с зонами — клик
+// по лейблу = клик по своей кнопке (button-элемент, не <a>).
+.label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid #ece7e2;
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  line-height: 1;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
+  transition: transform 0.12s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.label:hover {
+  transform: translateY(-1px);
+  border-color: #d9d3cc;
+  box-shadow: 0 4px 11px rgba(0, 0, 0, 0.09);
+}
+
+.label:active {
+  transform: scale(0.97);
+}
+
+.label:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+:global([data-theme="dark"]) .label {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--elevation-1);
+}
+
+:global([data-theme="dark"]) .label:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+// Каждый лейбл анкорится к правому краю сцены и стоит ровно на y-
+// уровне центра своей кнопки. label-высота ~36px → top = (cy_scene
+// − 18). Это синхронизирует dotted-leader (он на cy_scene) с центром
+// шилдика.
+.labelToggle {
+  right: 0;
+  top: 159px;
+  color: #1b1a18;
+}
+
+.labelClose {
+  right: 0;
+  top: 223px;
+  color: #b33a38;
+}
+
+.labelOpen {
+  right: 0;
+  top: 299px;
+  color: #1f8a57;
+}
+
+:global([data-theme="dark"]) .labelToggle {
+  color: var(--text-1);
+}
+:global([data-theme="dark"]) .labelClose {
+  color: #ff7e8e;
+}
+:global([data-theme="dark"]) .labelOpen {
+  color: #4ade80;
+}
+
+// ─── Title + sub (под сценой) ─────────────────────────────────────────
+
+.titleBlock {
+  text-align: center;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 18px;
+  color: #1b1a18;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.sub {
+  font-weight: 500;
+  font-size: 13.5px;
+  color: #9c948b;
+  margin-top: 3px;
+}
+
+:global([data-theme="dark"]) .title {
+  color: var(--text-1);
+}
+:global([data-theme="dark"]) .sub {
+  color: var(--muted);
+}
+
+// ─── Footer hint ──────────────────────────────────────────────────────
+
+.hint {
+  font-weight: 500;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #b8b0a7;
+  text-align: center;
+}
+
+:global([data-theme="dark"]) .hint {
+  color: var(--muted);
+}
+
+// ─── Error (под пультом) ──────────────────────────────────────────────
+
+.error {
+  font-size: 13px;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}

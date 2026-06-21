@@ -59,7 +59,7 @@
     "noInspectionsHint": "Алғашқы тексеруді жасаңыз",
     "inspectionStatus": {
       "PENDING": "күтілуде",
-      "IN_PROGRESS": "жүруде",
+      "IN_USE": "жүруде",
       "COMPLETED": "аяқталды",
       "CANCELLED": "бас тартылды"
     }
