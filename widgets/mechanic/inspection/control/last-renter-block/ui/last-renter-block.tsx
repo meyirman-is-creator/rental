@@ -128,7 +128,7 @@ function PhotosStrip({
             onClick={() => viewer.openPhoto(url, title)}
             aria-label={`${title} ${idx + 1}`}
           >
-            <img src={getImageUrl(url)} alt="" loading="lazy" />
+            <img src={getImageUrl(url) ?? undefined} alt="" loading="lazy" />
           </button>
         ))}
       </div>
