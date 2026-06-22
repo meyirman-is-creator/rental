@@ -2,7 +2,6 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import Script from "next/script";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
@@ -14,10 +13,9 @@ import { saveTokens } from "@/entities/auth/session";
 import { checkPayment, createTopup } from "@/entities/pay/forte";
 import { formatTenge } from "@/features/client/wallet";
 import {
-  FORTE_BEGATEWAY_SDK_URL,
   FORTE_LIMITS,
   clearPendingTopup,
-  useFortePayment,
+  readPendingTopup,
   writePendingTopup,
 } from "@/features/pay/forte";
 import styles from "./forte-pay-page.module.scss";
@@ -25,17 +23,13 @@ import styles from "./forte-pay-page.module.scss";
 type Stage =
   | "validating"
   | "creating"
-  | "waitingSdk"
-  | "openingWidget"
-  | "iframeOpen"
+  | "redirecting"
   | "verifying"
   | "success"
-  | "stillProcessing"
   | "error";
 
 const POLL_INTERVAL_MS = 1500;
 const POLL_MAX_ATTEMPTS = 20;
-const SDK_WAIT_TIMEOUT_MS = 8_000;
 
 type Lang = "ru" | "kz" | "en";
 
@@ -43,7 +37,7 @@ interface SuccessInfo {
   amount: number;
   balance: number | null;
   bonus: number;
-  trackingId: string;
+  trackingId: string | null;
   processing: boolean;
 }
 
@@ -87,21 +81,23 @@ export function FortePayPage() {
   const returnUrl = searchParams.get("return_url");
   const lang = pickLang(searchParams.get("lang"));
 
+  // Параметры возврата с Forte (success_url/fail_url/etc):
+  const resultStatus = searchParams.get("status");
+  const resultTrackingId = searchParams.get("tracking_id");
+  const isReturnMode = Boolean(resultStatus);
+
   const amount = amountRaw ? parseInt(amountRaw, 10) : 0;
 
-  const [stage, setStage] = useState<Stage>("validating");
+  const [stage, setStage] = useState<Stage>(
+    isReturnMode ? "verifying" : "validating",
+  );
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [sdkReady, setSdkReady] = useState(false);
   const [successInfo, setSuccessInfo] = useState<SuccessInfo | null>(null);
 
   const startedRef = useRef(false);
   const cancelledRef = useRef(false);
-  const trackingRef = useRef<string | null>(null);
-  const retryCounterRef = useRef(0);
   /** Сохраняем до replaceState — иначе return_url пропадает из адресной строки */
   const returnUrlRef = useRef<string | null>(null);
-
-  const { initiatePayment } = useFortePayment({ fromWebview: false });
 
   const goBack = useCallback(() => {
     router.replace("/client/wallet");
@@ -129,17 +125,17 @@ export function FortePayPage() {
   );
 
   const pollStatus = useCallback(
-    async (trackingId: string) => {
+    async (trackingId: string, fallbackAmount: number) => {
       for (let attempt = 1; attempt <= POLL_MAX_ATTEMPTS; attempt += 1) {
         if (cancelledRef.current) return;
         try {
           const result = await checkPayment(trackingId);
           if (result.error) {
-            // Сетевая/серверная ошибка — попробуем ещё раз.
+            // сетевая ошибка — попробуем ещё раз
           } else if (result.status === "completed") {
             clearPendingTopup();
             setSuccessInfo({
-              amount: result.amount ?? amount,
+              amount: result.amount ?? fallbackAmount,
               balance: result.balance ?? null,
               bonus: result.bonus ?? 0,
               trackingId,
@@ -153,15 +149,15 @@ export function FortePayPage() {
             return;
           }
         } catch {
-          // Игнорируем — попадём в следующую итерацию.
+          // игнорируем — следующая итерация
         }
         await new Promise((resolve) =>
           window.setTimeout(resolve, POLL_INTERVAL_MS),
         );
       }
-      // Достигли лимита — платёж всё ещё в обработке: показываем чек с заметкой.
+      // лимит исчерпан — деньги, скорее всего, придут позже (webhook)
       setSuccessInfo({
-        amount,
+        amount: fallbackAmount,
         balance: null,
         bonus: 0,
         trackingId,
@@ -169,7 +165,7 @@ export function FortePayPage() {
       });
       setStage("success");
     },
-    [amount, fail],
+    [fail],
   );
 
   const launchPayment = useCallback(async () => {
@@ -190,7 +186,7 @@ export function FortePayPage() {
     if (
       createResult.error ||
       !createResult.tracking_id ||
-      !createResult.payment_token
+      !createResult.redirect_url
     ) {
       setErrorMessage(createResult.message || t("topup.errors.createFailed"));
       setStage("error");
@@ -198,68 +194,68 @@ export function FortePayPage() {
       return;
     }
 
-    const trackingId = createResult.tracking_id;
-    trackingRef.current = trackingId;
     writePendingTopup({
-      trackingId,
+      trackingId: createResult.tracking_id,
       amount,
       ts: Date.now(),
       returnUrl: returnUrl || null,
     });
 
-    setStage("waitingSdk");
-    const startedAt = Date.now();
-    while (!window.BeGateway) {
-      if (Date.now() - startedAt > SDK_WAIT_TIMEOUT_MS) {
-        fail("topup.errors.widgetFailed");
-        return;
-      }
-      await new Promise((resolve) => window.setTimeout(resolve, 100));
-      if (cancelledRef.current) return;
-    }
+    setStage("redirecting");
+    window.location.href = createResult.redirect_url;
+  }, [amount, fail, promoCode, returnUrl, t]);
 
-    setStage("openingWidget");
-    initiatePayment({
-      amount,
-      description: `Top-up ${amount}₸`,
-      trackingId,
-      language: lang,
-      returnUrl: undefined,
-      onSuccess: () => {
-        if (cancelledRef.current) return;
-        setStage("verifying");
-        void pollStatus(trackingId);
-      },
-      onFailed: () => {
-        if (cancelledRef.current) return;
-        fail("topup.errors.paymentFailed");
-      },
-      onClosed: () => {
-        if (cancelledRef.current) return;
-        // Пользователь закрыл крестиком — возвращаемся к экрану с кнопкой повтора.
-        setErrorMessage(t("topup.errors.paymentCancelled"));
-        setStage("error");
-      },
-    });
-    setStage("iframeOpen");
-  }, [
-    amount,
-    fail,
-    initiatePayment,
-    lang,
-    pollStatus,
-    promoCode,
-    returnUrl,
-    t,
-  ]);
-
-  // Стартуем один раз: валидация → save tokens → /create → виджет
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
 
+    // Сначала пытаемся восстановить return_url из URL, потом из pending-storage.
     returnUrlRef.current = searchParams.get("return_url");
 
+    // === RETURN MODE: пришли с Forte после оплаты ===
+    if (isReturnMode) {
+      const pending = readPendingTopup();
+      if (!returnUrlRef.current && pending?.returnUrl) {
+        returnUrlRef.current = pending.returnUrl;
+      }
+      const fallbackAmount = pending?.amount ?? amount;
+      const trackingId = resultTrackingId || pending?.trackingId || null;
+
+      if (resultStatus === "fail" || resultStatus === "decline") {
+        clearPendingTopup();
+        fail("topup.errors.paymentFailed");
+        return;
+      }
+      if (resultStatus === "cancel") {
+        clearPendingTopup();
+        setErrorMessage(t("topup.errors.paymentCancelled"));
+        setStage("error");
+        return;
+      }
+
+      if (resultStatus === "success" || resultStatus === "successful") {
+        if (trackingId) {
+          void pollStatus(trackingId, fallbackAmount);
+        } else {
+          // нет tracking_id — деньги придут через webhook, просто покажем «всё ок»
+          setSuccessInfo({
+            amount: fallbackAmount,
+            balance: null,
+            bonus: 0,
+            trackingId: null,
+            processing: true,
+          });
+          setStage("success");
+        }
+        return;
+      }
+
+      // неизвестный статус — трактуем как ошибку
+      fail("topup.errors.paymentFailed");
+      return;
+    }
+
+    // === INITIAL MODE: старт оплаты ===
     if (!accessToken) {
       fail("topup.errors.missingToken");
       return;
@@ -279,9 +275,7 @@ export function FortePayPage() {
 
     saveTokens(accessToken, refreshToken || accessToken);
 
-    // Прячем токены из адресной строки, чтобы они не светились при копировании
-    // ссылки, в истории браузера и в Referer на Forte. Сумму оставляем — она
-    // видна пользователю в самом URL.
+    // Прячем токены из адресной строки, чтобы они не светились в Referer на Forte.
     if (typeof window !== "undefined" && window.history?.replaceState) {
       window.history.replaceState({}, "", `/pay/forte?amount=${amount}`);
     }
@@ -291,34 +285,43 @@ export function FortePayPage() {
     return () => {
       cancelledRef.current = true;
     };
-  }, [accessToken, amount, fail, launchPayment, refreshToken, searchParams]);
+  }, [
+    accessToken,
+    amount,
+    fail,
+    isReturnMode,
+    launchPayment,
+    pollStatus,
+    refreshToken,
+    resultStatus,
+    resultTrackingId,
+    searchParams,
+    t,
+  ]);
 
   const handleRetry = useCallback(() => {
-    if (retryCounterRef.current >= 3) {
-      goBack();
+    if (isReturnMode) {
+      // на return-странице повторять нечего — отправляем обратно в приложение
+      returnToAppOrWallet();
       return;
     }
-    retryCounterRef.current += 1;
     cancelledRef.current = false;
     setErrorMessage(null);
     setStage("creating");
     void launchPayment();
-  }, [goBack, launchPayment]);
+  }, [isReturnMode, launchPayment, returnToAppOrWallet]);
 
   const showSpinner =
     stage === "validating" ||
     stage === "creating" ||
-    stage === "waitingSdk" ||
-    stage === "openingWidget" ||
-    stage === "iframeOpen" ||
+    stage === "redirecting" ||
     stage === "verifying";
 
   const stageLabel = (() => {
     switch (stage) {
       case "verifying":
         return t("success.verifying");
-      case "openingWidget":
-      case "iframeOpen":
+      case "redirecting":
         return t("topup.openingWidget");
       default:
         return t("topup.preparing");
@@ -335,13 +338,6 @@ export function FortePayPage() {
 
   return (
     <div className={styles.page}>
-      <Script
-        src={FORTE_BEGATEWAY_SDK_URL}
-        strategy="afterInteractive"
-        onLoad={() => setSdkReady(true)}
-        onReady={() => setSdkReady(true)}
-      />
-
       <header className={styles.header}>
         <div className={styles.brand} aria-label="AZV Motors">
           <span className={styles.brandBadge} aria-hidden>
@@ -382,9 +378,6 @@ export function FortePayPage() {
               <p className={styles.statusTitle}>{stageLabel}</p>
               {stage === "verifying" && (
                 <p className={styles.statusHint}>{t("success.verifyHint")}</p>
-              )}
-              {!sdkReady && stage === "waitingSdk" && (
-                <p className={styles.statusHint}>{t("topup.preparing")}</p>
               )}
             </div>
           )}
@@ -482,7 +475,9 @@ export function FortePayPage() {
                 {errorMessage || t("topup.errors.createFailed")}
               </p>
               <p className={styles.errorMessage}>
-                {t("topup.actions.retry")}
+                {isReturnMode
+                  ? t("success.returnToMobileApp")
+                  : t("topup.actions.retry")}
               </p>
               <div className={styles.actions}>
                 <button
@@ -490,15 +485,19 @@ export function FortePayPage() {
                   className={styles.cta}
                   onClick={handleRetry}
                 >
-                  {t("topup.actions.retry")}
+                  {isReturnMode
+                    ? t("success.backToApp")
+                    : t("topup.actions.retry")}
                 </button>
-                <button
-                  type="button"
-                  className={styles.ctaSecondary}
-                  onClick={goBack}
-                >
-                  {t("topup.actions.back")}
-                </button>
+                {!isReturnMode && (
+                  <button
+                    type="button"
+                    className={styles.ctaSecondary}
+                    onClick={goBack}
+                  >
+                    {t("topup.actions.back")}
+                  </button>
+                )}
               </div>
             </div>
           )}
