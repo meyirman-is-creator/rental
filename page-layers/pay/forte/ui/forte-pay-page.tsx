@@ -456,13 +456,6 @@ export function FortePayPage() {
               <p className={styles.returnNote}>
                 {t("success.returnToMobileApp")}
               </p>
-              <button
-                type="button"
-                className={styles.cta}
-                onClick={returnToAppOrWallet}
-              >
-                {t("success.backToApp")}
-              </button>
             </div>
           )}
 
