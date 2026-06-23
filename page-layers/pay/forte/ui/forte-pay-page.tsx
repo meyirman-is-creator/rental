@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   MdAccountBalanceWallet,
@@ -71,7 +71,6 @@ function shortenTrackingId(trackingId: string | null): string | null {
 
 export function FortePayPage() {
   const t = useTranslations("pay");
-  const router = useRouter();
   const searchParams = useSearchParams();
 
   const accessToken = searchParams.get("access_token");
@@ -96,24 +95,6 @@ export function FortePayPage() {
 
   const startedRef = useRef(false);
   const cancelledRef = useRef(false);
-  /** Сохраняем до replaceState — иначе return_url пропадает из адресной строки */
-  const returnUrlRef = useRef<string | null>(null);
-
-  const goBack = useCallback(() => {
-    router.replace("/client/wallet");
-  }, [router]);
-
-  const returnToAppOrWallet = useCallback(() => {
-    const raw = returnUrlRef.current?.trim();
-    if (
-      raw &&
-      (/^https?:\/\//i.test(raw) || /^[a-z][a-z0-9+.-]*:/i.test(raw))
-    ) {
-      window.location.href = raw;
-      return;
-    }
-    router.replace("/client/wallet");
-  }, [router]);
 
   const fail = useCallback(
     (key: string) => {
@@ -209,15 +190,9 @@ export function FortePayPage() {
     if (startedRef.current) return;
     startedRef.current = true;
 
-    // Сначала пытаемся восстановить return_url из URL, потом из pending-storage.
-    returnUrlRef.current = searchParams.get("return_url");
-
     // === RETURN MODE: пришли с Forte после оплаты ===
     if (isReturnMode) {
       const pending = readPendingTopup();
-      if (!returnUrlRef.current && pending?.returnUrl) {
-        returnUrlRef.current = pending.returnUrl;
-      }
       const fallbackAmount = pending?.amount ?? amount;
       const trackingId = resultTrackingId || pending?.trackingId || null;
 
@@ -300,16 +275,11 @@ export function FortePayPage() {
   ]);
 
   const handleRetry = useCallback(() => {
-    if (isReturnMode) {
-      // на return-странице повторять нечего — отправляем обратно в приложение
-      returnToAppOrWallet();
-      return;
-    }
     cancelledRef.current = false;
     setErrorMessage(null);
     setStage("creating");
     void launchPayment();
-  }, [isReturnMode, launchPayment, returnToAppOrWallet]);
+  }, [launchPayment]);
 
   const showSpinner =
     stage === "validating" ||
@@ -472,26 +442,17 @@ export function FortePayPage() {
                   ? t("success.returnToMobileApp")
                   : t("topup.actions.retry")}
               </p>
-              <div className={styles.actions}>
-                <button
-                  type="button"
-                  className={styles.cta}
-                  onClick={handleRetry}
-                >
-                  {isReturnMode
-                    ? t("success.backToApp")
-                    : t("topup.actions.retry")}
-                </button>
-                {!isReturnMode && (
+              {!isReturnMode && (
+                <div className={styles.actions}>
                   <button
                     type="button"
-                    className={styles.ctaSecondary}
-                    onClick={goBack}
+                    className={styles.cta}
+                    onClick={handleRetry}
                   >
-                    {t("topup.actions.back")}
+                    {t("topup.actions.retry")}
                   </button>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           )}
 
