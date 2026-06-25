@@ -1,0 +1,73 @@
+{
+  "title": "Аренда",
+  "timer": {
+    "title": "Начало аренды"
+  },
+  "money": {
+    "title": "Сумма аренды",
+    "alreadyPayed": "Уже оплачено",
+    "walletBalance": "Баланс",
+    "shortfall": "Не хватает",
+    "finalTotal": "Итого",
+    "projectedDue": "К доплате",
+    "breakdown": {
+      "base_price": "База",
+      "open_fee": "Открытие",
+      "delivery_fee": "Доставка",
+      "waiting_fee": "Ожидание",
+      "overtime_fee": "Овертайм",
+      "distance_fee": "Пробег",
+      "driver_fee": "Водитель",
+      "rebooking_fee": "Повторная бронь",
+      "delivery_penalty_fee": "Штраф доставки"
+    }
+  },
+  "balance": {
+    "title": "Кошелёк",
+    "wallet": "Баланс",
+    "bonus": "Бонусы",
+    "effective": "Эффективный",
+    "topup": "Пополнить"
+  },
+  "extend": {
+    "cta": "Продлить",
+    "title": "На сколько дней продлить?",
+    "daysSuffix": "сут.",
+    "confirm": "Продлить",
+    "confirming": "Продлеваем…"
+  },
+  "returnCta": "Вернуть машину",
+  "keyRemote": {
+    "title": "Замки",
+    "statusLocked": "Закрыты",
+    "statusUnlocked": "Открыты",
+    "statusUnknown": "—",
+    "open": "Открыть",
+    "close": "Закрыть"
+  },
+  "vehicleState": {
+    "title": "Состояние машины",
+    "unavailable": "Данные недоступны",
+    "checks": {
+      "engine": "Двигатель выключен",
+      "ignition": "Зажигание выключено",
+      "hood": "Капот закрыт",
+      "trunk": "Багажник закрыт",
+      "doors": "Двери закрыты",
+      "handbrake": "Ручник поднят",
+      "lights": "Фары выключены"
+    }
+  },
+  "route": {
+    "title": "Путевой лист",
+    "unavailable": "GPS-данные недоступны",
+    "distance": "Дистанция",
+    "duration": "Время",
+    "fuel": "Топливо",
+    "pointsSuffix": "точек",
+    "kmSuffix": "км",
+    "secondsSuffix": "с",
+    "minutesSuffix": "м",
+    "hoursSuffix": "ч"
+  }
+}

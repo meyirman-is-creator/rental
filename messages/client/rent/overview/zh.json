@@ -1,0 +1,26 @@
+{
+  "title": "预订",
+  "tariff": {
+    "title": "费率",
+    "type": {
+      "minutes": "分钟",
+      "hours": "小时",
+      "days": "天"
+    },
+    "basePrice": "基础价格",
+    "openFee": "开门费"
+  },
+  "money": {
+    "title": "钱包",
+    "walletBalance": "余额",
+    "bonusBalance": "积分"
+  },
+  "cta": {
+    "start": "取车",
+    "cancel": "取消"
+  },
+  "cancelSheet": {
+    "title": "取消预订?",
+    "confirm": "确认取消预订?"
+  }
+}

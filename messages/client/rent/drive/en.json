@@ -1,0 +1,73 @@
+{
+  "title": "Rental",
+  "timer": {
+    "title": "Rental started"
+  },
+  "money": {
+    "title": "Rental total",
+    "alreadyPayed": "Already paid",
+    "walletBalance": "Balance",
+    "shortfall": "Shortfall",
+    "finalTotal": "Total",
+    "projectedDue": "Due",
+    "breakdown": {
+      "base_price": "Base",
+      "open_fee": "Open fee",
+      "delivery_fee": "Delivery",
+      "waiting_fee": "Waiting",
+      "overtime_fee": "Overtime",
+      "distance_fee": "Distance",
+      "driver_fee": "Driver",
+      "rebooking_fee": "Rebooking",
+      "delivery_penalty_fee": "Delivery penalty"
+    }
+  },
+  "balance": {
+    "title": "Wallet",
+    "wallet": "Balance",
+    "bonus": "Bonuses",
+    "effective": "Effective",
+    "topup": "Top up"
+  },
+  "extend": {
+    "cta": "Extend",
+    "title": "Extend by how many days?",
+    "daysSuffix": "days",
+    "confirm": "Extend",
+    "confirming": "Extending…"
+  },
+  "returnCta": "Return the car",
+  "keyRemote": {
+    "title": "Locks",
+    "statusLocked": "Locked",
+    "statusUnlocked": "Unlocked",
+    "statusUnknown": "—",
+    "open": "Open",
+    "close": "Close"
+  },
+  "vehicleState": {
+    "title": "Vehicle state",
+    "unavailable": "Data unavailable",
+    "checks": {
+      "engine": "Engine off",
+      "ignition": "Ignition off",
+      "hood": "Hood closed",
+      "trunk": "Trunk closed",
+      "doors": "Doors closed",
+      "handbrake": "Handbrake on",
+      "lights": "Lights off"
+    }
+  },
+  "route": {
+    "title": "Trip log",
+    "unavailable": "GPS data unavailable",
+    "distance": "Distance",
+    "duration": "Duration",
+    "fuel": "Fuel",
+    "pointsSuffix": "points",
+    "kmSuffix": "km",
+    "secondsSuffix": "s",
+    "minutesSuffix": "m",
+    "hoursSuffix": "h"
+  }
+}

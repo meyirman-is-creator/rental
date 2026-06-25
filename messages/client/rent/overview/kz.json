@@ -1,0 +1,26 @@
+{
+  "title": "Брондау",
+  "tariff": {
+    "title": "Тариф",
+    "type": {
+      "minutes": "Минут",
+      "hours": "Сағат",
+      "days": "Күн"
+    },
+    "basePrice": "Негізгі баға",
+    "openFee": "Есік ашу"
+  },
+  "money": {
+    "title": "Әмиян",
+    "walletBalance": "Баланс",
+    "bonusBalance": "Бонустар"
+  },
+  "cta": {
+    "start": "Көлікті алу",
+    "cancel": "Бас тарту"
+  },
+  "cancelSheet": {
+    "title": "Брондау бас тартылсын ба?",
+    "confirm": "Брондау бас тартылсын ба?"
+  }
+}

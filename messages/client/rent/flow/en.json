@@ -1,0 +1,111 @@
+{
+  "back": "Back",
+  "loading": "Loading…",
+  "loadError": "Failed to load rental",
+  "phaseLabels": {
+    "contract-main": "Rental contract",
+    "photos-before-selfie": "Selfie",
+    "photos-before-exterior": "Exterior",
+    "photos-before-interior": "Interior",
+    "contract-handover": "Handover act",
+    "start": "Start",
+    "photos-after-selfie": "Selfie",
+    "photos-after-interior": "Interior",
+    "guide-read": "Guide",
+    "photos-after-exterior": "Exterior",
+    "contract-return": "Return act",
+    "settle_debt": "Debt",
+    "complete": "Finish"
+  },
+  "contract": {
+    "rental_main_contract": {
+      "title": "Rental contract",
+      "desc": "Read and sign the main contract.",
+      "body": "Contract text."
+    },
+    "appendix_7_1": {
+      "title": "Handover act",
+      "desc": "Signing this act starts the rental.",
+      "body": "Act text."
+    },
+    "appendix_7_2": {
+      "title": "Return act",
+      "desc": "Signing this act finalizes the billing.",
+      "body": "Act text."
+    },
+    "agree": "I have read and agree to the contract terms",
+    "sign": "Sign",
+    "signing": "Signing…"
+  },
+  "photo": {
+    "before": {
+      "selfie": { "title": "Selfie", "desc": "Take a selfie with your driver license." },
+      "exterior": { "title": "Exterior", "desc": "Capture 6 angles of the car body." },
+      "interior": { "title": "Interior", "desc": "Capture 4 seats." }
+    },
+    "after": {
+      "selfie": { "title": "Final selfie", "desc": "Take a selfie after the trip." },
+      "exterior": { "title": "Exterior after", "desc": "Capture exterior angles again." },
+      "interior": { "title": "Interior after", "desc": "Capture seats again." }
+    },
+    "capture": "Take photo",
+    "retake": "Retake",
+    "uploading": "Uploading…",
+    "exterior": {
+      "slots": {
+        "front": "Front",
+        "front-left": "Front-left",
+        "front-right": "Front-right",
+        "rear": "Rear",
+        "rear-left": "Rear-left",
+        "rear-right": "Rear-right"
+      }
+    },
+    "interior": {
+      "slots": {
+        "seat-front-left": "Driver",
+        "seat-front-right": "Front passenger",
+        "seat-rear-left": "Rear-left",
+        "seat-rear-right": "Rear-right"
+      }
+    }
+  },
+  "guide": {
+    "title": "Ending the rental",
+    "subtitle": "Read before photographing the body.",
+    "steps": {
+      "1": "Turn off the engine.",
+      "2": "Remove the key from ignition.",
+      "3": "Get out with your belongings.",
+      "4": "Close all doors and the trunk.",
+      "5": "Tap «Confirm» — the car will lock automatically."
+    },
+    "important": "After confirmation the doors will lock until the end of the rental.",
+    "ack": "Got it, continue",
+    "acking": "Confirming…"
+  },
+  "settleDebt": {
+    "title": "Outstanding balance",
+    "desc": "Final amount exceeds your wallet balance.",
+    "shortfall": "Due",
+    "cta": "Top up wallet"
+  },
+  "complete": {
+    "title": "Thank you!",
+    "desc": "Rate the trip to help us improve.",
+    "totalLabel": "Rental total",
+    "ratingLabel": "Rate 1 to 5",
+    "commentLabel": "Comment (optional)",
+    "submit": "Finish",
+    "submitting": "Saving…"
+  },
+  "start": {
+    "title": "Auto-start failed",
+    "desc": "Try signing the handover act again.",
+    "cta": "Continue"
+  },
+  "done": {
+    "title": "Done",
+    "desc": "Redirecting…"
+  }
+}

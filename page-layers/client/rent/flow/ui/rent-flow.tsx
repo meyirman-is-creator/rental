@@ -1,0 +1,115 @@
+"use client";
+
+import { ChevronLeft } from "lucide-react";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
+import { getPhaseSteps, stepHeaderKeys } from "../model/step-meta";
+import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
+import styles from "./rent-flow.module.scss";
+
+interface Props {
+  rentalId: string;
+}
+
+// Главный экран Flow клиентского rent v2.
+// Гарды редиректов:
+//   COMPLETED → /client/trips
+//   CANCELLED → /client/vehicles
+//   IN_USE && next_step == null → /client/rent/[id]  (Drive)
+//   иначе → рендерит STEP_REGISTRY[next_step]
+export function RentFlow({ rentalId }: Props) {
+  const router = useRouter();
+  const t = useTranslations("clientRentFlow");
+  const { state, loading, error } = useRentState(rentalId);
+
+  useEffect(() => {
+    if (!state) return;
+    if (state.status === "COMPLETED") {
+      router.replace("/client/trips");
+      return;
+    }
+    if (state.status === "CANCELLED") {
+      router.replace("/client/vehicles");
+      return;
+    }
+    if (state.status === "IN_USE" && state.next_step == null) {
+      // Авто-старт через 7_1 вернул IN_USE без next_step → клиент в езде.
+      router.replace(`/client/rent/${rentalId}`);
+    }
+  }, [state, rentalId, router]);
+
+  if (loading && !state) {
+    return <div className={styles.loader}>{t("loading")}</div>;
+  }
+  if (error && !state) {
+    return (
+      <div className={styles.loader}>
+        <p>{t("loadError")}</p>
+        <p className={styles.err}>{error}</p>
+      </div>
+    );
+  }
+  if (!state) return null;
+
+  const current = state.next_step;
+  const isDone =
+    state.status === "COMPLETED" || state.status === "CANCELLED" || !current;
+
+  const Step = current ? STEP_REGISTRY[current] : null;
+
+  const progress = current
+    ? (() => {
+        const phaseSteps = getPhaseSteps(current);
+        return {
+          steps: phaseSteps.map((s) => ({
+            key: s,
+            label: t(`phaseLabels.${s.replace(/\./g, "-")}`),
+          })),
+          currentIndex: Math.max(0, phaseSteps.indexOf(current)),
+        };
+      })()
+    : null;
+
+  const headerKeys = current ? stepHeaderKeys(current) : null;
+
+  return (
+    <div className={styles.screen}>
+      <header className={styles.head}>
+        <button
+          type="button"
+          className={styles.back}
+          onClick={() => router.back()}
+          aria-label={t("back")}
+        >
+          <ChevronLeft size={20} aria-hidden />
+        </button>
+        {headerKeys ? (
+          <div className={styles.titleBlock}>
+            <h1 className={styles.title}>{t(headerKeys.title)}</h1>
+            <p className={styles.desc}>{t(headerKeys.desc)}</p>
+          </div>
+        ) : null}
+      </header>
+
+      <main className={styles.main}>
+        {isDone ? (
+          <DONE_COMPONENT
+            state={state}
+            rentalId={rentalId}
+            onContinue={() => undefined}
+            progress={progress}
+          />
+        ) : Step ? (
+          <Step
+            state={state}
+            rentalId={rentalId}
+            onContinue={() => undefined}
+            progress={progress}
+          />
+        ) : null}
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,73 @@
+{
+  "title": "租赁",
+  "timer": {
+    "title": "租赁开始"
+  },
+  "money": {
+    "title": "租赁总额",
+    "alreadyPayed": "已支付",
+    "walletBalance": "余额",
+    "shortfall": "差额",
+    "finalTotal": "合计",
+    "projectedDue": "应付",
+    "breakdown": {
+      "base_price": "基础",
+      "open_fee": "开门费",
+      "delivery_fee": "送车",
+      "waiting_fee": "等待",
+      "overtime_fee": "超时",
+      "distance_fee": "里程",
+      "driver_fee": "司机",
+      "rebooking_fee": "重新预订",
+      "delivery_penalty_fee": "送车罚金"
+    }
+  },
+  "balance": {
+    "title": "钱包",
+    "wallet": "余额",
+    "bonus": "积分",
+    "effective": "实际",
+    "topup": "充值"
+  },
+  "extend": {
+    "cta": "延长",
+    "title": "延长多少天?",
+    "daysSuffix": "天",
+    "confirm": "延长",
+    "confirming": "延长中…"
+  },
+  "returnCta": "归还车辆",
+  "keyRemote": {
+    "title": "门锁",
+    "statusLocked": "已锁",
+    "statusUnlocked": "已开",
+    "statusUnknown": "—",
+    "open": "开锁",
+    "close": "上锁"
+  },
+  "vehicleState": {
+    "title": "车辆状态",
+    "unavailable": "数据不可用",
+    "checks": {
+      "engine": "引擎关闭",
+      "ignition": "点火关闭",
+      "hood": "引擎盖关闭",
+      "trunk": "后备箱关闭",
+      "doors": "车门关闭",
+      "handbrake": "手刹拉起",
+      "lights": "车灯关闭"
+    }
+  },
+  "route": {
+    "title": "行程记录",
+    "unavailable": "GPS数据不可用",
+    "distance": "距离",
+    "duration": "时长",
+    "fuel": "油量",
+    "pointsSuffix": "点",
+    "kmSuffix": "公里",
+    "secondsSuffix": "秒",
+    "minutesSuffix": "分",
+    "hoursSuffix": "小时"
+  }
+}

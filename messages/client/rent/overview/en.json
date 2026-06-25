@@ -1,0 +1,26 @@
+{
+  "title": "Reservation",
+  "tariff": {
+    "title": "Tariff",
+    "type": {
+      "minutes": "Minutes",
+      "hours": "Hours",
+      "days": "Days"
+    },
+    "basePrice": "Base price",
+    "openFee": "Open fee"
+  },
+  "money": {
+    "title": "Wallet",
+    "walletBalance": "Balance",
+    "bonusBalance": "Bonuses"
+  },
+  "cta": {
+    "start": "Pick up the car",
+    "cancel": "Cancel"
+  },
+  "cancelSheet": {
+    "title": "Cancel reservation?",
+    "confirm": "Cancel reservation?"
+  }
+}

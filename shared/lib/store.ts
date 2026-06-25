@@ -7,6 +7,7 @@ import {
 import rentalReducer from "@/entities/client/rental/model/rentalSlice";
 import { inspectionsReducer } from "@/entities/mechanic/inspection/list";
 import { inspectionV2Reducer } from "@/entities/mechanic/inspection/flow";
+import { clientRentV2Reducer } from "@/entities/client/rent/flow";
 import {
   mechanicFleetReducer,
   selectedMechanicVehicleReducer,
@@ -22,6 +23,7 @@ export const store = configureStore({
     rental: rentalReducer,
     mechanicInspections: inspectionsReducer,
     mechanicInspectionV2: inspectionV2Reducer,
+    clientRentV2: clientRentV2Reducer,
     mechanicFleet: mechanicFleetReducer,
     selectedMechanicVehicle: selectedMechanicVehicleReducer,
     chat: chatReducer,

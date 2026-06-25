@@ -1,0 +1,73 @@
+{
+  "title": "Жалдау",
+  "timer": {
+    "title": "Жалдау басталды"
+  },
+  "money": {
+    "title": "Жалдау сомасы",
+    "alreadyPayed": "Төленген",
+    "walletBalance": "Баланс",
+    "shortfall": "Жетіспейді",
+    "finalTotal": "Барлығы",
+    "projectedDue": "Төленуге тиіс",
+    "breakdown": {
+      "base_price": "Негізгі",
+      "open_fee": "Ашу",
+      "delivery_fee": "Жеткізу",
+      "waiting_fee": "Күту",
+      "overtime_fee": "Овертайм",
+      "distance_fee": "Жүрген жол",
+      "driver_fee": "Жүргізуші",
+      "rebooking_fee": "Қайта брондау",
+      "delivery_penalty_fee": "Жеткізу айыппұлы"
+    }
+  },
+  "balance": {
+    "title": "Әмиян",
+    "wallet": "Баланс",
+    "bonus": "Бонустар",
+    "effective": "Тиімді",
+    "topup": "Толтыру"
+  },
+  "extend": {
+    "cta": "Ұзарту",
+    "title": "Қанша күнге ұзарту?",
+    "daysSuffix": "күн",
+    "confirm": "Ұзарту",
+    "confirming": "Ұзартылуда…"
+  },
+  "returnCta": "Көлікті қайтару",
+  "keyRemote": {
+    "title": "Құлыптар",
+    "statusLocked": "Жабық",
+    "statusUnlocked": "Ашық",
+    "statusUnknown": "—",
+    "open": "Ашу",
+    "close": "Жабу"
+  },
+  "vehicleState": {
+    "title": "Көлік күйі",
+    "unavailable": "Деректер қолжетімсіз",
+    "checks": {
+      "engine": "Қозғалтқыш сөнген",
+      "ignition": "Тұтату сөнген",
+      "hood": "Капот жабық",
+      "trunk": "Жүк салғыш жабық",
+      "doors": "Есіктер жабық",
+      "handbrake": "Тұрақ тежегіш",
+      "lights": "Фаралар сөнген"
+    }
+  },
+  "route": {
+    "title": "Жол құжаты",
+    "unavailable": "GPS қолжетімсіз",
+    "distance": "Қашықтық",
+    "duration": "Уақыт",
+    "fuel": "Жанармай",
+    "pointsSuffix": "нүкте",
+    "kmSuffix": "км",
+    "secondsSuffix": "с",
+    "minutesSuffix": "м",
+    "hoursSuffix": "сағ"
+  }
+}

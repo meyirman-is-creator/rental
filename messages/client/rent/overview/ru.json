@@ -1,0 +1,26 @@
+{
+  "title": "Бронь",
+  "tariff": {
+    "title": "Тариф",
+    "type": {
+      "minutes": "Минут",
+      "hours": "Часов",
+      "days": "Суток"
+    },
+    "basePrice": "Базовая цена",
+    "openFee": "Открытие дверей"
+  },
+  "money": {
+    "title": "Кошелёк",
+    "walletBalance": "Баланс",
+    "bonusBalance": "Бонусы"
+  },
+  "cta": {
+    "start": "Забрать машину",
+    "cancel": "Отменить"
+  },
+  "cancelSheet": {
+    "title": "Отменить бронь?",
+    "confirm": "Точно отменить бронь?"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "back": "返回",
+  "loading": "加载中…",
+  "loadError": "无法加载租赁",
+  "phaseLabels": {
+    "contract-main": "租赁合同",
+    "photos-before-selfie": "自拍",
+    "photos-before-exterior": "车身",
+    "photos-before-interior": "内饰",
+    "contract-handover": "交接证明",
+    "start": "开始",
+    "photos-after-selfie": "自拍",
+    "photos-after-interior": "内饰",
+    "guide-read": "指南",
+    "photos-after-exterior": "车身",
+    "contract-return": "归还证明",
+    "settle_debt": "欠款",
+    "complete": "结束"
+  },
+  "contract": {
+    "rental_main_contract": {
+      "title": "租赁合同",
+      "desc": "阅读并签署主合同。",
+      "body": "合同文本。"
+    },
+    "appendix_7_1": {
+      "title": "交接证明",
+      "desc": "签署后租赁开始。",
+      "body": "证明文本。"
+    },
+    "appendix_7_2": {
+      "title": "归还证明",
+      "desc": "签署后结算最终金额。",
+      "body": "证明文本。"
+    },
+    "agree": "我已阅读并同意合同条款",
+    "sign": "签署",
+    "signing": "签署中…"
+  },
+  "photo": {
+    "before": {
+      "selfie": { "title": "自拍", "desc": "请拿驾照自拍。" },
+      "exterior": { "title": "车身", "desc": "拍摄车身六个角度。" },
+      "interior": { "title": "内饰", "desc": "拍摄四个座位。" }
+    },
+    "after": {
+      "selfie": { "title": "最后自拍", "desc": "结束行程后自拍。" },
+      "exterior": { "title": "结束车身", "desc": "再次拍摄车身角度。" },
+      "interior": { "title": "结束内饰", "desc": "再次拍摄座位。" }
+    },
+    "capture": "拍照",
+    "retake": "重拍",
+    "uploading": "上传中…",
+    "exterior": {
+      "slots": {
+        "front": "前",
+        "front-left": "前-左",
+        "front-right": "前-右",
+        "rear": "后",
+        "rear-left": "后-左",
+        "rear-right": "后-右"
+      }
+    },
+    "interior": {
+      "slots": {
+        "seat-front-left": "驾驶座",
+        "seat-front-right": "副驾驶",
+        "seat-rear-left": "后排-左",
+        "seat-rear-right": "后排-右"
+      }
+    }
+  },
+  "guide": {
+    "title": "结束租赁",
+    "subtitle": "拍摄车身前请阅读。",
+    "steps": {
+      "1": "熄火。",
+      "2": "拔出钥匙。",
+      "3": "带上个人物品离开。",
+      "4": "关闭所有车门和后备箱。",
+      "5": "点击确认 — 车辆自动上锁。"
+    },
+    "important": "确认后车门会保持上锁直到租赁结束。",
+    "ack": "知道了，继续",
+    "acking": "确认中…"
+  },
+  "settleDebt": {
+    "title": "需要结算欠款",
+    "desc": "最终金额超过钱包余额。",
+    "shortfall": "应付",
+    "cta": "充值钱包"
+  },
+  "complete": {
+    "title": "感谢使用!",
+    "desc": "请评价以帮助我们改进。",
+    "totalLabel": "租赁总额",
+    "ratingLabel": "评分 1 到 5",
+    "commentLabel": "评论(可选)",
+    "submit": "完成",
+    "submitting": "保存中…"
+  },
+  "start": {
+    "title": "自动开始失败",
+    "desc": "请重新签署交接证明。",
+    "cta": "继续"
+  },
+  "done": {
+    "title": "完成",
+    "desc": "正在跳转…"
+  }
+}
