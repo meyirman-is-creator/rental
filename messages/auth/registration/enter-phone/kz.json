@@ -8,6 +8,7 @@
   "surnamePlaceholder": "Сіздің тегіңіз",
   "patronymicPlaceholder": "Сіздің әкеңіздің аты (міндетті емес)",
   "emailPlaceholder": "Сіздің поштаңыз",
+  "promoCodePlaceholder": "Промокод (міндетті емес)",
   "legal": "Қолданбаны пайдалана отырып, сіз <userAgreement>Пайдаланушы келісімі</userAgreement> мен <privacyPolicy>Құпиялылық саясаты</privacyPolicy> мен келісесіз",
   "docTitleUserAgreement": "Пайдаланушы келісімі",
   "docTitlePrivacyPolicy": "Құпиялылық саясаты",

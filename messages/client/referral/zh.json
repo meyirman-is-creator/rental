@@ -7,7 +7,7 @@
   "actions": {
     "share": "分享",
     "shareFallback": "复制链接",
-    "copyCode": "复制邀请码",
+    "copyCode": "复制",
     "copied": "已复制",
     "copyError": "失败"
   },
@@ -25,7 +25,9 @@
     "aria": "邀请统计",
     "invited": "已邀请",
     "active": "活跃",
-    "earned": "已获得"
+    "earned": "已获得",
+    "legendInvited": "注册时输入了您邀请码的好友。",
+    "legendActive": "其中已完成注册并领取了欢迎奖金的好友。"
   },
   "list": {
     "title": "你邀请的人"

@@ -29,7 +29,7 @@ export function RulesCard({
           {t.rich("rules.body", {
             code: () => <strong className={styles.accent}>{code}</strong>,
             amount: () => (
-              <strong className={styles.accent}>{welcomeBonusAmount}&nbsp;₸</strong>
+              <strong className={styles.accent}>{welcomeBonusAmount}₸</strong>
             ),
             days: () => (
               <strong className={styles.accent}>

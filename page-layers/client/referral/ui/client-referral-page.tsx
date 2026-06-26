@@ -136,10 +136,9 @@ export function ClientReferralPage() {
 
   return (
     <div className={styles.container}>
-      <div className={styles.scroll}>
-        {isInitialLoading ? (
-          <ClientReferralSkeleton busyLabel={t("title")} />
-        ) : null}
+      {isInitialLoading ? (
+        <ClientReferralSkeleton busyLabel={t("title")} />
+      ) : null}
 
         {!isInitialLoading && headerError ? (
           <div className={styles.state}>
@@ -236,7 +235,6 @@ export function ClientReferralPage() {
             </section>
           </div>
         ) : null}
-      </div>
     </div>
   );
 }

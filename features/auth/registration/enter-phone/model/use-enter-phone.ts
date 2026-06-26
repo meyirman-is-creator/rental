@@ -24,6 +24,7 @@ export function useEnterPhone() {
   const [digits, setDigits] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [promoCode, setPromoCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [docView, setDocView] = useState<DocViewState | null>(null);
@@ -64,6 +65,7 @@ export function useEnterPhone() {
         await sendRegistrationSms(phone, {
           firstName: firstName.trim() || undefined,
           lastName: lastName.trim() || undefined,
+          promoCode: promoCode.trim() || undefined,
         });
         router.push(
           `/auth/registration/verify-sms?phone=${encodeURIComponent(phone)}`
@@ -74,7 +76,7 @@ export function useEnterPhone() {
         setLoading(false);
       }
     },
-    [isValid, loading, digits, country, firstName, lastName, router]
+    [isValid, loading, digits, country, firstName, lastName, promoCode, router]
   );
 
   const openDoc = useCallback((url: string, title: string) => {
@@ -92,6 +94,8 @@ export function useEnterPhone() {
     setFirstName,
     lastName,
     setLastName,
+    promoCode,
+    setPromoCode,
     displayPhone,
     isValid,
     loading,

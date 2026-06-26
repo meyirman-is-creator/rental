@@ -8,6 +8,7 @@
   "surnamePlaceholder": "Your surname",
   "patronymicPlaceholder": "Your patronymic (optional)",
   "emailPlaceholder": "Your email",
+  "promoCodePlaceholder": "Promo code (optional)",
   "legal": "By using the app, you agree to the <userAgreement>User Agreement</userAgreement> and <privacyPolicy>Privacy Policy</privacyPolicy>",
   "docTitleUserAgreement": "User Agreement",
   "docTitlePrivacyPolicy": "Privacy Policy",

@@ -42,8 +42,12 @@ export function EnterPhonePage() {
         countrySearchPlaceholder={t("countrySearchPlaceholder")}
         firstName={p.firstName}
         lastName={p.lastName}
+        promoCode={p.promoCode}
         onFirstNameChange={(e) => p.setFirstName(e.target.value)}
         onLastNameChange={(e) => p.setLastName(e.target.value)}
+        onPromoCodeChange={(e) =>
+          p.setPromoCode(e.target.value.toUpperCase().replace(/\s+/g, ""))
+        }
         displayPhone={p.displayPhone}
         onPhoneChange={p.handlePhoneChange}
         onSubmit={p.handleSubmit}
@@ -55,6 +59,7 @@ export function EnterPhonePage() {
         namePlaceholder={t("namePlaceholder")}
         surnamePlaceholder={t("surnamePlaceholder")}
         phonePlaceholder={t("phonePlaceholder")}
+        promoCodePlaceholder={t("promoCodePlaceholder")}
         submitLabel={t("submit")}
         legal={t.rich("legal", {
           userAgreement: (chunks) => (

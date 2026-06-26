@@ -11,8 +11,10 @@ export interface EnterPhoneFormProps {
   countrySearchPlaceholder?: string;
   firstName: string;
   lastName: string;
+  promoCode: string;
   onFirstNameChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onLastNameChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onPromoCodeChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   displayPhone: string;
   onPhoneChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onSubmit: (e: React.FormEvent) => void;
@@ -24,6 +26,7 @@ export interface EnterPhoneFormProps {
   namePlaceholder: string;
   surnamePlaceholder: string;
   phonePlaceholder: string;
+  promoCodePlaceholder: string;
   submitLabel: string;
   legal: React.ReactNode;
 }
@@ -35,8 +38,10 @@ export function EnterPhoneForm({
   countrySearchPlaceholder,
   firstName,
   lastName,
+  promoCode,
   onFirstNameChange,
   onLastNameChange,
+  onPromoCodeChange,
   displayPhone,
   onPhoneChange,
   onSubmit,
@@ -48,6 +53,7 @@ export function EnterPhoneForm({
   namePlaceholder,
   surnamePlaceholder,
   phonePlaceholder,
+  promoCodePlaceholder,
   submitLabel,
   legal,
 }: EnterPhoneFormProps) {
@@ -93,6 +99,19 @@ export function EnterPhoneForm({
           aria-label={phonePlaceholder}
         />
       </div>
+
+      <input
+        type="text"
+        autoComplete="off"
+        autoCapitalize="characters"
+        spellCheck={false}
+        className={styles.textInput}
+        placeholder={promoCodePlaceholder}
+        value={promoCode}
+        onChange={onPromoCodeChange}
+        aria-label={promoCodePlaceholder}
+        maxLength={16}
+      />
 
       {error && <p className={styles.error}>{error}</p>}
 

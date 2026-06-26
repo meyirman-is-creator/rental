@@ -7,7 +7,7 @@
   "actions": {
     "share": "Share",
     "shareFallback": "Copy link",
-    "copyCode": "Copy code",
+    "copyCode": "Copy",
     "copied": "Copied",
     "copyError": "Failed"
   },
@@ -25,7 +25,9 @@
     "aria": "Referral stats",
     "invited": "Invited",
     "active": "Active",
-    "earned": "Earned"
+    "earned": "Earned",
+    "legendInvited": "friends who entered your promo code during sign-up.",
+    "legendActive": "of those, the ones who finished registration and activated the welcome bonus."
   },
   "list": {
     "title": "Your invites"

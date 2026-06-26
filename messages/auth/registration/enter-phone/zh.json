@@ -8,6 +8,7 @@
   "surnamePlaceholder": "您的姓氏",
   "patronymicPlaceholder": "您的父称（选填）",
   "emailPlaceholder": "您的邮箱",
+  "promoCodePlaceholder": "邀请码（选填）",
   "legal": "使用应用即表示您同意<userAgreement>用户协议</userAgreement>和<privacyPolicy>隐私政策</privacyPolicy>",
   "docTitleUserAgreement": "用户协议",
   "docTitlePrivacyPolicy": "隐私政策",

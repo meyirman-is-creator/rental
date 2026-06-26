@@ -8,6 +8,7 @@
   "surnamePlaceholder": "Ваша фамилия",
   "patronymicPlaceholder": "Ваше отчество (не обязательно)",
   "emailPlaceholder": "Ваша почта",
+  "promoCodePlaceholder": "Промокод (необязательно)",
   "legal": "Используя приложение, вы соглашаетесь с <userAgreement>Пользовательским соглашением</userAgreement> и <privacyPolicy>Политикой конфиденциальности</privacyPolicy>",
   "docTitleUserAgreement": "Пользовательское соглашение",
   "docTitlePrivacyPolicy": "Политика конфиденциальности",
