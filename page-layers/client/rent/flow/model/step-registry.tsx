@@ -4,7 +4,9 @@ import type {
   RentalState,
 } from "@/entities/client/rent/flow";
 import { ContractStep } from "../ui/steps/contract-step";
-import { PhotoStep } from "../ui/steps/photo-step";
+import { SelfieStep } from "../ui/steps/selfie-step";
+import { ExteriorStep } from "../ui/steps/exterior-step";
+import { InteriorStep } from "../ui/steps/interior-step";
 import { GuideStep } from "../ui/steps/guide-step";
 import { SettleDebtStep } from "../ui/steps/settle-debt-step";
 import { CompleteStep } from "../ui/steps/complete-step";
@@ -30,29 +32,17 @@ export const STEP_REGISTRY: Record<RentalNextStep, ComponentType<StepProps>> = {
   "contract.main": (p) => (
     <ContractStep {...p} contractType="rental_main_contract" />
   ),
-  "photos.before.selfie": (p) => (
-    <PhotoStep {...p} phase="before" category="selfie" />
-  ),
-  "photos.before.exterior": (p) => (
-    <PhotoStep {...p} phase="before" category="exterior" />
-  ),
-  "photos.before.interior": (p) => (
-    <PhotoStep {...p} phase="before" category="interior" />
-  ),
+  "photos.before.selfie": (p) => <SelfieStep {...p} phase="before" />,
+  "photos.before.exterior": (p) => <ExteriorStep {...p} phase="before" />,
+  "photos.before.interior": (p) => <InteriorStep {...p} phase="before" />,
   "contract.handover": (p) => (
     <ContractStep {...p} contractType="appendix_7_1" />
   ),
   start: StartStep,
-  "photos.after.selfie": (p) => (
-    <PhotoStep {...p} phase="after" category="selfie" />
-  ),
-  "photos.after.interior": (p) => (
-    <PhotoStep {...p} phase="after" category="interior" />
-  ),
+  "photos.after.selfie": (p) => <SelfieStep {...p} phase="after" />,
+  "photos.after.interior": (p) => <InteriorStep {...p} phase="after" />,
   "guide.read": GuideStep,
-  "photos.after.exterior": (p) => (
-    <PhotoStep {...p} phase="after" category="exterior" />
-  ),
+  "photos.after.exterior": (p) => <ExteriorStep {...p} phase="after" />,
   "contract.return": (p) => (
     <ContractStep {...p} contractType="appendix_7_2" />
   ),

@@ -34,8 +34,14 @@
       "body": "Act text."
     },
     "agree": "I have read and agree to the contract terms",
-    "sign": "Sign",
-    "signing": "Signing…"
+    "open": "Open contract",
+    "sign": "Sign and continue",
+    "signing": "Signing…",
+    "viewer": {
+      "loading": "Loading contract…",
+      "done": "Done",
+      "close": "Close"
+    }
   },
   "photo": {
     "before": {
@@ -51,6 +57,13 @@
     "capture": "Take photo",
     "retake": "Retake",
     "uploading": "Uploading…",
+    "next": "Next",
+    "selfieTip": "Take a selfie holding your driver's license. Both face and document must be clearly visible.",
+    "reshootSelfie": "Retake selfie",
+    "reviewSelfieHint": "Make sure your face and the driver's license are sharp.",
+    "alreadyUploaded": "Selfie uploaded",
+    "stencilInstruction": "Align face and document with the frame",
+    "placeholder": "Photos will be taken via native camera or gallery.",
     "exterior": {
       "slots": {
         "front": "Front",
@@ -59,7 +72,20 @@
         "rear": "Rear",
         "rear-left": "Rear-left",
         "rear-right": "Rear-right"
-      }
+      },
+      "remaining": "{count} left"
+    },
+    "damages": {
+      "title": "Spotted damage?",
+      "hint": "Up to 6 extra photos — optional.",
+      "captureTitle": "Damage",
+      "addAria": "Add damage photo"
+    },
+    "damagesInterior": {
+      "title": "Spotted interior damage?",
+      "hint": "Up to 6 extra photos — optional.",
+      "captureTitle": "Interior damage",
+      "addAria": "Add interior damage photo"
     },
     "interior": {
       "slots": {
@@ -69,6 +95,13 @@
         "seat-rear-right": "Rear-right"
       }
     }
+  },
+  "myPhotos": {
+    "title": "My photos",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "photo": "Photo {current} of {total}"
   },
   "guide": {
     "title": "Ending the rental",
@@ -94,7 +127,9 @@
     "title": "Thank you!",
     "desc": "Rate the trip to help us improve.",
     "totalLabel": "Rental total",
-    "ratingLabel": "Rate 1 to 5",
+    "ratingLabel": "Rate the trip",
+    "like": "Liked",
+    "dislike": "Disliked",
     "commentLabel": "Comment (optional)",
     "submit": "Finish",
     "submitting": "Saving…"

@@ -1,1 +1,5 @@
-export { useBookClassic } from "./model/use-book-classic";
+export {
+  useBookClassic,
+  type ReserveError,
+  type ReserveErrorReason,
+} from "./model/use-book-classic";

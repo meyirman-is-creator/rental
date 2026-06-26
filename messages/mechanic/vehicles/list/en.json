@@ -22,6 +22,12 @@
     "drawRoute": "Route",
     "acceptInspection": "Accept inspection",
     "accepting": "Accepting…",
+    "acceptConfirm": {
+      "title": "Accept inspection?",
+      "description": "The vehicle will be assigned to you. Continue?",
+      "yes": "Yes, accept",
+      "no": "No"
+    },
     "speed": "{kmh} km/h",
     "renter": {
       "current": "Renter",

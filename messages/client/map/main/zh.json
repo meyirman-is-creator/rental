@@ -1,4 +1,31 @@
 {
+  "reserveError": {
+    "close": "关闭",
+    "topup": "充值",
+    "required": "需要",
+    "available": "余额",
+    "shortfall": "差额",
+    "insufficient_balance": {
+      "title": "余额不足",
+      "description": "您的钱包余额不足以预订此车辆。请充值后重试。"
+    },
+    "car_not_available": {
+      "title": "车辆已被预订",
+      "description": "已被其他人预订。请在地图上选择其他车辆。"
+    },
+    "car_belongs_to_owner": {
+      "title": "车辆归车主使用",
+      "description": "此车辆当前归车主使用,无法预订。"
+    },
+    "car_not_found": {
+      "title": "车辆不可用",
+      "description": "此车辆已不可预订。请刷新地图。"
+    },
+    "unknown": {
+      "title": "预订失败",
+      "description": "发生错误。请重试或联系客服。"
+    }
+  },
   "apiKeyNotFound": "未找到 Google Maps API Key",
   "closePanel": "关闭面板",
   "support": "客服",

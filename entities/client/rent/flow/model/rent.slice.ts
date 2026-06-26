@@ -21,10 +21,20 @@ const slice = createSlice({
   name: "clientRentV2",
   initialState,
   reducers: {
-    setRentState(state, action: PayloadAction<RentalState>) {
-      const data = action.payload;
-      state.byId[data.rental_id] = data;
-      state.errorById[data.rental_id] = null;
+    setRentState(
+      state,
+      action: PayloadAction<RentalState | { rentalId: string; data: RentalState }>,
+    ) {
+      const payload = action.payload;
+      const isWrapped = "rentalId" in payload && "data" in payload;
+      const data = isWrapped ? payload.data : payload;
+      const urlId = isWrapped ? payload.rentalId : data.rental_id;
+      state.byId[urlId] = data;
+      state.errorById[urlId] = null;
+      if (data.rental_id && data.rental_id !== urlId) {
+        state.byId[data.rental_id] = data;
+        state.errorById[data.rental_id] = null;
+      }
     },
     setRentPending(
       state,

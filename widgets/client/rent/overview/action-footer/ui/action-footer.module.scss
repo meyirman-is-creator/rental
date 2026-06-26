@@ -1,0 +1,85 @@
+// Дубль механиковского action-footer.
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -10px var(--accent-glow);
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-pressed);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    background: var(--accent-pressed);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+// Вторичная кнопка («Отменить»). Компактная, без glow, neutral surface.
+.secondary {
+  flex: 0 0 auto;
+  min-width: 112px;
+  height: 52px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid var(--line-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+
+  &:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}

@@ -27,6 +27,10 @@ export function serializeUserForCache(user: User): MeCacheData {
       ? user.lastInspection.id
       : null);
 
+  // Активная аренда — источник правды для ClientBottomNav. Fallback'а
+  // нет: либо есть, либо null.
+  const activeRentalId = user.activeRental?.id ?? null;
+
   return {
     schemaVersion: ME_CACHE_SCHEMA_VERSION,
     id: user.id,
@@ -43,6 +47,7 @@ export function serializeUserForCache(user: User): MeCacheData {
     earlyDocsBonusGranted: user.earlyDocsBonus.granted,
     earlyDocsBonusWindowExpired: user.earlyDocsBonus.windowExpired,
     activeInspectionId,
+    activeRentalId,
     // Профильные поля — `saveMeCache` сольёт их с prev-кэшем (включая
     // клиентские `kzDocumentsUploadMode/photosStep`), так что overwrite
     // безопасен и сохраняет orthogonal-state.

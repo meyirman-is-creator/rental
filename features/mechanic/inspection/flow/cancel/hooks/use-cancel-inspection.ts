@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { cancelInspection } from "@/entities/mechanic/inspection/flow";
+import { fetchMe } from "@/entities/auth/session";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { setInspectionState } from "@/entities/mechanic/inspection/flow";
 import { clearActiveInspectionCookie } from "@/entities/mechanic/inspection/shared/lib/active-inspection-cookie";
@@ -18,9 +19,19 @@ export function useCancelInspection(rentalId: string) {
       try {
         const fresh = await cancelInspection(rentalId, { reason });
         dispatch(setInspectionState(fresh));
-        // Снимаем cookie — иначе middleware на следующем переходе
-        // снова отправит механика в эту инспекцию.
+
+        // 1) Снимаем cookie `azv_me_cache` синхронно — иначе middleware
+        //    на следующем переходе снова отправит механика в только что
+        //    отменённую инспекцию.
         clearActiveInspectionCookie();
+
+        // 2) Дёргаем /user/me — Redux user обновится (activeInspection: null),
+        //    bottom-nav сразу перерисуется без активного осмотра.
+        //    `meCacheSyncMiddleware` на `fetchMe.fulfilled` перезапишет
+        //    cookie свежим снимком, поэтому SSR на следующем переходе
+        //    тоже увидит актуальное состояние.
+        await dispatch(fetchMe());
+
         return fresh;
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));

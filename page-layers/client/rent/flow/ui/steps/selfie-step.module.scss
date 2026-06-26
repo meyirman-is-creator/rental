@@ -1,0 +1,252 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.body {
+  padding: 20px;
+  padding-bottom: calc(290px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.desc {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.tip {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+:global([data-theme="dark"]) .tip {
+  color: var(--text-1);
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.55);
+}
+
+.illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--accent-tint);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.illustrationImg {
+  width: min(240px, 60vw);
+  height: auto;
+  display: block;
+}
+
+:global([data-theme="dark"]) .illustrationImg {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.captureBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -10px var(--accent-glow);
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-pressed);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    background: var(--accent-pressed);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.previewFrame {
+  width: min(360px, 72vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 2px solid var(--accent);
+  box-shadow: 0 12px 28px -16px var(--accent-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.previewImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.previewPlaceholder {
+  font-size: 13px;
+  color: var(--text-3);
+  text-align: center;
+  padding: 0 16px;
+}
+
+.previewHint {
+  font-size: 13px;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 320px;
+}
+
+.reshootBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-tint);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    background: var(--accent-tint);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.counter {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-3);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.err {
+  color: var(--danger);
+}
+
+@keyframes selfieBtnSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: selfieBtnSpin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2s;
+  }
+}
+
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}
+
+.viewerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.viewerImg {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}

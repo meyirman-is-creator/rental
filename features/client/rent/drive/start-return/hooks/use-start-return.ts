@@ -23,7 +23,7 @@ export function useStartReturn(rentalId: string) {
     dispatch(setRentPending({ rentalId, pending: true }));
     try {
       const fresh = await startReturn(rentalId);
-      dispatch(setRentState(fresh));
+      dispatch(setRentState({ rentalId, data: fresh }));
       return fresh;
     } catch (e) {
       const msg = e instanceof Error ? e.message : "start_return_failed";

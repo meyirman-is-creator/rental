@@ -1,14 +1,33 @@
 {
   "title": "预订",
+  "loadError": "无法加载租赁",
+  "fuel": "燃油",
+  "openPrice": "开门费",
+  "openIn2gis": "在2GIS中打开",
+  "waiting": {
+    "freeTitle": "免费等待",
+    "freeHint": "前 15 分钟免费",
+    "paidTitle": "付费等待",
+    "paidHint": "每分钟付费等待 {rate} ₸",
+    "balance": "余额",
+    "topup": "充值 {amount} ₸"
+  },
+  "status": {
+    "RESERVED": "已预订",
+    "IN_USE": "租赁中",
+    "COMPLETED": "已完成",
+    "CANCELLED": "已取消"
+  },
   "tariff": {
     "title": "费率",
     "type": {
-      "minutes": "分钟",
+      "minutes": "按分钟",
       "hours": "小时",
       "days": "天"
     },
     "basePrice": "基础价格",
-    "openFee": "开门费"
+    "openFee": "开门费",
+    "deliveryFee": "送车"
   },
   "money": {
     "title": "钱包",
@@ -16,11 +35,19 @@
     "bonusBalance": "积分"
   },
   "cta": {
-    "start": "取车",
+    "start": "开始租赁",
+    "cancel": "取消"
+  },
+  "startSheet": {
+    "title": "开始租赁",
+    "description": "开始租赁前请签署文件、自拍并检查车辆。请注意，签署文件后将无法取消租赁。",
+    "confirm": "继续",
     "cancel": "取消"
   },
   "cancelSheet": {
     "title": "取消预订?",
-    "confirm": "确认取消预订?"
+    "description": "取消预订需支付 2000 ₸。",
+    "confirm": "是",
+    "cancel": "否"
   }
 }

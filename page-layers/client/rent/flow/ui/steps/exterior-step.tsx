@@ -1,0 +1,549 @@
+"use client";
+
+import { useMemo, useRef, useState, type ChangeEvent } from "react";
+import Image from "next/image";
+import { Camera, Check, Loader2, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
+import type { PhotoPhase } from "@/entities/client/rent/flow";
+import { useRentOverviewData } from "@/entities/client/rent/overview";
+import { useSlotUpload } from "@/features/client/rent/flow/photos/use-slot-upload";
+import {
+  MyPhotosPanel,
+  PhotoViewer,
+  StepFooter,
+  type MyPhotoItem,
+} from "@/widgets/client/rent/flow";
+import { StencilOverlay } from "@/shared/ui/stencil-overlay";
+import { RetryImage } from "@/shared/ui/retry-image";
+import { getImageUrl } from "@/shared/utils/imageUtils";
+import type { StepProps } from "../../model/step-registry";
+import styles from "./exterior-step.module.scss";
+
+interface Props extends StepProps {
+  phase: PhotoPhase;
+}
+
+const SLOT_URL_RE = /\/slot_([a-z0-9_-]+?)_(\d+)\//;
+function extractSlot(url: string): { name: string; index: number } | null {
+  const m = url.replace(/\\/g, "/").match(SLOT_URL_RE);
+  if (!m) return null;
+  return { name: m[1], index: parseInt(m[2], 10) };
+}
+
+const BASE_SLOTS: Array<{ left: string; top: string; key: string }> = [
+  { key: "front", left: "50%", top: "8%" },
+  { key: "front-left", left: "12%", top: "30%" },
+  { key: "rear-left", left: "12%", top: "70%" },
+  { key: "rear", left: "50%", top: "92%" },
+  { key: "rear-right", left: "88%", top: "70%" },
+  { key: "front-right", left: "88%", top: "30%" },
+];
+
+const BASE_TOTAL = BASE_SLOTS.length;
+const DAMAGE_LIMIT = 6;
+
+export function ExteriorStep({
+  state,
+  rentalId,
+  phase,
+  onContinue,
+  progress,
+}: Props) {
+  const t = useTranslations("clientRentFlow");
+  const tPhoto = useTranslations("clientRentFlow.photo");
+  const tDamages = useTranslations("clientRentFlow.photo.damages");
+
+  const exteriorKey = phase === "before" ? "before_exterior" : "after_exterior";
+  const damageKey =
+    phase === "before" ? "before_damage_exterior" : "after_damage_exterior";
+
+  const checklist = state.checklist as unknown as Record<
+    string,
+    { have: number; need: number; ok: boolean; slots: string[] }
+  >;
+  const exteriorEntry = checklist[exteriorKey];
+  const damageEntry = checklist[damageKey];
+
+  const exteriorSlots = exteriorEntry?.slots ?? [];
+  const damageSlots = damageEntry?.slots ?? [];
+
+  const [localBaseDone, setLocalBaseDone] = useState<Set<string>>(new Set());
+  const [localDamageDone, setLocalDamageDone] = useState<Set<string>>(new Set());
+
+  const baseSlotSet = new Set<string>([...exteriorSlots, ...localBaseDone]);
+  const damageSlotSet = new Set<string>([...damageSlots, ...localDamageDone]);
+
+  const baseLegacyExtra = Math.max(
+    0,
+    Math.min(exteriorEntry?.have ?? 0, BASE_TOTAL) - baseSlotSet.size,
+  );
+  const damageLegacyExtra = Math.max(
+    0,
+    Math.min(damageEntry?.have ?? 0, DAMAGE_LIMIT) - damageSlotSet.size,
+  );
+
+  const baseDoneCount = Math.min(exteriorEntry?.have ?? 0, BASE_TOTAL);
+  const baseRemaining = Math.max(0, BASE_TOTAL - baseDoneCount);
+  const damageDone = Math.min(damageEntry?.have ?? 0, DAMAGE_LIMIT);
+  const damageRemaining = Math.max(0, DAMAGE_LIMIT - damageDone);
+
+  const title = t(`photo.${phase}.exterior.title`);
+
+  const { data: overview } = useRentOverviewData(rentalId);
+  const photos = useMemo(() => {
+    if (!overview) return [];
+    return phase === "before" ? overview.photos_before : overview.photos_after;
+  }, [overview, phase]);
+
+  const baseLabeledItems: MyPhotoItem[] = photos
+    .filter((p) => p.replace(/\\/g, "/").includes(`/client/${phase}/car/`))
+    .map((url) => {
+      const slot = extractSlot(url);
+      const label = slot
+        ? tPhoto(`exterior.slots.${slot.name}` as const)
+        : tPhoto("exterior.slots.front" as const);
+      return { url, label };
+    });
+
+  const damageLabeledItems: MyPhotoItem[] = photos
+    .filter((p) =>
+      p.replace(/\\/g, "/").includes(`/client/${phase}/damage_exterior/`),
+    )
+    .map((url, idx) => {
+      const slot = extractSlot(url);
+      const i = slot ? slot.index : idx + 1;
+      return { url, label: `${tDamages("captureTitle")} ${i}` };
+    });
+
+  const panelItems: MyPhotoItem[] = [...baseLabeledItems, ...damageLabeledItems];
+
+  const baseViewerItems = baseLabeledItems.map((it) => ({
+    url: getImageUrl(it.url) ?? "",
+    label: it.label,
+  }));
+  const damageViewerItems = damageLabeledItems.map((it) => ({
+    url: getImageUrl(it.url) ?? "",
+    label: it.label,
+  }));
+
+  const baseSlotIdxByKey = new Map<string, number>();
+  baseLabeledItems.forEach((it, i) => {
+    const slot = extractSlot(it.url);
+    if (slot) baseSlotIdxByKey.set(slot.name, i);
+  });
+
+  const [baseViewerIndex, setBaseViewerIndex] = useState<number | null>(null);
+  const [damageViewerIndex, setDamageViewerIndex] = useState<number | null>(
+    null,
+  );
+
+  const isBaseSlotDone = (i: number) => {
+    if (baseSlotSet.has(BASE_SLOTS[i].key)) return true;
+    if (baseLegacyExtra === 0) return false;
+    let freeBefore = 0;
+    for (let j = 0; j < i; j++) {
+      if (!baseSlotSet.has(BASE_SLOTS[j].key)) freeBefore++;
+    }
+    return freeBefore < baseLegacyExtra;
+  };
+  const isDamageSlotDone = (i: number) => {
+    if (damageSlotSet.has(`damage_${i + 1}`)) return true;
+    if (damageLegacyExtra === 0) return false;
+    let freeBefore = 0;
+    for (let j = 0; j < i; j++) {
+      if (!damageSlotSet.has(`damage_${j + 1}`)) freeBefore++;
+    }
+    return freeBefore < damageLegacyExtra;
+  };
+
+  const baseUpload = useSlotUpload({
+    rentalId,
+    phase,
+    category: "exterior",
+    remaining: baseRemaining,
+    photoTitle: title,
+  });
+  const damageUpload = useSlotUpload({
+    rentalId,
+    phase,
+    category: "damage_exterior",
+    remaining: damageRemaining,
+    photoTitle: tDamages("captureTitle"),
+  });
+
+  const error = baseUpload.error ?? damageUpload.error;
+  const activeStencil = baseUpload.activeStencil ?? damageUpload.activeStencil;
+
+  const fallbackInputRef = useRef<HTMLInputElement>(null);
+  const pendingSlotRef = useRef<
+    | { kind: "base" | "damage"; name: string; index: number; slotIndex: number }
+    | null
+  >(null);
+  const [activeAngle, setActiveAngle] = useState<string | null>(null);
+  const [loadingSlots, setLoadingSlots] = useState<Set<number>>(new Set());
+  const [loadingDamageSlots, setLoadingDamageSlots] = useState<Set<number>>(
+    new Set(),
+  );
+  const cameraBusyRef = useRef(false);
+
+  const addLoading = (kind: "base" | "damage", i: number) => {
+    if (kind === "base") {
+      setLoadingSlots((prev) => new Set(prev).add(i));
+    } else {
+      setLoadingDamageSlots((prev) => new Set(prev).add(i));
+    }
+  };
+  const removeLoading = (kind: "base" | "damage", i: number) => {
+    if (kind === "base") {
+      setLoadingSlots((prev) => {
+        const next = new Set(prev);
+        next.delete(i);
+        return next;
+      });
+    } else {
+      setLoadingDamageSlots((prev) => {
+        const next = new Set(prev);
+        next.delete(i);
+        return next;
+      });
+    }
+  };
+
+  const captureLabel = useMemo(() => {
+    if (!activeAngle) return title;
+    return `${title}: ${activeAngle}`;
+  }, [activeAngle, title]);
+
+  const fireBase = async (slotIndex: number) => {
+    if (cameraBusyRef.current) return;
+    if (isBaseSlotDone(slotIndex)) return;
+    if (loadingSlots.has(slotIndex)) return;
+
+    const slot = BASE_SLOTS[slotIndex];
+    const slotPayload = { name: slot.key, index: slotIndex + 1 };
+
+    setActiveAngle(tPhoto(`exterior.slots.${slot.key}` as const));
+    addLoading("base", slotIndex);
+    cameraBusyRef.current = true;
+    pendingSlotRef.current = {
+      kind: "base",
+      name: slot.key,
+      index: slotPayload.index,
+      slotIndex,
+    };
+
+    const cap = await baseUpload.captureOnly({ count: 1 });
+    setActiveAngle(null);
+    cameraBusyRef.current = false;
+
+    if (cap.kind === "fallback") {
+      fallbackInputRef.current?.click();
+      return;
+    }
+    if (cap.kind === "empty") {
+      removeLoading("base", slotIndex);
+      pendingSlotRef.current = null;
+      return;
+    }
+
+    void baseUpload
+      .pushFiles(cap.files, slotPayload)
+      .then((ok) => {
+        if (ok) setLocalBaseDone((prev) => new Set(prev).add(slot.key));
+      })
+      .finally(() => {
+        removeLoading("base", slotIndex);
+        if (pendingSlotRef.current?.slotIndex === slotIndex) {
+          pendingSlotRef.current = null;
+        }
+      });
+  };
+
+  const fireDamage = async () => {
+    if (cameraBusyRef.current) return;
+    if (damageDone >= DAMAGE_LIMIT) return;
+    const slotIndex = damageDone;
+    if (loadingDamageSlots.has(slotIndex)) return;
+
+    const damageNumber = damageDone + 1;
+    const slotName = `damage_${damageNumber}`;
+    const slotPayload = { name: slotName, index: damageNumber };
+
+    setActiveAngle(tDamages("captureTitle"));
+    addLoading("damage", slotIndex);
+    cameraBusyRef.current = true;
+    pendingSlotRef.current = {
+      kind: "damage",
+      name: slotName,
+      index: damageNumber,
+      slotIndex,
+    };
+
+    const cap = await damageUpload.captureOnly({ count: 1 });
+    setActiveAngle(null);
+    cameraBusyRef.current = false;
+
+    if (cap.kind === "fallback") {
+      fallbackInputRef.current?.click();
+      return;
+    }
+    if (cap.kind === "empty") {
+      removeLoading("damage", slotIndex);
+      pendingSlotRef.current = null;
+      return;
+    }
+
+    void damageUpload
+      .pushFiles(cap.files, slotPayload)
+      .then((ok) => {
+        if (ok) setLocalDamageDone((prev) => new Set(prev).add(slotName));
+      })
+      .finally(() => {
+        removeLoading("damage", slotIndex);
+        if (pendingSlotRef.current?.slotIndex === slotIndex) {
+          pendingSlotRef.current = null;
+        }
+      });
+  };
+
+  const handleFallbackChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    const picked = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    const pendingSlot = pendingSlotRef.current;
+    pendingSlotRef.current = null;
+    cameraBusyRef.current = false;
+
+    if (!pendingSlot) return;
+    if (!picked.length) {
+      removeLoading(pendingSlot.kind, pendingSlot.slotIndex);
+      return;
+    }
+
+    const slotPayload = { name: pendingSlot.name, index: pendingSlot.index };
+    const targetUpload = pendingSlot.kind === "base" ? baseUpload : damageUpload;
+
+    void targetUpload
+      .pushFiles([picked[0]], slotPayload)
+      .then((ok) => {
+        if (ok) {
+          if (pendingSlot.kind === "base") {
+            setLocalBaseDone((prev) => new Set(prev).add(pendingSlot.name));
+          } else {
+            setLocalDamageDone((prev) => new Set(prev).add(pendingSlot.name));
+          }
+        }
+      })
+      .finally(() => {
+        removeLoading(pendingSlot.kind, pendingSlot.slotIndex);
+      });
+  };
+
+  const primaryLabel =
+    baseRemaining > 0
+      ? tPhoto("exterior.remaining", { count: baseRemaining })
+      : t("photo.next");
+  const primaryDisabled = baseRemaining > 0 || !exteriorEntry?.ok;
+
+  return (
+    <div className={styles.wrap} data-scroll-container>
+      <MyPhotosPanel items={panelItems} />
+
+      <div className={styles.body}>
+        <div className={styles.header}>
+          <h1 className={styles.title}>{title}</h1>
+          <p className={styles.desc}>{t(`photo.${phase}.exterior.desc`)}</p>
+        </div>
+
+        <div className={styles.carCard}>
+          <Image
+            src="/pipeline/car_exterior.png"
+            alt=""
+            width={680}
+            height={1000}
+            priority
+            className={styles.carImg}
+          />
+          {BASE_SLOTS.map((slot, i) => {
+            const done = isBaseSlotDone(i);
+            const isLoading = loadingSlots.has(i);
+            const photoIdx = baseSlotIdxByKey.get(slot.key);
+            const photoUrl =
+              photoIdx !== undefined ? baseViewerItems[photoIdx]?.url : null;
+
+            const stateCls = isLoading
+              ? styles.slotLoading
+              : done && photoUrl
+                ? styles.slotThumb
+                : done
+                  ? styles.slotDone
+                  : styles.slotEmpty;
+            const onClick = () => {
+              if (done && photoIdx !== undefined && photoUrl) {
+                setBaseViewerIndex(photoIdx);
+              } else {
+                void fireBase(i);
+              }
+            };
+            return (
+              <button
+                key={slot.key}
+                type="button"
+                className={`${styles.slot} ${stateCls}`}
+                style={{ left: slot.left, top: slot.top }}
+                onClick={onClick}
+                disabled={isLoading || (done && !photoUrl)}
+                aria-label={`${i + 1}. ${tPhoto(`exterior.slots.${slot.key}` as const)}`}
+                aria-busy={isLoading || undefined}
+              >
+                {isLoading ? (
+                  <Loader2
+                    size={20}
+                    strokeWidth={2.5}
+                    aria-hidden
+                    className={styles.spin}
+                  />
+                ) : done && photoUrl ? (
+                  <>
+                    <Check
+                      size={20}
+                      strokeWidth={2.5}
+                      aria-hidden
+                      className={styles.slotThumbCheck}
+                    />
+                    <RetryImage
+                      src={photoUrl}
+                      className={styles.slotThumbImg}
+                      onFinalError={(e) => {
+                        e.currentTarget.parentElement?.classList.add(
+                          styles.slotThumbBroken,
+                        );
+                      }}
+                    />
+                  </>
+                ) : done ? (
+                  <Check size={20} strokeWidth={2.5} aria-hidden />
+                ) : (
+                  <>
+                    <Camera size={20} strokeWidth={2} aria-hidden />
+                    <span className={styles.slotNum} aria-hidden>
+                      {i + 1}
+                    </span>
+                  </>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <section className={styles.damages}>
+          <div className={styles.damagesHead}>
+            <div className={styles.damagesText}>
+              <h3 className={styles.damagesTitle}>{tDamages("title")}</h3>
+              <p className={styles.damagesHint}>{tDamages("hint")}</p>
+            </div>
+            <span className={styles.damagesCounter}>
+              {damageDone} / {DAMAGE_LIMIT}
+            </span>
+          </div>
+
+          <div className={styles.damagesRow}>
+            {Array.from({ length: DAMAGE_LIMIT }).map((_, i) => {
+              const done = isDamageSlotDone(i);
+              if (done) {
+                const item = damageViewerItems[i];
+                const photoUrl = item?.url;
+                if (!photoUrl) {
+                  return <div key={i} className={styles.damageDone} aria-hidden />;
+                }
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={styles.damageThumb}
+                    onClick={() => setDamageViewerIndex(i)}
+                    aria-label={`${tDamages("captureTitle")} ${i + 1}`}
+                  >
+                    <RetryImage
+                      src={photoUrl}
+                      className={styles.damageThumbImg}
+                      loading="lazy"
+                      onFinalError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </button>
+                );
+              }
+              if (i === damageDone) {
+                const isLoading = loadingDamageSlots.has(i);
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
+                    onClick={() => void fireDamage()}
+                    disabled={isLoading}
+                    aria-label={tDamages("addAria")}
+                    aria-busy={isLoading || undefined}
+                  >
+                    {isLoading ? (
+                      <Loader2
+                        size={22}
+                        strokeWidth={2}
+                        aria-hidden
+                        className={styles.spin}
+                      />
+                    ) : (
+                      <Plus size={22} strokeWidth={2} aria-hidden />
+                    )}
+                  </button>
+                );
+              }
+              return <div key={i} className={styles.damageSlot} aria-hidden />;
+            })}
+          </div>
+        </section>
+      </div>
+
+      <StepFooter
+        primaryLabel={primaryLabel}
+        onPrimary={onContinue}
+        primaryDisabled={primaryDisabled}
+        progress={progress ?? undefined}
+        hint={error ? <span className={styles.err}>{error}</span> : null}
+      />
+
+      <input
+        ref={fallbackInputRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className={styles.hiddenInput}
+        onChange={handleFallbackChange}
+      />
+
+      <StencilOverlay
+        stencil={activeStencil}
+        visible={!!activeStencil}
+        instruction={captureLabel}
+      />
+
+      {baseViewerIndex !== null ? (
+        <PhotoViewer
+          items={baseViewerItems}
+          index={baseViewerIndex}
+          onClose={() => setBaseViewerIndex(null)}
+          onIndexChange={setBaseViewerIndex}
+        />
+      ) : null}
+      {damageViewerIndex !== null ? (
+        <PhotoViewer
+          items={damageViewerItems}
+          index={damageViewerIndex}
+          onClose={() => setDamageViewerIndex(null)}
+          onIndexChange={setDamageViewerIndex}
+        />
+      ) : null}
+    </div>
+  );
+}

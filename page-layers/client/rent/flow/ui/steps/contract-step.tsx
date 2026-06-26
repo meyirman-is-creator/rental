@@ -1,46 +1,92 @@
 "use client";
 
 import { useState } from "react";
+import { FileText } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
 import type { ContractType } from "@/entities/client/rent/flow";
+import { useRentOverviewData } from "@/entities/client/rent/overview";
 import { useSignRentContract } from "@/features/client/rent/flow/sign/use-sign-contract";
+import { ContractViewer } from "@/features/client/rent/flow/sign/ui";
+import type {
+  ContractCarData,
+  ContractRenterData,
+} from "@/features/client/rent/flow/sign/lib";
+import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
-import styles from "./step.module.scss";
+import styles from "./contract-step.module.scss";
 
 interface Props extends StepProps {
   contractType: ContractType;
 }
 
-// Шаг подписи договора. В CP8 — упрощённая разметка без HTML-viewer'а
-// шаблона: чекбокс согласия + кнопка «Подписать». ContractViewer с
-// HTML-шаблоном из /public/docs/html/ — CP10 (отдельный widget).
-//
-// После подписи бэк возвращает свежий state с обновлённым next_step.
-// Для appendix_7_1 — авто-старт; для appendix_7_2 — финализация.
-export function ContractStep({ contractType, onContinue, rentalId }: Props) {
+export function ContractStep({
+  contractType,
+  onContinue,
+  rentalId,
+  progress,
+}: Props) {
   const t = useTranslations("clientRentFlow");
   const { run, pending, error } = useSignRentContract(rentalId);
+  const { data: overview } = useRentOverviewData(rentalId);
+  const user = useAppSelector(selectUser);
+  const [open, setOpen] = useState(false);
   const [agreed, setAgreed] = useState(false);
 
   const onSign = async () => {
+    if (!agreed) return;
     await run(contractType);
     onContinue();
   };
 
-  return (
-    <div className={styles.wrap}>
-      <header>
-        <h1 className={styles.title}>
-          {t(`contract.${contractType}.title`)}
-        </h1>
-        <p className={styles.desc}>{t(`contract.${contractType}.desc`)}</p>
-      </header>
+  const title = t(`contract.${contractType}.title`);
 
-      <section className={styles.card}>
-        <div className={styles.docPreview}>
-          {t(`contract.${contractType}.body`)}
+  const car: ContractCarData | null = overview?.car
+    ? {
+        id: overview.car.id,
+        name: overview.car.name,
+        plateNumber: overview.car.plate_number,
+        year: overview.car.year,
+        bodyType: overview.car.body_type,
+        vin: overview.car.vin,
+        color: overview.car.color,
+        insurancePolicyNumber: null,
+      }
+    : null;
+
+  const renter: ContractRenterData | null = user
+    ? {
+        id: user.id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        middleName: user.middleName,
+        phoneNumber: user.phone,
+        digitalSignature: user.digitalSignature,
+      }
+    : null;
+
+  return (
+    <div className={styles.wrap} data-scroll-container>
+      <div className={styles.body}>
+        <div className={styles.docCard}>
+          <div className={styles.icon}>
+            <FileText size={28} aria-hidden />
+          </div>
+          <h2 className={styles.title}>{title}</h2>
+          <p className={styles.desc}>{t(`contract.${contractType}.desc`)}</p>
         </div>
-        <label className={styles.checkboxRow}>
+
+        <button
+          type="button"
+          className={styles.openBtn}
+          onClick={() => setOpen(true)}
+        >
+          <FileText size={18} aria-hidden />
+          <span>{t("contract.open")}</span>
+        </button>
+
+        <label className={styles.check}>
           <input
             type="checkbox"
             checked={agreed}
@@ -48,19 +94,26 @@ export function ContractStep({ contractType, onContinue, rentalId }: Props) {
           />
           <span>{t("contract.agree")}</span>
         </label>
-        {error && <p className={styles.err}>{error}</p>}
-      </section>
-
-      <div className={styles.footer}>
-        <button
-          type="button"
-          className={styles.primary}
-          onClick={onSign}
-          disabled={!agreed || pending}
-        >
-          {pending ? t("contract.signing") : t("contract.sign")}
-        </button>
       </div>
+
+      <StepFooter
+        primaryLabel={pending ? t("contract.signing") : t("contract.sign")}
+        onPrimary={onSign}
+        primaryDisabled={!agreed}
+        primaryLoading={pending}
+        progress={progress ?? undefined}
+        hint={error ? <span className={styles.err}>{error}</span> : null}
+      />
+
+      <ContractViewer
+        open={open}
+        contractType={contractType}
+        title={title}
+        onClose={() => setOpen(false)}
+        car={car}
+        renter={renter}
+        rentalId={rentalId}
+      />
     </div>
   );
 }

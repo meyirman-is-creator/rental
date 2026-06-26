@@ -32,7 +32,18 @@
     "openOnMap": "在地图上显示",
     "startInspection": "接受检查",
     "carLocation": "车辆位置",
-    "openIn2gis": "2GIS"
+    "openIn2gis": "2GIS",
+    "acceptConfirm": {
+      "title": "接受检查?",
+      "description": "车辆将分配给您。继续?",
+      "yes": "是，接受",
+      "no": "否"
+    },
+    "requiresInspectionCta": {
+      "title": "接受检查",
+      "subtitle": "车辆正在等待机械师。点击接管。",
+      "busy": "您已有正在进行的检查"
+    }
   },
   "inspection": {
     "title": "检查",

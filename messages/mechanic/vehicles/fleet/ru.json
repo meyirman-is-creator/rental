@@ -32,7 +32,18 @@
     "openOnMap": "Показать на карте",
     "startInspection": "Принять на осмотр",
     "carLocation": "Точка авто",
-    "openIn2gis": "2ГИС"
+    "openIn2gis": "2ГИС",
+    "acceptConfirm": {
+      "title": "Принять осмотр?",
+      "description": "Машина закрепится за вами. Продолжить?",
+      "yes": "Да, принять",
+      "no": "Нет"
+    },
+    "requiresInspectionCta": {
+      "title": "Принять на осмотр",
+      "subtitle": "Машина ждёт механика. Тапните, чтобы взять.",
+      "busy": "У вас уже есть активный осмотр"
+    }
   },
   "inspection": {
     "title": "Осмотр",

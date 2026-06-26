@@ -9,6 +9,8 @@ import type {
   UserLastChatMessage,
   UserLastInspection,
   UserLastInspectionStatus,
+  UserActiveRental,
+  UserActiveRentalStatus,
   UserLastTransaction,
   UserLastTrip,
 } from "../model/types";
@@ -197,6 +199,7 @@ export function mapUserMePayload(raw: Record<string, any>): User {
     lastInspectionEndAt: str(raw.last_inspection_end_at),
     lastInspection: mapLastInspection(raw.last_inspection),
     activeInspection: mapLastInspection(raw.active_inspection),
+    activeRental: mapActiveRental(raw.active_rental),
     lastChatMessage: mapLastChatMessage(raw.last_chat_message),
     application: mapApplicationSnapshot(raw.application),
     guarantor: mapGuarantorSummary(raw.guarantor),
@@ -327,6 +330,39 @@ function mapLastTrip(raw: unknown): UserLastTrip | null {
   };
 }
 
+// Маппинг `active_rental` из /user/me — симметрично mapLastInspection.
+// Бэк отдаёт rental_status в lowercase (`reserved`/`in_use`/...),
+// нормализуем в верхний регистр для совместимости с фронтовым enum.
+function mapActiveRental(raw: unknown): UserActiveRental | null {
+  if (raw == null || typeof raw !== "object") return null;
+  const r = raw as Record<string, any>;
+  const id = str(r.id);
+  if (!id) return null;
+
+  const statusRaw = String(r.rental_status ?? r.status ?? "").toUpperCase();
+  const ALLOWED: UserActiveRentalStatus[] = [
+    "RESERVED",
+    "IN_USE",
+    "DELIVERING",
+    "DELIVERING_IN_PROGRESS",
+    "DELIVERY_RESERVED",
+    "SCHEDULED",
+  ];
+  const status: UserActiveRentalStatus =
+    (ALLOWED as string[]).includes(statusRaw)
+      ? (statusRaw as UserActiveRentalStatus)
+      : "RESERVED";
+
+  return {
+    id,
+    status,
+    startedAt: str(r.started_at),
+    carName: str(r.car_name),
+    carPlateNumber: str(r.car_plate_number),
+    carPhotoUrl: str(r.car_photo_url),
+  };
+}
+
 function mapLastInspection(raw: unknown): UserLastInspection | null {
   if (raw == null || typeof raw !== "object") return null;
   const r = raw as Record<string, any>;
@@ -433,7 +469,9 @@ export function mapUserMeToRegistrationInfo(
  * (там копия константы), а внутри клиентского кода используем эту.
  * При бампе на стороне middleware — менять и здесь.
  */
-export const ME_CACHE_SCHEMA_VERSION = 4;
+// v5: добавлено поле `activeRentalId` (активная аренда клиента).
+// Legacy-кэши без него инвалидируются → middleware форсит fetchMe.
+export const ME_CACHE_SCHEMA_VERSION = 5;
 
 /** Minimal профиля для Next.js middleware cookie + redirects. */
 export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
@@ -465,6 +503,12 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
    * CANCELLED не считаются активными.
    */
   activeInspectionId: string | null;
+  /**
+   * Активная аренда клиента (RESERVED/IN_USE/DELIVERING/SCHEDULED).
+   * Middleware редиректит на /client/rent/{id} симметрично
+   * activeInspectionId для механика.
+   */
+  activeRentalId: string | null;
 } {
   const u = mapUserMePayload(raw);
   const lastTx = raw?.last_transaction;
@@ -485,6 +529,10 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
       u.lastInspection.status === "IN_USE")
       ? u.lastInspection.id
       : null);
+  // active_rental — единственный источник правды для активной аренды
+  // клиента, без эвристик / fallback'ов (бэк уже фильтрует по
+  // end_time IS NULL и нужным rental_status'ам).
+  const activeRentalId = u.activeRental?.id ?? null;
   return {
     schemaVersion: ME_CACHE_SCHEMA_VERSION,
     id: u.id,
@@ -501,5 +549,6 @@ export function mapUserMeToMiddlewareMe(raw: Record<string, any>): {
     earlyDocsBonusGranted: bonus.granted,
     earlyDocsBonusWindowExpired: bonus.windowExpired,
     activeInspectionId,
+    activeRentalId,
   };
 }

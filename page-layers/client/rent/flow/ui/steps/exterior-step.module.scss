@@ -1,0 +1,355 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+  color: var(--text-1);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.body {
+  padding: 16px 20px 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.desc {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.carCard {
+  position: relative;
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+:global([data-theme="dark"]) .carCard {
+  background: var(--surface);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.carImg {
+  width: 100%;
+  height: auto;
+  max-width: 320px;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+:global([data-theme="dark"]) .carImg {
+  filter: brightness(0.92) contrast(1.05);
+}
+
+.slot {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 14px -4px rgba(10, 10, 10, 0.35);
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  z-index: 2;
+}
+
+.slot:active:not(:disabled) {
+  transform: translate(-50%, -50%) scale(0.94);
+}
+
+.slotEmpty {
+  background: #1a1a1a;
+  color: #ffffff;
+}
+
+:global([data-theme="dark"]) .slotEmpty {
+  background: #fafafa;
+  color: #0a0a0a;
+}
+
+.slotDone {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 6px 18px -6px var(--accent-glow);
+  cursor: default;
+}
+
+.slotLoading {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--bg);
+  box-shadow:
+    0 0 0 4px var(--accent-tint),
+    0 6px 18px -6px var(--accent-glow);
+  cursor: wait;
+}
+
+:global([data-theme="dark"]) .slotLoading {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 4px rgba(241, 124, 23, 0.35),
+    0 6px 18px -6px var(--accent-glow);
+}
+
+@keyframes exteriorSlotSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: exteriorSlotSpin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2s;
+  }
+}
+
+.slotNum {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg);
+  box-shadow: 0 2px 6px -2px var(--accent-glow);
+  pointer-events: none;
+}
+
+.slotThumb {
+  position: absolute;
+  padding: 0;
+  background: var(--accent);
+  color: #ffffff;
+  border: 2px solid var(--bg);
+  box-shadow: 0 6px 18px -6px var(--accent-glow);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.slotThumbCheck {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.slotThumbImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  z-index: 2;
+}
+
+.slotThumbBroken {
+  box-shadow:
+    0 0 0 2px var(--accent-tint),
+    0 6px 18px -6px var(--accent-glow);
+}
+
+.damages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+:global([data-theme="dark"]) .damages {
+  background: var(--surface);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.damagesHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.damagesText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.damagesTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+
+.damagesHint {
+  font-size: 12px;
+  color: var(--text-3);
+  margin: 0;
+}
+
+.damagesCounter {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.damagesRow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.damageAdd {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: transparent;
+  border: 2px dashed var(--line-3);
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-tint);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.96);
+    background: var(--accent-tint);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.damageAddLoading {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent);
+  cursor: wait;
+  opacity: 1;
+}
+
+.damageDone {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: var(--accent);
+  box-shadow: 0 6px 16px -8px var(--accent-glow);
+}
+
+.damageThumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  background: var(--accent);
+  cursor: pointer;
+  display: block;
+  box-shadow: 0 4px 12px -6px var(--accent-glow);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover { box-shadow: 0 8px 18px -6px var(--accent-glow); }
+  &:active { transform: scale(0.96); }
+}
+
+.damageThumbImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.damageSlot {
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background: var(--surface-3);
+  opacity: 0.6;
+}
+
+:global([data-theme="dark"]) .damageSlot {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.err {
+  color: var(--danger);
+}
+
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+}

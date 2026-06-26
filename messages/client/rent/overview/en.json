@@ -1,14 +1,33 @@
 {
   "title": "Reservation",
+  "loadError": "Failed to load rental",
+  "fuel": "Fuel",
+  "openPrice": "Open fee",
+  "openIn2gis": "Open in 2GIS",
+  "waiting": {
+    "freeTitle": "Free waiting",
+    "freeHint": "First 15 minutes are free",
+    "paidTitle": "Paid waiting",
+    "paidHint": "{rate} ₸ for each minute of paid waiting",
+    "balance": "Balance",
+    "topup": "Top up by {amount} ₸"
+  },
+  "status": {
+    "RESERVED": "Reserved",
+    "IN_USE": "In rental",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled"
+  },
   "tariff": {
     "title": "Tariff",
     "type": {
-      "minutes": "Minutes",
+      "minutes": "Per minute",
       "hours": "Hours",
       "days": "Days"
     },
     "basePrice": "Base price",
-    "openFee": "Open fee"
+    "openFee": "Open fee",
+    "deliveryFee": "Delivery"
   },
   "money": {
     "title": "Wallet",
@@ -16,11 +35,19 @@
     "bonusBalance": "Bonuses"
   },
   "cta": {
-    "start": "Pick up the car",
+    "start": "Start rental",
+    "cancel": "Cancel"
+  },
+  "startSheet": {
+    "title": "Start rental",
+    "description": "Before starting the rental, please sign the documents, take a selfie and inspect the car. Note that after signing the document you will not be able to cancel the rental.",
+    "confirm": "Continue",
     "cancel": "Cancel"
   },
   "cancelSheet": {
     "title": "Cancel reservation?",
-    "confirm": "Cancel reservation?"
+    "description": "Cancelling a reservation costs 2000 ₸.",
+    "confirm": "Yes",
+    "cancel": "No"
   }
 }

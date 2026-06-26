@@ -23,7 +23,7 @@ export function useAckRentGuide(rentalId: string) {
     dispatch(setRentPending({ rentalId, pending: true }));
     try {
       const fresh = await ackRentGuide(rentalId);
-      dispatch(setRentState(fresh));
+      dispatch(setRentState({ rentalId, data: fresh }));
       return fresh;
     } catch (e) {
       const msg = e instanceof Error ? e.message : "ack_failed";

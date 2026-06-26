@@ -62,6 +62,14 @@ interface MeData {
    * — middleware и так уже фетчит me.
    */
   activeInspectionId: string | null;
+  /**
+   * SID активной аренды клиента (RESERVED / IN_USE / DELIVERING /
+   * DELIVERY_RESERVED / DELIVERING_IN_PROGRESS / SCHEDULED) или null.
+   * Берётся из me.active_rental — симметрично activeInspectionId для
+   * механика. Используется для редиректа клиента на
+   * /client/rent/{id}, чтобы он не «потерял» текущую аренду.
+   */
+  activeRentalId: string | null;
 }
 
 /**
@@ -214,6 +222,26 @@ function isInspectionAllowlistPath(pathname: string): boolean {
   );
 }
 
+/**
+ * Allowlist для клиента с активной арендой: пути, куда можно ходить
+ * даже когда `activeRentalId != null`. Wallet нужен для пополнения
+ * при insufficient_balance; menu/chat/notifications/profile/terms —
+ * критичные «всегда-доступные»; vehicles/list и vehicles/map оставлены,
+ * чтобы клиент мог посмотреть другие машины, не теряя текущую аренду.
+ */
+function isRentAllowlistPath(pathname: string): boolean {
+  return (
+    pathname.startsWith("/client/wallet") ||
+    pathname.startsWith("/client/menu") ||
+    pathname.startsWith("/client/chat") ||
+    pathname.startsWith("/client/notifications") ||
+    pathname.startsWith("/client/profile") ||
+    pathname.startsWith("/client/terms") ||
+    pathname.startsWith("/client/vehicles/list") ||
+    pathname.startsWith("/client/vehicles/map")
+  );
+}
+
 function makeResponse(
   request: NextRequest,
   redirectTo: string | null,
@@ -289,6 +317,7 @@ export async function middleware(request: NextRequest) {
     me != null &&
     "earlyDocsBonusGranted" in me &&
     "activeInspectionId" in me &&
+    "activeRentalId" in me &&
     "schemaVersion" in me &&
     me.schemaVersion === ME_CACHE_SCHEMA_VERSION;
 
@@ -414,6 +443,21 @@ export async function middleware(request: NextRequest) {
     const target = `/mechanic/inspection/${me.activeInspectionId}`;
     const onTarget = pathname === target || pathname.startsWith(`${target}/`);
     const onAllowlist = isInspectionAllowlistPath(pathname);
+    if (!onTarget && !onAllowlist && !pathname.startsWith("/auth")) {
+      return makeResponse(request, target, meForCookie);
+    }
+  }
+
+  // Активная аренда клиента — симметрично активному осмотру механика.
+  // Если у пользователя-клиента есть `activeRentalId`, направляем его
+  // на `/client/rent/{id}` (status-router сам отрисует Overview/Drive
+  // в зависимости от status). Allowlist пускает кошелёк, меню, чат,
+  // профиль, уведомления, список и карту машин — чтобы клиент мог
+  // пополнить баланс / посмотреть другие машины, не теряя аренду.
+  if (!isMechanicAreaRole(me.role) && me.activeRentalId) {
+    const target = `/client/rent/${me.activeRentalId}`;
+    const onTarget = pathname === target || pathname.startsWith(`${target}/`);
+    const onAllowlist = isRentAllowlistPath(pathname);
     if (!onTarget && !onAllowlist && !pathname.startsWith("/auth")) {
       return makeResponse(request, target, meForCookie);
     }

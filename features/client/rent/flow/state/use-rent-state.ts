@@ -29,7 +29,7 @@ export function useRentState(rentalId: string) {
     getRentState(rentalId)
       .then((fresh) => {
         if (cancelled) return;
-        dispatch(setRentState(fresh));
+        dispatch(setRentState({ rentalId, data: fresh }));
       })
       .catch((e: unknown) => {
         if (cancelled) return;

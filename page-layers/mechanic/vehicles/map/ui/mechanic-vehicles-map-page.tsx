@@ -72,7 +72,20 @@ export function MechanicVehiclesMapPage() {
   const { setHeader } = useMechanicAppHeader();
 
   const user = useAppSelector(selectUser);
-  const viewerRole = useAppSelector(selectFleetViewerRole) ?? user?.role ?? null;
+  // viewerRole может прийти из двух источников с разным регистром:
+  //   1) selectFleetViewerRole — поле `viewer_role` из ответа
+  //      `/mechanic/fleet`; бэк отдаёт в верхнем регистре в WS-снимках,
+  //      но в REST-ответе наблюдается нижний регистр.
+  //   2) user.role из `/auth/me` — `"mechanic"` (lowercase).
+  // Раньше делали `?? user.role.toUpperCase()` — но `??` срабатывал
+  // только при `null/undefined`, а `selectFleetViewerRole` возвращал
+  // `"mechanic"` (truthy) и проваливал условие. Теперь явно норму-
+  // ализуем оба источника к верхнему регистру.
+  const rawViewerRole =
+    useAppSelector(selectFleetViewerRole) ?? user?.role ?? null;
+  const viewerRole = rawViewerRole
+    ? (String(rawViewerRole).toUpperCase() as typeof rawViewerRole)
+    : null;
 
   const vehicles = useAppSelector(selectFleetVehicles);
   const selectedId = useAppSelector(selectSelectedMechanicVehicleId);
@@ -223,10 +236,18 @@ export function MechanicVehiclesMapPage() {
     return <div className={styles.error}>{t("apiKeyNotFound")}</div>;
   }
 
+  // Кнопка «Принять на осмотр» (CTA в body + sticky-footer) показывается
+  // для любой машины со статусом «Требует осмотра», просматриваемой
+  // механиком. Раньше дополнительно проверяли `!inspection?.inspectorId`
+  // — но это поле часто заполнено legacy-данными даже на PENDING'е
+  // (последний инспектор), из-за чего кнопка пряталась на машинах,
+  // которые реально ждут механика. Статус-канон `requires_inspection`
+  // — единственный авторитетный сигнал. `acceptDisabled` ниже отвечает
+  // за случай, когда у механика уже идёт собственный осмотр.
   const canStartInspection =
     viewerRole === "MECHANIC" &&
-    selectedVehicle?.underInspection === true &&
-    !selectedVehicle?.inspection?.inspectorId;
+    (selectedVehicle?.statusLabelKey === "requires_inspection" ||
+      selectedVehicle?.underInspection === true);
 
   // Accept-инспекции из bottom-sheet: тот же поток, что и в карточке
   // списка машин — после успеха pushает на /mechanic/inspection/{id}.

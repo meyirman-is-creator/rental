@@ -52,6 +52,10 @@ export interface RentalChecklist {
   guide_read: ChecklistFlagEntry;
   after_exterior: ChecklistCountEntry;
   contract_return: ChecklistFlagEntry;
+  before_damage_exterior: ChecklistCountEntry;
+  before_damage_interior: ChecklistCountEntry;
+  after_damage_exterior: ChecklistCountEntry;
+  after_damage_interior: ChecklistCountEntry;
 }
 
 export interface RentalMoney {
@@ -88,6 +92,11 @@ export type ContractType =
   | "appendix_7_2";
 
 export type PhotoPhase = "before" | "after";
-export type PhotoCategory = "selfie" | "exterior" | "interior";
+export type PhotoCategory =
+  | "selfie"
+  | "exterior"
+  | "interior"
+  | "damage_exterior"
+  | "damage_interior";
 
 export type RentalType = "minutes" | "hours" | "days";

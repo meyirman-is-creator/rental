@@ -32,7 +32,18 @@
     "openOnMap": "Show on map",
     "startInspection": "Accept for inspection",
     "carLocation": "Car location",
-    "openIn2gis": "2GIS"
+    "openIn2gis": "2GIS",
+    "acceptConfirm": {
+      "title": "Accept inspection?",
+      "description": "The vehicle will be assigned to you. Continue?",
+      "yes": "Yes, accept",
+      "no": "No"
+    },
+    "requiresInspectionCta": {
+      "title": "Accept for inspection",
+      "subtitle": "The car is waiting for a mechanic. Tap to take it.",
+      "busy": "You already have an active inspection"
+    }
   },
   "inspection": {
     "title": "Inspection",

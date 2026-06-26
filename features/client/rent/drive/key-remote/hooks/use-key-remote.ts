@@ -53,7 +53,7 @@ export function useKeyRemote(rentalId: string, telemetry: RentTelemetry | null) 
       dispatch(setRentPending({ rentalId, pending: true }));
       try {
         const fresh = await sendRentCommand(rentalId, command);
-        dispatch(setRentState(fresh));
+        dispatch(setRentState({ rentalId, data: fresh }));
         return fresh;
       } catch (e) {
         setOptimisticLocked(previous);

@@ -1,6 +1,7 @@
 export type {
   RentTariff,
   RentCar,
+  RentCarPrices,
   RentCoords,
   RentalOverview,
   CalculatorBody,

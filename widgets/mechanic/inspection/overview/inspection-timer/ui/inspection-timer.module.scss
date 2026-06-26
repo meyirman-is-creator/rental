@@ -9,6 +9,9 @@
   flex-direction: column;
   gap: 8px;
   padding: 14px;
+  // 16px горизонтальный отступ от краёв родителя — карточка таймера
+  // визуально «вписана» в виде вставки, а не идёт от края до края.
+  margin: 0 16px;
   background: var(--surface-2);
   border-radius: 14px;
 }

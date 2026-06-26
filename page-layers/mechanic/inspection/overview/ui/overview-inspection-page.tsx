@@ -31,6 +31,7 @@ export function OverviewInspectionPage({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("mechanicInspectionOverview");
   const tFlow = useTranslations("mechanicInspectionFlow");
+
   const {
     status,
     nextStep,

@@ -86,6 +86,15 @@ export interface User {
    * lastInspection, который может быть и COMPLETED/CANCELLED.
    */
   activeInspection: UserLastInspection | null;
+  /**
+   * Текущая активная аренда клиента (RESERVED / IN_USE / DELIVERING /
+   * SCHEDULED — любая, у которой `end_time` ещё не выставлен).
+   * null — если ничего не арендовано или пользователь — механик/админ.
+   * Используется `ClientBottomNav`, чтобы заменить первую вкладку
+   * (карта) на круглый аватар активной аренды + ссылку
+   * `/client/rent/{id}` — симметрично `activeInspection` для механика.
+   */
+  activeRental: UserActiveRental | null;
   /** Последнее сообщение в чате пользователя (из azv-ai-agent). */
   lastChatMessage: UserLastChatMessage | null;
   /**
@@ -198,6 +207,24 @@ export interface UserLastInspection {
    * Используется как аватар в bottom-nav и виджете «Осмотры». null —
    * у машины нет фото, фронт показывает фоллбэк-иконку.
    */
+  carPhotoUrl: string | null;
+}
+
+export type UserActiveRentalStatus =
+  | "RESERVED"
+  | "IN_USE"
+  | "DELIVERING"
+  | "DELIVERING_IN_PROGRESS"
+  | "DELIVERY_RESERVED"
+  | "SCHEDULED";
+
+/** Активная аренда клиента — зеркало `UserLastInspection`, но для rent v2. */
+export interface UserActiveRental {
+  id: string;
+  status: UserActiveRentalStatus;
+  startedAt: string | null;
+  carName: string | null;
+  carPlateNumber: string | null;
   carPhotoUrl: string | null;
 }
 

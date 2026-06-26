@@ -27,21 +27,24 @@ export function useSignContract(rentalId: string) {
         dispatch(setInspectionState(fresh));
 
         // Acceptance act → auto-start → pult.
-        // После 200 от /contracts/sign для `appendix_7_1` сразу дёргаем
-        // POST /start: подпись акта приёма-передачи и начало осмотра
-        // идут одним шагом, без отдельного «Начать осмотр».
+        // Подпись `appendix_7_1` и старт осмотра идут одним шагом, без
+        // отдельной кнопки «Начать осмотр».
         //
-        // После успешного /start (status=IN_USE) уводим механика на
-        // `/mechanic/inspection/{id}` — это статус-роутер, который
-        // покажет пульт. Раньше степпер сразу показывал
-        // `photos.after.selfie`; теперь after-фото — отдельный заход в
-        // /flow с пульта.
+        // Бэк в `sign_contract` для appendix_7_1 сам делает auto-start
+        // (см. `app/api_v2/mechanic_inspections/operations.py`), поэтому
+        // `fresh.status` уже должен быть `"IN_USE"`. Этот случай —
+        // основной: сразу редиректим на `/mechanic/inspection/{id}`,
+        // там status-router покажет пульт.
         //
-        // Если /start вернёт 400/409 (фото before не докручены и т.п.)
-        // — глотаем ошибку: подпись акта уже сохранена (fresh), а
-        // степпер ведёт дальше по новому next_step. Редирект не
-        // делаем — механик остаётся в текущем шаге.
+        // Fallback: если бэк по какой-то причине не сделал auto-start
+        // (legacy / 400 на minimum-photos), дёргаем POST /start вручную.
+        // 400/409 на этом пути молча проглатываем — подпись уже
+        // сохранена (fresh), и степпер ведёт по обновлённому next_step.
         if (contractType === "appendix_7_1") {
+          if (fresh.status === "IN_USE") {
+            router.push(`/mechanic/inspection/${rentalId}`);
+            return fresh;
+          }
           try {
             const started = await startInspection(rentalId);
             dispatch(setInspectionState(started));

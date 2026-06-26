@@ -1,0 +1,121 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  background: rgba(10, 10, 10, 0.32);
+  backdrop-filter: blur(6px);
+  animation: rc-fade 0.16s ease;
+}
+
+:root[data-theme="dark"] .backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+@keyframes rc-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.dialog {
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  color: var(--text-1);
+  border: 1px solid var(--line);
+  border-radius: var(--r-2xl, 20px);
+  padding: 22px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--elevation-3);
+  animation: rc-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes rc-pop {
+  from { transform: scale(0.94); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text-1);
+  letter-spacing: -0.01em;
+}
+
+.desc {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text-3);
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cancel,
+.confirm,
+.confirmDanger {
+  flex: 1;
+  height: 46px;
+  border-radius: var(--r-lg, 14px);
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.05s ease;
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.cancel {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid var(--line-2);
+
+  &:hover:not(:disabled) {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
+}
+
+.confirm {
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 14px var(--accent-glow);
+
+  &:hover:not(:disabled) {
+    background: var(--accent-pressed);
+  }
+}
+
+.confirmDanger {
+  background: var(--danger);
+  color: #fff;
+  border: 1px solid transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--danger-2);
+  }
+}

@@ -15,6 +15,16 @@ export interface RentTariff {
   delivery_fee: number;
 }
 
+export interface RentCarPrices {
+  per_minute: number;
+  per_hour: number;
+  per_day: number;
+  open_fee: number;
+  minutes_enabled: boolean;
+  hourly_enabled: boolean;
+  hourly_min_hours: number;
+}
+
 export interface RentCar {
   id: string;
   name: string;
@@ -25,6 +35,7 @@ export interface RentCar {
   vin: string | null;
   color: string | null;
   fuel_level: number | null;
+  prices: RentCarPrices | null;
 }
 
 export interface RentCoords {
@@ -43,6 +54,9 @@ export interface RentalOverview {
   coords: RentCoords | null;
   tariff: RentTariff;
   started_at: string | null;
+  reserved_at: string | null;
+  photos_before: string[];
+  photos_after: string[];
   money: RentalMoney;
 }
 

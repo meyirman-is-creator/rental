@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { postAcceptInspection } from "@/entities/mechanic/inspection/flow";
+import { fetchMe } from "@/entities/auth/session";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { setInspectionState } from "@/entities/mechanic/inspection/flow";
 import { useRefreshFleet } from "../../refresh";
@@ -44,7 +45,18 @@ export function useAcceptInspection() {
         // открылся уже с готовым состоянием (без отдельного GET /state).
         dispatch(setInspectionState(fresh));
         setState({ stage: "ok", carId, rentalId: fresh.rental_id });
-        await refresh();
+
+        // Параллельно обновляем:
+        //  1) fleet (refresh) — список машин на /list и /map.
+        //  2) /user/me через fetchMe — Redux user.activeInspection
+        //     становится свежим (id новой инспекции). Без этого
+        //     `MechanicBottomNav` продолжает показывать «нет активного
+        //     осмотра» (или прошлый осмотр) до ручного refresh.
+        //     `meCacheSyncMiddleware` на `fetchMe.fulfilled` сам
+        //     перепишет cookie `azv_me_cache` — middleware и SSR на
+        //     следующих переходах тоже увидят актуального user'а.
+        await Promise.all([refresh(), dispatch(fetchMe())]);
+
         if (fresh.rental_id) {
           router.push(`/mechanic/inspection/${fresh.rental_id}`);
         }

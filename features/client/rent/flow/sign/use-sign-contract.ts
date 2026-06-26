@@ -27,7 +27,7 @@ export function useSignRentContract(rentalId: string) {
         const fresh = await signRentContract(rentalId, {
           contract_type: contractType,
         });
-        dispatch(setRentState(fresh));
+        dispatch(setRentState({ rentalId, data: fresh }));
         return fresh;
       } catch (e) {
         const msg = e instanceof Error ? e.message : "sign_failed";

@@ -1,4 +1,31 @@
 {
+  "reserveError": {
+    "close": "Close",
+    "topup": "Top up",
+    "required": "Required",
+    "available": "Balance",
+    "shortfall": "Shortfall",
+    "insufficient_balance": {
+      "title": "Insufficient balance",
+      "description": "Your wallet doesn't have enough funds to book this car. Top up your balance and try again."
+    },
+    "car_not_available": {
+      "title": "Car already taken",
+      "description": "Someone booked it first. Pick another car on the map."
+    },
+    "car_belongs_to_owner": {
+      "title": "Car is with the owner",
+      "description": "This car is currently assigned to its owner — you can't book it right now."
+    },
+    "car_not_found": {
+      "title": "Car not available",
+      "description": "This car is no longer available for booking. Refresh the map."
+    },
+    "unknown": {
+      "title": "Booking failed",
+      "description": "Something went wrong. Please try again or contact support."
+    }
+  },
   "apiKeyNotFound": "Google Maps API Key not found",
   "closePanel": "Close panel",
   "support": "Support",

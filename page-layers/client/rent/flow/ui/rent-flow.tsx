@@ -22,7 +22,7 @@ interface Props {
 export function RentFlow({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("clientRentFlow");
-  const { state, loading, error } = useRentState(rentalId);
+  const { state, error } = useRentState(rentalId);
 
   useEffect(() => {
     if (!state) return;
@@ -40,22 +40,10 @@ export function RentFlow({ rentalId }: Props) {
     }
   }, [state, rentalId, router]);
 
-  if (loading && !state) {
-    return <div className={styles.loader}>{t("loading")}</div>;
-  }
-  if (error && !state) {
-    return (
-      <div className={styles.loader}>
-        <p>{t("loadError")}</p>
-        <p className={styles.err}>{error}</p>
-      </div>
-    );
-  }
-  if (!state) return null;
-
-  const current = state.next_step;
-  const isDone =
-    state.status === "COMPLETED" || state.status === "CANCELLED" || !current;
+  const current = state?.next_step ?? null;
+  const isDone = state
+    ? state.status === "COMPLETED" || state.status === "CANCELLED" || !current
+    : false;
 
   const Step = current ? STEP_REGISTRY[current] : null;
 
@@ -94,7 +82,18 @@ export function RentFlow({ rentalId }: Props) {
       </header>
 
       <main className={styles.main}>
-        {isDone ? (
+        {!state ? (
+          <div className={styles.loader}>
+            {error ? (
+              <>
+                <p>{t("loadError")}</p>
+                <p className={styles.err}>{error}</p>
+              </>
+            ) : (
+              <p>{t("loading")}</p>
+            )}
+          </div>
+        ) : isDone ? (
           <DONE_COMPONENT
             state={state}
             rentalId={rentalId}
@@ -108,7 +107,14 @@ export function RentFlow({ rentalId }: Props) {
             onContinue={() => undefined}
             progress={progress}
           />
-        ) : null}
+        ) : (
+          <div className={styles.loader}>
+            <p>{t("loadError")}</p>
+            <p className={styles.err}>
+              unknown next_step: {String(current ?? "null")}
+            </p>
+          </div>
+        )}
       </main>
     </div>
   );

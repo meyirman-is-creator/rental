@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCompleteRent } from "@/features/client/rent/flow/complete/use-complete";
+import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
-import styles from "./step.module.scss";
+import styles from "./complete-step.module.scss";
 
-// Финальный шаг: рейтинг + комментарий → POST /complete. Деньги
-// уже зафиксированы на 7_2; здесь только оценка опыта.
-export function CompleteStep({ state, rentalId }: StepProps) {
+export function CompleteStep({ state, rentalId, progress }: StepProps) {
   const t = useTranslations("clientRentFlow");
   const router = useRouter();
   const { run, pending, error } = useCompleteRent(rentalId);
@@ -17,78 +17,74 @@ export function CompleteStep({ state, rentalId }: StepProps) {
   const [comment, setComment] = useState("");
 
   const onSubmit = async () => {
-    await run({
-      rating: rating ?? undefined,
-      comment: comment.trim() || undefined,
-    });
+    if (rating == null) return;
+    await run({ rating, comment: comment.trim() || undefined });
     router.replace("/client/trips");
   };
 
   return (
-    <div className={styles.wrap}>
-      <header>
-        <h1 className={styles.title}>{t("complete.title")}</h1>
+    <div className={styles.wrap} data-scroll-container>
+      <div className={styles.body}>
+        <h2 className={styles.title}>{t("complete.title")}</h2>
         <p className={styles.desc}>{t("complete.desc")}</p>
-      </header>
 
-      {!state.is_owner && state.money.final_total > 0 && (
-        <section className={styles.card}>
-          <p className={styles.muted}>{t("complete.totalLabel")}</p>
-          <p className={styles.bigValue}>
-            {state.money.final_total.toLocaleString()} ₸
-          </p>
-        </section>
-      )}
+        {!state.is_owner && state.money.final_total > 0 ? (
+          <section className={styles.totalCard}>
+            <p className={styles.totalLabel}>{t("complete.totalLabel")}</p>
+            <p className={styles.totalValue}>
+              {state.money.final_total} ₸
+            </p>
+          </section>
+        ) : null}
 
-      <section className={styles.card}>
-        <p className={styles.muted}>{t("complete.ratingLabel")}</p>
-        <div className={styles.ratingRow}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button
-              key={n}
-              type="button"
-              className={styles.ratingBtn}
-              aria-pressed={rating === n}
-              onClick={() => setRating(n)}
-            >
-              {n}
-            </button>
-          ))}
+        <div className={styles.ratingLabel}>
+          <span>{t("complete.ratingLabel")}</span>
+          <span className={styles.required} aria-hidden>
+            *
+          </span>
         </div>
-      </section>
+        <div className={styles.rating}>
+          <button
+            type="button"
+            className={`${styles.thumbBtn} ${styles.thumbBtnLike} ${rating === 5 ? styles.thumbBtnActive : ""}`}
+            onClick={() => setRating(5)}
+            aria-pressed={rating === 5}
+            aria-label={t("complete.like")}
+          >
+            <ThumbsUp size={22} strokeWidth={2.2} aria-hidden />
+            <span>{t("complete.like")}</span>
+          </button>
+          <button
+            type="button"
+            className={`${styles.thumbBtn} ${styles.thumbBtnDislike} ${rating === 1 ? styles.thumbBtnActive : ""}`}
+            onClick={() => setRating(1)}
+            aria-pressed={rating === 1}
+            aria-label={t("complete.dislike")}
+          >
+            <ThumbsDown size={22} strokeWidth={2.2} aria-hidden />
+            <span>{t("complete.dislike")}</span>
+          </button>
+        </div>
 
-      <section className={styles.card}>
-        <p className={styles.muted}>{t("complete.commentLabel")}</p>
-        <textarea
-          value={comment}
-          onChange={(e) => setComment(e.target.value)}
-          rows={3}
-          maxLength={255}
-          style={{
-            width: "100%",
-            background: "transparent",
-            color: "inherit",
-            border: "1px solid var(--color-border, #23272d)",
-            borderRadius: 12,
-            padding: 12,
-            fontSize: 15,
-            resize: "vertical",
-            fontFamily: "inherit",
-          }}
-        />
-        {error && <p className={styles.err}>{error}</p>}
-      </section>
-
-      <div className={styles.footer}>
-        <button
-          type="button"
-          className={styles.primary}
-          onClick={onSubmit}
-          disabled={pending}
-        >
-          {pending ? t("complete.submitting") : t("complete.submit")}
-        </button>
+        <label className={styles.field}>
+          <span className={styles.fieldLabel}>{t("complete.commentLabel")}</span>
+          <textarea
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            maxLength={255}
+            rows={3}
+          />
+        </label>
       </div>
+
+      <StepFooter
+        primaryLabel={pending ? t("complete.submitting") : t("complete.submit")}
+        onPrimary={onSubmit}
+        primaryDisabled={rating == null}
+        primaryLoading={pending}
+        progress={progress ?? undefined}
+        hint={error ? <span className={styles.err}>{error}</span> : null}
+      />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import {
+  MdBuild,
   MdClose,
   MdKeyboardArrowDown,
   MdKeyboardArrowUp,
@@ -14,6 +15,7 @@ import {
   type FleetVehicle,
 } from "@/entities/mechanic/vehicle";
 import {
+  ConfirmDialog,
   PhotoSlider,
   VehicleStatusChip,
 } from "@/widgets/mechanic/vehicles/shared";
@@ -21,7 +23,10 @@ import { InspectionBlock } from "../../inspection-block";
 import { LastRentalBlock } from "../../last-rental-block";
 import { RenterBlock } from "../../renter-block";
 import { RentalProjectionBlock } from "../../rental-projection-block";
-import styles from "./vehicle-sheet.module.scss";
+// Имя файла стилей содержит `mechanic-vehicle` префикс — в DevTools
+// автогенерированные классы будут вида `mechanic-vehicle-sheet-module-
+// scss-module__XXX__bottomSheet`, чтобы сразу видно, что это домен.
+import styles from "./mechanic-vehicle-sheet.module.scss";
 
 interface Props {
   vehicle: FleetVehicle;
@@ -45,6 +50,16 @@ export function VehicleSheet({
   const t = useTranslations("mechanicVehiclesFleet.sheet");
   const bucket = vehicleBucket(vehicle);
   const [expanded, setExpanded] = useState(bucket === "rental");
+  const [confirmOpen, setConfirmOpen] = useState(false);
+
+  const onAcceptClick = () => {
+    if (acceptDisabled || !onStartInspection) return;
+    setConfirmOpen(true);
+  };
+  const onAcceptConfirm = () => {
+    setConfirmOpen(false);
+    onStartInspection?.();
+  };
   const onExpandToggle = useCallback(() => {
     setExpanded((prev) => !prev);
   }, []);
@@ -129,6 +144,29 @@ export function VehicleSheet({
           ) : null}
         </div>
 
+        {/* Secondary-actions блок в body: «Нарисовать маршрут» + «2ГИС».
+            Раньше они жили в sticky-футере, но primary CTA «Принять на
+            осмотр» переехал туда (см. ниже), поэтому маршрут и 2ГИС
+            поднимаются в контент — они вторичны и не нуждаются в
+            закрепе у нижнего края. */}
+        {extraAction ||
+        (vehicle.latitude != null && vehicle.longitude != null) ? (
+          <div className={styles.inlineActions}>
+            {extraAction}
+            {vehicle.latitude != null && vehicle.longitude != null ? (
+              <a
+                className={`${styles.btn} ${styles.btnSecondary}`}
+                href={`https://2gis.kz/almaty/geo/${vehicle.longitude},${vehicle.latitude}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MdLocationOn size={18} aria-hidden />
+                {t("openIn2gis")}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+
         {vehicle.inspection ? (
           <InspectionBlock inspection={vehicle.inspection} />
         ) : null}
@@ -164,38 +202,35 @@ export function VehicleSheet({
           <RentalProjectionBlock projection={vehicle.rentalProjection} />
         ) : null}
 
-        {(canStartInspection && onStartInspection) ||
-        extraAction ||
-        (vehicle.latitude != null && vehicle.longitude != null) ? (
-          <div className={styles.actions}>
-            {canStartInspection && onStartInspection ? (
-              <button
-                type="button"
-                className={`${styles.btn} ${styles.btnPrimary} ${acceptDisabled ? styles.btnDisabled : ""}`}
-                onClick={() => {
-                  if (acceptDisabled) return;
-                  onStartInspection();
-                }}
-                disabled={acceptDisabled}
-              >
-                {t("startInspection")}
-              </button>
-            ) : null}
-            {vehicle.latitude != null && vehicle.longitude != null ? (
-              <a
-                className={`${styles.btn} ${styles.btnSecondary}`}
-                href={`https://2gis.kz/almaty/geo/${vehicle.longitude},${vehicle.latitude}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MdLocationOn size={18} aria-hidden />
-                {t("openIn2gis")}
-              </a>
-            ) : null}
-            {extraAction}
-          </div>
-        ) : null}
       </div>
+
+      {/* Sticky-футер: единственная primary-кнопка «Принять на осмотр».
+          Маршрут и 2ГИС теперь в body (см. .inlineActions). */}
+      {canStartInspection && onStartInspection ? (
+        <div className={styles.actionsFooter}>
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={`${styles.btn} ${styles.btnPrimary} ${acceptDisabled ? styles.btnDisabled : ""}`}
+              onClick={onAcceptClick}
+              disabled={acceptDisabled}
+            >
+              <MdBuild size={18} aria-hidden />
+              {t("startInspection")}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <ConfirmDialog
+        open={confirmOpen}
+        title={t("acceptConfirm.title")}
+        description={t("acceptConfirm.description")}
+        confirmLabel={t("acceptConfirm.yes")}
+        cancelLabel={t("acceptConfirm.no")}
+        onConfirm={onAcceptConfirm}
+        onCancel={() => setConfirmOpen(false)}
+      />
     </div>
   );
 }

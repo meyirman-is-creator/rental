@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { MapPin, Route as RouteIcon, Wrench } from "lucide-react";
+import { ConfirmDialog } from "@/widgets/mechanic/vehicles/shared";
 import styles from "./card-actions.module.scss";
 
 interface Props {
@@ -22,8 +24,20 @@ export function CardActions({
   acceptDisabled,
 }: Props) {
   const t = useTranslations("mechanicVehiclesList.card");
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const stop = (e: React.MouseEvent | React.KeyboardEvent) => e.stopPropagation();
+
+  const onAcceptClick = (e: React.MouseEvent) => {
+    stop(e);
+    if (acceptDisabled || acceptPending || !onAcceptInspection) return;
+    setConfirmOpen(true);
+  };
+
+  const onConfirm = () => {
+    setConfirmOpen(false);
+    onAcceptInspection?.();
+  };
 
   return (
     <div className={styles.actions}>
@@ -53,11 +67,7 @@ export function CardActions({
         <button
           type="button"
           className={`${styles.acceptInspection} ${acceptDisabled ? styles.acceptInspectionDisabled : ""}`}
-          onClick={(e) => {
-            stop(e);
-            if (acceptDisabled) return;
-            onAcceptInspection();
-          }}
+          onClick={onAcceptClick}
           disabled={acceptPending || acceptDisabled}
         >
           {acceptPending ? (
@@ -68,6 +78,18 @@ export function CardActions({
           {acceptPending ? t("accepting") : t("acceptInspection")}
         </button>
       ) : null}
+
+      <div onClick={stop} role="presentation">
+        <ConfirmDialog
+          open={confirmOpen}
+          title={t("acceptConfirm.title")}
+          description={t("acceptConfirm.description")}
+          confirmLabel={t("acceptConfirm.yes")}
+          cancelLabel={t("acceptConfirm.no")}
+          onConfirm={onConfirm}
+          onCancel={() => setConfirmOpen(false)}
+        />
+      </div>
     </div>
   );
 }

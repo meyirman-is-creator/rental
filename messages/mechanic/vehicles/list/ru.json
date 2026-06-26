@@ -22,6 +22,12 @@
     "drawRoute": "Маршрут",
     "acceptInspection": "Принять на осмотр",
     "accepting": "Принимаем…",
+    "acceptConfirm": {
+      "title": "Принять осмотр?",
+      "description": "Машина закрепится за вами. Продолжить?",
+      "yes": "Да, принять",
+      "no": "Нет"
+    },
     "speed": "{kmh} км/ч",
     "renter": {
       "current": "Арендатор",

@@ -11,6 +11,7 @@ import { TariffSelector } from "./tariff-selector/tariff-selector";
 import { ClassicCalc } from "./classic-calc/classic-calc";
 import { ClassicActionLinks } from "./classic-action-links/classic-action-links";
 import { ClassicCta } from "./classic-cta/classic-cta";
+import { ReserveErrorDialog } from "./reserve-error-dialog";
 import type { ClassicTariff } from "../model/classic.types";
 import styles from "./classic-section.module.scss";
 
@@ -32,7 +33,10 @@ export function ClassicSection({
   const t = useTranslations("clientMap.calcTrip");
   const [tariff, setTariff] = useClassicTariff();
   const calc = useClassicCalc(car, tariff);
-  const book = useBookClassic(car, tariff);
+  const { book, error: bookError, clearError, pending } = useBookClassic(
+    car,
+    tariff,
+  );
 
   const handleTariff = useCallback(
     (next: ClassicTariff) => {
@@ -68,7 +72,14 @@ export function ClassicSection({
         )}
       </div>
 
-      <ClassicCta total={calc.pricing.total} onBook={book} layout={layout} />
+      <ClassicCta
+        total={calc.pricing.total}
+        onBook={book}
+        layout={layout}
+        loading={pending}
+      />
+
+      <ReserveErrorDialog error={bookError} onClose={clearError} />
     </>
   );
 }

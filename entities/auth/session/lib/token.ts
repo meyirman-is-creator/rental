@@ -79,6 +79,13 @@ export interface MeCacheData {
    * шортката-аватара. null — нет активного.
    */
   activeInspectionId?: string | null;
+  /**
+   * Активная аренда клиента (RESERVED/IN_USE/DELIVERING/SCHEDULED) —
+   * симметрично `activeInspectionId`. Используется ClientBottomNav
+   * для аватара активной аренды и (опционально) middleware'ом для
+   * редиректа клиента на `/client/rent/{id}`.
+   */
+  activeRentalId?: string | null;
   firstName?: string | null;
   lastName?: string | null;
   patronymic?: string | null;
