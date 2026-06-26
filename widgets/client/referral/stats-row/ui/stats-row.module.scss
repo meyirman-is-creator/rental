@@ -1,0 +1,76 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+}
+
+:global([data-theme="dark"]) .row {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px;
+  min-width: 0;
+}
+
+.iconWrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid rgba(241, 124, 23, 0.18);
+  margin-bottom: 2px;
+}
+
+:global([data-theme="dark"]) .iconWrap {
+  background: rgba(241, 124, 23, 0.14);
+  border-color: rgba(241, 124, 23, 0.28);
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+:global([data-theme="dark"]) .value {
+  color: #fafafa;
+}
+
+.unit {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-3);
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+  line-height: 1.2;
+}
+
+:global([data-theme="dark"]) .label {
+  color: rgba(255, 255, 255, 0.55);
+}

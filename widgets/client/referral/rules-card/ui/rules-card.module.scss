@@ -1,0 +1,68 @@
+.card {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  color: var(--text-1);
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.iconWrap {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(241, 124, 23, 0.22);
+}
+
+:global([data-theme="dark"]) .iconWrap {
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.32);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--text-1);
+}
+
+:global([data-theme="dark"]) .title {
+  color: #fafafa;
+}
+
+.text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-3);
+}
+
+:global([data-theme="dark"]) .text {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.accent {
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}

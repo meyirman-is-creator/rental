@@ -6,6 +6,7 @@ import {
   ShieldCheck,
   ScrollText,
   Bell,
+  Gift,
 } from "lucide-react";
 import clsx from "clsx";
 import { useTranslations } from "next-intl";
@@ -222,6 +223,11 @@ export function ClientMenuPage() {
         icon: <Bell size={20} strokeWidth={1.8} />,
         href: "/client/notifications",
         trailing: notificationsTrailing,
+      },
+      {
+        label: t("sidebar.referral"),
+        icon: <Gift size={20} strokeWidth={1.8} />,
+        href: "/client/referral",
       },
       {
         label: guarantorLabel,

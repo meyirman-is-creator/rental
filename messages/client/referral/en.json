@@ -1,0 +1,42 @@
+{
+  "title": "My invitations",
+  "shareTitle": "AZV Motors — car sharing",
+  "errorTitle": "Couldn't load",
+  "retry": "Try again",
+  "loadingMore": "Loading more…",
+  "actions": {
+    "share": "Share",
+    "shareFallback": "Copy link",
+    "copyCode": "Copy code",
+    "copied": "Copied",
+    "copyError": "Failed"
+  },
+  "code": {
+    "eyebrow": "Your promo code",
+    "title": "Share the code — earn a bonus",
+    "ariaLabel": "Your referral promo code"
+  },
+  "rules": {
+    "title": "How it works",
+    "body": "Your friend enters your promo code <code>{code}</code> at sign-up. Both of you get <amount>{amount}</amount> on your bonus balance. The bonus expires in <days>{days}</days> from the moment it's credited.",
+    "daysValue": "{days, plural, one {# day} other {# days}}"
+  },
+  "stats": {
+    "aria": "Referral stats",
+    "invited": "Invited",
+    "active": "Active",
+    "earned": "Earned"
+  },
+  "list": {
+    "title": "Your invites"
+  },
+  "row": {
+    "statusJoined": "Joined",
+    "statusActive": "Active",
+    "rentals": "{count, plural, =0 {0 rentals} one {# rental} other {# rentals}}"
+  },
+  "empty": {
+    "title": "No invites yet",
+    "hint": "Share your promo code — friends will show up here as soon as they sign up."
+  }
+}

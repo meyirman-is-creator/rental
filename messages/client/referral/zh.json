@@ -1,0 +1,42 @@
+{
+  "title": "我的邀请",
+  "shareTitle": "AZV Motors — 共享汽车",
+  "errorTitle": "加载失败",
+  "retry": "重试",
+  "loadingMore": "加载中…",
+  "actions": {
+    "share": "分享",
+    "shareFallback": "复制链接",
+    "copyCode": "复制邀请码",
+    "copied": "已复制",
+    "copyError": "失败"
+  },
+  "code": {
+    "eyebrow": "你的邀请码",
+    "title": "分享邀请码，获得奖励",
+    "ariaLabel": "你的推荐邀请码"
+  },
+  "rules": {
+    "title": "玩法",
+    "body": "让朋友在注册时输入你的邀请码 <code>{code}</code>。你和朋友都将获得 <amount>{amount}</amount> 的奖励到奖金账户。奖金须在到账后 <days>{days}</days> 内使用，否则将作废。",
+    "daysValue": "{days, plural, other {# 天}}"
+  },
+  "stats": {
+    "aria": "邀请统计",
+    "invited": "已邀请",
+    "active": "活跃",
+    "earned": "已获得"
+  },
+  "list": {
+    "title": "你邀请的人"
+  },
+  "row": {
+    "statusJoined": "已加入",
+    "statusActive": "活跃",
+    "rentals": "{count, plural, other {# 次租赁}}"
+  },
+  "empty": {
+    "title": "暂时没人",
+    "hint": "分享你的邀请码——朋友注册后会出现在这里。"
+  }
+}
