@@ -16,8 +16,8 @@ export const STEP_ORDER: RentalNextStep[] = [
   "guide.read",
   "photos.after.exterior",
   "contract.return",
-  "settle_debt",
   "complete",
+  "settle_debt",
 ];
 
 // Шаги до момента, когда «аренда пошла». `contract.handover` (подпись
@@ -42,8 +42,8 @@ export const AFTER_PHASE_STEPS: RentalNextStep[] = [
   "guide.read",
   "photos.after.exterior",
   "contract.return",
-  "settle_debt",
   "complete",
+  "settle_debt",
 ];
 
 export const BEFORE_STEPS: RentalNextStep[] = [...BEFORE_PHASE_STEPS];

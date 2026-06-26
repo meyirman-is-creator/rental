@@ -3,6 +3,18 @@
   "timer": {
     "title": "Начало аренды"
   },
+  "rentTimer": {
+    "eyebrow": "АРЕНДА ИДЁТ",
+    "running": "В пути",
+    "perMinuteRate": "{rate} ₸ за минуту",
+    "approxCost": "Примерная стоимость",
+    "limit": "Лимит",
+    "remaining": "Осталось",
+    "over": "Сверх лимита",
+    "overdue": "Просрочка",
+    "extend": "Продлить аренду",
+    "daysTariff": "{count}-дневный тариф"
+  },
   "money": {
     "title": "Сумма аренды",
     "alreadyPayed": "Уже оплачено",
@@ -37,8 +49,44 @@
     "confirming": "Продлеваем…"
   },
   "returnCta": "Вернуть машину",
+  "returnContinueCta": "Продолжить возврат",
+  "afterPhase": {
+    "selfie": "Селфи после",
+    "interior": "Салон после",
+    "guide": "Гайд завершения",
+    "exterior": "Кузов после",
+    "contractReturn": "Акт возврата",
+    "complete": "Завершить"
+  },
   "keyRemote": {
+    "eyebrow": "ПУЛЬТ",
     "title": "Замки",
+    "fallbackCar": "Машина",
+    "status": {
+      "locked": "Закрыто",
+      "unlocked": "Открыто",
+      "issued": "Ключ выдан",
+      "hidden": "Ключ скрыт"
+    },
+    "labels": {
+      "lock": "Закрыть замки",
+      "unlock": "Открыть замки",
+      "showKey": "Показать ключ",
+      "hideKey": "Скрыть ключ"
+    },
+    "state": {
+      "lockedTitle": "Двери заперты",
+      "lockedSub": "Машина под охраной",
+      "unlockedTitle": "Двери открыты",
+      "unlockedSub": "Можно сесть в машину",
+      "issuedTitle": "Ключ выдан",
+      "issuedSub": "Двигатель можно завести",
+      "hiddenTitle": "Ключ скрыт",
+      "hiddenSub": "Двигатель нельзя завести"
+    },
+    "hint": "Ключ управляет запуском двигателя · замки — двери",
+    "hintLocked": "Замки автоматически закрыты до завершения аренды.",
+    "error": "Не удалось отправить команду. Попробуйте ещё раз.",
     "statusLocked": "Закрыты",
     "statusUnlocked": "Открыты",
     "statusUnknown": "—",
@@ -59,15 +107,44 @@
     }
   },
   "route": {
+    "subtitle": "В ПУТИ",
     "title": "Путевой лист",
+    "statusLive": "Live",
+    "statusEmpty": "Пусто",
+    "metrics": {
+      "points": "Точек",
+      "pointsUnit": "",
+      "distance": "Дистанция",
+      "km": "км",
+      "elapsed": "Время",
+      "days": "Дни",
+      "fuel": "Топливо"
+    },
+    "openAct": "Открыть акт приёма-передачи",
+    "actTitle": "Акт приёма-передачи",
+    "openActReturn": "Открыть акт возврата",
+    "actReturnTitle": "Акт возврата",
     "unavailable": "GPS-данные недоступны",
-    "distance": "Дистанция",
-    "duration": "Время",
-    "fuel": "Топливо",
     "pointsSuffix": "точек",
     "kmSuffix": "км",
     "secondsSuffix": "с",
     "minutesSuffix": "м",
     "hoursSuffix": "ч"
+  },
+  "contract": {
+    "viewer": {
+      "loading": "Загружаем договор…",
+      "done": "Готово",
+      "close": "Закрыть"
+    }
+  },
+  "progress": {
+    "selfie": "Сделать селфи",
+    "interior": "Загрузить фото салона {have}/{need}",
+    "exterior": "Загрузить фото кузова {have}/{need}",
+    "guide": "Прочитать гайд",
+    "contractReturn": "Подписать акт возврата",
+    "complete": "Завершить аренду",
+    "settleDebt": "Погасить долг"
   }
 }

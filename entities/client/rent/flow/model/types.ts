@@ -84,6 +84,10 @@ export interface RentalState {
   is_owner: boolean;
   /** ISO datetime. null до нажатия «Вернуть машину» в Drive. */
   return_started_at: string | null;
+  /** Шаги after-фазы для ProgressHeader. settle_debt включается/исключается
+   *  на основании серверного 10-минутного окна. Может отсутствовать у
+   *  старых бэков — фронт fallback'ится на дефолтный `AFTER_PHASE_STEPS`. */
+  after_phase_steps?: RentalNextStep[];
 }
 
 export type ContractType =

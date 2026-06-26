@@ -30,7 +30,7 @@ export function BalanceHero({ balance, bonus }: BalanceHeroProps) {
         <div
           className={`${styles.mainAmount} ${negative ? styles.mainAmountNegative : ""}`}
         >
-          {formatTenge(balance)}
+          {formatTenge(balance, negative)}
         </div>
         <div className={styles.hint}>
           {negative ? t("negativeHint") : t("availableHint")}

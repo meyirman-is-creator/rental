@@ -121,7 +121,16 @@
     "title": "Outstanding balance",
     "desc": "Final amount exceeds your wallet balance.",
     "shortfall": "Due",
-    "cta": "Top up wallet"
+    "balance": "Balance",
+    "cta": "Top up wallet",
+    "ctaWithAmount": "Top up by {amount} ₸",
+    "note": "Amount = debt {shortfall} ₸ + buffer for {minutes} min × {rate} ₸/min",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "finishCta": "Finish rental",
+    "finishing": "Finishing…",
+    "stillNegative": "Balance is still negative. Top up your wallet and try again.",
+    "completeError": "Couldn't finish the rental. Please try again."
   },
   "complete": {
     "title": "Thank you!",
@@ -132,7 +141,9 @@
     "dislike": "Disliked",
     "commentLabel": "Comment (optional)",
     "submit": "Finish",
-    "submitting": "Saving…"
+    "submitting": "Saving…",
+    "debtRedirect": "Insufficient balance — clear your debt and try again.",
+    "genericError": "Couldn't finish the rental. Please try again."
   },
   "start": {
     "title": "Auto-start failed",

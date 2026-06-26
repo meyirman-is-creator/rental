@@ -3,6 +3,18 @@
   "timer": {
     "title": "Rental started"
   },
+  "rentTimer": {
+    "eyebrow": "RENTAL ACTIVE",
+    "running": "In motion",
+    "perMinuteRate": "{rate} ₸ per minute",
+    "approxCost": "Approximate cost",
+    "limit": "Limit",
+    "remaining": "Remaining",
+    "over": "Over limit",
+    "overdue": "Overdue",
+    "extend": "Extend rental",
+    "daysTariff": "{count}-day tariff"
+  },
   "money": {
     "title": "Rental total",
     "alreadyPayed": "Already paid",
@@ -37,8 +49,44 @@
     "confirming": "Extending…"
   },
   "returnCta": "Return the car",
+  "returnContinueCta": "Continue return",
+  "afterPhase": {
+    "selfie": "Selfie after",
+    "interior": "Interior after",
+    "guide": "End-of-trip guide",
+    "exterior": "Exterior after",
+    "contractReturn": "Return act",
+    "complete": "Finish"
+  },
   "keyRemote": {
+    "eyebrow": "REMOTE",
     "title": "Locks",
+    "fallbackCar": "Car",
+    "status": {
+      "locked": "Locked",
+      "unlocked": "Unlocked",
+      "issued": "Key issued",
+      "hidden": "Key hidden"
+    },
+    "labels": {
+      "lock": "Lock doors",
+      "unlock": "Unlock doors",
+      "showKey": "Show key",
+      "hideKey": "Hide key"
+    },
+    "state": {
+      "lockedTitle": "Doors locked",
+      "lockedSub": "Car is secure",
+      "unlockedTitle": "Doors unlocked",
+      "unlockedSub": "You can get in",
+      "issuedTitle": "Key issued",
+      "issuedSub": "Engine can be started",
+      "hiddenTitle": "Key hidden",
+      "hiddenSub": "Engine cannot be started"
+    },
+    "hint": "Key controls engine start · locks — doors",
+    "hintLocked": "Locks are auto-closed until the rental finishes.",
+    "error": "Couldn't send the command. Please try again.",
     "statusLocked": "Locked",
     "statusUnlocked": "Unlocked",
     "statusUnknown": "—",
@@ -59,15 +107,44 @@
     }
   },
   "route": {
+    "subtitle": "ON THE ROAD",
     "title": "Trip log",
+    "statusLive": "Live",
+    "statusEmpty": "Empty",
+    "metrics": {
+      "points": "Points",
+      "pointsUnit": "",
+      "distance": "Distance",
+      "km": "km",
+      "elapsed": "Duration",
+      "days": "Days",
+      "fuel": "Fuel"
+    },
+    "openAct": "Open handover act",
+    "actTitle": "Handover act",
+    "openActReturn": "Open return act",
+    "actReturnTitle": "Return act",
     "unavailable": "GPS data unavailable",
-    "distance": "Distance",
-    "duration": "Duration",
-    "fuel": "Fuel",
     "pointsSuffix": "points",
     "kmSuffix": "km",
     "secondsSuffix": "s",
     "minutesSuffix": "m",
     "hoursSuffix": "h"
+  },
+  "contract": {
+    "viewer": {
+      "loading": "Loading contract…",
+      "done": "Done",
+      "close": "Close"
+    }
+  },
+  "progress": {
+    "selfie": "Take a selfie",
+    "interior": "Upload interior photos {have}/{need}",
+    "exterior": "Upload exterior photos {have}/{need}",
+    "guide": "Read the guide",
+    "contractReturn": "Sign return act",
+    "complete": "Finish rental",
+    "settleDebt": "Settle debt"
   }
 }

@@ -51,7 +51,7 @@ export function ContractStep({
         bodyType: overview.car.body_type,
         vin: overview.car.vin,
         color: overview.car.color,
-        insurancePolicyNumber: null,
+        insurancePolicyNumber: overview.car.insurance_policy_number,
       }
     : null;
 

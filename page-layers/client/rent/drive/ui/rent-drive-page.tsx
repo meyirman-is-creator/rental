@@ -4,96 +4,228 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
+import type { RentalNextStep } from "@/entities/client/rent/flow";
+import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
+import { useCompleteRent } from "@/features/client/rent/flow/complete/use-complete";
 import { useStartReturn } from "@/features/client/rent/drive/start-return/hooks/use-start-return";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
 import { useRentRoute } from "@/features/client/rent/drive/route/hooks/use-rent-route";
-import { MoneyBreakdown } from "@/widgets/client/rent/drive/money-breakdown/ui/money-breakdown";
-import { BalanceCard } from "@/widgets/client/rent/drive/balance-card/ui/balance-card";
 import { ExtendSheet } from "@/widgets/client/rent/drive/extend-sheet/ui/extend-sheet";
 import { KeyRemoteCard } from "@/widgets/client/rent/drive/key-remote-card/ui/key-remote-card";
-import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state-card/ui/vehicle-state-card";
 import { RouteSheet } from "@/widgets/client/rent/drive/route-sheet/ui/route-sheet";
+import { RentTimerCard } from "@/widgets/client/rent/drive/rent-timer";
+import { ProgressHeader } from "@/widgets/client/rent/drive/progress-header";
 import styles from "./rent-drive-page.module.scss";
 
 interface Props {
   rentalId: string;
 }
 
-// Drive — пульт во время езды (status=IN_USE && return_started_at IS NULL).
-// CP11: добавлены MoneyBreakdown, BalanceCard, ExtendSheet (для days-тарифа).
-// Пульт замков/ключа (KeyRemoteCard), маршрут (RouteSheet) и телеметрия —
-// следующая итерация, после CP2b (бэк endpoints).
+// Дефолтный порядок after-фазы для ProgressHeader, пока не пришёл
+// серверный `after_phase_steps` (он уже учитывает 10-мин окно для
+// `settle_debt`). Дублируется из rent/flow/model/step-meta намеренно —
+// сосед-страницу не реюзим, чтобы не плодить кросс-импорт page-layers.
+const AFTER_PHASE_STEPS: RentalNextStep[] = [
+  "photos.after.selfie",
+  "photos.after.interior",
+  "guide.read",
+  "photos.after.exterior",
+  "contract.return",
+  "complete",
+  "settle_debt",
+];
+
 export function RentDrivePage({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("clientRentDrive");
   const { data } = useRentOverviewData(rentalId);
+  // Drive дополнительно подтягивает `/state`: нужен `next_step`,
+  // `checklist` и `after_phase_steps`, чтобы прогрессить ключ-пульт,
+  // переключать акт (7_1 → 7_2) и отрисовывать live-лейблы шагов
+  // после нажатия «Вернуть машину».
+  const { state } = useRentState(rentalId);
   const { run: startRet, pending: returning } = useStartReturn(rentalId);
+  const { run: completeRun, pending: completing } = useCompleteRent(rentalId);
   const { data: telemetry } = useRentTelemetry(rentalId);
   const { data: route } = useRentRoute(rentalId);
   const [extendOpen, setExtendOpen] = useState(false);
+  const [completeError, setCompleteError] = useState<string | null>(null);
 
   if (!data) return null;
 
+  const returnAlreadyStarted = data.return_started_at != null;
+
   const onReturn = async () => {
-    await startRet();
+    // Если возврат уже стартанул — просто открываем /flow, не дёргаем
+    // POST /return/start повторно (бэк всё равно отдаст ту же дату).
+    if (!returnAlreadyStarted) {
+      await startRet();
+    }
     router.push(`/client/rent/${rentalId}/flow`);
   };
 
-  const { car, money, is_owner, started_at, tariff } = data;
-  const photo = car.photos[0] ?? null;
+  const onComplete = async () => {
+    setCompleteError(null);
+    try {
+      await completeRun({});
+      router.replace("/client/trips");
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      // Бэк отказал из-за долга — пускаем в /flow, settle_debt подхватит.
+      if (msg.includes("negative_balance_at_complete")) {
+        router.push(`/client/rent/${rentalId}/flow`);
+      } else {
+        setCompleteError(msg);
+      }
+    }
+  };
+
+  const { car, is_owner, started_at, tariff } = data;
   const canExtend = !is_owner && tariff.type === "days";
+  const pricePerMinute = car.prices?.per_minute ?? 0;
+
+  const nextStep: RentalNextStep | null = state?.next_step ?? null;
+  const checklist = state?.checklist;
+  const signedReturnAct = checklist?.contract_return.ok ?? false;
+  const guideRead = checklist?.guide_read.ok ?? false;
+
+  // Серверный список after-фазы уже учитывает 10-минутное окно
+  // (включает/исключает `settle_debt`) и роль owner (без selfie).
+  // До прихода state используем дефолт; owner всегда без selfie.
+  const phaseSteps: RentalNextStep[] = state?.after_phase_steps?.length
+    ? state.after_phase_steps
+    : is_owner
+      ? AFTER_PHASE_STEPS.filter((s) => s !== "photos.after.selfie")
+      : AFTER_PHASE_STEPS;
+
+  const labelForStep = (s: RentalNextStep): string => {
+    switch (s) {
+      case "photos.after.selfie":
+        return t("progress.selfie");
+      case "photos.after.interior": {
+        const e = checklist?.after_interior;
+        return t("progress.interior", { have: e?.have ?? 0, need: e?.need ?? 4 });
+      }
+      case "guide.read":
+        return t("progress.guide");
+      case "photos.after.exterior": {
+        const e = checklist?.after_exterior;
+        return t("progress.exterior", { have: e?.have ?? 0, need: e?.need ?? 6 });
+      }
+      case "contract.return":
+        return t("progress.contractReturn");
+      case "complete":
+        return t("progress.complete");
+      case "settle_debt":
+        return t("progress.settleDebt");
+      default:
+        return s;
+    }
+  };
+
+  const afterSteps = phaseSteps.map((s) => ({ key: s, label: labelForStep(s) }));
+
+  // currentIndex: предпочитаем `next_step` (источник истины бэка), но
+  // если он null/не в фазовом списке — считаем по чек-листу первый
+  // незакрытый шаг (бывает: вся after-фаза закрыта, статус ещё IN_USE,
+  // next_step=null — индекс должен указывать в конец, а не на 1/N).
+  const stepCompleted = (s: RentalNextStep): boolean => {
+    if (!checklist) return false;
+    switch (s) {
+      case "photos.after.selfie":
+        return checklist.after_selfie?.ok ?? false;
+      case "photos.after.interior":
+        return checklist.after_interior.ok;
+      case "guide.read":
+        return checklist.guide_read.ok;
+      case "photos.after.exterior":
+        return checklist.after_exterior.ok;
+      case "contract.return":
+        return checklist.contract_return.ok;
+      case "complete":
+      case "settle_debt":
+        return false;
+      default:
+        return false;
+    }
+  };
+  const idxFromNext = nextStep ? phaseSteps.indexOf(nextStep) : -1;
+  const idxFromChecklist = phaseSteps.findIndex((s) => !stepCompleted(s));
+  const currentIndex =
+    idxFromNext >= 0
+      ? idxFromNext
+      : idxFromChecklist >= 0
+        ? idxFromChecklist
+        : phaseSteps.length - 1;
+
+  // Аренда готова к завершению прямо с Drive: бэк подтвердил `can_complete`,
+  // вся after-фаза пройдена, активного `next_step` нет (или это `complete`).
+  // Owner мы пускаем по тем же условиям — у него check-лист после фото
+  // салона/кузова и подписи 7_2 тоже даёт ok-true.
+  const afterPhaseDone =
+    returnAlreadyStarted &&
+    signedReturnAct &&
+    guideRead &&
+    (checklist?.after_interior.ok ?? false) &&
+    (checklist?.after_exterior.ok ?? false) &&
+    (is_owner || (checklist?.after_selfie?.ok ?? false));
+  const canFinishHere =
+    afterPhaseDone &&
+    (state?.money.can_complete ?? false) &&
+    (nextStep === null || nextStep === "complete");
+
+  const primaryLabel = canFinishHere
+    ? t("progress.complete")
+    : returnAlreadyStarted
+      ? t("returnContinueCta")
+      : t("returnCta");
+  const primaryDisabled = canFinishHere ? completing : returning;
+  const primaryClick = canFinishHere ? onComplete : onReturn;
 
   return (
     <div className={styles.page}>
       <main className={styles.main}>
-        {photo && (
-          <div className={styles.photo}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo} alt={car.name} className={styles.photoImg} />
-          </div>
-        )}
+        <KeyRemoteCard
+          rentalId={rentalId}
+          carName={car.name}
+          carPhoto={car.photos[0] ?? null}
+          telemetry={telemetry}
+          returnStartedAt={data.return_started_at}
+          guideRead={guideRead}
+        />
 
-        <header className={styles.header}>
-          <h1 className={styles.title}>{car.name}</h1>
-          {car.plate_number && (
-            <span className={styles.plate}>{car.plate_number}</span>
-          )}
-        </header>
+        <RentTimerCard
+          startedAt={started_at}
+          tariffType={tariff.type}
+          duration={tariff.duration}
+          pricePerMinute={pricePerMinute}
+          canExtend={canExtend}
+          onExtend={() => setExtendOpen(true)}
+        />
 
-        {started_at && (
-          <section className={styles.card}>
-            <h2 className={styles.cardTitle}>{t("timer.title")}</h2>
-            <p className={styles.bigValue}>
-              {new Date(started_at).toLocaleString()}
-            </p>
-            {canExtend && (
-              <button
-                type="button"
-                className={styles.secondaryBtn}
-                onClick={() => setExtendOpen(true)}
-              >
-                {t("extend.cta")}
-              </button>
-            )}
-          </section>
-        )}
-
-        <KeyRemoteCard rentalId={rentalId} telemetry={telemetry} />
-        <RouteSheet route={route} />
-        <VehicleStateCard telemetry={telemetry} />
-        {!is_owner && <MoneyBreakdown money={money} />}
-        {!is_owner && <BalanceCard money={money} />}
+        <RouteSheet
+          route={route}
+          rentalId={rentalId}
+          startedAt={started_at}
+          signedReturnAct={signedReturnAct}
+        />
       </main>
 
       <footer className={styles.footer}>
-        <button
-          type="button"
-          className={styles.primary}
-          onClick={onReturn}
-          disabled={returning}
-        >
-          {t("returnCta")}
-        </button>
+        <div className={styles.footerInner}>
+          <ProgressHeader steps={afterSteps} currentIndex={currentIndex} />
+          {completeError ? (
+            <p className={styles.primaryError}>{completeError}</p>
+          ) : null}
+          <button
+            type="button"
+            className={styles.primary}
+            onClick={primaryClick}
+            disabled={primaryDisabled}
+          >
+            {primaryLabel}
+          </button>
+        </div>
       </footer>
 
       <ExtendSheet

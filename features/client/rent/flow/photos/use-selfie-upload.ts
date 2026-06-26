@@ -25,6 +25,10 @@ export function useSelfieUpload(args: {
   const [activeStencil, setActiveStencil] = useState<StencilConfig | null>(null);
   const [lastPreviewUrl, setLastPreviewUrl] = useState<string | null>(null);
   const lastPreviewRef = useRef<string | null>(null);
+  // Колбэк лока кладём в ref, чтобы sendFiles не тянул в зависимости
+  // identity `args.onUploadDone` и всегда видел самую свежую lockHere.
+  const onUploadDoneRef = useRef<typeof args.onUploadDone>(args.onUploadDone);
+  onUploadDoneRef.current = args.onUploadDone;
 
   const clearStencilSoon = useCallback(() => {
     setTimeout(() => setActiveStencil(null), 120);
@@ -66,7 +70,10 @@ export function useSelfieUpload(args: {
           files,
           overwriteSelfie,
         });
-        args.onUploadDone?.();
+        // Лочим UI-позицию ДО dispatch — иначе свежий next_step
+        // моментально утаскивает пользователя на следующий шаг и он
+        // не успевает увидеть превью селфи.
+        onUploadDoneRef.current?.();
         dispatch(setRentState({ rentalId: args.rentalId, data: fresh }));
         setPreview(files[0]);
         return fresh;

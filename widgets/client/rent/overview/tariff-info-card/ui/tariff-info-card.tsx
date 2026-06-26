@@ -29,21 +29,21 @@ export function TariffInfoCard({
     rows.push({
       key: "base",
       label: t("tariff.basePrice"),
-      value: `${basePrice.toLocaleString()} ₸`,
+      value: `${basePrice} ₸`,
     });
   }
   if (openFee > 0) {
     rows.push({
       key: "open",
       label: t("tariff.openFee"),
-      value: `${openFee.toLocaleString()} ₸`,
+      value: `${openFee} ₸`,
     });
   }
   if (deliveryFee > 0) {
     rows.push({
       key: "delivery",
       label: t("tariff.deliveryFee"),
-      value: `${deliveryFee.toLocaleString()} ₸`,
+      value: `${deliveryFee} ₸`,
     });
   }
 

@@ -3,6 +3,18 @@
   "timer": {
     "title": "租赁开始"
   },
+  "rentTimer": {
+    "eyebrow": "租赁进行中",
+    "running": "行驶中",
+    "perMinuteRate": "每分钟 {rate} ₸",
+    "approxCost": "预估费用",
+    "limit": "上限",
+    "remaining": "剩余",
+    "over": "超出上限",
+    "overdue": "已逾期",
+    "extend": "延长租赁",
+    "daysTariff": "{count} 天套餐"
+  },
   "money": {
     "title": "租赁总额",
     "alreadyPayed": "已支付",
@@ -37,8 +49,44 @@
     "confirming": "延长中…"
   },
   "returnCta": "归还车辆",
+  "returnContinueCta": "继续归还",
+  "afterPhase": {
+    "selfie": "结束自拍",
+    "interior": "结束内饰",
+    "guide": "结束指南",
+    "exterior": "结束车身",
+    "contractReturn": "归还证书",
+    "complete": "完成"
+  },
   "keyRemote": {
+    "eyebrow": "遥控器",
     "title": "门锁",
+    "fallbackCar": "车辆",
+    "status": {
+      "locked": "已锁",
+      "unlocked": "已开",
+      "issued": "钥匙已发",
+      "hidden": "钥匙已收"
+    },
+    "labels": {
+      "lock": "锁门",
+      "unlock": "开锁",
+      "showKey": "出示钥匙",
+      "hideKey": "收起钥匙"
+    },
+    "state": {
+      "lockedTitle": "车门已锁",
+      "lockedSub": "车辆已安全锁定",
+      "unlockedTitle": "车门已开",
+      "unlockedSub": "可以上车",
+      "issuedTitle": "钥匙已发",
+      "issuedSub": "可以启动引擎",
+      "hiddenTitle": "钥匙已收",
+      "hiddenSub": "无法启动引擎"
+    },
+    "hint": "钥匙控制引擎启动 · 锁控制车门",
+    "hintLocked": "租赁结束前车锁已自动锁定。",
+    "error": "命令发送失败,请重试。",
     "statusLocked": "已锁",
     "statusUnlocked": "已开",
     "statusUnknown": "—",
@@ -59,15 +107,44 @@
     }
   },
   "route": {
+    "subtitle": "行驶中",
     "title": "行程记录",
+    "statusLive": "Live",
+    "statusEmpty": "暂无",
+    "metrics": {
+      "points": "点",
+      "pointsUnit": "",
+      "distance": "距离",
+      "km": "公里",
+      "elapsed": "时长",
+      "days": "天",
+      "fuel": "油量"
+    },
+    "openAct": "打开交接证书",
+    "actTitle": "交接证书",
+    "openActReturn": "打开归还证书",
+    "actReturnTitle": "归还证书",
     "unavailable": "GPS数据不可用",
-    "distance": "距离",
-    "duration": "时长",
-    "fuel": "油量",
     "pointsSuffix": "点",
     "kmSuffix": "公里",
     "secondsSuffix": "秒",
     "minutesSuffix": "分",
     "hoursSuffix": "小时"
+  },
+  "contract": {
+    "viewer": {
+      "loading": "正在加载合同…",
+      "done": "完成",
+      "close": "关闭"
+    }
+  },
+  "progress": {
+    "selfie": "拍摄自拍",
+    "interior": "上传内饰照片 {have}/{need}",
+    "exterior": "上传车身照片 {have}/{need}",
+    "guide": "阅读指南",
+    "contractReturn": "签署归还证书",
+    "complete": "完成租赁",
+    "settleDebt": "清偿欠款"
   }
 }

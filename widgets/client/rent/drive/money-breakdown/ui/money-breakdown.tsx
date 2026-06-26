@@ -38,23 +38,23 @@ export function MoneyBreakdown({ money, compact = false }: Props) {
           {rows.map((k) => (
             <div className={styles.row} key={k}>
               <dt>{t(`money.breakdown.${k}`)}</dt>
-              <dd>{(money.breakdown[k] ?? 0).toLocaleString()} ₸</dd>
+              <dd>{money.breakdown[k] ?? 0} ₸</dd>
             </div>
           ))}
         </dl>
       )}
       <div className={styles.totalRow}>
         <span>{t("money.finalTotal")}</span>
-        <strong>{money.final_total.toLocaleString()} ₸</strong>
+        <strong>{money.final_total} ₸</strong>
       </div>
       <div className={styles.row}>
         <span>{t("money.alreadyPayed")}</span>
-        <span>{money.already_payed.toLocaleString()} ₸</span>
+        <span>{money.already_payed} ₸</span>
       </div>
       {money.projected_due > 0 && (
         <div className={styles.row}>
           <span>{t("money.projectedDue")}</span>
-          <strong>{money.projected_due.toLocaleString()} ₸</strong>
+          <strong>{money.projected_due} ₸</strong>
         </div>
       )}
     </section>

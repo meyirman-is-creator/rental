@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
 import { getPhaseSteps, stepHeaderKeys } from "../model/step-meta";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
+import { useStepperPosition } from "../model/use-stepper-position";
 import styles from "./rent-flow.module.scss";
 
 interface Props {
@@ -23,6 +24,7 @@ export function RentFlow({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("clientRentFlow");
   const { state, error } = useRentState(rentalId);
+  const { current, lockHere, clearOverride } = useStepperPosition(state);
 
   useEffect(() => {
     if (!state) return;
@@ -36,11 +38,14 @@ export function RentFlow({ rentalId }: Props) {
     }
     if (state.status === "IN_USE" && state.next_step == null) {
       // Авто-старт через 7_1 вернул IN_USE без next_step → клиент в езде.
+      // НО: если мы залочены на settle_debt (пользователь только что
+      // погасил долг и pull-to-refresh принёс state без next_step) —
+      // оставляем его здесь, чтобы он мог нажать «Завершить аренду».
+      if (current === "settle_debt") return;
       router.replace(`/client/rent/${rentalId}`);
     }
-  }, [state, rentalId, router]);
+  }, [state, rentalId, router, current]);
 
-  const current = state?.next_step ?? null;
   const isDone = state
     ? state.status === "COMPLETED" || state.status === "CANCELLED" || !current
     : false;
@@ -49,7 +54,20 @@ export function RentFlow({ rentalId }: Props) {
 
   const progress = current
     ? (() => {
-        const phaseSteps = getPhaseSteps(current);
+        // На after-фазе предпочитаем серверный `after_phase_steps` —
+        // он уже учитывает 10-минутное окно (включает/исключает
+        // settle_debt). До before-фазы и для owner серверного списка
+        // нет → используем дефолтный `getPhaseSteps`.
+        const isAfterPhase =
+          current.startsWith("photos.after.") ||
+          current === "guide.read" ||
+          current === "contract.return" ||
+          current === "complete" ||
+          current === "settle_debt";
+        const phaseSteps =
+          isAfterPhase && state?.after_phase_steps?.length
+            ? state.after_phase_steps
+            : getPhaseSteps(current);
         return {
           steps: phaseSteps.map((s) => ({
             key: s,
@@ -104,7 +122,8 @@ export function RentFlow({ rentalId }: Props) {
           <Step
             state={state}
             rentalId={rentalId}
-            onContinue={() => undefined}
+            onContinue={clearOverride}
+            onUploadDone={lockHere}
             progress={progress}
           />
         ) : (

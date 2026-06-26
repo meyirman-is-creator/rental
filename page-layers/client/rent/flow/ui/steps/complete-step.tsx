@@ -1,26 +1,54 @@
 "use client";
 
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { getRentState, setRentState } from "@/entities/client/rent/flow";
 import { useCompleteRent } from "@/features/client/rent/flow/complete/use-complete";
 import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
 import styles from "./complete-step.module.scss";
 
+const DEBT_ERROR_MARKER = "negative_balance_at_complete";
+
 export function CompleteStep({ state, rentalId, progress }: StepProps) {
   const t = useTranslations("clientRentFlow");
   const router = useRouter();
+  const dispatch = useDispatch();
   const { run, pending, error } = useCompleteRent(rentalId);
   const [rating, setRating] = useState<number | null>(null);
   const [comment, setComment] = useState("");
+  const [debtRedirect, setDebtRedirect] = useState(false);
 
   const onSubmit = async () => {
     if (rating == null) return;
-    await run({ rating, comment: comment.trim() || undefined });
-    router.replace("/client/trips");
+    try {
+      await run({ rating, comment: comment.trim() || undefined });
+      router.replace("/client/trips");
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      if (msg.includes(DEBT_ERROR_MARKER)) {
+        // Бэк отказал из-за долга: подтягиваем свежий state — он уже
+        // отдаст next_step = settle_debt, rent-flow перейдёт сам.
+        setDebtRedirect(true);
+        try {
+          const fresh = await getRentState(rentalId);
+          dispatch(setRentState({ rentalId, data: fresh }));
+        } catch {
+          /* swallow — pull-to-refresh всё равно поднимет state */
+        }
+      }
+      // прочие ошибки уже выставлены в `error` хуком
+    }
   };
+
+  const hintNode = debtRedirect ? (
+    <span className={styles.err}>{t("complete.debtRedirect")}</span>
+  ) : error ? (
+    <span className={styles.err}>{t("complete.genericError")}</span>
+  ) : null;
 
   return (
     <div className={styles.wrap} data-scroll-container>
@@ -83,7 +111,7 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
         primaryDisabled={rating == null}
         primaryLoading={pending}
         progress={progress ?? undefined}
-        hint={error ? <span className={styles.err}>{error}</span> : null}
+        hint={hintNode}
       />
     </div>
   );

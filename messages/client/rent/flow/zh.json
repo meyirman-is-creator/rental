@@ -121,7 +121,16 @@
     "title": "需要结算欠款",
     "desc": "最终金额超过钱包余额。",
     "shortfall": "应付",
-    "cta": "充值钱包"
+    "balance": "余额",
+    "cta": "充值钱包",
+    "ctaWithAmount": "充值 {amount} ₸",
+    "note": "金额 = 欠款 {shortfall} ₸ + {minutes} 分钟 × {rate} ₸/分钟 预留",
+    "refresh": "刷新",
+    "refreshing": "刷新中…",
+    "finishCta": "结束租赁",
+    "finishing": "结束中…",
+    "stillNegative": "余额仍然不足,请充值后再试。",
+    "completeError": "无法结束租赁,请重试。"
   },
   "complete": {
     "title": "感谢使用!",
@@ -132,7 +141,9 @@
     "dislike": "不喜欢",
     "commentLabel": "评论(可选)",
     "submit": "完成",
-    "submitting": "保存中…"
+    "submitting": "保存中…",
+    "debtRedirect": "余额不足 — 请先结算欠款再试。",
+    "genericError": "无法完成租赁,请重试。"
   },
   "start": {
     "title": "自动开始失败",

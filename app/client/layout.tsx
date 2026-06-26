@@ -12,6 +12,8 @@ import {
 import { ClientMapSupports } from "@/widgets/client/supports";
 import { ClientStatusBanner } from "@/widgets/client/common/status-banner";
 import { ClientBottomNav } from "@/widgets/client/navbar";
+import { usePullToRefresh } from "@/shared/hooks/usePullToRefresh";
+import { PullToRefreshIndicator } from "@/shared/ui/pull-to-refresh";
 import styles from "./layout.module.scss";
 
 function ClientAppHeaderBar() {
@@ -40,6 +42,7 @@ export default function ClientLayout({
   const menuUnreadDot = unreadNotificationsCount > 0;
 
   const [supportOpen, setSupportOpen] = useState(false);
+  const pull = usePullToRefresh();
 
   const isRentalFlow =
     pathname.includes("/before-rental") ||
@@ -55,6 +58,11 @@ export default function ClientLayout({
 
   return (
     <div className={styles.layout}>
+      <PullToRefreshIndicator
+        state={pull.state}
+        pullDistance={pull.pullDistance}
+        progress={pull.progress}
+      />
       <ClientAppHeaderProvider>
         {!isRentalFlow && !isRentOverview && !isListActive && !isMapActive && <ClientAppHeaderBar />}
 

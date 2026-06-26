@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from "react";
 import { useDispatch } from "react-redux";
+import { fetchMe } from "@/entities/auth/session";
+import { useAppDispatch } from "@/shared/lib/hooks";
 import {
   completeRental,
   setRentError,
@@ -13,6 +15,7 @@ import {
 // подпись 7_2; здесь только rating/comment + переход в COMPLETED.
 export function useCompleteRent(rentalId: string) {
   const dispatch = useDispatch();
+  const appDispatch = useAppDispatch();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -24,6 +27,15 @@ export function useCompleteRent(rentalId: string) {
       try {
         const fresh = await completeRental(rentalId, payload);
         dispatch(setRentState({ rentalId, data: fresh }));
+
+        // Перезагружаем /user/me — Redux user обновится:
+        // `activeRental: null`. Это критично для `ClientBottomNav`,
+        // который читает `user.activeRental` напрямую и без рефреша
+        // продолжает показывать закрытую аренду как активную (аватар
+        // машины во второй вкладке). `meCacheSyncMiddleware` на
+        // `fetchMe.fulfilled` сам перепишет cookie `azv_me_cache`.
+        await appDispatch(fetchMe());
+
         return fresh;
       } catch (e) {
         const msg = e instanceof Error ? e.message : "complete_failed";
@@ -35,7 +47,7 @@ export function useCompleteRent(rentalId: string) {
         dispatch(setRentPending({ rentalId, pending: false }));
       }
     },
-    [rentalId, dispatch],
+    [rentalId, dispatch, appDispatch],
   );
 
   return { run, pending, error };

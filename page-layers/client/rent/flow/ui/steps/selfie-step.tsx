@@ -23,6 +23,7 @@ export function SelfieStep({
   rentalId,
   phase,
   onContinue,
+  onUploadDone,
   progress,
 }: Props) {
   const t = useTranslations("clientRentFlow");
@@ -50,6 +51,7 @@ export function SelfieStep({
     rentalId,
     phase,
     photoTitle,
+    onUploadDone,
   });
 
   const { data: overview } = useRentOverviewData(rentalId);

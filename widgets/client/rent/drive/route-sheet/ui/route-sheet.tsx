@@ -1,71 +1,99 @@
 "use client";
 
-import { MapPin } from "lucide-react";
+import { useState } from "react";
+import { FileText, MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
 import type { RentRoute } from "@/entities/client/rent/drive";
+import { useRentOverviewData } from "@/entities/client/rent/overview";
+import { ContractViewer } from "@/features/client/rent/drive/sign/ui";
+import type {
+  ContractCarData,
+  ContractRenterData,
+} from "@/features/client/rent/drive/sign/lib";
 import styles from "./route-sheet.module.scss";
 
 interface Props {
   route: RentRoute | null;
+  rentalId: string;
+  startedAt: string | null;
+  signedReturnAct?: boolean;
 }
 
-function formatDuration(seconds: number, t: ReturnType<typeof useTranslations>) {
-  if (seconds < 60) return `${seconds} ${t("route.secondsSuffix")}`;
-  const m = Math.floor(seconds / 60);
-  if (m < 60) return `${m} ${t("route.minutesSuffix")}`;
-  const h = Math.floor(m / 60);
-  const remM = m % 60;
-  return `${h}${t("route.hoursSuffix")} ${remM}${t("route.minutesSuffix")}`;
-}
+export function RouteSheet({ route, rentalId, signedReturnAct = false }: Props) {
+  const t = useTranslations("clientRentDrive.route");
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const { data: overview } = useRentOverviewData(rentalId);
+  const user = useAppSelector(selectUser);
 
-// Путевой лист: точки, дистанция, время в пути, бензин (старт→конец).
-// Без карты — карта на отдельном экране (выходит за рамки CP9b).
-export function RouteSheet({ route }: Props) {
-  const t = useTranslations("clientRentDrive");
+  const pointsCount = route?.points.length ?? 0;
+  const live = pointsCount > 0;
+  const contractType = signedReturnAct ? "appendix_7_2" : "appendix_7_1";
+  const openLabel = signedReturnAct ? t("openActReturn") : t("openAct");
+  const viewerTitle = signedReturnAct ? t("actReturnTitle") : t("actTitle");
 
-  if (!route) {
-    return (
-      <section className={styles.card}>
-        <header className={styles.head}>
-          <MapPin size={16} aria-hidden />
-          <h2 className={styles.title}>{t("route.title")}</h2>
-        </header>
-        <p className={styles.unavailable}>{t("route.unavailable")}</p>
-      </section>
-    );
-  }
+  const car: ContractCarData | null = overview?.car
+    ? {
+        id: overview.car.id,
+        name: overview.car.name,
+        plateNumber: overview.car.plate_number,
+        year: overview.car.year,
+        bodyType: overview.car.body_type,
+        vin: overview.car.vin,
+        color: overview.car.color,
+        insurancePolicyNumber: overview.car.insurance_policy_number,
+      }
+    : null;
 
-  const kmTotal = (route.total_meters / 1000).toFixed(1);
-  const fuelDelta =
-    route.fuel_start !== null && route.fuel_end !== null
-      ? Math.max(0, route.fuel_start - route.fuel_end)
-      : null;
+  const renter: ContractRenterData | null = user
+    ? {
+        id: user.id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        middleName: user.middleName,
+        phoneNumber: user.phone,
+        digitalSignature: user.digitalSignature,
+      }
+    : null;
 
   return (
-    <section className={styles.card}>
+    <section className={styles.card} aria-label={t("title")}>
       <header className={styles.head}>
-        <MapPin size={16} aria-hidden />
-        <h2 className={styles.title}>{t("route.title")}</h2>
-        <span className={styles.status}>
-          {route.points.length} {t("route.pointsSuffix")}
+        <div className={styles.titleRow}>
+          <span className={styles.iconWrap} aria-hidden>
+            <MapPin size={16} />
+          </span>
+          <div className={styles.titleText}>
+            <span className={styles.subtitle}>{t("subtitle")}</span>
+            <h3 className={styles.title}>{t("title")}</h3>
+          </div>
+        </div>
+        <span
+          className={`${styles.pill} ${live ? styles.pillLive : styles.pillEmpty}`}
+        >
+          {live ? t("statusLive") : t("statusEmpty")}
         </span>
       </header>
-      <div className={styles.grid}>
-        <div className={styles.metric}>
-          <span>{t("route.distance")}</span>
-          <strong>{kmTotal} {t("route.kmSuffix")}</strong>
-        </div>
-        <div className={styles.metric}>
-          <span>{t("route.duration")}</span>
-          <strong>{formatDuration(route.total_seconds, t)}</strong>
-        </div>
-        {fuelDelta !== null && (
-          <div className={styles.metric}>
-            <span>{t("route.fuel")}</span>
-            <strong>−{fuelDelta.toFixed(1)} %</strong>
-          </div>
-        )}
-      </div>
+
+      <button
+        type="button"
+        className={styles.openAct}
+        onClick={() => setViewerOpen(true)}
+      >
+        <FileText size={18} aria-hidden />
+        <span>{openLabel}</span>
+      </button>
+
+      <ContractViewer
+        open={viewerOpen}
+        contractType={contractType}
+        title={viewerTitle}
+        onClose={() => setViewerOpen(false)}
+        car={car}
+        renter={renter}
+        rentalId={rentalId}
+      />
     </section>
   );
 }

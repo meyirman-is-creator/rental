@@ -47,6 +47,7 @@ export function ExteriorStep({
   rentalId,
   phase,
   onContinue,
+  onUploadDone,
   progress,
 }: Props) {
   const t = useTranslations("clientRentFlow");
@@ -162,6 +163,7 @@ export function ExteriorStep({
     category: "exterior",
     remaining: baseRemaining,
     photoTitle: title,
+    onUploadDone,
   });
   const damageUpload = useSlotUpload({
     rentalId,
@@ -169,6 +171,7 @@ export function ExteriorStep({
     category: "damage_exterior",
     remaining: damageRemaining,
     photoTitle: tDamages("captureTitle"),
+    onUploadDone,
   });
 
   const error = baseUpload.error ?? damageUpload.error;

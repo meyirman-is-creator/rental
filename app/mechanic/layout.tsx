@@ -9,7 +9,8 @@ import {
 import { useMechanicFleet } from "@/entities/mechanic/vehicle";
 import { MechanicBottomNav } from "@/widgets/mechanic/navbar";
 import { MechanicSupport } from "@/widgets/mechanic/support";
-import { useSwipeUpToReload } from "@/shared/hooks/useSwipeUpToReload";
+import { usePullToRefresh } from "@/shared/hooks/usePullToRefresh";
+import { PullToRefreshIndicator } from "@/shared/ui/pull-to-refresh";
 import styles from "./layout.module.scss";
 
 // Маршруты, где app-header вообще не монтируется (мерцает на карте,
@@ -57,13 +58,18 @@ function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
   );
 
   useMechanicFleet();
-  // Глобальный жест «свайп снизу-вверх → reload страницы». Удобный
-  // ручной refresh без отдельной кнопки (полезен после редкого
-  // расхождения /me или fleet-кэша).
-  useSwipeUpToReload();
+  // Pull-to-refresh «потяни сверху вниз → reload». Удобный ручной
+  // refresh без отдельной кнопки (полезен после редкого расхождения
+  // /me или fleet-кэша).
+  const pull = usePullToRefresh();
 
   return (
     <div className={styles.layout}>
+      <PullToRefreshIndicator
+        state={pull.state}
+        pullDistance={pull.pullDistance}
+        progress={pull.progress}
+      />
       {headerDisabled ? null : <MechanicAppHeaderBar />}
       <main className={styles.content}>{children}</main>
       {bottomNavDisabled ? null : (

@@ -20,19 +20,19 @@ export function BalanceCard({ money }: Props) {
       <h2 className={styles.title}>{t("balance.title")}</h2>
       <div className={styles.row}>
         <span>{t("balance.wallet")}</span>
-        <strong>{money.wallet_balance.toLocaleString()} ₸</strong>
+        <strong>{money.wallet_balance} ₸</strong>
       </div>
       <div className={styles.row}>
         <span>{t("balance.bonus")}</span>
-        <strong>{money.bonus_balance.toLocaleString()} ₸</strong>
+        <strong>{money.bonus_balance} ₸</strong>
       </div>
       <div className={`${styles.totalRow} ${danger ? styles.danger : ""}`}>
         <span>{t("balance.effective")}</span>
-        <strong>{money.effective_balance.toLocaleString()} ₸</strong>
+        <strong>{money.effective_balance} ₸</strong>
       </div>
       {danger && money.shortfall > 0 && (
         <Link href="/client/wallet" className={styles.cta}>
-          {t("balance.topup")} ({money.shortfall.toLocaleString()} ₸)
+          {t("balance.topup")} ({money.shortfall} ₸)
         </Link>
       )}
     </section>

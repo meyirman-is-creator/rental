@@ -29,12 +29,18 @@ export function useSlotUpload(args: {
   category: PhotoCategory;
   remaining: number;
   photoTitle?: string;
+  onUploadDone?: () => void;
 }) {
   const dispatch = useDispatch();
   const [error, setError] = useState<string | null>(null);
   const [activeStencil, setActiveStencil] = useState<StencilConfig | null>(null);
   const [lastPreviewUrl, setLastPreviewUrl] = useState<string | null>(null);
   const lastPreviewRef = useRef<string | null>(null);
+  // Колбэк лока берём через ref, чтобы pushFiles не пересоздавался при
+  // каждом изменении identity `args.onUploadDone` и всегда видел самый
+  // свежий lockHere из useStepperPosition.
+  const onUploadDoneRef = useRef<typeof args.onUploadDone>(args.onUploadDone);
+  onUploadDoneRef.current = args.onUploadDone;
 
   const clearStencilSoon = useCallback(() => {
     setTimeout(() => setActiveStencil(null), 120);
@@ -125,6 +131,10 @@ export function useSlotUpload(args: {
           overwriteSelfie: false,
           slot,
         });
+        // Лочим UI-позицию ДО dispatch — иначе свежий next_step
+        // моментально утаскивает пользователя на следующий шаг и он
+        // не успевает увидеть превью загруженного фото.
+        onUploadDoneRef.current?.();
         dispatch(setRentState({ rentalId: args.rentalId, data: fresh }));
         setPreview(files[0]);
         return true;

@@ -35,6 +35,7 @@ export interface RentCar {
   vin: string | null;
   color: string | null;
   fuel_level: number | null;
+  insurance_policy_number: string | null;
   prices: RentCarPrices | null;
 }
 

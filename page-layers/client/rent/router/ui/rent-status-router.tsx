@@ -32,10 +32,10 @@ export function RentStatusRouter({ rentalId }: Props) {
       router.replace("/client/vehicles");
       return;
     }
-    if (data.status === "IN_USE" && data.return_started_at) {
-      // Клиент уже начал возврат → Flow рендерит after-фазу.
-      router.replace(`/client/rent/${rentalId}/flow`);
-    }
+    // IN_USE с уже стартовавшим возвратом больше не редиректит на /flow —
+    // пользователь может вернуться сюда из /flow, чтобы посмотреть машину
+    // (брелок, маршрут, таймер). Переход во flow — явный, через CTA в
+    // футере Drive-страницы.
   }, [data, rentalId, router]);
 
   if (loading && !data) {
@@ -59,10 +59,10 @@ export function RentStatusRouter({ rentalId }: Props) {
   if (data.status === "RESERVED") {
     return <RentOverviewPage rentalId={rentalId} />;
   }
-  if (data.status === "IN_USE" && !data.return_started_at) {
+  if (data.status === "IN_USE") {
+    // Drive рендерится и во время возврата — CTA в футере сам решает,
+    // открыть ли /flow для продолжения или стартовать возврат заново.
     return <RentDrivePage rentalId={rentalId} />;
   }
-  // Финальные статусы или IN_USE+return_started_at — useEffect уже
-  // редиректит, отдаём пустой кадр.
   return <div className={styles.page} />;
 }

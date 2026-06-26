@@ -3,6 +3,18 @@
   "timer": {
     "title": "Жалдау басталды"
   },
+  "rentTimer": {
+    "eyebrow": "ЖАЛДАУ ЖҮРУДЕ",
+    "running": "Жолда",
+    "perMinuteRate": "Минутына {rate} ₸",
+    "approxCost": "Шамамен құны",
+    "limit": "Лимит",
+    "remaining": "Қалды",
+    "over": "Лимиттен тыс",
+    "overdue": "Кешіктірілген",
+    "extend": "Жалдауды ұзарту",
+    "daysTariff": "{count} күндік тариф"
+  },
   "money": {
     "title": "Жалдау сомасы",
     "alreadyPayed": "Төленген",
@@ -37,8 +49,44 @@
     "confirming": "Ұзартылуда…"
   },
   "returnCta": "Көлікті қайтару",
+  "returnContinueCta": "Қайтаруды жалғастыру",
+  "afterPhase": {
+    "selfie": "Соңғы селфи",
+    "interior": "Салон (соңы)",
+    "guide": "Аяқтау нұсқаулығы",
+    "exterior": "Кузов (соңы)",
+    "contractReturn": "Қайтару актісі",
+    "complete": "Аяқтау"
+  },
   "keyRemote": {
+    "eyebrow": "ПУЛЬТ",
     "title": "Құлыптар",
+    "fallbackCar": "Көлік",
+    "status": {
+      "locked": "Жабық",
+      "unlocked": "Ашық",
+      "issued": "Кілт берілді",
+      "hidden": "Кілт жасырылған"
+    },
+    "labels": {
+      "lock": "Есіктерді жабу",
+      "unlock": "Есіктерді ашу",
+      "showKey": "Кілтті көрсету",
+      "hideKey": "Кілтті жасыру"
+    },
+    "state": {
+      "lockedTitle": "Есіктер жабық",
+      "lockedSub": "Көлік сақталған",
+      "unlockedTitle": "Есіктер ашық",
+      "unlockedSub": "Көлікке кіруге болады",
+      "issuedTitle": "Кілт берілді",
+      "issuedSub": "Қозғалтқышты іске қосуға болады",
+      "hiddenTitle": "Кілт жасырылған",
+      "hiddenSub": "Қозғалтқышты іске қосуға болмайды"
+    },
+    "hint": "Кілт қозғалтқышты, құлып есіктерді басқарады",
+    "hintLocked": "Жалдау аяқталғанға дейін құлыптар автоматты түрде жабық.",
+    "error": "Команданы жіберу мүмкін болмады. Қайталап көріңіз.",
     "statusLocked": "Жабық",
     "statusUnlocked": "Ашық",
     "statusUnknown": "—",
@@ -59,15 +107,44 @@
     }
   },
   "route": {
+    "subtitle": "ЖОЛДА",
     "title": "Жол құжаты",
+    "statusLive": "Live",
+    "statusEmpty": "Бос",
+    "metrics": {
+      "points": "Нүкте",
+      "pointsUnit": "",
+      "distance": "Қашықтық",
+      "km": "км",
+      "elapsed": "Уақыт",
+      "days": "Күн",
+      "fuel": "Жанармай"
+    },
+    "openAct": "Қабылдау-беру актісін ашу",
+    "actTitle": "Қабылдау-беру актісі",
+    "openActReturn": "Қайтару актісін ашу",
+    "actReturnTitle": "Қайтару актісі",
     "unavailable": "GPS қолжетімсіз",
-    "distance": "Қашықтық",
-    "duration": "Уақыт",
-    "fuel": "Жанармай",
     "pointsSuffix": "нүкте",
     "kmSuffix": "км",
     "secondsSuffix": "с",
     "minutesSuffix": "м",
     "hoursSuffix": "сағ"
+  },
+  "contract": {
+    "viewer": {
+      "loading": "Шарт жүктелуде…",
+      "done": "Дайын",
+      "close": "Жабу"
+    }
+  },
+  "progress": {
+    "selfie": "Селфи жасау",
+    "interior": "Салон фотосын жүктеу {have}/{need}",
+    "exterior": "Кузов фотосын жүктеу {have}/{need}",
+    "guide": "Нұсқаулықты оқу",
+    "contractReturn": "Қайтару актісіне қол қою",
+    "complete": "Жалдауды аяқтау",
+    "settleDebt": "Қарызды өтеу"
   }
 }
