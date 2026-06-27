@@ -12,11 +12,15 @@ interface Props {
   carName: string;
   carPhoto: string | null;
   telemetry: RentTelemetry | null;
-  /** ISO время старта возврата (`POST /return/start`). Как только не null —
-   *  бэк уже сделал take_key, toggle прячем. */
-  returnStartedAt: string | null;
-  /** `state.checklist.guide_read.ok` — после ack гайда замки
-   *  залочены до завершения аренды. */
+  /** Роль клиента — для owner после первой interior-фотки toggle
+   *  прячется (селфи owner не делает). */
+  isOwner: boolean;
+  /** `checklist.after_selfie.ok` — для рентера это и есть порог. */
+  selfieDone: boolean;
+  /** `checklist.after_interior.have > 0` — для owner это порог. */
+  interiorHasPhoto: boolean;
+  /** `checklist.guide_read.ok` — после ack гайда замки залочены до
+   *  завершения аренды. */
   guideRead: boolean;
 }
 
@@ -25,7 +29,9 @@ export function KeyRemoteCard({
   carName,
   carPhoto,
   telemetry,
-  returnStartedAt,
+  isOwner,
+  selfieDone,
+  interiorHasPhoto,
   guideRead,
 }: Props) {
   const t = useTranslations("clientRentDrive.keyRemote");
@@ -39,7 +45,12 @@ export function KeyRemoteCard({
     unlock,
     toggleKeyDisabled,
     locksDisabled,
-  } = useKeyRemoteState(rentalId, telemetry, returnStartedAt, guideRead);
+  } = useKeyRemoteState(rentalId, telemetry, {
+    isOwner,
+    selfieDone,
+    interiorHasPhoto,
+    guideRead,
+  });
 
   const toggleBusy = pending === "give_key" || pending === "take_key";
   const lockBusy = pending === "close_locks";
@@ -116,44 +127,75 @@ export function KeyRemoteCard({
                   }}
                 />
               )}
-              <circle
-                cx="133"
-                cy="167"
-                r="49"
-                className={`${styles.zone} ${locked ? styles.zoneClosedActive : styles.zoneClosedIdle} ${locksDisabled ? styles.zoneDisabled : ""}`}
-                onClick={() => {
-                  if (lockBusy || locksDisabled) return;
-                  void lock();
-                }}
-              />
-              <circle
-                cx="137"
-                cy="314"
-                r="49"
-                className={`${styles.zone} ${!locked ? styles.zoneOpenActive : styles.zoneOpenIdle} ${locksDisabled ? styles.zoneDisabled : ""}`}
-                onClick={() => {
-                  if (unlockBusy || locksDisabled) return;
-                  void unlock();
-                }}
-              />
+              {locksDisabled ? null : (
+                <>
+                  <circle
+                    cx="133"
+                    cy="167"
+                    r="49"
+                    className={`${styles.zone} ${locked ? styles.zoneClosedActive : styles.zoneClosedIdle}`}
+                    onClick={() => {
+                      if (lockBusy) return;
+                      void lock();
+                    }}
+                  />
+                  <circle
+                    cx="137"
+                    cy="314"
+                    r="49"
+                    className={`${styles.zone} ${!locked ? styles.zoneOpenActive : styles.zoneOpenIdle}`}
+                    onClick={() => {
+                      if (unlockBusy) return;
+                      void unlock();
+                    }}
+                  />
+                </>
+              )}
             </svg>
 
             {toggleKeyDisabled ? null : (
-              <div
-                className={`${styles.leader} ${styles.leaderToggle}`}
-                aria-hidden
-              />
+              <>
+                <div
+                  className={`${styles.leader} ${styles.leaderToggle}`}
+                  aria-hidden
+                />
+                <button
+                  type="button"
+                  className={`${styles.label} ${styles.labelToggle}`}
+                  onClick={() => void toggleKey()}
+                  disabled={toggleBusy}
+                >
+                  {issued ? t("labels.hideKey") : t("labels.showKey")}
+                </button>
+              </>
             )}
-
-            {toggleKeyDisabled ? null : (
-              <button
-                type="button"
-                className={`${styles.label} ${styles.labelToggle}`}
-                onClick={() => void toggleKey()}
-                disabled={toggleBusy}
-              >
-                {issued ? t("labels.hideKey") : t("labels.showKey")}
-              </button>
+            {locksDisabled ? null : (
+              <>
+                <div
+                  className={`${styles.leader} ${styles.leaderClose}`}
+                  aria-hidden
+                />
+                <div
+                  className={`${styles.leader} ${styles.leaderOpen}`}
+                  aria-hidden
+                />
+                <button
+                  type="button"
+                  className={`${styles.label} ${styles.labelClose}`}
+                  onClick={() => void lock()}
+                  disabled={lockBusy}
+                >
+                  {t("labels.lock")}
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.label} ${styles.labelOpen}`}
+                  onClick={() => void unlock()}
+                  disabled={unlockBusy}
+                >
+                  {t("labels.unlock")}
+                </button>
+              </>
             )}
           </div>
         </div>

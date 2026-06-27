@@ -6,7 +6,9 @@ import { Camera, Check, Loader2, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { PhotoPhase } from "@/entities/client/rent/flow";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
+import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
 import { useSlotUpload } from "@/features/client/rent/flow/photos/use-slot-upload";
+import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
 import {
   MyPhotosPanel,
   PhotoViewer,
@@ -347,6 +349,11 @@ export function ExteriorStep({
       : t("photo.next");
   const primaryDisabled = baseRemaining > 0 || !exteriorEntry?.ok;
 
+  // На after-фазе показываем realtime-состояние машины. До этого
+  // авто-команда `close_locks` после `guide.read` уже отработала —
+  // карточка подтверждает что замки заперты, фары/капот в норме.
+  const telemetry = useRentTelemetry(rentalId, { enabled: phase === "after" });
+
   return (
     <div className={styles.wrap} data-scroll-container>
       <MyPhotosPanel items={panelItems} />
@@ -356,6 +363,14 @@ export function ExteriorStep({
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.desc}>{t(`photo.${phase}.exterior.desc`)}</p>
         </div>
+
+        {phase === "after" ? (
+          <VehicleStateCard
+            data={telemetry.data}
+            pending={telemetry.pending}
+            onRefresh={() => void telemetry.refresh()}
+          />
+        ) : null}
 
         <div className={styles.carCard}>
           <Image

@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useDispatch } from "react-redux";
+import { invalidateRentOverview } from "@/entities/client/rent/overview";
 import {
   signRentContract,
   setRentError,
@@ -28,6 +29,10 @@ export function useSignRentContract(rentalId: string) {
           contract_type: contractType,
         });
         dispatch(setRentState({ rentalId, data: fresh }));
+        // 7_1 → бэк выставил `started_at`, 7_2 → `finalized_at`/money.
+        // Сбрасываем кэш overview, чтобы Drive после редиректа взял
+        // свежие данные, а не залипшие RESERVED-significant поля.
+        invalidateRentOverview(rentalId);
         return fresh;
       } catch (e) {
         const msg = e instanceof Error ? e.message : "sign_failed";

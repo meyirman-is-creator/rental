@@ -5,15 +5,18 @@
   },
   "rentTimer": {
     "eyebrow": "租赁进行中",
+    "eyebrowOver": "超时",
     "running": "行驶中",
     "perMinuteRate": "每分钟 {rate} ₸",
     "approxCost": "预估费用",
+    "accrued": "累计",
     "limit": "上限",
     "remaining": "剩余",
     "over": "超出上限",
     "overdue": "已逾期",
     "extend": "延长租赁",
-    "daysTariff": "{count} 天套餐"
+    "daysTariff": "{count} 天套餐",
+    "toggleUnits": "切换单位"
   },
   "money": {
     "title": "租赁总额",
@@ -95,15 +98,44 @@
   },
   "vehicleState": {
     "title": "车辆状态",
-    "unavailable": "数据不可用",
-    "checks": {
-      "engine": "引擎关闭",
-      "ignition": "点火关闭",
+    "refresh": "刷新",
+    "status": {
+      "ok": "一切正常",
+      "warn": "需注意: {count}",
+      "loading": "加载中…",
+      "unavailable": "无数据"
+    },
+    "rows": {
+      "engine": "引擎与点火",
+      "doors": "车门已关并锁定",
+      "windows": "车窗关闭",
       "hood": "引擎盖关闭",
       "trunk": "后备箱关闭",
-      "doors": "车门关闭",
       "handbrake": "手刹拉起",
-      "lights": "车灯关闭"
+      "lights": "车灯关闭或 AUTO"
+    },
+    "doorNames": {
+      "frontLeft": "左前",
+      "frontRight": "右前",
+      "rearLeft": "左后",
+      "rearRight": "右后"
+    },
+    "windowNames": {
+      "frontLeft": "左前",
+      "frontRight": "右前",
+      "rearLeft": "左后",
+      "rearRight": "右后"
+    },
+    "details": {
+      "engineOn": "引擎运转",
+      "ignitionOn": "点火开启",
+      "doorOpen": "开: {values}",
+      "centralUnlocked": "中央锁未锁",
+      "windowOpen": "开: {values}",
+      "hoodOpen": "已开",
+      "trunkOpen": "已开",
+      "handbrakeOff": "放下",
+      "lightsOn": "开启"
     }
   },
   "route": {

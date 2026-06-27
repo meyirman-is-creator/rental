@@ -37,6 +37,19 @@ function reducer(state: State, action: Action): State {
 // in-flight запрос делится — повторных HTTP не делаем.
 const CACHE = new Map<string, InspectionOverview>();
 const IN_FLIGHT = new Map<string, Promise<InspectionOverview>>();
+type InvalidateListener = (rentalId: string) => void;
+const INVALIDATE_LISTENERS = new Set<InvalidateListener>();
+
+// Сбросить кэш конкретного осмотра и оповестить смонтированные хуки.
+// Дёргается после мутаций, меняющих overview-поля: подпись 7_1
+// (PENDING → IN_USE), 7_2 (контракты), POST /start, /complete.
+// Иначе после router.push на `/{id}` status-router отдаст залипший
+// PENDING и покажет Overview вместо Control.
+export function invalidateInspectionOverview(rentalId: string): void {
+  CACHE.delete(rentalId);
+  IN_FLIGHT.delete(rentalId);
+  for (const listener of INVALIDATE_LISTENERS) listener(rentalId);
+}
 
 function initialState(rentalId: string | null): State {
   if (rentalId && CACHE.has(rentalId)) {
@@ -64,6 +77,20 @@ export function useInspectionOverviewData(rentalId: string | null) {
       IN_FLIGHT.delete(rentalId);
     }
     dispatch({ type: "request" });
+  }, [rentalId]);
+
+  // Подписка на внешние инвалидации (`invalidateInspectionOverview`
+  // после sign/start/complete) — смонтированный хук сразу перезапросит
+  // свежий overview, status-router увидит обновлённый статус.
+  useEffect(() => {
+    const listener: InvalidateListener = (id) => {
+      if (id !== rentalId) return;
+      dispatch({ type: "request" });
+    };
+    INVALIDATE_LISTENERS.add(listener);
+    return () => {
+      INVALIDATE_LISTENERS.delete(listener);
+    };
   }, [rentalId]);
 
   useEffect(() => {

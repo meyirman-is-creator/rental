@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { useDispatch } from "react-redux";
+import { invalidateRentOverview } from "@/entities/client/rent/overview";
 import {
   startReturn,
   setRentState,
@@ -24,6 +25,9 @@ export function useStartReturn(rentalId: string) {
     try {
       const fresh = await startReturn(rentalId);
       dispatch(setRentState({ rentalId, data: fresh }));
+      // Бэк выставил `return_started_at` — overview-кэш устарел, Drive
+      // должен сразу подцепить /state и показать прогресс возврата.
+      invalidateRentOverview(rentalId);
       return fresh;
     } catch (e) {
       const msg = e instanceof Error ? e.message : "start_return_failed";

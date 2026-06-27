@@ -6,7 +6,9 @@ import { Camera, Check, Loader2, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { PhotoPhase } from "@/entities/client/rent/flow";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
+import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
 import { useSlotUpload } from "@/features/client/rent/flow/photos/use-slot-upload";
+import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
 import {
   MyPhotosPanel,
   PhotoViewer,
@@ -345,6 +347,11 @@ export function InteriorStep({
       : t("photo.next");
   const primaryDisabled = baseRemaining > 0 || !interiorEntry?.ok;
 
+  // На after-фазе подтягиваем телеметрию — карточка состояния машины
+  // помогает увидеть «всё ли закрыто/заперто» во время фотографирования
+  // салона перед возвратом. На before машина в SERVICE, смысла нет.
+  const telemetry = useRentTelemetry(rentalId, { enabled: phase === "after" });
+
   return (
     <div className={styles.wrap} data-scroll-container>
       <MyPhotosPanel items={panelItems} />
@@ -354,6 +361,14 @@ export function InteriorStep({
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.desc}>{t(`photo.${phase}.interior.desc`)}</p>
         </div>
+
+        {phase === "after" ? (
+          <VehicleStateCard
+            data={telemetry.data}
+            pending={telemetry.pending}
+            onRefresh={() => void telemetry.refresh()}
+          />
+        ) : null}
 
         <div className={styles.carCard}>
           <Image

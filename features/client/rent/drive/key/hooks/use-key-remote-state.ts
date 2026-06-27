@@ -17,21 +17,30 @@ interface UseKeyRemoteResult extends State {
   toggleKey: () => Promise<void>;
   lock: () => Promise<void>;
   unlock: () => Promise<void>;
-  /** Toggle ключа недоступен с момента старта возврата: бэк сам делает
-   *  take_key в `POST /return/start`, повторно выдавать ключ клиенту
-   *  нельзя. UI скрывает кнопку «Показать/Скрыть ключ». */
+  /** Toggle ключа недоступен по чек-листу after-фазы:
+   *   - owner: после первой загруженной фотки салона (after_interior.have ≥ 1);
+   *   - рентер: после успешного селфи (after_selfie.ok === true).
+   *  До этих событий клиент может выдавать/скрывать ключ (в т.ч. в обычной
+   *  езде, пока чек-лист ещё пустой/нулевой). */
   toggleKeyDisabled: boolean;
   /** Команды open_locks / close_locks недоступны после ack guide.read —
    *  замки заперты до завершения аренды. UI делает кнопки disabled. */
   locksDisabled: boolean;
 }
 
+interface KeyGateFlags {
+  isOwner: boolean;
+  selfieDone: boolean;
+  interiorHasPhoto: boolean;
+  guideRead: boolean;
+}
+
 export function useKeyRemoteState(
   rentalId: string,
   telemetry: RentTelemetry | null,
-  returnStartedAt: string | null,
-  guideRead: boolean,
+  flags: KeyGateFlags,
 ): UseKeyRemoteResult {
+  const { isOwner, selfieDone, interiorHasPhoto, guideRead } = flags;
   const [issued, setIssued] = useState<boolean>(false);
   const [optimisticLocked, setOptimisticLocked] = useState<boolean>(true);
   const [pending, setPending] = useState<ManualCommand | null>(null);
@@ -39,10 +48,10 @@ export function useKeyRemoteState(
 
   const locked = telemetry != null ? deriveLocked(telemetry) : optimisticLocked;
 
-  // Сигналы напрямую из бэка, без опоры на `next_step` (тот может быть
-  // null уже когда вся after-фаза закрыта, но статус ещё IN_USE — на
-  // индекс шага опираться нельзя).
-  const toggleKeyDisabled = returnStartedAt != null;
+  // Сигналы напрямую из чек-листа /state, без опоры на `next_step`
+  // (тот может быть null уже когда вся after-фаза закрыта, но статус
+  // ещё IN_USE — на индекс шага опираться нельзя).
+  const toggleKeyDisabled = isOwner ? interiorHasPhoto : selfieDone;
   const locksDisabled = guideRead;
 
   // После take_key объективно ключ скрыт; после close_locks замки заперты.

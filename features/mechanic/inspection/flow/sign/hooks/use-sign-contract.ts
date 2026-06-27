@@ -7,6 +7,7 @@ import {
   startInspection,
   type ContractType,
 } from "@/entities/mechanic/inspection/flow";
+import { invalidateInspectionOverview } from "@/entities/mechanic/inspection/overview";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { setInspectionState } from "@/entities/mechanic/inspection/flow";
 
@@ -25,6 +26,11 @@ export function useSignContract(rentalId: string) {
           contract_type: contractType,
         });
         dispatch(setInspectionState(fresh));
+        // Подпись любого договора меняет overview-поля: 7_1 → status
+        // IN_USE + startedAt, 7_2 → contracts/finalized. Без сброса
+        // кэша status-router после router.push увидит залипший
+        // PENDING и оставит механика на Overview.
+        invalidateInspectionOverview(rentalId);
 
         // Acceptance act → auto-start → pult.
         // Подпись `appendix_7_1` и старт осмотра идут одним шагом, без
@@ -42,14 +48,15 @@ export function useSignContract(rentalId: string) {
         // сохранена (fresh), и степпер ведёт по обновлённому next_step.
         if (contractType === "appendix_7_1") {
           if (fresh.status === "IN_USE") {
-            router.push(`/mechanic/inspection/${rentalId}`);
+            router.replace(`/mechanic/inspection/${rentalId}`);
             return fresh;
           }
           try {
             const started = await startInspection(rentalId);
             dispatch(setInspectionState(started));
+            invalidateInspectionOverview(rentalId);
             if (started.status === "IN_USE") {
-              router.push(`/mechanic/inspection/${rentalId}`);
+              router.replace(`/mechanic/inspection/${rentalId}`);
             }
             return started;
           } catch {

@@ -5,15 +5,18 @@
   },
   "rentTimer": {
     "eyebrow": "RENTAL ACTIVE",
+    "eyebrowOver": "OVERTIME",
     "running": "In motion",
     "perMinuteRate": "{rate} ₸ per minute",
     "approxCost": "Approximate cost",
+    "accrued": "Accrued",
     "limit": "Limit",
     "remaining": "Remaining",
     "over": "Over limit",
     "overdue": "Overdue",
     "extend": "Extend rental",
-    "daysTariff": "{count}-day tariff"
+    "daysTariff": "{count}-day tariff",
+    "toggleUnits": "Toggle units"
   },
   "money": {
     "title": "Rental total",
@@ -95,15 +98,44 @@
   },
   "vehicleState": {
     "title": "Vehicle state",
-    "unavailable": "Data unavailable",
-    "checks": {
-      "engine": "Engine off",
-      "ignition": "Ignition off",
+    "refresh": "Refresh",
+    "status": {
+      "ok": "All good",
+      "warn": "Needs attention: {count}",
+      "loading": "Loading…",
+      "unavailable": "No data"
+    },
+    "rows": {
+      "engine": "Engine & ignition",
+      "doors": "Doors closed and locked",
+      "windows": "Windows closed",
       "hood": "Hood closed",
       "trunk": "Trunk closed",
-      "doors": "Doors closed",
-      "handbrake": "Handbrake on",
-      "lights": "Lights off"
+      "handbrake": "Handbrake up",
+      "lights": "Lights off or AUTO"
+    },
+    "doorNames": {
+      "frontLeft": "front left",
+      "frontRight": "front right",
+      "rearLeft": "rear left",
+      "rearRight": "rear right"
+    },
+    "windowNames": {
+      "frontLeft": "front left",
+      "frontRight": "front right",
+      "rearLeft": "rear left",
+      "rearRight": "rear right"
+    },
+    "details": {
+      "engineOn": "engine running",
+      "ignitionOn": "ignition on",
+      "doorOpen": "open: {values}",
+      "centralUnlocked": "central lock not locked",
+      "windowOpen": "open: {values}",
+      "hoodOpen": "open",
+      "trunkOpen": "open",
+      "handbrakeOff": "released",
+      "lightsOn": "on"
     }
   },
   "route": {

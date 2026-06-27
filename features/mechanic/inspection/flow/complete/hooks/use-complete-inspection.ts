@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { completeInspection } from "@/entities/mechanic/inspection/flow";
 import { fetchMe } from "@/entities/auth/session";
+import { invalidateInspectionOverview } from "@/entities/mechanic/inspection/overview";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { setInspectionState } from "@/entities/mechanic/inspection/flow";
 import { clearActiveInspectionCookie } from "@/entities/mechanic/inspection/shared/lib/active-inspection-cookie";
@@ -19,6 +20,10 @@ export function useCompleteInspection(rentalId: string) {
       try {
         const fresh = await completeInspection(rentalId, payload);
         dispatch(setInspectionState(fresh));
+        // Осмотр закрыт — overview больше не релевантен (status стал
+        // COMPLETED). Сбрасываем кэш, чтобы status-router не залип
+        // на старом IN_USE при следующем заходе.
+        invalidateInspectionOverview(rentalId);
 
         // 1) Снимаем cookie `azv_me_cache` синхронно, чтобы middleware
         //    при ближайшем редиректе не загнал механика обратно в

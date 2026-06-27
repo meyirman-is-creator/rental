@@ -15,7 +15,8 @@ import {
 // Главный хук Flow: подписывается на slice по rentalId, при первом
 // заходе делает GET /state и кладёт в кэш. Все мутации должны
 // dispatch'ить `setRentState` со свежим ответом — этот хук сам ничего
-// не рефетчит.
+// не рефетчит. Передача пустого rentalId = «выключить хук» (используется
+// на Drive: /state нужен только когда возврат уже стартанул).
 export function useRentState(rentalId: string) {
   const dispatch = useDispatch();
   const state = useSelector(selectRentState(rentalId));
@@ -23,6 +24,7 @@ export function useRentState(rentalId: string) {
   const error = useSelector(selectRentError(rentalId));
 
   useEffect(() => {
+    if (!rentalId) return;
     if (state) return;
     let cancelled = false;
     dispatch(setRentPending({ rentalId, pending: true }));

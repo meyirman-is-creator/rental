@@ -15,6 +15,10 @@ interface Props {
   onExtend?: () => void;
 }
 
+// Две формы отображения времени: компактная (минимум знаков) и расширенная
+// (доп. единица для контекста). Переключается тапом по карточке.
+type UnitsMode = "compact" | "expanded";
+
 export function RentTimerCard({
   startedAt,
   tariffType,
@@ -25,6 +29,7 @@ export function RentTimerCard({
 }: Props) {
   const t = useTranslations("clientRentDrive.rentTimer");
   const [, setTick] = useState(0);
+  const [units, setUnits] = useState<UnitsMode>("compact");
 
   useEffect(() => {
     if (!startedAt) return;
@@ -38,12 +43,16 @@ export function RentTimerCard({
   if (!Number.isFinite(startedMs)) return null;
 
   const elapsedSec = Math.max(0, Math.floor((Date.now() - startedMs) / 1000));
+  const toggleUnits = () =>
+    setUnits((u) => (u === "compact" ? "expanded" : "compact"));
 
   if (tariffType === "minutes") {
     return (
       <MinutesVariant
         elapsedSec={elapsedSec}
         pricePerMinute={pricePerMinute}
+        units={units}
+        onToggleUnits={toggleUnits}
         t={t}
       />
     );
@@ -54,8 +63,11 @@ export function RentTimerCard({
       <HoursVariant
         elapsedSec={elapsedSec}
         durationHours={duration ?? 0}
+        pricePerMinute={pricePerMinute}
         canExtend={canExtend}
         onExtend={onExtend}
+        units={units}
+        onToggleUnits={toggleUnits}
         t={t}
       />
     );
@@ -65,24 +77,41 @@ export function RentTimerCard({
     <DaysVariant
       elapsedSec={elapsedSec}
       durationDays={duration ?? 0}
+      pricePerMinute={pricePerMinute}
       canExtend={canExtend}
       onExtend={onExtend}
+      units={units}
+      onToggleUnits={toggleUnits}
       t={t}
     />
   );
 }
 
+interface CommonChildProps {
+  units: UnitsMode;
+  onToggleUnits: () => void;
+  t: (key: string, params?: Record<string, string | number>) => string;
+}
+
 function MinutesVariant({
   elapsedSec,
   pricePerMinute,
+  units,
+  onToggleUnits,
   t,
-}: {
+}: CommonChildProps & {
   elapsedSec: number;
   pricePerMinute: number;
-  t: (key: string, params?: Record<string, string | number>) => string;
 }) {
+  const amount = minutesAccrued(elapsedSec) * pricePerMinute;
+
   return (
-    <section className={styles.card} aria-label={t("eyebrow")}>
+    <button
+      type="button"
+      className={`${styles.card} ${styles.cardClickable}`}
+      onClick={onToggleUnits}
+      aria-label={t("toggleUnits")}
+    >
       <header className={styles.head}>
         <span className={styles.iconWrap} aria-hidden>
           <Clock3 size={18} />
@@ -93,47 +122,86 @@ function MinutesVariant({
             {t("perMinuteRate", { rate: String(pricePerMinute) })}
           </span>
         </div>
-        <span className={styles.counter}>{formatMmSs(elapsedSec)}</span>
+        <span className={styles.counter}>
+          {units === "compact"
+            ? formatMmSs(elapsedSec)
+            : formatHmsLong(elapsedSec)}
+          <span className={styles.counterSep} aria-hidden>
+            {" / "}
+          </span>
+          <span className={styles.counterAmount}>{formatTenge(amount)}</span>
+        </span>
       </header>
-    </section>
+    </button>
   );
 }
 
 function HoursVariant({
   elapsedSec,
   durationHours,
+  pricePerMinute,
   canExtend,
   onExtend,
+  units,
+  onToggleUnits,
   t,
-}: {
+}: CommonChildProps & {
   elapsedSec: number;
   durationHours: number;
+  pricePerMinute: number;
   canExtend?: boolean;
   onExtend?: () => void;
-  t: (key: string, params?: Record<string, string | number>) => string;
 }) {
   const limitSec = durationHours * 3600;
   const remainingSec = Math.max(0, limitSec - elapsedSec);
-  const overLimit = elapsedSec > limitSec;
+  const overSec = Math.max(0, elapsedSec - limitSec);
+  const overLimit = overSec > 0;
   const pct = limitSec > 0 ? Math.min(100, (elapsedSec / limitSec) * 100) : 0;
   const approachingLimit = !overLimit && pct >= 90;
 
+  const counter = overLimit
+    ? `+${units === "compact" ? formatHmShort(overSec) : formatHmsLong(overSec)}`
+    : units === "compact"
+      ? formatHmShort(remainingSec)
+      : formatHmsLong(remainingSec);
+
+  const overAmount = overLimit
+    ? minutesAccrued(overSec) * pricePerMinute
+    : null;
+
   return (
-    <section className={styles.card} aria-label={t("eyebrow")}>
+    <button
+      type="button"
+      className={`${styles.card} ${styles.cardClickable}`}
+      onClick={onToggleUnits}
+      aria-label={t("toggleUnits")}
+    >
       <header className={styles.head}>
         <span className={styles.iconWrap} aria-hidden>
           <Clock3 size={18} />
         </span>
         <div className={styles.headText}>
-          <span className={styles.eyebrow}>{t("eyebrow")}</span>
+          <span className={styles.eyebrow}>
+            {overLimit ? t("eyebrowOver") : t("eyebrow")}
+          </span>
           <span className={styles.headTitle}>
-            {t("running")} · {formatHms(elapsedSec)}
+            {t("limit")}: {formatHmShort(limitSec)}
           </span>
         </div>
         <span
           className={`${styles.counter} ${overLimit ? styles.counterOver : approachingLimit ? styles.counterWarn : ""}`}
         >
-          {Math.round(pct)}%
+          {counter}
+          {overAmount != null ? (
+            <>
+              <span className={styles.counterSep} aria-hidden>
+                {" / "}
+              </span>
+              <span className={styles.counterAmount}>
+                +{formatTenge(overAmount)}
+              </span>
+            </>
+          ) : null}
         </span>
       </header>
 
@@ -144,60 +212,70 @@ function HoursVariant({
         />
       </div>
 
-      <div className={styles.meta}>
-        <span>
-          {t("limit")}: {formatHmShort(limitSec)}
-        </span>
-        <span className={overLimit ? styles.metaOver : undefined}>
-          {overLimit
-            ? `${t("over")}: ${formatHmShort(elapsedSec - limitSec)}`
-            : `${t("remaining")}: ${formatHmShort(remainingSec)}`}
-        </span>
-      </div>
-
       {canExtend && onExtend ? (
-        <button type="button" className={styles.extendBtn} onClick={onExtend}>
+        <button
+          type="button"
+          className={styles.extendBtn}
+          onClick={(e) => {
+            e.stopPropagation();
+            onExtend();
+          }}
+        >
           {t("extend")}
         </button>
       ) : null}
-    </section>
+    </button>
   );
 }
 
 function DaysVariant({
   elapsedSec,
   durationDays,
+  pricePerMinute,
   canExtend,
   onExtend,
+  units,
+  onToggleUnits,
   t,
-}: {
+}: CommonChildProps & {
   elapsedSec: number;
   durationDays: number;
+  pricePerMinute: number;
   canExtend?: boolean;
   onExtend?: () => void;
-  t: (key: string, params?: Record<string, string | number>) => string;
 }) {
   const limitSec = durationDays * 86400;
   const remainingSec = Math.max(0, limitSec - elapsedSec);
-  const overLimit = elapsedSec > limitSec;
-  const pct = limitSec > 0 ? Math.min(100, (elapsedSec / limitSec) * 100) : 0;
-
-  const remDays = Math.floor(remainingSec / 86400);
-  const remHours = Math.floor((remainingSec % 86400) / 3600);
-  const remMinutes = Math.floor((remainingSec % 3600) / 60);
-
   const overSec = Math.max(0, elapsedSec - limitSec);
-  const overDays = Math.floor(overSec / 86400);
-  const overHours = Math.floor((overSec % 86400) / 3600);
+  const overLimit = overSec > 0;
+  const pct = limitSec > 0 ? Math.min(100, (elapsedSec / limitSec) * 100) : 0;
+  const approachingLimit = !overLimit && pct >= 90;
+
+  const big = overLimit
+    ? `+${units === "compact" ? formatDhShort(overSec) : formatDhmShort(overSec)}`
+    : units === "compact"
+      ? formatDhShort(remainingSec)
+      : formatDhmShort(remainingSec);
+
+  const overAmount = overLimit
+    ? minutesAccrued(overSec) * pricePerMinute
+    : null;
 
   return (
-    <section className={styles.card} aria-label={t("eyebrow")}>
+    <button
+      type="button"
+      className={`${styles.card} ${styles.cardClickable}`}
+      onClick={onToggleUnits}
+      aria-label={t("toggleUnits")}
+    >
       <header className={styles.head}>
         <span className={styles.iconWrap} aria-hidden>
           <Clock3 size={18} />
         </span>
         <div className={styles.headText}>
-          <span className={styles.eyebrow}>{t("eyebrow")}</span>
+          <span className={styles.eyebrow}>
+            {overLimit ? t("eyebrowOver") : t("eyebrow")}
+          </span>
           <span className={styles.headTitle}>
             {t("daysTariff", { count: durationDays })}
           </span>
@@ -206,11 +284,19 @@ function DaysVariant({
 
       <div className={styles.dayBlock}>
         <span
-          className={`${styles.dayValue} ${overLimit ? styles.dayValueOver : ""}`}
+          className={`${styles.dayValue} ${overLimit ? styles.dayValueOver : approachingLimit ? styles.dayValueWarn : ""}`}
         >
-          {overLimit
-            ? `+${overDays}д ${overHours}ч`
-            : `${remDays}д ${remHours}ч ${remMinutes}м`}
+          {big}
+          {overAmount != null ? (
+            <>
+              <span className={styles.daySep} aria-hidden>
+                {" / "}
+              </span>
+              <span className={styles.dayAmount}>
+                +{formatTenge(overAmount)}
+              </span>
+            </>
+          ) : null}
         </span>
         <span className={styles.dayLabel}>
           {overLimit ? t("overdue") : t("remaining")}
@@ -219,18 +305,34 @@ function DaysVariant({
 
       <div className={styles.track}>
         <div
-          className={`${styles.fill} ${overLimit ? styles.fillOver : ""}`}
+          className={`${styles.fill} ${overLimit ? styles.fillOver : approachingLimit ? styles.fillWarn : ""}`}
           style={{ width: `${Math.min(100, pct)}%` }}
         />
       </div>
 
       {canExtend && onExtend ? (
-        <button type="button" className={styles.extendBtn} onClick={onExtend}>
+        <button
+          type="button"
+          className={styles.extendBtn}
+          onClick={(e) => {
+            e.stopPropagation();
+            onExtend();
+          }}
+        >
           {t("extend")}
         </button>
       ) : null}
-    </section>
+    </button>
   );
+}
+
+function minutesAccrued(totalSeconds: number): number {
+  return Math.ceil(Math.max(0, totalSeconds) / 60);
+}
+
+function formatTenge(value: number): string {
+  const safe = Math.max(0, Math.round(value));
+  return `${safe}₸`;
 }
 
 function formatMmSs(totalSeconds: number): string {
@@ -240,7 +342,7 @@ function formatMmSs(totalSeconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-function formatHms(totalSeconds: number): string {
+function formatHmsLong(totalSeconds: number): string {
   const safe = Math.max(0, Math.floor(totalSeconds));
   const h = Math.floor(safe / 3600);
   const m = Math.floor((safe % 3600) / 60);
@@ -256,4 +358,19 @@ function formatHmShort(totalSeconds: number): string {
   const m = Math.floor((safe % 3600) / 60);
   if (h > 0) return `${h}ч ${m}м`;
   return `${m}м`;
+}
+
+function formatDhShort(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const d = Math.floor(safe / 86400);
+  const h = Math.floor((safe % 86400) / 3600);
+  return `${d}д ${h}ч`;
+}
+
+function formatDhmShort(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const d = Math.floor(safe / 86400);
+  const h = Math.floor((safe % 86400) / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  return `${d}д ${h}ч ${m}м`;
 }

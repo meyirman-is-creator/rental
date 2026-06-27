@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getRentTelemetry, type RentTelemetry } from "@/entities/client/rent/drive";
 
 interface Options {
@@ -22,6 +22,8 @@ const MAX_BACKOFF_MS = 30_000;
 //  - AbortController: новый fetch отменяет in-flight
 //  - exponential backoff на ошибках, сброс при первом успехе
 //  - оптимистичный state: последний снапшот сохраняется при ошибке
+//  - `refresh()` — мгновенный fetch (для кнопки «Обновить» в виджете
+//    состояния машины). Сбрасывает backoff и таймер.
 export function useRentTelemetry(
   rentalId: string,
   { enabled = true, intervalMs = 12_000 }: Options = {},
@@ -34,6 +36,9 @@ export function useRentTelemetry(
   const backoffRef = useRef(intervalMs);
   const timerRef = useRef<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  // ref на функцию tick — чтобы `refresh` мог дёргать актуальный
+  // tick без пересоздания самого refresh при ремонт-эффекте.
+  const tickRef = useRef<() => Promise<void>>(() => Promise.resolve());
 
   useEffect(() => {
     if (!enabled || !rentalId) return;
@@ -66,6 +71,7 @@ export function useRentTelemetry(
         if (!cancelled) scheduleNext(backoffRef.current);
       }
     };
+    tickRef.current = tick;
 
     const scheduleNext = (delay: number) => {
       if (cancelled) return;
@@ -91,5 +97,11 @@ export function useRentTelemetry(
     };
   }, [enabled, rentalId, intervalMs]);
 
-  return state;
+  const refresh = useCallback(async () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    backoffRef.current = intervalMs;
+    await tickRef.current();
+  }, [intervalMs]);
+
+  return { ...state, refresh };
 }

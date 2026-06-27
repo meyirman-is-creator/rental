@@ -1,0 +1,256 @@
+// Карточка состояния машины на complete-step. Стилистика повторяет
+// card-блоки шага (`.damages`, `.carCard` из exterior/interior steps):
+// `--surface-2` фон, `--line` рамка, 16px радиус. Цвета статусов —
+// семантические rgba-микс, работающие и в light, и в dark без
+// разделения.
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+:global([data-theme="dark"]) .card {
+  background: var(--surface);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.headLeft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+}
+
+// Pill сводный статус
+.pill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.pillOk {
+  background: rgba(34, 197, 94, 0.14);
+  color: rgb(22, 163, 74);
+}
+:global([data-theme="dark"]) .pillOk {
+  background: rgba(34, 197, 94, 0.2);
+  color: rgb(74, 222, 128);
+}
+
+.pillWarn {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.pillLoading {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+
+.pillUnavailable {
+  background: rgba(245, 158, 11, 0.14);
+  color: rgb(180, 83, 9);
+}
+:global([data-theme="dark"]) .pillUnavailable {
+  background: rgba(245, 158, 11, 0.2);
+  color: rgb(251, 191, 36);
+}
+
+// Кнопка «Обновить» — компактный outline-стиль, иконка крутится при
+// pending. Hover/active даёт тонкий фидбек без слишком яркого акцента.
+.refreshBtn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line-2);
+  background: var(--bg);
+  color: var(--text-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-tint);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+@keyframes vehicleStateSpin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.spin {
+  animation: vehicleStateSpin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2.4s;
+  }
+}
+
+// 7 проверок — горизонтальная лента-чипов. Авто-скролл считается в JS
+// (`vehicle-state-card.tsx` крутит `scrollLeft` через rAF) — это даёт
+// ручной свайп параллельно: на touchstart/wheel/pointerdown JS ставит
+// анимацию на паузу, через 2 с возобновляет. Лента дублируется в JSX,
+// чтобы зацикливание `scrollLeft → 0` было бесшовным.
+.marquee {
+  position: relative;
+  margin: 0 -14px;
+  padding: 2px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  // Без `scroll-behavior: smooth` — иначе incremental scrollLeft в rAF
+  // даст дёрганный кадр на каждое прибавление.
+  scroll-behavior: auto;
+  // Лёгкий fade-mask по бокам — края ленты растворяются, маркируя
+  // «лента продолжается». Работает и в светлой, и в тёмной теме.
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.track {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  width: max-content;
+}
+
+.row {
+  flex: 0 0 auto;
+  min-width: 200px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+:global([data-theme="dark"]) .row {
+  background: var(--surface-2);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconOk {
+  background: rgba(34, 197, 94, 0.16);
+  color: rgb(22, 163, 74);
+}
+:global([data-theme="dark"]) .iconOk {
+  background: rgba(34, 197, 94, 0.22);
+  color: rgb(74, 222, 128);
+}
+
+.iconBad {
+  background: rgba(239, 68, 68, 0.16);
+  color: rgb(220, 38, 38);
+}
+:global([data-theme="dark"]) .iconBad {
+  background: rgba(239, 68, 68, 0.22);
+  color: rgb(248, 113, 113);
+}
+
+.iconUnknown {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+
+.label {
+  font-size: 13px;
+  color: var(--text-1);
+  line-height: 1.25;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.detail {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.25;
+  white-space: nowrap;
+}

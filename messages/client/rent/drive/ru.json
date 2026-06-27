@@ -5,15 +5,18 @@
   },
   "rentTimer": {
     "eyebrow": "АРЕНДА ИДЁТ",
+    "eyebrowOver": "ОВЕРТАЙМ",
     "running": "В пути",
     "perMinuteRate": "{rate} ₸ за минуту",
     "approxCost": "Примерная стоимость",
+    "accrued": "Накоплено",
     "limit": "Лимит",
     "remaining": "Осталось",
     "over": "Сверх лимита",
     "overdue": "Просрочка",
     "extend": "Продлить аренду",
-    "daysTariff": "{count}-дневный тариф"
+    "daysTariff": "{count}-дневный тариф",
+    "toggleUnits": "Переключить единицы"
   },
   "money": {
     "title": "Сумма аренды",
@@ -95,15 +98,44 @@
   },
   "vehicleState": {
     "title": "Состояние машины",
-    "unavailable": "Данные недоступны",
-    "checks": {
-      "engine": "Двигатель выключен",
-      "ignition": "Зажигание выключено",
+    "refresh": "Обновить",
+    "status": {
+      "ok": "Всё в порядке",
+      "warn": "Требуют внимания: {count}",
+      "loading": "Загрузка…",
+      "unavailable": "Нет данных"
+    },
+    "rows": {
+      "engine": "Двигатель и зажигание",
+      "doors": "Двери закрыты и заперты",
+      "windows": "Окна закрыты",
       "hood": "Капот закрыт",
       "trunk": "Багажник закрыт",
-      "doors": "Двери закрыты",
       "handbrake": "Ручник поднят",
-      "lights": "Фары выключены"
+      "lights": "Фары выключены или AUTO"
+    },
+    "doorNames": {
+      "frontLeft": "передняя левая",
+      "frontRight": "передняя правая",
+      "rearLeft": "задняя левая",
+      "rearRight": "задняя правая"
+    },
+    "windowNames": {
+      "frontLeft": "переднее левое",
+      "frontRight": "переднее правое",
+      "rearLeft": "заднее левое",
+      "rearRight": "заднее правое"
+    },
+    "details": {
+      "engineOn": "двигатель работает",
+      "ignitionOn": "зажигание включено",
+      "doorOpen": "открыто: {values}",
+      "centralUnlocked": "центральный замок не заперт",
+      "windowOpen": "открыто: {values}",
+      "hoodOpen": "открыт",
+      "trunkOpen": "открыт",
+      "handbrakeOff": "опущен",
+      "lightsOn": "включены"
     }
   },
   "route": {

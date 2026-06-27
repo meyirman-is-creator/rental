@@ -35,6 +35,18 @@ function reducer(state: State, action: Action): State {
 // промисом, повторных HTTP не делаем.
 const CACHE = new Map<string, RentalOverview>();
 const IN_FLIGHT = new Map<string, Promise<RentalOverview>>();
+type InvalidateListener = (rentalId: string) => void;
+const INVALIDATE_LISTENERS = new Set<InvalidateListener>();
+
+// Сбросить кэш конкретной аренды и оповестить смонтированные хуки —
+// они перепрозвонят /overview. Нужно после мутаций, меняющих
+// overview-поля: подпись 7_1 (`started_at`), POST /return/start
+// (`return_started_at`), POST /complete (статус).
+export function invalidateRentOverview(rentalId: string): void {
+  CACHE.delete(rentalId);
+  IN_FLIGHT.delete(rentalId);
+  for (const listener of INVALIDATE_LISTENERS) listener(rentalId);
+}
 
 function initialState(rentalId: string | null): State {
   if (rentalId && CACHE.has(rentalId)) {
@@ -58,6 +70,20 @@ export function useRentOverviewData(rentalId: string | null) {
       IN_FLIGHT.delete(rentalId);
     }
     dispatch({ type: "request" });
+  }, [rentalId]);
+
+  // Подписка на внешние инвалидации (`invalidateRentOverview` после
+  // подписей/start/complete) — компонент сразу перезапросит свежий
+  // overview, не дожидаясь pull-to-refresh.
+  useEffect(() => {
+    const listener: InvalidateListener = (id) => {
+      if (id !== rentalId) return;
+      dispatch({ type: "request" });
+    };
+    INVALIDATE_LISTENERS.add(listener);
+    return () => {
+      INVALIDATE_LISTENERS.delete(listener);
+    };
   }, [rentalId]);
 
   useEffect(() => {

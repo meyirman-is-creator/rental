@@ -1,0 +1,181 @@
+"use client";
+
+import { useCallback, useEffect, useRef } from "react";
+import { Check, Minus, RotateCcw, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import type { RentTelemetry } from "@/entities/client/rent/drive";
+import { computeChecks, summarize, type VehicleCheck } from "../lib/checks";
+import styles from "./vehicle-state-card.module.scss";
+
+// Скорость авто-скролла в пикселях на кадр (~60fps → ~30px/с).
+const AUTOSCROLL_PX_PER_FRAME = 0.5;
+// Сколько ждать после последнего касания/wheel'а, чтобы вернуть авто-скролл.
+const AUTOSCROLL_RESUME_MS = 2000;
+
+export interface VehicleStateCardProps {
+  data: RentTelemetry | null;
+  /** Идёт ли в данный момент manual-refresh запрос (для disable кнопки + spin). */
+  pending: boolean;
+  /** Хендлер кнопки «Обновить». */
+  onRefresh: () => void;
+}
+
+// Карточка realtime-состояния машины для клиента (Drive: во время
+// возврата; Flow: на after-фазе interior/exterior). Шапка (заголовок +
+// status-pill + «Обновить») + лента из 7 проверок. Полностью дублирует
+// механический VehicleStateCard, типы и i18n под клиентский namespace.
+export function VehicleStateCard({
+  data,
+  pending,
+  onRefresh,
+}: VehicleStateCardProps) {
+  const t = useTranslations("clientRentDrive.vehicleState");
+
+  const checks = computeChecks(data, (key) => t(key));
+  const summary = summarize(data, pending);
+
+  const pillCls = `${styles.pill} ${
+    summary.kind === "ok"
+      ? styles.pillOk
+      : summary.kind === "warn"
+        ? styles.pillWarn
+        : summary.kind === "loading"
+          ? styles.pillLoading
+          : styles.pillUnavailable
+  }`;
+
+  const pillText =
+    summary.kind === "ok"
+      ? t("status.ok")
+      : summary.kind === "warn"
+        ? t("status.warn", { count: summary.badCount })
+        : summary.kind === "loading"
+          ? t("status.loading")
+          : t("status.unavailable");
+
+  const marqueeRef = useRef<HTMLDivElement | null>(null);
+  const pausedRef = useRef(false);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Авто-скролл по rAF. Лента дублируется в JSX — когда scrollLeft
+  // проезжает половину ширины, мгновенно сбрасываемся на 0: дубль
+  // второй половины совпадает с началом, стык не виден.
+  useEffect(() => {
+    let rafId = 0;
+    const tick = () => {
+      const el = marqueeRef.current;
+      if (el && !pausedRef.current) {
+        const half = el.scrollWidth / 2;
+        if (half > 0) {
+          const next = el.scrollLeft + AUTOSCROLL_PX_PER_FRAME;
+          el.scrollLeft = next >= half ? next - half : next;
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  // Пауза при пользовательском взаимодействии (touch / wheel / pointer-
+  // drag / hover). Через AUTOSCROLL_RESUME_MS возобновляется.
+  const pauseAutoscroll = useCallback(() => {
+    pausedRef.current = true;
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      pausedRef.current = false;
+    }, AUTOSCROLL_RESUME_MS);
+  }, []);
+
+  return (
+    <section className={styles.card} aria-label={t("title")}>
+      <header className={styles.head}>
+        <div className={styles.headLeft}>
+          <h3 className={styles.title}>{t("title")}</h3>
+          <span className={pillCls}>{pillText}</span>
+        </div>
+        <button
+          type="button"
+          className={styles.refreshBtn}
+          onClick={onRefresh}
+          disabled={pending}
+          aria-busy={pending || undefined}
+          aria-label={t("refresh")}
+          title={t("refresh")}
+        >
+          <RotateCcw
+            size={16}
+            strokeWidth={2.4}
+            aria-hidden
+            className={pending ? styles.spin : undefined}
+          />
+        </button>
+      </header>
+
+      <div
+        className={styles.marquee}
+        ref={marqueeRef}
+        aria-label={t("title")}
+        onTouchStart={pauseAutoscroll}
+        onPointerDown={pauseAutoscroll}
+        onWheel={pauseAutoscroll}
+        onMouseEnter={pauseAutoscroll}
+      >
+        <ul className={styles.track}>
+          {checks.map((c) => (
+            <CheckRow key={`a-${c.key}`} check={c} translate={(k) => t(k)} />
+          ))}
+          {checks.map((c) => (
+            <CheckRow
+              key={`b-${c.key}`}
+              check={c}
+              translate={(k) => t(k)}
+              ariaHidden
+            />
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function CheckRow({
+  check,
+  translate,
+  ariaHidden,
+}: {
+  check: VehicleCheck;
+  translate: (key: string) => string;
+  ariaHidden?: boolean;
+}) {
+  const Icon =
+    check.status === "ok" ? Check : check.status === "bad" ? X : Minus;
+  const iconCls =
+    check.status === "ok"
+      ? styles.iconOk
+      : check.status === "bad"
+        ? styles.iconBad
+        : styles.iconUnknown;
+
+  const detail =
+    check.status === "bad" && check.detailKey
+      ? check.values
+        ? translate(check.detailKey).replace("{values}", check.values)
+        : translate(check.detailKey)
+      : null;
+
+  return (
+    <li className={styles.row} aria-hidden={ariaHidden || undefined}>
+      <span className={`${styles.icon} ${iconCls}`} aria-hidden>
+        <Icon size={12} strokeWidth={3} />
+      </span>
+      <span className={styles.rowText}>
+        <span className={styles.label}>{translate(`rows.${check.key}`)}</span>
+        {detail ? <span className={styles.detail}>{detail}</span> : null}
+      </span>
+    </li>
+  );
+}

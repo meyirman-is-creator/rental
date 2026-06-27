@@ -7,4 +7,7 @@ export type {
   InspectionOverviewStatus,
 } from "./model/types";
 export { getInspectionOverview } from "./api/get-inspection-overview";
-export { useInspectionOverviewData } from "./hooks/use-inspection-overview-data";
+export {
+  useInspectionOverviewData,
+  invalidateInspectionOverview,
+} from "./hooks/use-inspection-overview-data";

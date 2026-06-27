@@ -20,6 +20,14 @@ export interface RentTelemetry {
 
   is_handbrake_on: boolean | null;
   are_lights_on: boolean | null;
+  /** true = в режиме AUTO, фары горят сами по тёмному времени.
+   *  Если на машине AUTO — `are_lights_on=true` это OK. */
+  is_light_auto_mode_on: boolean | null;
+
+  front_left_window_closed: boolean | null;
+  front_right_window_closed: boolean | null;
+  rear_left_window_closed: boolean | null;
+  rear_right_window_closed: boolean | null;
 }
 
 export interface RentRoutePoint {

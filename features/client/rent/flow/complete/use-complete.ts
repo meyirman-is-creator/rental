@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { useDispatch } from "react-redux";
 import { fetchMe } from "@/entities/auth/session";
 import { useAppDispatch } from "@/shared/lib/hooks";
+import { invalidateRentOverview } from "@/entities/client/rent/overview";
 import {
   completeRental,
   setRentError,
@@ -27,6 +28,8 @@ export function useCompleteRent(rentalId: string) {
       try {
         const fresh = await completeRental(rentalId, payload);
         dispatch(setRentState({ rentalId, data: fresh }));
+        // Аренда закрыта — старый overview больше не релевантен.
+        invalidateRentOverview(rentalId);
 
         // Перезагружаем /user/me — Redux user обновится:
         // `activeRental: null`. Это критично для `ClientBottomNav`,

@@ -5,15 +5,18 @@
   },
   "rentTimer": {
     "eyebrow": "ЖАЛДАУ ЖҮРУДЕ",
+    "eyebrowOver": "ОВЕРТАЙМ",
     "running": "Жолда",
     "perMinuteRate": "Минутына {rate} ₸",
     "approxCost": "Шамамен құны",
+    "accrued": "Жинақталған",
     "limit": "Лимит",
     "remaining": "Қалды",
     "over": "Лимиттен тыс",
     "overdue": "Кешіктірілген",
     "extend": "Жалдауды ұзарту",
-    "daysTariff": "{count} күндік тариф"
+    "daysTariff": "{count} күндік тариф",
+    "toggleUnits": "Бірлікті ауыстыру"
   },
   "money": {
     "title": "Жалдау сомасы",
@@ -95,15 +98,44 @@
   },
   "vehicleState": {
     "title": "Көлік күйі",
-    "unavailable": "Деректер қолжетімсіз",
-    "checks": {
-      "engine": "Қозғалтқыш сөнген",
-      "ignition": "Тұтату сөнген",
+    "refresh": "Жаңарту",
+    "status": {
+      "ok": "Барлығы тәртіпте",
+      "warn": "Назар керек: {count}",
+      "loading": "Жүктелуде…",
+      "unavailable": "Деректер жоқ"
+    },
+    "rows": {
+      "engine": "Қозғалтқыш және тұтату",
+      "doors": "Есіктер жабық және құлыпталған",
+      "windows": "Терезелер жабық",
       "hood": "Капот жабық",
       "trunk": "Жүк салғыш жабық",
-      "doors": "Есіктер жабық",
-      "handbrake": "Тұрақ тежегіш",
-      "lights": "Фаралар сөнген"
+      "handbrake": "Тұрақ тежегіш көтерілген",
+      "lights": "Фаралар сөнген немесе AUTO"
+    },
+    "doorNames": {
+      "frontLeft": "алдыңғы сол",
+      "frontRight": "алдыңғы оң",
+      "rearLeft": "артқы сол",
+      "rearRight": "артқы оң"
+    },
+    "windowNames": {
+      "frontLeft": "алдыңғы сол",
+      "frontRight": "алдыңғы оң",
+      "rearLeft": "артқы сол",
+      "rearRight": "артқы оң"
+    },
+    "details": {
+      "engineOn": "қозғалтқыш жұмыс істеп тұр",
+      "ignitionOn": "тұтату қосулы",
+      "doorOpen": "ашық: {values}",
+      "centralUnlocked": "орталық құлып бекітілмеген",
+      "windowOpen": "ашық: {values}",
+      "hoodOpen": "ашық",
+      "trunkOpen": "ашық",
+      "handbrakeOff": "түсірілген",
+      "lightsOn": "қосулы"
     }
   },
   "route": {

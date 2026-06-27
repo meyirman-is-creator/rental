@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import styles from "./scroll-down-hint.module.scss";
 
@@ -16,16 +16,27 @@ interface Props {
   /** Селектор футера для расчёта bottom-офсета. */
   footerSelector?: string;
   /**
-   * Расстояние в px от низа скролл-контейнера, при котором подсказка
-   * считается «уже на дне» и прячется.
+   * Минимальное расстояние «ещё непрочитано» в px. Меньше — контейнер
+   * считаем фактически на дне, хинт не нужен.
    */
   threshold?: number;
+  /**
+   * Сколько px вниз пользователь должен прокрутить, чтобы дальше хинт
+   * больше не возникал в этой сессии монтирования. Дефолт ловит даже
+   * лёгкие тап-свайпы (трекпад/тач), но игнорирует микро-дрожание.
+   */
+  dismissAfterScroll?: number;
 }
 
-// Плавающая подсказка-кнопка слева снизу. Если скролл-контейнер
-// (по `targetSelector`) не достиг низа, рисуется акцент-кружок с
-// шевроном; клик плавно докручивает контейнер до конца. У самого
-// низа — скрывается.
+// Плавающая подсказка-кнопка слева снизу. Идея: одноразовый
+// discoverability-нудж «снизу ещё что-то есть». Появляется, когда
+// контейнер длиннее вьюпорта и пользователь стоит у самого верха.
+// Любая осмысленная прокрутка вниз — навсегда прячет хинт до
+// remount страницы. Скролл вверх ничего не возвращает: юзер уже знает.
+//
+// Раньше логика была «не у дна → показывать», поэтому на длинных
+// списках хинт мигал каждый раз, когда листали обратно вверх. Это
+// мешало.
 //
 // Bottom-offset подстраивается под футер по `footerSelector` — на
 // /mechanic/inspection/{id}/flow футер position: fixed и без подгона
@@ -37,11 +48,15 @@ export function ScrollDownHint({
   targetSelector = "[data-scroll-container]",
   footerSelector = "[data-step-footer-root]",
   threshold = 24,
+  dismissAfterScroll = 24,
 }: Props) {
   const [target, setTarget] = useState<HTMLElement | null>(null);
   const [footer, setFooter] = useState<HTMLElement | null>(null);
   const [visible, setVisible] = useState(false);
   const [bottomPx, setBottomPx] = useState(16);
+  // Одноразовый «уже знаю» флаг. Сбрасывается, когда меняется target —
+  // т.е. подцепился новый скролл-контейнер (новый шаг / новая страница).
+  const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -55,15 +70,39 @@ export function ScrollDownHint({
     return () => mo.disconnect();
   }, [targetSelector, footerSelector]);
 
+  // Новый target = новый контекст, dismissed сбрасываем. ref на инстанс
+  // предотвращает лишний reset при стабильном target (effect мог
+  // ре-фаерить из-за зависимостей).
+  const lastTargetRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (lastTargetRef.current === target) return;
+    lastTargetRef.current = target;
+    setDismissed(false);
+  }, [target]);
+
   useEffect(() => {
     if (!target) {
       setVisible(false);
       return;
     }
+    if (dismissed) {
+      setVisible(false);
+      return;
+    }
+    // `wasAtTop`: рассчитываем eligibility только пока юзер у самой
+    // макушки. Любой меняющий scrollTop события > dismissAfterScroll —
+    // и больше не возвращаемся (через `dismissed`).
+    const NEAR_TOP_PX = 8;
     const update = () => {
+      const scrollTop = target.scrollTop;
+      if (scrollTop > dismissAfterScroll) {
+        setDismissed(true);
+        setVisible(false);
+        return;
+      }
       const distance =
-        target.scrollHeight - target.clientHeight - target.scrollTop;
-      setVisible(distance > threshold);
+        target.scrollHeight - target.clientHeight - scrollTop;
+      setVisible(scrollTop <= NEAR_TOP_PX && distance > threshold);
     };
     update();
     target.addEventListener("scroll", update, { passive: true });
@@ -73,7 +112,7 @@ export function ScrollDownHint({
       target.removeEventListener("scroll", update);
       ro.disconnect();
     };
-  }, [target, threshold]);
+  }, [target, threshold, dismissAfterScroll, dismissed]);
 
   useEffect(() => {
     if (!footer) {
@@ -96,6 +135,8 @@ export function ScrollDownHint({
 
   const handleClick = () => {
     if (!target) return;
+    // Сам клик = «понял, есть низ» — тоже навсегда прячем.
+    setDismissed(true);
     target.scrollTo({ top: target.scrollHeight, behavior: "smooth" });
   };
 

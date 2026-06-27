@@ -15,6 +15,7 @@ import { KeyRemoteCard } from "@/widgets/client/rent/drive/key-remote-card/ui/ke
 import { RouteSheet } from "@/widgets/client/rent/drive/route-sheet/ui/route-sheet";
 import { RentTimerCard } from "@/widgets/client/rent/drive/rent-timer";
 import { ProgressHeader } from "@/widgets/client/rent/drive/progress-header";
+import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
 import styles from "./rent-drive-page.module.scss";
 
 interface Props {
@@ -39,14 +40,18 @@ export function RentDrivePage({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("clientRentDrive");
   const { data } = useRentOverviewData(rentalId);
-  // Drive дополнительно подтягивает `/state`: нужен `next_step`,
-  // `checklist` и `after_phase_steps`, чтобы прогрессить ключ-пульт,
-  // переключать акт (7_1 → 7_2) и отрисовывать live-лейблы шагов
-  // после нажатия «Вернуть машину».
-  const { state } = useRentState(rentalId);
+  // `/state` подтягиваем только после старта возврата (`return_started_at`
+  // в overview). До этого вся drive-страница обходится одним /overview:
+  // ключ/замки доступны как в обычной езде, прогресс-футер не нужен.
+  const stateRentalId = data?.return_started_at != null ? rentalId : "";
+  const { state } = useRentState(stateRentalId);
   const { run: startRet, pending: returning } = useStartReturn(rentalId);
   const { run: completeRun, pending: completing } = useCompleteRent(rentalId);
-  const { data: telemetry } = useRentTelemetry(rentalId);
+  const {
+    data: telemetry,
+    pending: telemetryPending,
+    refresh: refreshTelemetry,
+  } = useRentTelemetry(rentalId);
   const { data: route } = useRentRoute(rentalId);
   const [extendOpen, setExtendOpen] = useState(false);
   const [completeError, setCompleteError] = useState<string | null>(null);
@@ -88,6 +93,8 @@ export function RentDrivePage({ rentalId }: Props) {
   const checklist = state?.checklist;
   const signedReturnAct = checklist?.contract_return.ok ?? false;
   const guideRead = checklist?.guide_read.ok ?? false;
+  const selfieDone = checklist?.after_selfie?.ok ?? false;
+  const interiorHasPhoto = (checklist?.after_interior.have ?? 0) > 0;
 
   // Серверный список after-фазы уже учитывает 10-минутное окно
   // (включает/исключает `settle_debt`) и роль owner (без selfie).
@@ -174,11 +181,19 @@ export function RentDrivePage({ rentalId }: Props) {
     (state?.money.can_complete ?? false) &&
     (nextStep === null || nextStep === "complete");
 
+  // Лейбл primary-кнопки:
+  //  - до старта возврата (return_started_at == null) — статичный
+  //    «Завершить аренду» (один CTA, ведёт в /flow через onReturn).
+  //  - после старта — берём подпись текущего шага из `labelForStep`
+  //    (Сделать селфи / Подписать акт возврата / …), либо «Завершить
+  //    аренду» когда всё закрыто и можно дёргать /complete.
   const primaryLabel = canFinishHere
     ? t("progress.complete")
-    : returnAlreadyStarted
-      ? t("returnContinueCta")
-      : t("returnCta");
+    : !returnAlreadyStarted
+      ? t("progress.complete")
+      : nextStep
+        ? labelForStep(nextStep)
+        : t("progress.complete");
   const primaryDisabled = canFinishHere ? completing : returning;
   const primaryClick = canFinishHere ? onComplete : onReturn;
 
@@ -190,18 +205,36 @@ export function RentDrivePage({ rentalId }: Props) {
           carName={car.name}
           carPhoto={car.photos[0] ?? null}
           telemetry={telemetry}
-          returnStartedAt={data.return_started_at}
+          isOwner={is_owner}
+          selfieDone={selfieDone}
+          interiorHasPhoto={interiorHasPhoto}
           guideRead={guideRead}
         />
 
-        <RentTimerCard
-          startedAt={started_at}
-          tariffType={tariff.type}
-          duration={tariff.duration}
-          pricePerMinute={pricePerMinute}
-          canExtend={canExtend}
-          onExtend={() => setExtendOpen(true)}
-        />
+        {/* Во время возврата таймер в `.main` — отсчитывает остаток,
+            переключаясь в овертайм-накопление за лимитом. До возврата
+            он переезжает вниз, в слот ProgressHeader. */}
+        {returnAlreadyStarted ? (
+          <>
+            <RentTimerCard
+              startedAt={started_at}
+              tariffType={tariff.type}
+              duration={tariff.duration}
+              pricePerMinute={pricePerMinute}
+              canExtend={canExtend}
+              onExtend={() => setExtendOpen(true)}
+            />
+            {/* Realtime-состояние машины: пока пользователь готовит
+                машину к сдаче, видит что закрыто/заперто. Polling уже
+                идёт через useRentTelemetry, refresh() триггерит
+                немедленный fetch. */}
+            <VehicleStateCard
+              data={telemetry}
+              pending={telemetryPending}
+              onRefresh={() => void refreshTelemetry()}
+            />
+          </>
+        ) : null}
 
         <RouteSheet
           route={route}
@@ -213,7 +246,18 @@ export function RentDrivePage({ rentalId }: Props) {
 
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
-          <ProgressHeader steps={afterSteps} currentIndex={currentIndex} />
+          {returnAlreadyStarted ? (
+            <ProgressHeader steps={afterSteps} currentIndex={currentIndex} />
+          ) : (
+            <RentTimerCard
+              startedAt={started_at}
+              tariffType={tariff.type}
+              duration={tariff.duration}
+              pricePerMinute={pricePerMinute}
+              canExtend={canExtend}
+              onExtend={() => setExtendOpen(true)}
+            />
+          )}
           {completeError ? (
             <p className={styles.primaryError}>{completeError}</p>
           ) : null}

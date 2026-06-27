@@ -9,4 +9,7 @@ export type {
 } from "./model/types";
 export { getRentOverview } from "./api/get-overview";
 export { calculateTariff } from "./api/calculator";
-export { useRentOverviewData } from "./hooks/use-rent-overview-data";
+export {
+  useRentOverviewData,
+  invalidateRentOverview,
+} from "./hooks/use-rent-overview-data";
