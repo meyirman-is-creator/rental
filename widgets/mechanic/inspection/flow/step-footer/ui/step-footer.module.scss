@@ -1,14 +1,14 @@
-// Fixed к низу вьюпорта — primary-кнопка всегда под пальцем, даже
-// когда тело шага коротко и скролла нет. На странице `/mechanic/inspection/{id}/flow`
-// MechanicBottomNav скрыт (см. app/mechanic/layout.tsx,
-// BOTTOM_NAV_DISABLED_PATTERNS), так что низ экрана свободен.
-// Тело шага компенсирует высоту футера через `padding-bottom`
-// (см. *-step.module.scss → `.body`), чтобы контент не уезжал под
-// кнопку.
+// Sticky к низу ближайшего скроллящегося предка (`.content` из
+// mechanic-layout). Раньше был `position: fixed` — конфликтовало с
+// новым flex-навбаром на других маршрутах и заставляло тело шага
+// компенсировать высоту футера через `padding-bottom`. Теперь футер
+// сам занимает место в потоке: ничего компенсировать не нужно.
+//
+// MechanicBottomNav на этом маршруте скрыт (см. app/mechanic/layout.tsx,
+// BOTTOM_NAV_DISABLED_PATTERNS), так что низ экрана всё равно свободен —
+// sticky просто прилипает к нижней кромке `.content`.
 .footer {
-  position: fixed;
-  left: 0;
-  right: 0;
+  position: sticky;
   bottom: 0;
   z-index: 20;
   display: flex;

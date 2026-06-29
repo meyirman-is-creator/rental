@@ -49,7 +49,15 @@ export function VehicleSheet({
 }: Props) {
   const t = useTranslations("mechanicVehiclesFleet.sheet");
   const bucket = vehicleBucket(vehicle);
-  const [expanded, setExpanded] = useState(bucket === "rental");
+  // Машины со статусом «требует осмотра» рендерятся в компактной форме
+  // с фиксированной max-height и резервом под sticky-CTA «Принять на
+  // осмотр». Expand-жест и drag-handle для них отключены — высота
+  // карточки и так подобрана под её контент (LastRentalBlock + meta).
+  const isRequiresInspection =
+    vehicle.statusLabelKey === "requires_inspection";
+  const [expanded, setExpanded] = useState(
+    !isRequiresInspection && bucket === "rental",
+  );
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const onAcceptClick = () => {
@@ -83,6 +91,18 @@ export function VehicleSheet({
       const threshold = 30;
       const wasAtTop = touchStartScrollTop.current <= 5;
 
+      if (isRequiresInspection) {
+        if (
+          deltaY > threshold &&
+          wasAtTop &&
+          (velocity > 0.4 || deltaY > 100)
+        ) {
+          onClose();
+        }
+        touchStartY.current = null;
+        return;
+      }
+
       if (deltaY < -threshold && !expanded) {
         onExpandToggle();
       } else if (deltaY > threshold && wasAtTop) {
@@ -94,7 +114,7 @@ export function VehicleSheet({
       }
       touchStartY.current = null;
     },
-    [expanded, onExpandToggle, onClose],
+    [expanded, onExpandToggle, onClose, isRequiresInspection],
   );
 
   const fuelText = formatFuelLevel(vehicle.fuelLevel);
@@ -107,7 +127,9 @@ export function VehicleSheet({
       onTouchEnd={handleTouchEnd}
     >
       <div className={styles.top}>
-        <div className={styles.dragHandle} aria-hidden />
+        {isRequiresInspection ? null : (
+          <div className={styles.dragHandle} aria-hidden />
+        )}
       </div>
       <button
         type="button"

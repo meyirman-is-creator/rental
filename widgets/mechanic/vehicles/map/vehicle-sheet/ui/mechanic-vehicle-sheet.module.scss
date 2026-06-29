@@ -8,10 +8,11 @@
   border-radius: var(--r-2xl) var(--r-2xl) 0 0;
   box-shadow: var(--elevation-3);
   z-index: 60;
-  // padding-bottom: 100px — резерв под fixed `.actionsFooter`. Без него
-  // последние блоки body (LastRentalBlock / RenterBlock / Inspection)
-  // прятались за accept-кнопкой при скролле в самый низ.
-  padding: 0 16px 100px;
+  // Горизонтальный padding оставляем; вертикальный bottom-spacing
+  // выносим в `.body` / `.actionsFooter`. Sticky-футер сам занимает
+  // нижнюю часть scroll-области, поэтому глобальный padding-bottom на
+  // sheet'е будет давать пустой зазор под футером — убираем.
+  padding: 0 16px;
   animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   max-height: 90dvh;
   overflow-y: auto;
@@ -92,6 +93,11 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+  // Когда sticky-футера нет (например, !canStartInspection) — нижний
+  // воздух обеспечивает .body, а не .bottomSheet. Если футер есть,
+  // он сам берёт нижнюю границу, а padding снизу здесь визуально
+  // выглядит как отступ контента до футера.
+  padding-bottom: 20px;
 }
 
 .header {
@@ -151,17 +157,18 @@
   color: var(--text-1);
 }
 
-// Sticky-обёртка: прилипает к низу sheet'а, не уезжает при скролле
-// контента. Фон + размытие, чтобы контент за ней был приглушён, а не
-// просвечивал «голым».
-// Fixed-футер: привязан к окну, не к sheet'у. Всегда виден поверх
-// контента независимо от скролла body. z-index 61 — выше .bottomSheet
-// (60), чтобы footer оставался поверх любого внутреннего контента.
+// Sticky-футер: лежит в потоке внутри `.bottomSheet` (он же scroll-
+// container). Прилипает к нижней границе видимой части sheet'а при
+// скролле body. Раньше был `position: fixed` к окну — после того как
+// `MechanicBottomNav` перестал быть fixed, такой футер начал бы
+// перекрывать навбар. С sticky он сидит ровно внутри sheet'а.
+//
+// `margin: 0 -16px` — отрицательные горизонтальные поля растягивают
+// background+тень на полную ширину sheet'а (sheet имеет `padding: 0 16px`).
 .actionsFooter {
-  position: fixed;
+  position: sticky;
   bottom: 0;
-  left: 0;
-  right: 0;
+  margin: 0 -16px;
   padding:
     14px 16px
     calc(env(safe-area-inset-bottom, 0px) + 16px);
@@ -453,15 +460,8 @@
     animation: slideUpTablet 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  // На планшете bottomSheet центрирован и max-width 420px — fixed-футер
-  // тоже центрируем и ограничиваем по ширине, чтобы не растягивался
-  // через всю ширину окна.
-  .actionsFooter {
-    max-width: 420px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-  }
+  // Sticky-футер автоматически ограничен шириной sheet'а — отдельный
+  // tablet-overrid больше не нужен.
 
   @keyframes slideUpTablet {
     from {

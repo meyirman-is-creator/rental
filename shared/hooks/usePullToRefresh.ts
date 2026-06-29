@@ -58,6 +58,38 @@ export function usePullToRefresh(options: Options = {}): PullStateData {
     let lastDelta = 0;
     let multiTouch = false;
     let armed = false;
+    let scrollAncestor: Element | null = null;
+
+    // Ближайший вверх по дереву предок, у которого есть собственный
+    // скролл по вертикали. Если такой есть и он прокручен — жест
+    // pull-to-refresh не должен срабатывать, потому что сверху ещё есть
+    // контент. Без этого хук смотрит только на window.scrollY, а в
+    // mechanic-layout реальный скролл живёт внутри `.content`
+    // (overflow: auto), при этом window всегда на 0.
+    const findScrollableAncestor = (el: Element | null): Element | null => {
+      for (let n = el; n && n !== document.body; n = n.parentElement) {
+        const s = getComputedStyle(n);
+        const oy = s.overflowY;
+        if (
+          (oy === "auto" || oy === "scroll") &&
+          n.scrollHeight > n.clientHeight
+        ) {
+          return n;
+        }
+      }
+      return null;
+    };
+
+    const isAtTop = (): boolean => {
+      const docScrollTop =
+        document.scrollingElement?.scrollTop ??
+        document.documentElement.scrollTop ??
+        window.scrollY ??
+        0;
+      if (docScrollTop > 4) return false;
+      if (scrollAncestor && scrollAncestor.scrollTop > 4) return false;
+      return true;
+    };
 
     const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length > 1) {
@@ -65,13 +97,12 @@ export function usePullToRefresh(options: Options = {}): PullStateData {
         return;
       }
       multiTouch = false;
-      const scrollTop =
-        document.scrollingElement?.scrollTop ??
-        document.documentElement.scrollTop ??
-        window.scrollY ??
-        0;
-      // Жест запускаем только если страница реально на верху.
-      if (scrollTop > 4) {
+      const target =
+        e.target instanceof Element ? (e.target as Element) : null;
+      scrollAncestor = findScrollableAncestor(target);
+      // Жест запускаем только если ни document, ни ближайший скроллящийся
+      // предок не прокручены — то есть сверху реально ничего нет.
+      if (!isAtTop()) {
         startY = null;
         startX = null;
         armed = false;
@@ -106,6 +137,18 @@ export function usePullToRefresh(options: Options = {}): PullStateData {
         }
         return;
       }
+      // Re-check скроллящегося предка каждый move: пользователь мог
+      // прокрутить контент во время жеста, контейнер мог измениться
+      // (новые элементы подгрузились), да и стартовая проверка не
+      // гарантирует «верх» на момент начала перетягивания, если за
+      // время инерции что-то сдвинулось.
+      if (!isAtTop()) {
+        armed = false;
+        setState("idle");
+        setPullDistance(0);
+        lastDelta = 0;
+        return;
+      }
       const distance = Math.min(maxPull, rawDy * resistance);
       lastDelta = distance;
       setPullDistance(distance);
@@ -115,6 +158,7 @@ export function usePullToRefresh(options: Options = {}): PullStateData {
     };
 
     const finish = () => {
+      scrollAncestor = null;
       if (!armed) return;
       armed = false;
       if (lastDelta >= threshold) {

@@ -1,6 +1,9 @@
+// Навбар — естественный flex-child нижнего ряда `.layout` (см.
+// `app/client/layout.module.scss`). Раньше был `position: fixed; inset:
+// auto 0 0 0` и перекрывал контент; теперь высота `.content` отдаётся
+// flex'ом, контент сам поджимается до начала навбара.
 .bottomNav {
-  position: fixed;
-  inset: auto 0 0 0;
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 0;
