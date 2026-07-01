@@ -22,12 +22,40 @@ import {
 } from "@/entities/client/vehicle";
 import { useSelectVehicleOnMap } from "@/features/client/vehicles/map/select-on-map";
 import type { ClientMapViewState } from "@/features/client/map/lib/map-view-state";
-import { Plus, Minus, LocateFixed } from "lucide-react";
+import { Plus, Minus, LocateFixed, RefreshCw, Info, X } from "lucide-react";
+import { SiWhatsapp } from "@icons-pack/react-simple-icons";
 import styles from "./client-map-page.module.scss";
 import { ClientVehicleDetailSheet } from "@/widgets/client/vehicles/detail";
 
 // ─── Zoom constraints ───────────────────────────────────────────
 const ZOOM = { MIN: 10, MAX: 18, DEFAULT: 13, CAR_FOCUS: 15 } as const;
+
+// WhatsApp менеджера — из features/client/common/status-banner/lib/types.
+const WHATSAPP_MANAGER_URL = "https://wa.me/77066070006";
+
+// LocalStorage-ключ для «легенда свёрнута?» — по аналогии с
+// features/mechanic/vehicles/map/fleet-legend. Дефолт — открыта.
+const LEGEND_STORAGE_KEY = "azv:client:map-legend-open";
+
+function readLegendOpen(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    const v = window.localStorage.getItem(LEGEND_STORAGE_KEY);
+    if (v === null) return true;
+    return v === "1";
+  } catch {
+    return true;
+  }
+}
+
+function persistLegendOpen(value: boolean): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(LEGEND_STORAGE_KEY, value ? "1" : "0");
+  } catch {
+    /* ignore */
+  }
+}
 
 const INITIAL_VIEW: ClientMapViewState = {
   longitude: 76.8512,
@@ -58,6 +86,17 @@ export function ClientMapPage() {
   const tCommon = useTranslations("common");
   const { setHeader } = useClientAppHeader();
   const [isMounted, setIsMounted] = useState(false);
+
+  // Legend collapsed/expanded. SSR-safe default = true; после гидратации
+  // читаем сохранённое значение из localStorage.
+  const [legendOpen, setLegendOpen] = useState<boolean>(true);
+  useEffect(() => {
+    Promise.resolve().then(() => setLegendOpen(readLegendOpen()));
+  }, []);
+  const toggleLegend = useCallback((next: boolean) => {
+    setLegendOpen(next);
+    persistLegendOpen(next);
+  }, []);
 
   useLayoutEffect(() => {
     setHeader({ title: tCommon("nav.map"), left: <></>, right: <></> });
@@ -90,9 +129,9 @@ export function ClientMapPage() {
     lng: number;
   } | null>(null);
 
-  // Автоматически запрашиваем геолокацию при заходе на карту — точка пользователя
-  // отображается без нажатия кнопки «Моё местоположение».
-  const { state: geoState } = useClientGeolocation();
+  // Геолокацию запрашиваем только по клику на кнопку «Моё местоположение» —
+  // разрешение браузера не должно всплывать при заходе на карту.
+  const { state: geoState, request: requestGeo } = useClientGeolocation(false);
   useEffect(() => {
     if (geoState.status !== "ready") return;
     const [lng, lat] = geoState.coords;
@@ -109,21 +148,30 @@ export function ClientMapPage() {
     dispatch(setSelectedCar(null));
   }, [dispatch]);
 
+  // При клике на «Моё местоположение» запускаем запрос. Если разрешение уже
+  // было выдано в этой сессии — браузер вернёт координаты без повторного
+  // диалога. Центрирование карты делает эффект ниже.
+  const centerOnUserRef = React.useRef(false);
   const handleMyLocation = useCallback(() => {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        setUserPosition({ lat: latitude, lng: longitude });
-        setViewState({
-          longitude,
-          latitude,
-          zoom: ZOOM.CAR_FOCUS,
-        });
-      },
-      () => {},
-      { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
-    );
+    centerOnUserRef.current = true;
+    requestGeo();
+  }, [requestGeo]);
+
+  useEffect(() => {
+    if (geoState.status !== "ready") return;
+    if (!centerOnUserRef.current) return;
+    centerOnUserRef.current = false;
+    const [lng, lat] = geoState.coords;
+    setViewState((prev) => ({
+      ...prev,
+      longitude: lng,
+      latitude: lat,
+      zoom: ZOOM.CAR_FOCUS,
+    }));
+  }, [geoState]);
+
+  const handleReload = useCallback(() => {
+    if (typeof window !== "undefined") window.location.reload();
   }, []);
 
   const [sheetExpanded, setSheetExpanded] = useState(false);
@@ -230,14 +278,45 @@ export function ClientMapPage() {
         >
           <LocateFixed size={22} strokeWidth={2} aria-hidden />
         </button>
+        <button
+          type="button"
+          className={styles.geoBtn}
+          onClick={handleReload}
+          aria-label={t("reload")}
+          title={t("reload")}
+        >
+          <RefreshCw size={20} strokeWidth={2} aria-hidden />
+        </button>
       </div>
 
-      {!selectedCar && (
+      {!selectedCar && !legendOpen && (
+        <button
+          type="button"
+          className={styles.legendBubble}
+          onClick={() => toggleLegend(true)}
+          aria-label={t("legend.open")}
+          title={t("legend.open")}
+        >
+          <Info size={18} strokeWidth={2} aria-hidden />
+        </button>
+      )}
+
+      {!selectedCar && legendOpen && (
         <div
           className={styles.legend}
           role="group"
           aria-label={t("legend.title")}
         >
+          <button
+            type="button"
+            className={styles.legendCloseBtn}
+            onClick={() => toggleLegend(false)}
+            aria-label={t("legend.close")}
+            title={t("legend.close")}
+          >
+            <X size={14} strokeWidth={2.5} aria-hidden />
+          </button>
+
           <div className={styles.legendRow}>
             <span
               className={`${styles.legendSwatch} ${styles.legendSwatchRiding}`}
@@ -255,6 +334,19 @@ export function ClientMapPage() {
             <span className={styles.legendLabel}>
               {t("legend.completionZone")}
             </span>
+          </div>
+          <div className={styles.legendNoteRow}>
+            <p className={styles.legendNote}>{t("legend.outsideZoneNote")}</p>
+            <a
+              className={styles.legendWhatsappBtn}
+              href={WHATSAPP_MANAGER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("legend.whatsappAria")}
+              title={t("legend.whatsappAria")}
+            >
+              <SiWhatsapp size={18} aria-hidden />
+            </a>
           </div>
         </div>
       )}

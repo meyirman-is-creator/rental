@@ -94,7 +94,14 @@
     "statusUnlocked": "Unlocked",
     "statusUnknown": "—",
     "open": "Open",
-    "close": "Close"
+    "close": "Close",
+    "display": {
+      "readyStatus": "Ready to start"
+    },
+    "tap": {
+      "open": "Open",
+      "close": "Close"
+    }
   },
   "vehicleState": {
     "title": "Vehicle state",
@@ -178,5 +185,9 @@
     "contractReturn": "Sign return act",
     "complete": "Finish rental",
     "settleDebt": "Settle debt"
+  },
+  "footer": {
+    "hide": "Hide panel",
+    "show": "Show panel"
   }
 }

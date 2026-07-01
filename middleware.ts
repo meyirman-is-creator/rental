@@ -5,6 +5,15 @@ import { mapUserMeToMiddlewareMe } from "@/entities/auth/me";
 const ACCESS_TOKEN_KEY = "azv_access_token";
 const REFRESH_TOKEN_KEY = "azv_refresh_token";
 const ME_CACHE_KEY = "azv_me_cache";
+/**
+ * Session-cookie флаг «клиент уже видел пульт управления активной аренды в
+ * этой сессии». Хранит id аренды — так мы не показываем пульт повторно для
+ * той же аренды, но если началась новая — снова покажем.
+ *
+ * Session cookie (без maxAge) → живёт до закрытия вкладки/приложения, что и
+ * означает «первый вход в приложение» с точки зрения UX.
+ */
+const RENT_LANDED_KEY = "azv_rent_landed";
 /** 1 год — срок жизни access / refresh / me cache cookie */
 const COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 /**
@@ -217,6 +226,7 @@ function isInspectionAllowlistPath(pathname: string): boolean {
     pathname.startsWith("/mechanic/chat") ||
     pathname.startsWith("/mechanic/notifications") ||
     pathname.startsWith("/mechanic/terms") ||
+    pathname.startsWith("/mechanic/inspections") ||
     pathname.startsWith("/mechanic/vehicles/list") ||
     pathname.startsWith("/mechanic/vehicles/map")
   );
@@ -226,8 +236,11 @@ function isInspectionAllowlistPath(pathname: string): boolean {
  * Allowlist для клиента с активной арендой: пути, куда можно ходить
  * даже когда `activeRentalId != null`. Wallet нужен для пополнения
  * при insufficient_balance; menu/chat/notifications/profile/terms —
- * критичные «всегда-доступные»; vehicles/list и vehicles/map оставлены,
- * чтобы клиент мог посмотреть другие машины, не теряя текущую аренду.
+ * критичные «всегда-доступные»; guarantor/my-cars/referral — экраны
+ * личного кабинета, которые пользователь ожидает видеть в любой момент;
+ * vehicles/map оставлен, чтобы клиент мог посмотреть карту, не теряя
+ * текущую аренду. `/client/vehicles/list` намеренно НЕ в allowlist —
+ * во время активной аренды клиент не должен листать другие машины.
  */
 function isRentAllowlistPath(pathname: string): boolean {
   return (
@@ -237,7 +250,10 @@ function isRentAllowlistPath(pathname: string): boolean {
     pathname.startsWith("/client/notifications") ||
     pathname.startsWith("/client/profile") ||
     pathname.startsWith("/client/terms") ||
-    pathname.startsWith("/client/vehicles/list") ||
+    pathname.startsWith("/client/trips") ||
+    pathname.startsWith("/client/guarantor") ||
+    pathname.startsWith("/client/my-cars") ||
+    pathname.startsWith("/client/referral") ||
     pathname.startsWith("/client/vehicles/map")
   );
 }
@@ -448,18 +464,51 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Активная аренда клиента — симметрично активному осмотру механика.
-  // Если у пользователя-клиента есть `activeRentalId`, направляем его
-  // на `/client/rent/{id}` (status-router сам отрисует Overview/Drive
-  // в зависимости от status). Allowlist пускает кошелёк, меню, чат,
-  // профиль, уведомления, список и карту машин — чтобы клиент мог
-  // пополнить баланс / посмотреть другие машины, не теряя аренду.
+  // Активная аренда клиента — симметрично активному осмотру механика,
+  // но с двумя таргетами:
+  //   • Первый вход в приложение (session cookie `azv_rent_landed` не
+  //     совпадает с текущей арендой) → `/client/rent/{id}` — пульт
+  //     управления. Проставляем cookie, чтобы дальше по сессии на этот
+  //     таргет не редиректить.
+  //   • Дальше по сессии → `/client/trips` — список поездок. С него
+  //     пользователь сам зайдёт в активную аренду, если понадобится.
+  // Allowlist пускает кошелёк/меню/чат/профиль/уведомления/список машин/
+  // карту/сами trips — чтобы клиент мог пополнить баланс или посмотреть
+  // другие машины, не теряя аренду.
   if (!isMechanicAreaRole(me.role) && me.activeRentalId) {
-    const target = `/client/rent/${me.activeRentalId}`;
-    const onTarget = pathname === target || pathname.startsWith(`${target}/`);
+    const rentTarget = `/client/rent/${me.activeRentalId}`;
+    const tripsTarget = "/client/trips";
+    const onRentTarget =
+      pathname === rentTarget || pathname.startsWith(`${rentTarget}/`);
     const onAllowlist = isRentAllowlistPath(pathname);
-    if (!onTarget && !onAllowlist && !pathname.startsWith("/auth")) {
-      return makeResponse(request, target, meForCookie);
+    const landedRentalId = request.cookies.get(RENT_LANDED_KEY)?.value;
+    const alreadyLanded = landedRentalId === me.activeRentalId;
+
+    if (!onRentTarget && !onAllowlist && !pathname.startsWith("/auth")) {
+      const target = alreadyLanded ? tripsTarget : rentTarget;
+      const res = NextResponse.redirect(new URL(target, request.url));
+      if (meForCookie) setMeCacheCookie(res, meForCookie, request);
+      if (!alreadyLanded) {
+        // Session cookie: без maxAge/expires — очистится при закрытии
+        // вкладки/приложения, тогда «первый вход» повторится.
+        res.cookies.set(RENT_LANDED_KEY, me.activeRentalId, {
+          path: "/",
+          sameSite: "lax",
+        });
+      }
+      return res;
+    }
+
+    // Пользователь зашёл на пульт (или уже на нём) — отмечаем, что первый
+    // вход состоялся, чтобы дальнейшая навигация по сессии не форсила пульт.
+    if (onRentTarget && !alreadyLanded) {
+      const res = NextResponse.next();
+      if (meForCookie) setMeCacheCookie(res, meForCookie, request);
+      res.cookies.set(RENT_LANDED_KEY, me.activeRentalId, {
+        path: "/",
+        sameSite: "lax",
+      });
+      return res;
     }
   }
 

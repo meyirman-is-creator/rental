@@ -153,5 +153,14 @@
   "done": {
     "title": "Done",
     "desc": "Redirecting…"
+  },
+  "lockStatus": {
+    "title": "Door locks",
+    "statusClosed": "Locked",
+    "statusOpen": "Unlocked",
+    "statusUnknown": "No data",
+    "hint": "Make sure the car is locked before moving on.",
+    "action": "Lock doors",
+    "actionPending": "Locking…"
   }
 }

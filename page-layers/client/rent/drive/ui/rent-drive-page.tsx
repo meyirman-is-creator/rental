@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
 import type { RentalNextStep } from "@/entities/client/rent/flow";
@@ -55,6 +56,10 @@ export function RentDrivePage({ rentalId }: Props) {
   const { data: route } = useRentRoute(rentalId);
   const [extendOpen, setExtendOpen] = useState(false);
   const [completeError, setCompleteError] = useState<string | null>(null);
+  // Показ футера: по дефолту открыт, тапом по chevron-tab юзер может
+  // свернуть, чтобы карта/маршрут занимали больше высоты. Состояние
+  // локальное — при перезаходе на экран футер снова видимый.
+  const [footerOpen, setFooterOpen] = useState<boolean>(true);
 
   if (!data) return null;
 
@@ -244,7 +249,28 @@ export function RentDrivePage({ rentalId }: Props) {
         />
       </main>
 
-      <footer className={styles.footer}>
+      <footer
+        className={`${styles.footer} ${footerOpen ? "" : styles.footerHidden}`}
+      >
+        {/* Ручка сверху — chevron-tab. Всегда видима, тапом переключает
+            видимость футера. Когда footer свёрнут (footerHidden) — только
+            эта ручка и торчит над карточкой навбара. */}
+        <button
+          type="button"
+          className={styles.footerTab}
+          onClick={() => setFooterOpen((v) => !v)}
+          aria-label={
+            footerOpen ? t("footer.hide") : t("footer.show")
+          }
+          aria-expanded={footerOpen}
+        >
+          {footerOpen ? (
+            <ChevronDown size={16} strokeWidth={2.4} aria-hidden />
+          ) : (
+            <ChevronUp size={16} strokeWidth={2.4} aria-hidden />
+          )}
+        </button>
+
         <div className={styles.footerInner}>
           {returnAlreadyStarted ? (
             <ProgressHeader steps={afterSteps} currentIndex={currentIndex} />

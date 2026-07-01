@@ -58,6 +58,14 @@ export function KeyRemoteCard({
 
   const photoSrc = carPhoto ? getImageUrl(carPhoto) ?? carPhoto : null;
 
+  // Модель для дисплея ключа — используем полное имя, upper-case.
+  const displayModel = (carName || t("fallbackCar")).toUpperCase();
+
+  // Скрываем нижний .titleBlock, когда экран ключа сам показывает статус
+  // «Готов к запуску». Во всех остальных случаях (спящий, залоченный,
+  // фаза с фиксированными замками) — .titleBlock остаётся.
+  const hideTitleBlock = !toggleKeyDisabled && issued;
+
   return (
     <section className={styles.card} aria-label={t("eyebrow")}>
       <header className={styles.header}>
@@ -78,9 +86,8 @@ export function KeyRemoteCard({
           <span className={styles.eyebrow}>{t("eyebrow")}</span>
           <span className={styles.carName}>{carName || t("fallbackCar")}</span>
         </div>
-        {/* Pill «Ключ выдан/скрыт» имеет смысл только пока доступен
-            toggle. После селфи/салона он фиксируется (take_key уже ушёл
-            автоматически), pill становится визуальным шумом — прячем. */}
+        {/* Pill двухфазный: до селфи/фото салона — статус ключа,
+            после — статус замков. Логика без изменений. */}
         {!toggleKeyDisabled ? (
           <span
             className={`${styles.statusPill} ${issued ? styles.statusIssued : styles.statusHidden}`}
@@ -99,130 +106,131 @@ export function KeyRemoteCard({
       </header>
 
       <div className={styles.stage}>
-        <div className={styles.scene}>
+        <div className={styles.keyFrame}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/pipeline/key_of_car.png"
+            src="/pipeline/new_key.png"
             alt=""
-            className={`${styles.blade} ${issued ? styles.bladeOut : ""}`}
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/pipeline/remote_control_of_car.png"
-            alt=""
-            className={styles.fob}
+            className={styles.keyImg}
+            draggable={false}
           />
 
-          <div className={styles.overlay}>
-            <svg viewBox="0 0 266 614" className={styles.zones} aria-hidden>
-              {toggleKeyDisabled ? null : (
-                <circle
-                  cx="89"
-                  cy="45"
-                  r="46"
-                  className={`${styles.zone} ${issued ? styles.zoneRoundActive : styles.zoneRoundIdle}`}
-                  onClick={() => {
-                    if (toggleBusy) return;
-                    void toggleKey();
-                  }}
-                />
-              )}
-              {locksDisabled ? null : (
-                <>
-                  <circle
-                    cx="133"
-                    cy="167"
-                    r="49"
-                    className={`${styles.zone} ${locked ? styles.zoneClosedActive : styles.zoneClosedIdle}`}
-                    onClick={() => {
-                      if (lockBusy) return;
-                      void lock();
-                    }}
-                  />
-                  <circle
-                    cx="137"
-                    cy="314"
-                    r="49"
-                    className={`${styles.zone} ${!locked ? styles.zoneOpenActive : styles.zoneOpenIdle}`}
-                    onClick={() => {
-                      if (unlockBusy) return;
-                      void unlock();
-                    }}
-                  />
-                </>
-              )}
-            </svg>
-
-            {toggleKeyDisabled ? null : (
-              <>
-                <div
-                  className={`${styles.leader} ${styles.leaderToggle}`}
-                  aria-hidden
-                />
-                <button
-                  type="button"
-                  className={`${styles.label} ${styles.labelToggle}`}
-                  onClick={() => void toggleKey()}
-                  disabled={toggleBusy}
-                >
-                  {issued ? t("labels.hideKey") : t("labels.showKey")}
-                </button>
-              </>
-            )}
-            {locksDisabled ? null : (
-              <>
-                <div
-                  className={`${styles.leader} ${styles.leaderClose}`}
-                  aria-hidden
-                />
-                <div
-                  className={`${styles.leader} ${styles.leaderOpen}`}
-                  aria-hidden
-                />
-                <button
-                  type="button"
-                  className={`${styles.label} ${styles.labelClose}`}
-                  onClick={() => void lock()}
-                  disabled={lockBusy}
-                >
-                  {t("labels.lock")}
-                </button>
-                <button
-                  type="button"
-                  className={`${styles.label} ${styles.labelOpen}`}
-                  onClick={() => void unlock()}
-                  disabled={unlockBusy}
-                >
-                  {t("labels.unlock")}
-                </button>
-              </>
-            )}
+          {/* Оверлей чёрного дисплея ключа */}
+          <div className={styles.display} aria-hidden>
+            <div
+              className={`${styles.watermark} ${issued ? styles.watermarkFaded : ""}`}
+            >
+              <span>AZV</span>
+            </div>
+            <div
+              className={`${styles.displayActive} ${issued ? styles.displayActiveOn : ""}`}
+            >
+              <span className={styles.modelLine}>{displayModel}</span>
+              <span className={styles.readyLine}>
+                <span className={styles.dot} aria-hidden />
+                {t("display.readyStatus")}
+              </span>
+            </div>
+            <div
+              className={`${styles.glow} ${issued ? styles.glowOn : ""}`}
+              aria-hidden
+            />
           </div>
+
+          {/* Три интерактивные зоны + пунктирные выноски.
+              Порядок в DOM: <button> → <div .leader> → <span .hint>,
+              чтобы работал CSS-селектор `.hit:hover + .leader + .hint`.
+              Гейтинг — через рендер, а не через disabled. */}
+          {!toggleKeyDisabled ? (
+            <>
+              <button
+                type="button"
+                className={`${styles.hit} ${styles.hitLogo}`}
+                onClick={() => {
+                  if (toggleBusy) return;
+                  void toggleKey();
+                }}
+                disabled={toggleBusy}
+                aria-label={
+                  issued ? t("labels.hideKey") : t("labels.showKey")
+                }
+              />
+              <div
+                className={`${styles.leader} ${styles.leaderLogo}`}
+                aria-hidden
+              />
+              <span className={`${styles.hint} ${styles.hintLogo}`}>
+                {issued ? t("labels.hideKey") : t("labels.showKey")}
+              </span>
+            </>
+          ) : null}
+
+          {!locksDisabled ? (
+            <>
+              <button
+                type="button"
+                className={`${styles.hit} ${styles.hitUnlock}`}
+                onClick={() => {
+                  if (unlockBusy) return;
+                  void unlock();
+                }}
+                disabled={unlockBusy}
+                aria-label={t("labels.unlock")}
+              />
+              <div
+                className={`${styles.leader} ${styles.leaderUnlock}`}
+                aria-hidden
+              />
+              <span className={`${styles.hint} ${styles.hintUnlock}`}>
+                {t("tap.open")}
+              </span>
+
+              <button
+                type="button"
+                className={`${styles.hit} ${styles.hitLock}`}
+                onClick={() => {
+                  if (lockBusy) return;
+                  void lock();
+                }}
+                disabled={lockBusy}
+                aria-label={t("labels.lock")}
+              />
+              <div
+                className={`${styles.leader} ${styles.leaderLock}`}
+                aria-hidden
+              />
+              <span className={`${styles.hint} ${styles.hintLock}`}>
+                {t("tap.close")}
+              </span>
+            </>
+          ) : null}
         </div>
 
-        <div className={styles.titleBlock}>
-          <p className={styles.title}>
-            {toggleKeyDisabled
-              ? locked
-                ? t("state.lockedTitle")
-                : t("state.unlockedTitle")
-              : issued
-                ? t("state.issuedTitle")
-                : t("state.hiddenTitle")}
-          </p>
-          <p className={styles.sub}>
-            {toggleKeyDisabled
-              ? locked
-                ? t("state.lockedSub")
-                : t("state.unlockedSub")
-              : issued
-                ? t("state.issuedSub")
-                : t("state.hiddenSub")}
-          </p>
-        </div>
+        {hideTitleBlock ? null : (
+          <div className={styles.titleBlock}>
+            <p className={styles.title}>
+              {toggleKeyDisabled
+                ? locked
+                  ? t("state.lockedTitle")
+                  : t("state.unlockedTitle")
+                : issued
+                  ? t("state.issuedTitle")
+                  : t("state.hiddenTitle")}
+            </p>
+            <p className={styles.sub}>
+              {toggleKeyDisabled
+                ? locked
+                  ? t("state.lockedSub")
+                  : t("state.unlockedSub")
+                : issued
+                  ? t("state.issuedSub")
+                  : t("state.hiddenSub")}
+            </p>
+          </div>
+        )}
       </div>
 
-      <p className={styles.hint}>
+      <p className={styles.bottomHint}>
         {locksDisabled ? t("hintLocked") : t("hint")}
       </p>
 

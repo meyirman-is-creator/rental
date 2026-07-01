@@ -17,7 +17,10 @@ import {
   setUnreadChat,
 } from "@/entities/auth/session";
 import type { User } from "@/entities/auth/me";
-import { fetchClientChatMessages } from "@/entities/chat-client";
+import {
+  fetchClientChatMessages,
+  type ChatClientMessagesResult,
+} from "@/entities/chat-client";
 import { useChatClientNotifications } from "@/features/chat-client";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { ThemeToggle } from "@/widgets/shared/theme-toggle";
@@ -30,6 +33,13 @@ import {
   type MenuListItem,
 } from "@/widgets/client/menu";
 import styles from "./client-menu-page.module.scss";
+
+// Module-level in-flight promise дедупает GET /app/chat/messages?limit=1
+// на маунте. React 19 в dev-режиме монтирует компоненты дважды подряд
+// (Strict Mode), и хотя AbortController отменяет второй await, HTTP-запрос
+// браузер уже успел отправить в оба раза. Общая переменная позволяет обоим
+// проходам эффекта разделить один и тот же fetch — сеть видит один запрос.
+let chatSnapshotInFlight: Promise<ChatClientMessagesResult> | null = null;
 
 function displayUserName(user: User | null): string {
   if (!user) return "---";
@@ -98,14 +108,21 @@ export function ClientMenuPage() {
   // на меню делаем мини-запрос `GET /api/app/chat/messages?limit=1` и кладём
   // ответ через тот же экшен, что и WS, — так превью получает свежий текст.
   useEffect(() => {
-    const ac = new AbortController();
-    (async () => {
-      try {
-        const snapshot = await fetchClientChatMessages({
-          limit: 1,
-          signal: ac.signal,
-        });
-        if (ac.signal.aborted) return;
+    // Signal нужен только чтобы не диспатчить в размонтированный стор —
+    // сам fetch расшариваем через module-level промис (см. комментарий у
+    // chatSnapshotInFlight), иначе StrictMode шлёт два HTTP подряд.
+    let cancelled = false;
+    const promise =
+      chatSnapshotInFlight ??
+      (chatSnapshotInFlight = fetchClientChatMessages({ limit: 1 }).finally(
+        () => {
+          if (chatSnapshotInFlight === promise) chatSnapshotInFlight = null;
+        },
+      ));
+
+    promise
+      .then((snapshot) => {
+        if (cancelled) return;
         const latest = snapshot.messages[snapshot.messages.length - 1];
         if (latest) {
           dispatch(
@@ -124,11 +141,13 @@ export function ClientMenuPage() {
         // Серверный счётчик непрочитанных вытесняет «оптимистичный» инкремент
         // от WS и согласован с реальным состоянием чата.
         dispatch(setUnreadChat(snapshot.unreadCount));
-      } catch {
+      })
+      .catch(() => {
         // тихо — превью обновится в следующий заход или по WS-событию.
-      }
-    })();
-    return () => ac.abort();
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [dispatch]);
 
   useLayoutEffect(() => {

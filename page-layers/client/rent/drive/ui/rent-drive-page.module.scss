@@ -12,7 +12,7 @@
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 14px 14px 230px;
+  padding: 14px 14px 120px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -30,11 +30,53 @@
   padding: 8px 14px 10px;
   backdrop-filter: saturate(140%) blur(8px);
   -webkit-backdrop-filter: saturate(140%) blur(8px);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+// Свёрнутое состояние: содержимое уезжает вниз, ручка (footerTab) остаётся
+// над кромкой. Оставляем 22px сверху, чтобы chevron-tab был кликабелен.
+.footerHidden {
+  transform: translateY(calc(100% - 22px));
 }
 
 :global([data-theme="dark"]) .footer {
   box-shadow: 0 -6px 18px -14px rgba(0, 0, 0, 0.7);
   background: #0f0f0f;
+}
+
+// Chevron-tab — прикреплён к верхнему краю футера, всегда виден.
+// Тап переключает footerOpen. Полуовальная форма подсказывает, что
+// это ручка.
+.footerTab {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text-1);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 -6px 14px -12px rgba(10, 10, 10, 0.22);
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover { color: var(--accent); }
+  &:active { transform: translateX(-50%) scale(0.96); }
+}
+
+:global([data-theme="dark"]) .footerTab {
+  background: #0f0f0f;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+  box-shadow: 0 -6px 14px -12px rgba(0, 0, 0, 0.7);
 }
 
 .footerInner {

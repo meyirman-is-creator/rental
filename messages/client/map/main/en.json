@@ -33,10 +33,15 @@
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
   "myLocation": "My location",
+  "reload": "Reload",
   "legend": {
     "title": "Legend",
     "ridingZone": "Driving zone boundary",
-    "completionZone": "Rental return zone boundary"
+    "completionZone": "Rental return zone boundary",
+    "outsideZoneNote": "To leave the service area, contact the manager",
+    "whatsappAria": "Message the manager on WhatsApp",
+    "open": "Show legend",
+    "close": "Hide legend"
   },
   "sheet": {
     "collapse": "Collapse",

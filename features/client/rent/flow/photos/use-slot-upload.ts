@@ -23,6 +23,19 @@ const CAMERA_BY_CATEGORY: Record<PhotoCategory, CameraType> = {
   damage_interior: "back",
 };
 
+// Дефолтный таймаут `pushFiles` — 60 c. С хорошим соединением аплоад
+// одного фото занимает 1-3 c; 60 c — верхняя граница для 3G/edge, дальше
+// шансов на успех уже нет и логичнее сообщить об ошибке, чем бесконечно
+// крутить лоадер. Компонент может переопределить через `pushFiles(..., { timeoutMs })`.
+const DEFAULT_PUSH_TIMEOUT_MS = 60000;
+
+class UploadTimeoutError extends Error {
+  constructor(timeoutMs: number) {
+    super(`upload timeout after ${timeoutMs}ms`);
+    this.name = "UploadTimeoutError";
+  }
+}
+
 export function useSlotUpload(args: {
   rentalId: string;
   phase: PhotoPhase;
@@ -120,17 +133,33 @@ export function useSlotUpload(args: {
     async (
       files: File[],
       slot?: { name: string; index: number },
+      opts?: { timeoutMs?: number },
     ): Promise<boolean> => {
       if (!files.length) return false;
+      const timeoutMs = opts?.timeoutMs ?? DEFAULT_PUSH_TIMEOUT_MS;
       dispatch(setRentPending({ rentalId: args.rentalId, pending: true }));
+      let timer: ReturnType<typeof setTimeout> | null = null;
       try {
-        const fresh = await uploadRentPhotos(args.rentalId, {
+        const uploadPromise = uploadRentPhotos(args.rentalId, {
           phase: args.phase,
           category: args.category,
           files,
           overwriteSelfie: false,
           slot,
         });
+        // Race с таймером — если бэк/сеть висят, отдаём наверх ошибку,
+        // чтобы вызывающий пометил слот failed и перестал крутить лоадер.
+        // Реальный HTTP-запрос остаётся в fly (мы его не aborts'им),
+        // но результат уже не влияет на UI.
+        const fresh = await new Promise<Awaited<typeof uploadPromise>>(
+          (resolve, reject) => {
+            timer = setTimeout(
+              () => reject(new UploadTimeoutError(timeoutMs)),
+              timeoutMs,
+            );
+            uploadPromise.then(resolve, reject);
+          },
+        );
         // Лочим UI-позицию ДО dispatch — иначе свежий next_step
         // моментально утаскивает пользователя на следующий шаг и он
         // не успевает увидеть превью загруженного фото.
@@ -144,6 +173,7 @@ export function useSlotUpload(args: {
         dispatch(setRentError({ rentalId: args.rentalId, error: msg }));
         return false;
       } finally {
+        if (timer) clearTimeout(timer);
         dispatch(setRentPending({ rentalId: args.rentalId, pending: false }));
       }
     },

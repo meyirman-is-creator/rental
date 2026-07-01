@@ -94,7 +94,14 @@
     "statusUnlocked": "已开",
     "statusUnknown": "—",
     "open": "开锁",
-    "close": "上锁"
+    "close": "上锁",
+    "display": {
+      "readyStatus": "可以启动"
+    },
+    "tap": {
+      "open": "开锁",
+      "close": "锁定"
+    }
   },
   "vehicleState": {
     "title": "车辆状态",
@@ -178,5 +185,9 @@
     "contractReturn": "签署归还证书",
     "complete": "完成租赁",
     "settleDebt": "清偿欠款"
+  },
+  "footer": {
+    "hide": "隐藏面板",
+    "show": "显示面板"
   }
 }

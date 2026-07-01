@@ -42,7 +42,6 @@ export default function ClientLayout({
   const menuUnreadDot = unreadNotificationsCount > 0;
 
   const [supportOpen, setSupportOpen] = useState(false);
-  const pull = usePullToRefresh();
 
   const isRentalFlow =
     pathname.includes("/before-rental") ||
@@ -55,6 +54,8 @@ export default function ClientLayout({
 
   const isMapActive = pathname === "/client/vehicles/map";
   const isListActive = pathname === "/client/vehicles/list";
+
+  const pull = usePullToRefresh({ enabled: !isMapActive });
 
   return (
     <div className={styles.layout}>

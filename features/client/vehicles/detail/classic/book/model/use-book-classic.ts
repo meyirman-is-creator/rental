@@ -10,7 +10,8 @@ import {
   type RentalType,
 } from "@/entities/client/rent/flow";
 import { fetchMe } from "@/entities/auth/session";
-import type { RentalTariffType } from "@/entities/client/rental";
+
+type RentalTariffType = "minute" | "hour" | "day";
 
 // Маппим клиентский тариф карточки в enum нового rent v2.
 function toRentV2Type(t: RentalTariffType): RentalType {

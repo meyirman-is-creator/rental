@@ -153,5 +153,14 @@
   "done": {
     "title": "完成",
     "desc": "正在跳转…"
+  },
+  "lockStatus": {
+    "title": "车门锁",
+    "statusClosed": "已锁",
+    "statusOpen": "未锁",
+    "statusUnknown": "暂无数据",
+    "hint": "继续之前请确认车辆已锁好。",
+    "action": "锁定车门",
+    "actionPending": "上锁中…"
   }
 }

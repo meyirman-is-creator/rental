@@ -94,7 +94,14 @@
     "statusUnlocked": "Ашық",
     "statusUnknown": "—",
     "open": "Ашу",
-    "close": "Жабу"
+    "close": "Жабу",
+    "display": {
+      "readyStatus": "Іске қосуға дайын"
+    },
+    "tap": {
+      "open": "Ашу",
+      "close": "Жабу"
+    }
   },
   "vehicleState": {
     "title": "Көлік күйі",
@@ -178,5 +185,9 @@
     "contractReturn": "Қайтару актісіне қол қою",
     "complete": "Жалдауды аяқтау",
     "settleDebt": "Қарызды өтеу"
+  },
+  "footer": {
+    "hide": "Панельді жасыру",
+    "show": "Панельді көрсету"
   }
 }

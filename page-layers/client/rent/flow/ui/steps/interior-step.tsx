@@ -5,7 +5,10 @@ import Image from "next/image";
 import { Camera, Check, Loader2, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { PhotoPhase } from "@/entities/client/rent/flow";
-import { useRentOverviewData } from "@/entities/client/rent/overview";
+import {
+  invalidateRentOverview,
+  useRentOverviewData,
+} from "@/entities/client/rent/overview";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
 import { useSlotUpload } from "@/features/client/rent/flow/photos/use-slot-upload";
 import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
@@ -252,7 +255,14 @@ export function InteriorStep({
     void baseUpload
       .pushFiles(cap.files, slotPayload)
       .then((ok) => {
-        if (ok) setLocalBaseDone((prev) => new Set(prev).add(slot.key));
+        if (ok) {
+          setLocalBaseDone((prev) => new Set(prev).add(slot.key));
+          // Форс-рефетч /overview: свежие `photos_before/after` принесут URL
+          // только что загруженного фото — слот перерисуется в .slotThumb
+          // с превью, а флаги `after_interior.have/ok` в /state обновит
+          // Drive-страница через свой поллинг.
+          invalidateRentOverview(rentalId);
+        }
       })
       .finally(() => {
         removeLoading("base", slotIndex);
@@ -299,7 +309,10 @@ export function InteriorStep({
     void damageUpload
       .pushFiles(cap.files, slotPayload)
       .then((ok) => {
-        if (ok) setLocalDamageDone((prev) => new Set(prev).add(slotName));
+        if (ok) {
+          setLocalDamageDone((prev) => new Set(prev).add(slotName));
+          invalidateRentOverview(rentalId);
+        }
       })
       .finally(() => {
         removeLoading("damage", slotIndex);
@@ -334,6 +347,7 @@ export function InteriorStep({
           } else {
             setLocalDamageDone((prev) => new Set(prev).add(pendingSlot.name));
           }
+          invalidateRentOverview(rentalId);
         }
       })
       .finally(() => {

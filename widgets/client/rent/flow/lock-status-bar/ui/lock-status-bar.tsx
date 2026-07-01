@@ -1,0 +1,255 @@
+"use client";
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
+import {
+  Check,
+  ChevronsRight,
+  Loader2,
+  Lock,
+  LockOpen,
+} from "lucide-react";
+import { useTranslations } from "next-intl";
+import type { RentTelemetry } from "@/entities/client/rent/drive";
+import styles from "./lock-status-bar.module.scss";
+
+interface Props {
+  /** Свежий snapshot телеметрии. null до первого ответа /telemetry. */
+  data: RentTelemetry | null;
+  /** Идёт отправка close_locks в данный момент. */
+  pending: boolean;
+  /** Нажатие на «Закрыть замки» — посылает manual close_locks. */
+  onClose: () => void;
+}
+
+// Дотащил «до конца» начиная с этого значения (0..1) — считаем что
+// клиент подтвердил действие. 0.85 — компромисс между «случайный
+// тап → не сработает» и «не нужно докручивать до самого края».
+const COMMIT_THRESHOLD = 0.85;
+const THUMB_DIAMETER = 52;
+const THUMB_PAD = 4;
+
+// Полоса «Замки» — приоритетный индикатор закрытости замков поверх
+// общего VehicleStateCard'а. Полный клон механского lock-status-bar,
+// адаптированный под клиентскую RentTelemetry (см. `deriveLocked`
+// ниже — у клиента нет per-door `*_locked`, только `*_open`).
+export function LockStatusBar({ data, pending, onClose }: Props) {
+  const t = useTranslations("clientRentFlow.lockStatus");
+
+  // Сводный статус замков: central_locks_locked — самый надёжный сигнал.
+  const locked = deriveLocked(data);
+  const variant: "ok" | "warn" | "unknown" =
+    locked === true ? "ok" : locked === false ? "warn" : "unknown";
+
+  const Icon = locked === false ? LockOpen : Lock;
+  const valueClass =
+    locked === false
+      ? styles.valueOpen
+      : locked === true
+        ? styles.valueClosed
+        : styles.valueUnknown;
+  const iconClass =
+    variant === "ok"
+      ? styles.iconOk
+      : variant === "warn"
+        ? styles.iconWarn
+        : styles.iconUnknown;
+
+  // ─── Slide-to-confirm ────────────────────────────────────────────
+  const trackRef = useRef<HTMLDivElement>(null);
+  // Активный drag: id указателя, точка старта (X), стартовая позиция
+  // ползунка (0..1) и travel в пикселях.
+  const dragRef = useRef<{
+    id: number;
+    startX: number;
+    startPos: number;
+    travel: number;
+  } | null>(null);
+  const [pos, setPos] = useState(0);
+  // committing = true сразу после того как клиент дотащил ползунок до
+  // конца. Пока висит committing — показываем спиннер/чек, ползунок
+  // зафиксирован на правом краю. Когда `pending` уйдёт в false —
+  // короткая пауза и возврат влево.
+  const [committing, setCommitting] = useState(false);
+
+  useEffect(() => {
+    if (!pending && committing) {
+      const tm = setTimeout(() => {
+        setCommitting(false);
+        setPos(0);
+      }, 700);
+      return () => clearTimeout(tm);
+    }
+  }, [pending, committing]);
+
+  const startDrag = (e: PointerEvent<HTMLButtonElement>) => {
+    if (pending || committing) return;
+    const track = trackRef.current;
+    if (!track) return;
+    const rect = track.getBoundingClientRect();
+    const travel = Math.max(0, rect.width - THUMB_DIAMETER - THUMB_PAD * 2);
+    dragRef.current = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startPos: pos,
+      travel,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const moveDrag = (e: PointerEvent<HTMLButtonElement>) => {
+    const d = dragRef.current;
+    if (!d || d.id !== e.pointerId || d.travel <= 0) return;
+    const delta = (e.clientX - d.startX) / d.travel;
+    const next = Math.min(1, Math.max(0, d.startPos + delta));
+    setPos(next);
+  };
+
+  const endDrag = (e: PointerEvent<HTMLButtonElement>) => {
+    const d = dragRef.current;
+    if (!d || d.id !== e.pointerId) return;
+    dragRef.current = null;
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      // pointer уже мог быть отпущен — игнорируем.
+    }
+    if (pos >= COMMIT_THRESHOLD) {
+      setPos(1);
+      setCommitting(true);
+      onClose();
+    } else {
+      setPos(0);
+    }
+  };
+
+  // a11y fallback — Enter/Space сразу коммитят, без drag-жеста.
+  const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (pending || committing) return;
+      setPos(1);
+      setCommitting(true);
+      onClose();
+    }
+  };
+
+  const dragging = dragRef.current !== null;
+  const disabled = pending || committing;
+  const showSpinner = pending && committing;
+  const showCheck = (!pending && committing) || pos >= COMMIT_THRESHOLD;
+
+  return (
+    <section className={styles.bar} aria-label={t("title")}>
+      <div className={styles.head}>
+        <span className={`${styles.icon} ${iconClass}`} aria-hidden>
+          <Icon size={22} strokeWidth={2.4} />
+        </span>
+        <div className={styles.textBlock}>
+          <span className={styles.label}>{t("title")}</span>
+          <span className={`${styles.value} ${valueClass}`}>
+            {locked === true
+              ? t("statusClosed")
+              : locked === false
+                ? t("statusOpen")
+                : t("statusUnknown")}
+          </span>
+          <span className={styles.hint}>{t("hint")}</span>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        className={`${styles.slider} ${disabled ? styles.sliderDisabled : ""}`}
+        role="group"
+        aria-label={t("action")}
+      >
+        <div
+          className={styles.sliderFill}
+          style={{
+            width: `calc(${pos * 100}% + ${THUMB_PAD * 2}px)`,
+            transition: dragging
+              ? "none"
+              : "width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1)",
+          }}
+          aria-hidden
+        />
+        <span
+          className={`${styles.sliderEdge} ${styles.sliderEdgeLeft}`}
+          aria-hidden
+        >
+          <Lock size={18} strokeWidth={2.2} />
+        </span>
+        <span
+          className={`${styles.sliderEdge} ${styles.sliderEdgeRight}`}
+          aria-hidden
+        >
+          <LockOpen size={18} strokeWidth={2.2} />
+        </span>
+        <span
+          className={styles.sliderLabel}
+          style={{ opacity: Math.max(0, 1 - pos * 1.6) }}
+          aria-hidden
+        >
+          {pending || committing ? t("actionPending") : t("action")}
+        </span>
+        <button
+          type="button"
+          className={`${styles.sliderThumb} ${
+            showCheck ? styles.sliderThumbDone : ""
+          }`}
+          style={{
+            left: `calc(${THUMB_PAD}px + (100% - ${
+              THUMB_DIAMETER + THUMB_PAD * 2
+            }px) * ${pos})`,
+            transition: dragging
+              ? "none"
+              : "left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.18s ease",
+          }}
+          onPointerDown={startDrag}
+          onPointerMove={moveDrag}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onKeyDown={onKeyDown}
+          disabled={disabled}
+          aria-label={t("action")}
+          aria-busy={pending || committing || undefined}
+        >
+          {showSpinner ? (
+            <Loader2 size={22} strokeWidth={2.4} className={styles.spin} />
+          ) : showCheck ? (
+            <Check size={22} strokeWidth={2.6} />
+          ) : (
+            <ChevronsRight size={22} strokeWidth={2.4} />
+          )}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+// У клиентской RentTelemetry per-door идёт только `*_open` (нет
+// `*_locked`), поэтому логика чуть отличается от механской:
+//   central_locks_locked — приоритет; если null — смотрим на двери.
+//   Все двери закрыты (*_open === false) → замки считаем закрытыми.
+//   Хоть одна открыта → однозначно открыты. Иначе — неизвестно.
+function deriveLocked(data: RentTelemetry | null): boolean | null {
+  if (!data) return null;
+  if (data.central_locks_locked != null) {
+    return Boolean(data.central_locks_locked);
+  }
+  const doors = [
+    data.front_left_door_open,
+    data.front_right_door_open,
+    data.rear_left_door_open,
+    data.rear_right_door_open,
+  ];
+  if (doors.every((d) => d === false)) return true;
+  if (doors.some((d) => d === true)) return false;
+  return null;
+}

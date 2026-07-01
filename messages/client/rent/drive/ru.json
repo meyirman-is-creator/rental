@@ -94,7 +94,14 @@
     "statusUnlocked": "Открыты",
     "statusUnknown": "—",
     "open": "Открыть",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "display": {
+      "readyStatus": "Готов к запуску"
+    },
+    "tap": {
+      "open": "Открыть",
+      "close": "Закрыть"
+    }
   },
   "vehicleState": {
     "title": "Состояние машины",
@@ -178,5 +185,9 @@
     "contractReturn": "Подписать акт возврата",
     "complete": "Завершить аренду",
     "settleDebt": "Погасить долг"
+  },
+  "footer": {
+    "hide": "Скрыть панель",
+    "show": "Показать панель"
   }
 }

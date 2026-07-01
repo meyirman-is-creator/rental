@@ -33,10 +33,15 @@
   "zoomIn": "放大",
   "zoomOut": "缩小",
   "myLocation": "我的位置",
+  "reload": "刷新",
   "legend": {
     "title": "图例",
     "ridingZone": "可行驶区域边界",
-    "completionZone": "可还车区域边界"
+    "completionZone": "可还车区域边界",
+    "outsideZoneNote": "如需离开服务区，请联系客户经理",
+    "whatsappAria": "通过 WhatsApp 联系客户经理",
+    "open": "显示图例",
+    "close": "隐藏图例"
   },
   "sheet": {
     "collapse": "收起",

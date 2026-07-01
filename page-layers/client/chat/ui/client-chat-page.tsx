@@ -20,6 +20,7 @@ import {
   setChatClientId,
   setChatClientReadMarker,
   setClientMessages,
+  type ChatClientMessagesResult,
 } from "@/entities/chat-client";
 import { setUnreadChat } from "@/entities/auth/session";
 import { useChatClientSocket } from "@/features/chat-client";
@@ -34,6 +35,14 @@ import styles from "./client-chat-page.module.scss";
 // Помечаем прочитанным с небольшой задержкой — пачка ответов от AI/менеджера
 // сворачивается в один POST, а «новое» успевает мелькнуть на экране.
 const MARK_READ_DEBOUNCE_MS = 2400;
+
+// Module-level in-flight promise для истории чата (limit=50). React 19 в
+// dev-режиме монтирует компонент дважды подряд (StrictMode); хотя
+// AbortController отменяет ответ первого прохода, HTTP-запрос браузер уже
+// успел отправить оба раза. Общая переменная позволяет обоим проходам
+// разделить один и тот же fetch — сеть видит один запрос, POST /messages/read
+// тоже уходит один раз (из .then только «активной» подписки, cancelled=false).
+let chatHistoryInFlight: Promise<ChatClientMessagesResult> | null = null;
 
 export function ClientChatPage() {
   const t = useTranslations("clientChat");
@@ -98,14 +107,22 @@ export function ClientChatPage() {
   // История подгружается один раз при открытии экрана — пользователь
   // видит переписку, не дожидаясь WS-сообщений. Дубли отсекаются по id.
   useEffect(() => {
-    const ac = new AbortController();
-    (async () => {
-      try {
-        const history = await fetchClientChatMessages({
-          limit: 50,
-          signal: ac.signal,
-        });
-        if (ac.signal.aborted) return;
+    // Signal внутри fetch убран — сам запрос расшариваем через
+    // chatHistoryInFlight, а от применения к размонтированному стору
+    // защищаемся флагом cancelled. Так под StrictMode всё равно уходит
+    // один HTTP и один POST /messages/read.
+    let cancelled = false;
+    const promise =
+      chatHistoryInFlight ??
+      (chatHistoryInFlight = fetchClientChatMessages({ limit: 50 }).finally(
+        () => {
+          if (chatHistoryInFlight === promise) chatHistoryInFlight = null;
+        },
+      ));
+
+    promise
+      .then((history) => {
+        if (cancelled) return;
         if (history.chatId) dispatch(setChatClientId(history.chatId));
         if (history.messages.length > 0) {
           dispatch(setClientMessages(history.messages));
@@ -125,19 +142,20 @@ export function ClientChatPage() {
           // Открыли чат с непрочитанным — сразу гасим, не дожидаясь скролла.
           void markReadNow();
         }
-      } catch {
+      })
+      .catch(() => {
+        if (cancelled) return;
         // тихо — WS принесёт live-сообщения.
         if (initialIdsRef.current === null) {
           initialIdsRef.current = new Set();
         }
-      } finally {
-        if (!ac.signal.aborted) {
-          setHistoryLoading(false);
-        }
-      }
-    })();
+      })
+      .finally(() => {
+        if (cancelled) return;
+        setHistoryLoading(false);
+      });
     return () => {
-      ac.abort();
+      cancelled = true;
       if (markReadTimerRef.current) {
         clearTimeout(markReadTimerRef.current);
         markReadTimerRef.current = null;
