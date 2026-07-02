@@ -120,8 +120,10 @@
   "settleDebt": {
     "title": "需要结算欠款",
     "desc": "最终金额超过钱包余额。",
-    "shortfall": "应付",
+    "shortfall": "还差",
     "balance": "余额",
+    "walletRow": "钱包",
+    "dueRow": "应付总额",
     "cta": "充值钱包",
     "ctaWithAmount": "充值 {amount} ₸",
     "note": "金额 = 欠款 {shortfall} ₸ + {minutes} 分钟 × {rate} ₸/分钟 预留",
@@ -129,6 +131,8 @@
     "refreshing": "刷新中…",
     "finishCta": "结束租赁",
     "finishing": "结束中…",
+    "nextCta": "去评价",
+    "nextBusy": "更新中…",
     "stillNegative": "余额仍然不足,请充值后再试。",
     "completeError": "无法结束租赁,请重试。"
   },
@@ -151,7 +155,19 @@
     "mandatory": "(必填)",
     "optional": "(可选)",
     "thanksRating": "感谢您的评分 =)",
-    "thanksComment": "感谢您的评论 =)"
+    "thanksComment": "感谢您的评论 =)",
+    "tripChips": {
+      "allGood": "一切都很棒",
+      "cleanCar": "车辆很干净",
+      "fuelOk": "油量正常",
+      "smallIssue": "有小问题"
+    },
+    "appChips": {
+      "convenient": "应用方便",
+      "fast": "运行流畅",
+      "hasBugs": "有卡顿",
+      "missingFeature": "缺少功能"
+    }
   },
   "start": {
     "title": "自动开始失败",

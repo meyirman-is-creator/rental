@@ -51,6 +51,34 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
   const canSubmit =
     tripRating != null && tripCommentValid && appRating != null;
 
+  // Готовые фразы под каждым textarea. Тап — дописывает фразу в конец
+  // текущего значения через ", ". Дубли не добавляем (проверяем по
+  // точному включению — простая эвристика, для короткого списка ок).
+  const TRIP_CHIPS = [
+    t("complete.tripChips.allGood"),
+    t("complete.tripChips.cleanCar"),
+    t("complete.tripChips.fuelOk"),
+    t("complete.tripChips.smallIssue"),
+  ];
+  const APP_CHIPS = [
+    t("complete.appChips.convenient"),
+    t("complete.appChips.fast"),
+    t("complete.appChips.hasBugs"),
+    t("complete.appChips.missingFeature"),
+  ];
+
+  const appendChip =
+    (current: string, setter: (v: string) => void, maxLen: number) =>
+    (chip: string) => {
+      if (current.includes(chip)) return;
+      const base = current.trim();
+      const sep = base.length > 0 ? ", " : "";
+      const next = `${base}${sep}${chip}`;
+      setter(next.length <= maxLen ? next : next.slice(0, maxLen));
+    };
+  const addTripChip = appendChip(tripComment, setTripComment, 255);
+  const addAppChip = appendChip(appComment, setAppComment, 2000);
+
   const onSubmit = async () => {
     if (!canSubmit || tripRating == null || appRating == null) return;
     setAppSaveFailed(false);
@@ -194,6 +222,22 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
             placeholder={t("complete.commentPlaceholder")}
             required
           />
+          <div className={styles.chips} role="group">
+            {TRIP_CHIPS.map((chip) => {
+              const used = tripComment.includes(chip);
+              return (
+                <button
+                  key={chip}
+                  type="button"
+                  className={`${styles.chip} ${used ? styles.chipUsed : ""}`}
+                  onClick={() => addTripChip(chip)}
+                  disabled={used}
+                >
+                  {chip}
+                </button>
+              );
+            })}
+          </div>
         </label>
 
         {/* ── Блок 2: оценка приложения (rating обязателен, comment — нет) ── */}
@@ -267,6 +311,22 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
             rows={4}
             placeholder={t("complete.appCommentPlaceholder")}
           />
+          <div className={styles.chips} role="group">
+            {APP_CHIPS.map((chip) => {
+              const used = appComment.includes(chip);
+              return (
+                <button
+                  key={chip}
+                  type="button"
+                  className={`${styles.chip} ${used ? styles.chipUsed : ""}`}
+                  onClick={() => addAppChip(chip)}
+                  disabled={used}
+                >
+                  {chip}
+                </button>
+              );
+            })}
+          </div>
         </label>
 
         {/* Состояние машины и slide-to-confirm на close_locks вынесены

@@ -1,41 +1,43 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Loader2, RotateCw, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
-import { useCompleteRent } from "@/features/client/rent/flow/complete/use-complete";
 import { useSettleDebt } from "@/features/client/rent/flow/settle/use-settle-debt";
 import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
 import styles from "./settle-debt-step.module.scss";
 
 const DEBT_BUFFER_MINUTES = 3;
-const DEBT_ERROR_MARKER = "negative_balance_at_complete";
+
+// Тенге без копеек и без разрядных пробелов — сплошным числом.
+function formatMoney(value: number): string {
+  return String(Math.round(value));
+}
 
 export function SettleDebtStep({
   state,
   rentalId,
   progress,
+  onContinue,
   onUploadDone,
 }: StepProps) {
   const t = useTranslations("clientRentFlow");
-  const router = useRouter();
   const { topup, refresh } = useSettleDebt(rentalId);
   const { data: overview } = useRentOverviewData(rentalId);
-  const { run: complete, pending: completing } = useCompleteRent(rentalId);
   const [refreshing, setRefreshing] = useState(false);
+  const [advancing, setAdvancing] = useState(false);
   const [completeError, setCompleteError] = useState<string | null>(null);
 
   useEffect(() => {
     void refresh();
   }, [refresh]);
 
-  // Фиксируем UI на settle_debt: после refresh с положительным балансом
-  // бэк уберёт `settle_debt` из next_step (или обнулит его), и rent-flow
-  // увёл бы пользователя на complete/Drive. Нам нужно, чтобы он остался
-  // здесь и мог нажать «Завершить аренду» — поэтому lockHere при монтаже.
+  // Фиксируем UI на settle_debt даже когда сервер уже пересчитал баланс —
+  // юзер должен явно тапнуть «К оценке аренды», чтобы уехать на следующий
+  // шаг (complete). Иначе после refresh рент-flow сразу подменит контент
+  // и юзер потеряется.
   useEffect(() => {
     onUploadDone?.();
   }, [onUploadDone]);
@@ -62,22 +64,23 @@ export function SettleDebtStep({
     }
   };
 
-  const onFinish = async () => {
-    if (hasDebt || completing) return;
+  // Переход на следующий шаг (complete) — settle_debt теперь 6-й,
+  // не финализирует аренду. Перед снятием lock'а форс-рефетчим state:
+  // если бэк по-прежнему считает баланс отрицательным, останемся здесь,
+  // покажем hint. Если баланс OK — снимаем lock через `onContinue`,
+  // rent-flow сам покажет CompleteStep.
+  const onNext = async () => {
+    if (hasDebt || advancing) return;
+    setAdvancing(true);
     setCompleteError(null);
     try {
-      await complete({});
-      router.replace("/client/trips");
+      await refresh();
+      onContinue();
     } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      if (msg.includes(DEBT_ERROR_MARKER)) {
-        // На бэке всё ещё долг — обновляем state, пользователь увидит
-        // свежий минус и кнопку «Завершить» снова заблокированной.
-        await refresh().catch(() => undefined);
-        setCompleteError(t("settleDebt.stillNegative"));
-      } else {
-        setCompleteError(t("settleDebt.completeError"));
-      }
+      console.error("[settle-debt] refresh before advance failed:", e);
+      setCompleteError(t("settleDebt.stillNegative"));
+    } finally {
+      setAdvancing(false);
     }
   };
 
@@ -90,20 +93,46 @@ export function SettleDebtStep({
           </div>
           {/* title/desc теперь рендерятся в page-header (rent-flow),
               рядом с кнопкой «Назад» — не дублируем здесь. */}
-          <p className={styles.label}>{t("settleDebt.balance")}</p>
-          <p className={styles.amount}>−{debtAbs} ₸</p>
+
+          {/* Развёрнутый расчёт, чтобы юзер видел, что у него в кошельке
+              деньги ЕСТЬ, но их не хватает под финальный счёт. Раньше
+              показывали только `−shortfall` под лейблом «Баланс», что
+              путало (казалось будто сам кошелёк в минусе). */}
+          <div className={styles.rows}>
+            <div className={styles.row}>
+              <span className={styles.rowLabel}>
+                {t("settleDebt.walletRow")}
+              </span>
+              <span className={styles.rowValue}>
+                {formatMoney(money.wallet_balance)} ₸
+              </span>
+            </div>
+            <div className={styles.row}>
+              <span className={styles.rowLabel}>
+                {t("settleDebt.dueRow")}
+              </span>
+              <span className={styles.rowValue}>
+                {formatMoney(money.projected_due)} ₸
+              </span>
+            </div>
+          </div>
+
+          <p className={styles.label}>{t("settleDebt.shortfall")}</p>
+          <p className={styles.amount}>{formatMoney(debtAbs)} ₸</p>
 
           <button
             type="button"
             className={styles.topupBtn}
             onClick={topup}
             aria-label={t("settleDebt.ctaWithAmount", {
-              amount: String(topupAmount),
+              amount: formatMoney(topupAmount),
             })}
           >
             <Wallet size={18} aria-hidden />
             <span>
-              {t("settleDebt.ctaWithAmount", { amount: String(topupAmount) })}
+              {t("settleDebt.ctaWithAmount", {
+                amount: formatMoney(topupAmount),
+              })}
             </span>
           </button>
 
@@ -131,9 +160,9 @@ export function SettleDebtStep({
 
           <p className={styles.note}>
             {t("settleDebt.note", {
-              shortfall: String(debtAbs),
+              shortfall: formatMoney(debtAbs),
               minutes: String(DEBT_BUFFER_MINUTES),
-              rate: String(ratePerMinute),
+              rate: formatMoney(ratePerMinute),
             })}
           </p>
         </div>
@@ -141,11 +170,11 @@ export function SettleDebtStep({
 
       <StepFooter
         primaryLabel={
-          completing ? t("settleDebt.finishing") : t("settleDebt.finishCta")
+          advancing ? t("settleDebt.nextBusy") : t("settleDebt.nextCta")
         }
-        onPrimary={onFinish}
-        primaryDisabled={hasDebt || completing}
-        primaryLoading={completing}
+        onPrimary={onNext}
+        primaryDisabled={hasDebt || advancing}
+        primaryLoading={advancing}
         progress={progress ?? undefined}
         hint={
           completeError ? (

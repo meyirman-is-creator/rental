@@ -120,8 +120,10 @@
   "settleDebt": {
     "title": "Outstanding balance",
     "desc": "Final amount exceeds your wallet balance.",
-    "shortfall": "Due",
+    "shortfall": "Missing",
     "balance": "Balance",
+    "walletRow": "Wallet",
+    "dueRow": "Total due",
     "cta": "Top up wallet",
     "ctaWithAmount": "Top up by {amount} ₸",
     "note": "Amount = debt {shortfall} ₸ + buffer for {minutes} min × {rate} ₸/min",
@@ -129,6 +131,8 @@
     "refreshing": "Refreshing…",
     "finishCta": "Finish rental",
     "finishing": "Finishing…",
+    "nextCta": "Continue to rating",
+    "nextBusy": "Updating…",
     "stillNegative": "Balance is still negative. Top up your wallet and try again.",
     "completeError": "Couldn't finish the rental. Please try again."
   },
@@ -151,7 +155,19 @@
     "mandatory": "(required)",
     "optional": "(optional)",
     "thanksRating": "Thanks for the rating =)",
-    "thanksComment": "Thanks for the comment =)"
+    "thanksComment": "Thanks for the comment =)",
+    "tripChips": {
+      "allGood": "Everything's great",
+      "cleanCar": "Car was clean",
+      "fuelOk": "Fuel level was fine",
+      "smallIssue": "Minor remarks"
+    },
+    "appChips": {
+      "convenient": "Convenient app",
+      "fast": "Fast and smooth",
+      "hasBugs": "Lags sometimes",
+      "missingFeature": "Missing some features"
+    }
   },
   "start": {
     "title": "Auto-start failed",
