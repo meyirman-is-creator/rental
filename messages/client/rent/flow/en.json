@@ -137,11 +137,21 @@
     "desc": "Rate the trip to help us improve.",
     "ratingLabel": "Rate the trip",
     "starAria": "Rating {n} of 5",
-    "commentLabel": "Comment to support (optional)",
+    "commentLabel": "Comment to support",
+    "commentPlaceholder": "For example, the car was clean and everything worked well, thanks. Or tell us what could be improved. Share any remarks about the car or service, whether there was damage.",
     "submit": "Finish",
     "submitting": "Saving…",
     "debtRedirect": "Insufficient balance — clear your debt and try again.",
-    "genericError": "Couldn't finish the rental. Please try again."
+    "genericError": "Couldn't finish the rental. Please try again.",
+    "appRatingLabel": "Rate the app",
+    "appCommentLabel": "Comment about the app",
+    "appCommentOptional": "(optional)",
+    "appCommentPlaceholder": "What did you like or what can be improved in the app.",
+    "appSaveError": "Couldn't save the app feedback. Please try again later from the menu.",
+    "mandatory": "(required)",
+    "optional": "(optional)",
+    "thanksRating": "Thanks for the rating =)",
+    "thanksComment": "Thanks for the comment =)"
   },
   "start": {
     "title": "Auto-start failed",
@@ -159,6 +169,9 @@
     "statusUnknown": "No data",
     "hint": "Make sure the car is locked before moving on.",
     "action": "Lock doors",
-    "actionPending": "Locking…"
+    "actionPending": "Locking…",
+    "hintOpen": "Unlock the doors so you can get inside and photograph the interior.",
+    "actionOpen": "Unlock doors",
+    "actionOpenPending": "Unlocking…"
   }
 }

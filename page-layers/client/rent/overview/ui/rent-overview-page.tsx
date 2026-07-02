@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import type { RentalNextStep } from "@/entities/client/rent/flow";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
 import { useCancelRent } from "@/features/client/rent/overview/cancel/hooks/use-cancel";
 import {
@@ -14,6 +15,7 @@ import {
   TariffInfoCard,
   TwoGisLink,
 } from "@/widgets/client/rent/overview";
+import { getPhaseSteps } from "@/page-layers/client/rent/flow/model/step-meta";
 import styles from "./rent-overview-page.module.scss";
 
 interface Props {
@@ -23,6 +25,7 @@ interface Props {
 export function RentOverviewPage({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("clientRentOverview");
+  const tFlow = useTranslations("clientRentFlow");
   const { data, loading, error } = useRentOverviewData(rentalId);
   const { run: cancel, pending: cancelling } = useCancelRent(rentalId);
 
@@ -50,11 +53,51 @@ export function RentOverviewPage({ rentalId }: Props) {
 
   if (!data) return null;
 
-  const { car, tariff, coords, is_owner } = data;
+  const { car, tariff, coords, is_owner, next_step } = data;
+
+  // Ключ CTA-подписи. У next_step точки уже совпадают со структурой
+  // i18n-словаря (`cta.contract.main`, `cta.photos.before.selfie` и т.д.),
+  // так что достаточно склейки. `null` = pipeline пройден, оставляем
+  // старую подпись «Начать аренду» как fallback.
+  const primaryLabel = t(next_step ? `cta.${next_step}` : "cta.start");
+
+  // Чек-лист before-фазы для футера — те же ключи, что во /flow.
+  const progress = next_step
+    ? (() => {
+        const phaseSteps = getPhaseSteps(next_step);
+        return {
+          steps: phaseSteps.map((s: RentalNextStep) => ({
+            key: s,
+            label: tFlow(`phaseLabels.${s.replace(/\./g, "-")}`),
+          })),
+          currentIndex: Math.max(0, phaseSteps.indexOf(next_step)),
+        };
+      })()
+    : null;
+
+  // Основной договор ещё не подписан ⇔ next_step === "contract.main".
+  // Как только клиент прошёл его, откат брони запрещён (см. copy в
+  // startSheet.description) — прячем кнопку «Отменить».
+  const canCancel = !is_owner && next_step === "contract.main";
+
+  // Диалог-предупреждение «после подписи отменить нельзя» показываем
+  // только до подписи основного договора. Дальше pipeline уже
+  // необратим — клиент просто продолжает по CTA без модалки.
+  const needsStartConfirm = next_step === "contract.main";
+
+  const goToFlow = () => router.push(`/client/rent/${rentalId}/flow`);
+
+  const onPrimary = () => {
+    if (needsStartConfirm) {
+      setStartOpen(true);
+      return;
+    }
+    goToFlow();
+  };
 
   const onStartConfirm = () => {
     setStartOpen(false);
-    router.push(`/client/rent/${rentalId}/flow`);
+    goToFlow();
   };
 
   const onCancelConfirm = async () => {
@@ -97,11 +140,12 @@ export function RentOverviewPage({ rentalId }: Props) {
 
       <div className={styles.stickyFooter}>
         <ActionFooter
-          primaryLabel={t("cta.start")}
-          onPrimary={() => setStartOpen(true)}
-          secondaryLabel={is_owner ? undefined : t("cta.cancel")}
-          onSecondary={is_owner ? undefined : () => setCancelOpen(true)}
+          primaryLabel={primaryLabel}
+          onPrimary={onPrimary}
+          secondaryLabel={canCancel ? t("cta.cancel") : undefined}
+          onSecondary={canCancel ? () => setCancelOpen(true) : undefined}
           secondaryDisabled={cancelling}
+          progress={progress}
         />
       </div>
 

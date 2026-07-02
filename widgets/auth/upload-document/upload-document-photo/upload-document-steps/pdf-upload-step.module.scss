@@ -4,6 +4,8 @@
   flex-direction: column;
   padding: 0 max(20px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-bottom))
     max(20px, env(safe-area-inset-right));
+  background: var(--bg);
+  color: var(--text-1);
 }
 
 .iconArea {
@@ -52,6 +54,7 @@
   cursor: pointer;
   font-size: inherit;
   -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s ease;
 
   &:hover {
     color: var(--accent-pressed);
@@ -66,6 +69,10 @@
   align-items: stretch;
 }
 
+/* Back — secondary. Опирается на surface/line/text-1 — оба цвета
+   меняются автоматически через :root[data-theme="dark"] (см. globals.css:108).
+   Явный dark override больше не нужен: --surface в тёмной = #141414,
+   --line = #232323 — визуально идентично прошлому хардкоду. */
 .backButton {
   flex: 0 0 auto;
   min-height: 50px;
@@ -77,20 +84,16 @@
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
     background: var(--surface-2);
     border-color: var(--line-2);
   }
-}
 
-:global([data-theme="dark"]) .backButton {
-  background: #141414;
-  border-color: rgba(255, 255, 255, 0.08);
-
-  &:hover {
-    background: #1c1c1c;
+  &:active {
+    background: var(--surface-3);
   }
 }
 
@@ -105,7 +108,8 @@
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 
   &:hover {
     background: var(--accent-pressed);

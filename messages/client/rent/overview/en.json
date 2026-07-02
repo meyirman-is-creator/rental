@@ -36,7 +36,18 @@
   },
   "cta": {
     "start": "Start rental",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "contract": {
+      "main": "Sign contract",
+      "handover": "Sign handover act"
+    },
+    "photos": {
+      "before": {
+        "selfie": "Take a selfie",
+        "exterior": "Photograph exterior",
+        "interior": "Photograph interior"
+      }
+    }
   },
   "startSheet": {
     "title": "Start rental",

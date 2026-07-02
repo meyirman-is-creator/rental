@@ -128,7 +128,7 @@ export function pickVariant(user: User | null, t: T): BannerVariant | null {
       reason: user.application?.reason ?? null,
       action: {
         kind: "route",
-        href: "/auth/upload-document/photos",
+        href: "/client/profile/edit",
         label: t("documentReuploadCta"),
       },
     };

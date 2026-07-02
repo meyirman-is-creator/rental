@@ -1,17 +1,27 @@
+// Экран занимает ровно высоту viewport'а. Flex-column: .head сверху
+// (flex-shrink: 0), .main в середине (flex: 1 — тянется), StepFooter
+// внутри шага снизу (тоже flex-shrink: 0). Все три компонента —
+// естественные flex-дети, ни один не `position: fixed`.
 .screen {
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  min-height: 0;
   background: var(--bg);
   color: var(--text-1);
 }
 
+// Шапка: «Назад» + title/desc текущего шага (если есть).
+// Естественный flex-child, не fixed. Скролл контента (внутри шага)
+// под ней не пробегает — head/main разделяет границей.
 .head {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: max(12px, env(safe-area-inset-top)) 20px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  z-index: 30;
 }
 
 .back {
@@ -37,6 +47,9 @@
   }
 }
 
+// Заголовок текущего шага. min-width:0 нужен, чтобы flex-children могли
+// уменьшаться ниже своего content-size (без него длинный title расширит
+// контейнер за экран).
 .titleBlock {
   display: flex;
   flex-direction: column;
@@ -64,6 +77,9 @@
   overflow-wrap: anywhere;
 }
 
+// Основная область между head и footer. Заполняет всё оставшееся
+// пространство flex-column'а. `min-height: 0` обязателен, чтобы
+// внутренний `.body` шага мог самостоятельно скроллить.
 .main {
   display: flex;
   flex-direction: column;
@@ -72,19 +88,13 @@
 }
 
 .loader {
-  flex: 1;
-  padding: 40px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted);
-  font-size: 14px;
+  padding: 40px 20px;
   text-align: center;
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .err {
+  margin-top: 8px;
   color: var(--danger);
-  font-size: 13px;
 }

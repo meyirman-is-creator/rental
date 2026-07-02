@@ -47,5 +47,41 @@
   },
   "errors": {
     "failedToLoad": "Failed to load profile data"
+  },
+  "edit": {
+    "title": "Update documents",
+    "subtitle": "Some of your documents were rejected. Upload them again and your application will be resubmitted for review.",
+    "remaining": "Left to update: {count}",
+    "reasonLabel": "Reason:",
+    "reasonSummary": "Reviewer's comment: {reason}",
+    "reupload": "Re-upload",
+    "close": "Close",
+    "back": "Back",
+    "pending": "Uploading…",
+    "uploadError": "Failed to upload the document. Please try again.",
+    "documentLabels": {
+      "id_front": "ID card — front",
+      "id_back": "ID card — back",
+      "drivers_license": "Driver's license",
+      "selfie": "Selfie",
+      "selfie_with_license": "Selfie with license"
+    },
+    "reasons": {
+      "BLURRY": "Blurry photo",
+      "EXPIRED": "Document has expired",
+      "WRONG_DOCUMENT": "Wrong document uploaded",
+      "UNREADABLE": "Unreadable image",
+      "DATA_MISMATCH": "Data does not match",
+      "INCOMPLETE": "Part of the document is not visible",
+      "GLARE": "Glare on the photo",
+      "OTHER": "Other reason"
+    },
+    "success": {
+      "title": "Documents sent for review",
+      "message": "We've sent the updated documents to the reviewer.",
+      "cta": "Back to profile"
+    },
+    "empty": "No rejected documents",
+    "loading": "Loading…"
   }
 }

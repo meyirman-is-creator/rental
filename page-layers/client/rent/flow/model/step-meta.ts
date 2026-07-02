@@ -16,8 +16,8 @@ export const STEP_ORDER: RentalNextStep[] = [
   "guide.read",
   "photos.after.exterior",
   "contract.return",
-  "complete",
   "settle_debt",
+  "complete",
 ];
 
 // Шаги до момента, когда «аренда пошла». `contract.handover` (подпись
@@ -34,16 +34,18 @@ export const BEFORE_PHASE_STEPS: RentalNextStep[] = [
 // Шаги после возврата машины (`POST /return/start` сдвинул pipeline в
 // after-фазу). `guide.read` встаёт между фото салона и кузова —
 // обязательное чтение «Завершения аренды» + автоматическое close_locks
-// с бэка. `settle_debt` появляется только при `finalized_at IS NOT NULL`
-// и отрицательном `effective_balance` (после подписи 7_2).
+// с бэка. `settle_debt` стоит предпоследним (6-й) — либо появляется
+// при `finalized_at IS NOT NULL` && `effective_balance < 0`, либо
+// вырезается сервером из `after_phase_steps`. `complete` — всегда
+// последний шаг.
 export const AFTER_PHASE_STEPS: RentalNextStep[] = [
   "photos.after.selfie",
   "photos.after.interior",
   "guide.read",
   "photos.after.exterior",
   "contract.return",
-  "complete",
   "settle_debt",
+  "complete",
 ];
 
 export const BEFORE_STEPS: RentalNextStep[] = [...BEFORE_PHASE_STEPS];
@@ -66,6 +68,21 @@ export function stepHeaderKeys(
   step: RentalNextStep,
 ): { title: string; desc: string } | null {
   switch (step) {
+    case "contract.main":
+      return {
+        title: "contract.rental_main_contract.title",
+        desc: "contract.rental_main_contract.desc",
+      };
+    case "contract.handover":
+      return {
+        title: "contract.appendix_7_1.title",
+        desc: "contract.appendix_7_1.desc",
+      };
+    case "contract.return":
+      return {
+        title: "contract.appendix_7_2.title",
+        desc: "contract.appendix_7_2.desc",
+      };
     case "photos.before.selfie":
       return {
         title: "photo.before.selfie.title",
@@ -98,6 +115,14 @@ export function stepHeaderKeys(
       };
     case "guide.read":
       return { title: "guide.title", desc: "guide.subtitle" };
+    case "complete":
+      // Финальный шаг: title/desc подняты в page-header, чтобы тело
+      // complete-step не дублировало заголовок над рейтингами.
+      return { title: "complete.title", desc: "complete.desc" };
+    case "settle_debt":
+      // Погашение долга — предпоследний шаг (6/7). Title/desc в page-header
+      // рядом с «Назад», docCard в теле теперь без своего h2/p.
+      return { title: "settleDebt.title", desc: "settleDebt.desc" };
     default:
       return null;
   }

@@ -1,0 +1,111 @@
+.card {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--elevation-1);
+  align-items: flex-start;
+  position: relative;
+  color: var(--text-1);
+}
+
+.thumb {
+  flex-shrink: 0;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.3;
+}
+
+.reasonRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.35;
+}
+
+.reasonLabel {
+  color: var(--text-3);
+}
+
+/* Причина отклонения — оранжево-тёплый акцент.
+   Светлая тема: --warning-text (#8a4400). Тёмная: fallback var(--accent),
+   т.к. --warning-text в dark-палитре не задан — читаем через --accent. */
+.reasonValue {
+  color: var(--warning-text, var(--accent));
+  font-weight: 500;
+}
+
+.comment {
+  font-size: 13px;
+  color: var(--text-3);
+  line-height: 1.35;
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.reuploadBtn {
+  appearance: none;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: var(--accent-pressed);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--disabled);
+    color: var(--surface);
+  }
+}
+
+/* Оверлей «загружаем…» на карточке. Полупрозрачный на цвет surface —
+   через color-mix, чтобы в обеих темах читался поверх card-фона. */
+.pending {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-3);
+  backdrop-filter: blur(2px);
+}

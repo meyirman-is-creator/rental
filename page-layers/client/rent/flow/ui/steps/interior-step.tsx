@@ -10,8 +10,10 @@ import {
   useRentOverviewData,
 } from "@/entities/client/rent/overview";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
+import { useSendRentCommand } from "@/features/client/rent/flow/command/hooks/use-send-rent-command";
 import { useSlotUpload } from "@/features/client/rent/flow/photos/use-slot-upload";
 import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
+import { LockStatusBar } from "@/widgets/client/rent/flow/lock-status-bar";
 import {
   MyPhotosPanel,
   PhotoViewer,
@@ -461,16 +463,35 @@ export function InteriorStep({
       : t("photo.next");
   const primaryDisabled = baseRemaining > 0 || !interiorEntry?.ok;
 
-  // На after-фазе подтягиваем телеметрию — карточка состояния машины
-  // помогает увидеть «всё ли закрыто/заперто» во время фотографирования
-  // салона перед возвратом. На before машина в SERVICE, смысла нет.
-  const telemetry = useRentTelemetry(rentalId, { enabled: phase === "after" });
+  // Телеметрия нужна на обеих фазах: на before — чтобы LockStatusBar
+  // (mode="open") видел реальный статус замков перед посадкой в машину
+  // для съёмки салона; на after — карточка состояния машины показывает
+  // «всё ли закрыто/заперто» во время финальных фото + слайдер для
+  // ручного close_locks.
+  const telemetry = useRentTelemetry(rentalId);
+  const cmd = useSendRentCommand(rentalId);
+  const openLocksPending = cmd.pending === "open_locks";
+  const closeLocksPending = cmd.pending === "close_locks";
 
   return (
     <div className={styles.wrap} data-scroll-container>
       <MyPhotosPanel items={panelItems} />
 
       <div className={styles.body}>
+        {/* Slide-to-confirm для замков: на before-фазе — «Открыть»
+            (перед посадкой в машину для фото сидений), на after-фазе —
+            «Закрыть» (симметрично шагу exterior after). Тот же виджет
+            с mode-переключателем — визуал и жест идентичны шагу
+            механика. */}
+        <LockStatusBar
+          data={telemetry.data}
+          pending={phase === "before" ? openLocksPending : closeLocksPending}
+          onClose={() =>
+            void cmd.send(phase === "before" ? "open_locks" : "close_locks")
+          }
+          mode={phase === "before" ? "open" : "close"}
+        />
+
         {phase === "after" ? (
           <VehicleStateCard
             data={telemetry.data}

@@ -21,10 +21,21 @@ import styles from "./lock-status-bar.module.scss";
 interface Props {
   /** Свежий snapshot телеметрии. null до первого ответа /telemetry. */
   data: RentTelemetry | null;
-  /** Идёт отправка close_locks в данный момент. */
+  /** Идёт отправка команды в данный момент. */
   pending: boolean;
-  /** Нажатие на «Закрыть замки» — посылает manual close_locks. */
+  /** Нажатие на CTA — посылает manual close_locks или open_locks
+   *  (см. `mode`). Название `onClose` оставлено для обратной
+   *  совместимости — семантически «submit жеста». */
   onClose: () => void;
+  /**
+   * "close" (по умолчанию) — CTA «Закрыть замки», ok=locked / warn=open.
+   * Используется на after-фазе (готовим машину к возврату).
+   *
+   * "open" — CTA «Открыть замки», ok=open / warn=locked. Используется
+   * на before-фазе interior-шага (перед посадкой в машину для съёмки
+   * салона нужно, чтобы двери были открыты).
+   */
+  mode?: "close" | "open";
 }
 
 // Дотащил «до конца» начиная с этого значения (0..1) — считаем что
@@ -38,13 +49,26 @@ const THUMB_PAD = 4;
 // общего VehicleStateCard'а. Полный клон механского lock-status-bar,
 // адаптированный под клиентскую RentTelemetry (см. `deriveLocked`
 // ниже — у клиента нет per-door `*_locked`, только `*_open`).
-export function LockStatusBar({ data, pending, onClose }: Props) {
+//
+// Действие ползунка выбирается через `mode`:
+//   - "close" — стандартный close_locks (шаги после возврата: exterior
+//     after, complete).
+//   - "open"  — open_locks (interior before: перед посадкой в машину
+//     для фото сидений нужно открыть двери).
+export function LockStatusBar({ data, pending, onClose, mode = "close" }: Props) {
   const t = useTranslations("clientRentFlow.lockStatus");
 
   // Сводный статус замков: central_locks_locked — самый надёжный сигнал.
   const locked = deriveLocked(data);
+  // Целевое состояние (то, к которому клиент ведёт CTA): для close-mode
+  // хотим `locked=true`, для open-mode — `locked=false`.
+  const desiredLocked = mode === "close";
   const variant: "ok" | "warn" | "unknown" =
-    locked === true ? "ok" : locked === false ? "warn" : "unknown";
+    locked == null
+      ? "unknown"
+      : locked === desiredLocked
+        ? "ok"
+        : "warn";
 
   const Icon = locked === false ? LockOpen : Lock;
   const valueClass =
@@ -60,10 +84,15 @@ export function LockStatusBar({ data, pending, onClose }: Props) {
         ? styles.iconWarn
         : styles.iconUnknown;
 
+  // Тексты меняем по mode: open-режим требует своих строк, чтобы
+  // подсказка и лейбл ползунка соответствовали действию.
+  const hintText = mode === "open" ? t("hintOpen") : t("hint");
+  const actionText = mode === "open" ? t("actionOpen") : t("action");
+  const actionPendingText =
+    mode === "open" ? t("actionOpenPending") : t("actionPending");
+
   // ─── Slide-to-confirm ────────────────────────────────────────────
   const trackRef = useRef<HTMLDivElement>(null);
-  // Активный drag: id указателя, точка старта (X), стартовая позиция
-  // ползунка (0..1) и travel в пикселях.
   const dragRef = useRef<{
     id: number;
     startX: number;
@@ -71,10 +100,6 @@ export function LockStatusBar({ data, pending, onClose }: Props) {
     travel: number;
   } | null>(null);
   const [pos, setPos] = useState(0);
-  // committing = true сразу после того как клиент дотащил ползунок до
-  // конца. Пока висит committing — показываем спиннер/чек, ползунок
-  // зафиксирован на правом краю. Когда `pending` уйдёт в false —
-  // короткая пауза и возврат влево.
   const [committing, setCommitting] = useState(false);
 
   useEffect(() => {
@@ -159,7 +184,7 @@ export function LockStatusBar({ data, pending, onClose }: Props) {
                 ? t("statusOpen")
                 : t("statusUnknown")}
           </span>
-          <span className={styles.hint}>{t("hint")}</span>
+          <span className={styles.hint}>{hintText}</span>
         </div>
       </div>
 
@@ -167,7 +192,7 @@ export function LockStatusBar({ data, pending, onClose }: Props) {
         ref={trackRef}
         className={`${styles.slider} ${disabled ? styles.sliderDisabled : ""}`}
         role="group"
-        aria-label={t("action")}
+        aria-label={actionText}
       >
         <div
           className={styles.sliderFill}
@@ -196,7 +221,7 @@ export function LockStatusBar({ data, pending, onClose }: Props) {
           style={{ opacity: Math.max(0, 1 - pos * 1.6) }}
           aria-hidden
         >
-          {pending || committing ? t("actionPending") : t("action")}
+          {pending || committing ? actionPendingText : actionText}
         </span>
         <button
           type="button"
@@ -217,7 +242,7 @@ export function LockStatusBar({ data, pending, onClose }: Props) {
           onPointerCancel={endDrag}
           onKeyDown={onKeyDown}
           disabled={disabled}
-          aria-label={t("action")}
+          aria-label={actionText}
           aria-busy={pending || committing || undefined}
         >
           {showSpinner ? (

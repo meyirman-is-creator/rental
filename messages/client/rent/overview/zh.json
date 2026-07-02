@@ -36,7 +36,18 @@
   },
   "cta": {
     "start": "开始租赁",
-    "cancel": "取消"
+    "cancel": "取消",
+    "contract": {
+      "main": "签署合同",
+      "handover": "签署交接单"
+    },
+    "photos": {
+      "before": {
+        "selfie": "拍摄自拍",
+        "exterior": "拍摄车身",
+        "interior": "拍摄内饰"
+      }
+    }
   },
   "startSheet": {
     "title": "开始租赁",

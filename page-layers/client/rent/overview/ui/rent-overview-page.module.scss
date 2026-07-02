@@ -1,8 +1,12 @@
-// Дубль механиковского overview-inspection-page.module.scss.
+// Full-screen layout под ClientLayout `.content`: собственный скролл
+// в `.main`, ActionFooter — естественный flex-child внизу `.page`.
+// ClientBottomNav и ClientStatusBanner уже flex-child'ы layout'а
+// (см. app/client/layout.module.scss), поэтому здесь ни fixed, ни
+// компенсирующего padding-bottom не нужно.
 .page {
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  height: 100%;
   background: var(--bg);
   overflow: hidden;
 }
@@ -15,20 +19,11 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  // ActionFooter + ClientBottomNav съедают низ страницы; 230px покрывают
-  // обе фиксированные полосы и оставляют комфортный воздух под последним
-  // блоком.
-  padding-bottom: 230px;
+  padding-bottom: 24px;
 }
 
-// `ClientBottomNav` той же высоты, что `MechanicBottomNav`:
-// 8 (padding-top) + ~56 (контент) + max(8, safe-area). Футер ровно над ним.
 .stickyFooter {
-  position: fixed;
-  bottom: calc(64px + max(8px, env(safe-area-inset-bottom, 0px)));
-  left: 0;
-  right: 0;
-  z-index: 51;
+  flex-shrink: 0;
 }
 
 .loader {

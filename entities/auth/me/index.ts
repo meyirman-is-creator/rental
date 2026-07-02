@@ -35,7 +35,10 @@ export {
 export type {
   User,
   Application,
+  ApplicationDocumentRejection,
   ApplicationStageStatus,
+  DocumentRejectionReasonCode,
+  KycDocumentField,
   UserApplicationSnapshot,
   UserEarlyDocsBonus,
   UserGuarantorSummary,

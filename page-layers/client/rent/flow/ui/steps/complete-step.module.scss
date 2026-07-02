@@ -34,16 +34,69 @@
 
 .ratingLabel {
   display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+// Правая колонка label'а: сам заголовок + тег «(обязательно)/(спасибо…)»
+// текут как одна inline-строка. `min-width: 0` нужен, чтобы длинный
+// заголовок мог переносить строки, не выталкивая тег на правый край
+// flex-контейнера. `padding-top: 4px` вертикально центрует текст
+// относительно 28-квадратной иконки.
+.ratingText {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.35;
+  padding-top: 4px;
+}
+
+// Иконка-«тег» слева от подписи (машина для поездки, телефон для
+// приложения) — квадрат 28×28 с accent-tint фоном, чтобы визуально
+// разделить два блока рейтинга и не сливались.
+.ratingIcon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--danger);
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--accent-tint);
+  color: var(--accent);
 }
 
 .required {
   color: var(--danger);
   font-weight: 700;
+  margin-left: -4px;
+}
+
+// Теги-подсказки сразу за текстом label'а: (обязательно) / (необязательно) →
+// после заполнения превращаются в «Спасибо ...» зелёным.
+.mandatoryTag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.optionalTag {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-2);
+}
+
+.thanksTag {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(22, 163, 74);
+  transition: color 0.2s ease;
+}
+
+:global([data-theme="dark"]) .thanksTag {
+  color: rgb(74, 222, 128);
 }
 
 .stars {
@@ -92,32 +145,103 @@
 }
 
 .fieldLabel {
-  font-size: 13px;
-  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
   color: var(--text-1);
+}
+
+.fieldLabelOptional {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+// Правая колонка label'а комментария: заголовок + тег «(обязательно)/
+// (спасибо…)» текут одной inline-строкой. При переносе на 2 строки
+// иконка остаётся сверху (align-items: flex-start у родителя).
+.fieldText {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.35;
+  padding-top: 4px;
+}
+
+.optional {
+  font-weight: 500;
+  color: var(--muted-2);
+}
+
+// Иконка перед текстом label'а комментария. Того же размера и стиля,
+// что `.ratingIcon`, — чтобы блоки rating и comment визуально
+// выравнивались по одной сетке.
+.fieldIcon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+// Soft-hint для случая «trip ок, но app-фидбек не сохранился». Не danger,
+// но заметно.
+.hint {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.45;
 }
 
 .field textarea {
   width: 100%;
+  height: 180px;
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 14px;
-  line-height: 1.5;
-  resize: vertical;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  resize: none;
   font-family: inherit;
   background: var(--bg);
   color: var(--text-1);
+  box-shadow: inset 0 1px 0 rgba(10, 10, 10, 0.02);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+
+  &::placeholder {
+    color: var(--muted-2);
+    line-height: 1.55;
+  }
+
+  &:hover {
+    border-color: var(--line-3);
+  }
 
   &:focus {
     outline: none;
     border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-tint);
   }
 }
 
 :global([data-theme="dark"]) .field textarea {
   background: var(--surface-2);
   border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(241, 124, 23, 0.22);
+  }
 }
 
 .err {

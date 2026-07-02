@@ -47,5 +47,41 @@
   },
   "errors": {
     "failedToLoad": "无法加载资料信息"
+  },
+  "edit": {
+    "title": "更新证件",
+    "subtitle": "您的部分证件被拒绝。请重新上传，我们会重新提交您的申请。",
+    "remaining": "剩余需要更新：{count}",
+    "reasonLabel": "原因：",
+    "reasonSummary": "审核员备注：{reason}",
+    "reupload": "重新上传",
+    "close": "关闭",
+    "back": "返回",
+    "pending": "上传中…",
+    "uploadError": "上传失败，请重试。",
+    "documentLabels": {
+      "id_front": "身份证 — 正面",
+      "id_back": "身份证 — 背面",
+      "drivers_license": "驾驶证",
+      "selfie": "自拍",
+      "selfie_with_license": "手持驾驶证自拍"
+    },
+    "reasons": {
+      "BLURRY": "照片模糊",
+      "EXPIRED": "证件已过期",
+      "WRONG_DOCUMENT": "上传了错误的证件",
+      "UNREADABLE": "图片无法识别",
+      "DATA_MISMATCH": "信息不匹配",
+      "INCOMPLETE": "部分证件不完整",
+      "GLARE": "照片反光",
+      "OTHER": "其他原因"
+    },
+    "success": {
+      "title": "证件已提交审核",
+      "message": "我们已将更新后的证件发送给审核员。",
+      "cta": "返回资料"
+    },
+    "empty": "没有被拒绝的证件",
+    "loading": "加载中…"
   }
 }

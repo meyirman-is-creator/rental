@@ -88,8 +88,8 @@ export function SettleDebtStep({
           <div className={styles.icon}>
             <Wallet size={28} aria-hidden />
           </div>
-          <h2 className={styles.title}>{t("settleDebt.title")}</h2>
-          <p className={styles.desc}>{t("settleDebt.desc")}</p>
+          {/* title/desc теперь рендерятся в page-header (rent-flow),
+              рядом с кнопкой «Назад» — не дублируем здесь. */}
           <p className={styles.label}>{t("settleDebt.balance")}</p>
           <p className={styles.amount}>−{debtAbs} ₸</p>
 

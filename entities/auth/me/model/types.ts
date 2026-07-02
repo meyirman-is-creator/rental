@@ -146,6 +146,44 @@ export interface UserEarlyDocsBonus {
 
 export type ApplicationStageStatus = "pending" | "approved" | "rejected";
 
+/**
+ * Документ, по которому финансист может выставить причину отклонения.
+ * Совпадает с бэковым `KycDocumentField` (app/models/document_rejection_model.py).
+ * Сертификаты (psych_neurology/pension_contributions) сюда не входят.
+ */
+export type KycDocumentField =
+  | "id_front"
+  | "id_back"
+  | "drivers_license"
+  | "selfie"
+  | "selfie_with_license";
+
+/**
+ * Код причины отклонения документа. Совпадает с бэковым `DocumentRejectionReason`.
+ * Для `OTHER` бэк ожидает `comment` со свободным текстом.
+ */
+export type DocumentRejectionReasonCode =
+  | "BLURRY"
+  | "EXPIRED"
+  | "WRONG_DOCUMENT"
+  | "UNREADABLE"
+  | "DATA_MISMATCH"
+  | "INCOMPLETE"
+  | "GLARE"
+  | "OTHER";
+
+/**
+ * Одна причина отклонения per-document. Приходит из
+ * `GET /api/v2/auth/user/me.application.document_rejections[]`.
+ * Единственный источник правды «этот документ ещё нужно перезалить».
+ */
+export interface ApplicationDocumentRejection {
+  document: KycDocumentField;
+  reasonCode: DocumentRejectionReasonCode;
+  comment: string | null;
+  createdAt: string | null;
+}
+
 export interface UserApplicationSnapshot {
   financierStatus: ApplicationStageStatus | null;
   mvdStatus: ApplicationStageStatus | null;
@@ -154,6 +192,12 @@ export interface UserApplicationSnapshot {
   mvdApprovedAt: string | null;
   mvdRejectedAt: string | null;
   reason: string | null;
+  /**
+   * Per-document причины отклонения. Пустой массив = отклонений нет.
+   * Наполняется только для v2 (`/api/v2/auth/user/me`); в legacy-ручке
+   * поле не приходит, приложение маппит его в пустой массив.
+   */
+  documentRejections: ApplicationDocumentRejection[];
 }
 
 export interface UserLastChatMessage {

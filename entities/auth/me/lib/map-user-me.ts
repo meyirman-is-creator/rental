@@ -1,6 +1,9 @@
 import type {
   Application,
+  ApplicationDocumentRejection,
   ApplicationStageStatus,
+  DocumentRejectionReasonCode,
+  KycDocumentField,
   RegistrationInfo,
   User,
   UserApplicationSnapshot,
@@ -260,9 +263,47 @@ function normalizeStage(v: unknown): ApplicationStageStatus | null {
   return s === "pending" || s === "approved" || s === "rejected" ? s : null;
 }
 
+const KYC_DOCUMENT_FIELDS: readonly KycDocumentField[] = [
+  "id_front",
+  "id_back",
+  "drivers_license",
+  "selfie",
+  "selfie_with_license",
+];
+
+const REJECTION_REASON_CODES: readonly DocumentRejectionReasonCode[] = [
+  "BLURRY",
+  "EXPIRED",
+  "WRONG_DOCUMENT",
+  "UNREADABLE",
+  "DATA_MISMATCH",
+  "INCOMPLETE",
+  "GLARE",
+  "OTHER",
+];
+
+function mapDocumentRejection(raw: unknown): ApplicationDocumentRejection | null {
+  if (raw == null || typeof raw !== "object") return null;
+  const r = raw as Record<string, any>;
+  const doc = typeof r.document === "string" ? r.document : null;
+  const code = typeof r.reason_code === "string" ? r.reason_code : null;
+  if (!doc || !KYC_DOCUMENT_FIELDS.includes(doc as KycDocumentField)) return null;
+  if (!code || !REJECTION_REASON_CODES.includes(code as DocumentRejectionReasonCode)) return null;
+  return {
+    document: doc as KycDocumentField,
+    reasonCode: code as DocumentRejectionReasonCode,
+    comment: str(r.comment),
+    createdAt: str(r.created_at),
+  };
+}
+
 function mapApplicationSnapshot(raw: unknown): UserApplicationSnapshot | null {
   if (raw == null || typeof raw !== "object") return null;
   const r = raw as Record<string, any>;
+  const rejectionsRaw = Array.isArray(r.document_rejections) ? r.document_rejections : [];
+  const documentRejections = rejectionsRaw
+    .map(mapDocumentRejection)
+    .filter((v): v is ApplicationDocumentRejection => v != null);
   return {
     financierStatus: normalizeStage(r.financier_status),
     mvdStatus: normalizeStage(r.mvd_status),
@@ -271,6 +312,7 @@ function mapApplicationSnapshot(raw: unknown): UserApplicationSnapshot | null {
     mvdApprovedAt: str(r.mvd_approved_at),
     mvdRejectedAt: str(r.mvd_rejected_at),
     reason: str(r.reason),
+    documentRejections,
   };
 }
 

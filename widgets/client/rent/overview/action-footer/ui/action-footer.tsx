@@ -1,7 +1,18 @@
 "use client";
 
 import type { ReactNode } from "react";
+import {
+  ProgressHeader,
+  type ProgressHeaderStep,
+} from "@/widgets/client/rent/flow/progress-header";
 import styles from "./action-footer.module.scss";
+
+export interface ActionFooterProgress {
+  /** Все шаги текущей фазы в порядке исполнения. */
+  steps: ProgressHeaderStep[];
+  /** 0-based индекс текущего шага в `steps`. */
+  currentIndex: number;
+}
 
 export interface ActionFooterProps {
   primaryLabel: string;
@@ -14,6 +25,12 @@ export interface ActionFooterProps {
   secondaryDisabled?: boolean;
   /** Доп. блок над кнопками: подсказка, ошибка. */
   hint?: ReactNode;
+  /**
+   * Чек-лист фазы. Рендерится тем же `ProgressHeader`, что в /flow, чтобы
+   * клиент видел все этапы старта аренды и свою позицию ещё до входа
+   * в pipeline.
+   */
+  progress?: ActionFooterProgress | null;
 }
 
 // Дубль механиковского ActionFooter — sticky-низ карточки аренды.
@@ -29,10 +46,20 @@ export function ActionFooter({
   onSecondary,
   secondaryDisabled,
   hint,
+  progress,
 }: ActionFooterProps) {
   return (
     <div className={styles.footer}>
       {hint ? <div className={styles.hint}>{hint}</div> : null}
+
+      {progress && progress.steps.length > 0 ? (
+        <div className={styles.progress}>
+          <ProgressHeader
+            steps={progress.steps}
+            currentIndex={progress.currentIndex}
+          />
+        </div>
+      ) : null}
 
       <div className={styles.row}>
         {secondaryLabel && onSecondary ? (

@@ -137,11 +137,21 @@
     "desc": "请评价以帮助我们改进。",
     "ratingLabel": "为本次行程评分",
     "starAria": "评分 {n}/5",
-    "commentLabel": "给客服的评论(可选)",
+    "commentLabel": "给客服的评论",
+    "commentPlaceholder": "例如,车辆整洁,一切正常,谢谢。或者告诉我们可以改进的地方。对车辆或服务的意见,是否发现损坏。",
     "submit": "完成",
     "submitting": "保存中…",
     "debtRedirect": "余额不足 — 请先结算欠款再试。",
-    "genericError": "无法完成租赁,请重试。"
+    "genericError": "无法完成租赁,请重试。",
+    "appRatingLabel": "为应用打分",
+    "appCommentLabel": "关于应用的评论",
+    "appCommentOptional": "(可选)",
+    "appCommentPlaceholder": "在应用中喜欢什么或可以改进的地方。",
+    "appSaveError": "无法保存应用反馈。稍后请从菜单再试。",
+    "mandatory": "(必填)",
+    "optional": "(可选)",
+    "thanksRating": "感谢您的评分 =)",
+    "thanksComment": "感谢您的评论 =)"
   },
   "start": {
     "title": "自动开始失败",
@@ -159,6 +169,9 @@
     "statusUnknown": "暂无数据",
     "hint": "继续之前请确认车辆已锁好。",
     "action": "锁定车门",
-    "actionPending": "上锁中…"
+    "actionPending": "上锁中…",
+    "hintOpen": "请打开车门，坐进车内拍摄内饰。",
+    "actionOpen": "解锁车门",
+    "actionOpenPending": "解锁中…"
   }
 }
