@@ -7,7 +7,9 @@
     "fallbackCar": "Vehicle under inspection",
     "status": {
       "issued": "Key issued",
-      "hidden": "Key hidden"
+      "hidden": "Key hidden",
+      "locked": "Locked",
+      "unlocked": "Unlocked"
     },
     "labels": {
       "showKey": "Show key",
@@ -15,13 +17,25 @@
       "lock": "Lock doors",
       "unlock": "Unlock doors"
     },
+    "tap": {
+      "open": "Open",
+      "close": "Close"
+    },
+    "display": {
+      "readyStatus": "Ready to start"
+    },
     "state": {
       "issuedTitle": "Key handed to vehicle",
       "issuedSub": "Engine can be started",
       "hiddenTitle": "Key hidden",
-      "hiddenSub": "Engine start is blocked"
+      "hiddenSub": "Engine start is blocked",
+      "lockedTitle": "Doors locked",
+      "lockedSub": "Vehicle is secured",
+      "unlockedTitle": "Doors unlocked",
+      "unlockedSub": "You can get inside"
     },
-    "hint": "Key controls engine start · locks only unlock doors"
+    "hint": "Key controls engine start · locks only unlock doors",
+    "hintLocked": "Locks stay closed until the inspection is finished."
   },
   "route": {
     "title": "Trip sheet",
@@ -50,5 +64,9 @@
     "photosBefore": "Before rental",
     "photosAfter": "After rental",
     "emptyHint": "No completed rentals for this vehicle yet."
+  },
+  "footer": {
+    "hide": "Hide panel",
+    "show": "Show panel"
   }
 }

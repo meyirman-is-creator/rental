@@ -96,8 +96,12 @@ export function MechanicVehiclesMapPage() {
   );
   const [filter, setFilter] = useState<FleetFilter>("all");
 
-  // Текущая геопозиция механика — точка на карте (запрашивается автоматически).
-  const { state: geoState } = useClientGeolocation();
+  // Геолокацию не запрашиваем автоматически — разрешение всплывает только
+  // при клике на кнопку «Моё местоположение» в ZoomControls (симметрично
+  // клиентской карте). Если разрешение уже было выдано и координаты в
+  // useClientGeolocation закэшированы, точка появится сразу; иначе
+  // остаётся null до первого клика.
+  const { state: geoState, request: requestGeo } = useClientGeolocation(false);
   const userPosition = useMemo(
     () =>
       geoState.status === "ready"
@@ -207,20 +211,37 @@ export function MechanicVehiclesMapPage() {
       zoom: Math.max((p.zoom ?? MECHANIC_MAP_ZOOM.DEFAULT) - 1, MECHANIC_MAP_ZOOM.MIN),
     }));
   }, []);
+  // При клике: если координаты уже готовы (permission granted раньше) —
+  // центрируем карту сразу. Иначе просим разрешение через useClientGeolocation;
+  // ниже useEffect подхватит новое `ready` и центрирует.
+  const centerOnUserRef = useRef(false);
   const handleLocate = useCallback(() => {
-    if (typeof navigator === "undefined" || !navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        setViewState({
-          latitude,
-          longitude,
-          zoom: MECHANIC_MAP_ZOOM.CAR_FOCUS,
-        });
-      },
-      () => {},
-      { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 },
-    );
+    if (geoState.status === "ready") {
+      const [longitude, latitude] = geoState.coords;
+      setViewState({
+        latitude,
+        longitude,
+        zoom: MECHANIC_MAP_ZOOM.CAR_FOCUS,
+      });
+      return;
+    }
+    centerOnUserRef.current = true;
+    requestGeo();
+  }, [geoState, requestGeo]);
+
+  useEffect(() => {
+    if (geoState.status !== "ready") return;
+    if (!centerOnUserRef.current) return;
+    centerOnUserRef.current = false;
+    const [longitude, latitude] = geoState.coords;
+    setViewState({
+      latitude,
+      longitude,
+      zoom: MECHANIC_MAP_ZOOM.CAR_FOCUS,
+    });
+  }, [geoState]);
+  const handleReload = useCallback(() => {
+    if (typeof window !== "undefined") window.location.reload();
   }, []);
 
   const handleClose = useCallback(() => {
@@ -342,6 +363,7 @@ export function MechanicVehiclesMapPage() {
         onZoomIn={handleZoomIn}
         onZoomOut={handleZoomOut}
         onLocate={handleLocate}
+        onReload={handleReload}
       />
 
       {showFab ? <FindNearestFab onClick={handleFindNearestOpen} /> : null}

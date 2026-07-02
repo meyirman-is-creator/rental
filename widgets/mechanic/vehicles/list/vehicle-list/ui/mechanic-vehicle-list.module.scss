@@ -4,7 +4,7 @@
   gap: 4px;
   /* Запас снизу под FAB «Найти ближайшую», чтобы последняя кнопка карточки
      не пряталась под ним. */
-  padding: 16px 16px calc(140px + env(safe-area-inset-bottom));
+  padding: 16px 16px 20px;
 }
 
 .empty {

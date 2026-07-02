@@ -1,13 +1,14 @@
 "use client";
 
-import { useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import Image from "next/image";
-import { Camera, Check, Loader2, Plus } from "lucide-react";
+import { AlertCircle, Camera, Check, Loader2, Plus, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type {
   InspectionState,
   PhotoPhase,
 } from "@/entities/mechanic/inspection/flow";
+import { invalidateInspectionOverview } from "@/entities/mechanic/inspection/overview";
 import { useUploadStep } from "@/features/mechanic/inspection/flow/photos/hooks/use-upload-step";
 import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
 import { useSendCommand } from "@/features/mechanic/inspection/flow/command/hooks/use-send-command";
@@ -275,12 +276,29 @@ export function ExteriorStep({
   const [loadingDamageSlots, setLoadingDamageSlots] = useState<Set<number>>(
     new Set(),
   );
+  // Слоты, чья последняя попытка загрузки упала (throw / timeout / false).
+  // При тапе на такой слот — retry (сначала чистим failed, потом fireBase).
+  const [failedSlots, setFailedSlots] = useState<Set<number>>(new Set());
+  const [failedDamageSlots, setFailedDamageSlots] = useState<Set<number>>(
+    new Set(),
+  );
   // Камера/file-picker сериализуется этим рефом — две съёмки в один
   // момент невозможны (один сенсор, один диалог). А вот upload —
   // параллельный.
   const cameraBusyRef = useRef(false);
 
+  // Защита от setState после unmount — важно потому что pushFiles
+  // может идти минуту, и механик может уйти с шага раньше.
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
   const addLoading = (kind: "base" | "damage", i: number) => {
+    if (!mountedRef.current) return;
     if (kind === "base") {
       setLoadingSlots((prev) => new Set(prev).add(i));
     } else {
@@ -288,6 +306,7 @@ export function ExteriorStep({
     }
   };
   const removeLoading = (kind: "base" | "damage", i: number) => {
+    if (!mountedRef.current) return;
     if (kind === "base") {
       setLoadingSlots((prev) => {
         const next = new Set(prev);
@@ -301,6 +320,16 @@ export function ExteriorStep({
         return next;
       });
     }
+  };
+  const setFailed = (kind: "base" | "damage", i: number, failed: boolean) => {
+    if (!mountedRef.current) return;
+    const setter = kind === "base" ? setFailedSlots : setFailedDamageSlots;
+    setter((prev) => {
+      const next = new Set(prev);
+      if (failed) next.add(i);
+      else next.delete(i);
+      return next;
+    });
   };
 
   const captureLabel = useMemo(() => {
@@ -320,6 +349,7 @@ export function ExteriorStep({
 
     setActiveAngle(tPhoto(`exterior.slots.${slot.key}` as const));
     addLoading("base", slotIndex);
+    setFailed("base", slotIndex, false);
     cameraBusyRef.current = true;
     pendingSlotRef.current = {
       kind: "base",
@@ -328,36 +358,49 @@ export function ExteriorStep({
       slotIndex,
     };
 
-    const cap = await baseUpload.captureOnly({ count: 1 });
-    setActiveAngle(null);
-    cameraBusyRef.current = false;
+    // Верхний try/catch/finally гарантирует: при ЛЮБОМ исключении лоадер
+    // снимется, камера разлочится, слот пометится failed.
+    // handedOffToFallback гасит finally на fallback-пути (там cleanup
+    // делает handleFallbackChange или armFallbackCancelWatch).
+    let handedOffToFallback = false;
+    try {
+      const cap = await baseUpload.captureOnly({ count: 1 });
+      setActiveAngle(null);
 
-    if (cap.kind === "fallback") {
-      // Откроем file picker. handleFallbackChange снимет лоадер.
-      fallbackInputRef.current?.click();
-      return;
-    }
-    if (cap.kind === "empty") {
-      removeLoading("base", slotIndex);
-      pendingSlotRef.current = null;
-      return;
-    }
+      if (cap.kind === "fallback") {
+        handedOffToFallback = true;
+        armFallbackCancelWatch();
+        fallbackInputRef.current?.click();
+        return;
+      }
+      if (cap.kind === "empty") {
+        return;
+      }
 
-    // Fire-and-forget: PATCH полетит в фоне, механик уже может тапнуть
-    // другой слот. Лоадер остаётся, пока PATCH не вернётся.
-    void baseUpload
-      .pushFiles(cap.files, slotPayload)
-      .then((ok) => {
-        if (ok) {
-          setLocalBaseDone((prev) => new Set(prev).add(slot.key));
-        }
-      })
-      .finally(() => {
+      const ok = await baseUpload.pushFiles(cap.files, slotPayload);
+      if (ok) {
+        setLocalBaseDone((prev) => new Set(prev).add(slot.key));
+        setFailed("base", slotIndex, false);
+        // Форс-рефетч overview: свежий mechanic_photos_before/after
+        // принесёт URL только что загруженного фото, слот перерисуется
+        // из .slotDone (галочка) в .slotThumb (превью с бэка).
+        invalidateInspectionOverview(state.rental_id);
+      } else {
+        setFailed("base", slotIndex, true);
+      }
+    } catch (e) {
+      console.error("mechanic exterior fireBase failed:", e);
+      setFailed("base", slotIndex, true);
+    } finally {
+      if (!handedOffToFallback) {
         removeLoading("base", slotIndex);
+        cameraBusyRef.current = false;
+        setActiveAngle(null);
         if (pendingSlotRef.current?.slotIndex === slotIndex) {
           pendingSlotRef.current = null;
         }
-      });
+      }
+    }
   };
 
   const fireDamage = async () => {
@@ -372,6 +415,7 @@ export function ExteriorStep({
 
     setActiveAngle(tDamages("captureTitle"));
     addLoading("damage", slotIndex);
+    setFailed("damage", slotIndex, false);
     cameraBusyRef.current = true;
     pendingSlotRef.current = {
       kind: "damage",
@@ -380,44 +424,104 @@ export function ExteriorStep({
       slotIndex,
     };
 
-    const cap = await damageUpload.captureOnly({ count: 1 });
-    setActiveAngle(null);
-    cameraBusyRef.current = false;
+    let handedOffToFallback = false;
+    try {
+      const cap = await damageUpload.captureOnly({ count: 1 });
+      setActiveAngle(null);
 
-    if (cap.kind === "fallback") {
-      fallbackInputRef.current?.click();
-      return;
-    }
-    if (cap.kind === "empty") {
-      removeLoading("damage", slotIndex);
-      pendingSlotRef.current = null;
-      return;
-    }
+      if (cap.kind === "fallback") {
+        handedOffToFallback = true;
+        armFallbackCancelWatch();
+        fallbackInputRef.current?.click();
+        return;
+      }
+      if (cap.kind === "empty") {
+        return;
+      }
 
-    void damageUpload
-      .pushFiles(cap.files, slotPayload)
-      .then((ok) => {
-        if (ok) {
-          setLocalDamageDone((prev) => new Set(prev).add(slotName));
-        }
-      })
-      .finally(() => {
+      const ok = await damageUpload.pushFiles(cap.files, slotPayload);
+      if (ok) {
+        setLocalDamageDone((prev) => new Set(prev).add(slotName));
+        setFailed("damage", slotIndex, false);
+        invalidateInspectionOverview(state.rental_id);
+      } else {
+        setFailed("damage", slotIndex, true);
+      }
+    } catch (e) {
+      console.error("mechanic exterior fireDamage failed:", e);
+      setFailed("damage", slotIndex, true);
+    } finally {
+      if (!handedOffToFallback) {
         removeLoading("damage", slotIndex);
+        cameraBusyRef.current = false;
+        setActiveAngle(null);
         if (pendingSlotRef.current?.slotIndex === slotIndex) {
           pendingSlotRef.current = null;
         }
-      });
+      }
+    }
   };
+
+  // File picker `<input type="file">` не гарантированно шлёт onchange
+  // при отмене (iOS, старые Android). Ловим отмену через:
+  //   1) Нативное `cancel` event на input (современный Chrome/Firefox).
+  //   2) Резервный ultimate таймаут 90с.
+  const cancelWatchRef = useRef<{
+    onCancel: () => void;
+    timeout: ReturnType<typeof setTimeout>;
+  } | null>(null);
+
+  const clearFallbackWatch = () => {
+    const w = cancelWatchRef.current;
+    if (!w) return;
+    fallbackInputRef.current?.removeEventListener("cancel", w.onCancel);
+    clearTimeout(w.timeout);
+    cancelWatchRef.current = null;
+  };
+
+  const armFallbackCancelWatch = () => {
+    clearFallbackWatch();
+    const input = fallbackInputRef.current;
+    if (!input) return;
+    const onCancel = () => {
+      const pending = pendingSlotRef.current;
+      if (pending) {
+        // Отмена подтверждена браузером: снимаем лоадер, слот НЕ
+        // помечаем failed (пользователь передумал — это не ошибка).
+        removeLoading(pending.kind, pending.slotIndex);
+        pendingSlotRef.current = null;
+        cameraBusyRef.current = false;
+        setActiveAngle(null);
+      }
+      clearFallbackWatch();
+    };
+    const timeout = setTimeout(() => {
+      const pending = pendingSlotRef.current;
+      if (pending) {
+        removeLoading(pending.kind, pending.slotIndex);
+        pendingSlotRef.current = null;
+        cameraBusyRef.current = false;
+        setActiveAngle(null);
+      }
+      clearFallbackWatch();
+    }, 90000);
+    input.addEventListener("cancel", onCancel);
+    cancelWatchRef.current = { onCancel, timeout };
+  };
+
+  useEffect(() => clearFallbackWatch, []);
 
   const handleFallbackChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const picked = Array.from(e.target.files ?? []);
     e.target.value = "";
+    clearFallbackWatch();
     const pendingSlot = pendingSlotRef.current;
     pendingSlotRef.current = null;
     cameraBusyRef.current = false;
 
     if (!pendingSlot) return;
     if (!picked.length) {
+      // Отмена: не failed, просто снимаем лоадер.
       removeLoading(pendingSlot.kind, pendingSlot.slotIndex);
       return;
     }
@@ -426,20 +530,25 @@ export function ExteriorStep({
     const targetUpload =
       pendingSlot.kind === "base" ? baseUpload : damageUpload;
 
-    void targetUpload
-      .pushFiles([picked[0]], slotPayload)
-      .then((ok) => {
-        if (ok) {
-          if (pendingSlot.kind === "base") {
-            setLocalBaseDone((prev) => new Set(prev).add(pendingSlot.name));
-          } else {
-            setLocalDamageDone((prev) => new Set(prev).add(pendingSlot.name));
-          }
+    try {
+      const ok = await targetUpload.pushFiles([picked[0]], slotPayload);
+      if (ok) {
+        if (pendingSlot.kind === "base") {
+          setLocalBaseDone((prev) => new Set(prev).add(pendingSlot.name));
+        } else {
+          setLocalDamageDone((prev) => new Set(prev).add(pendingSlot.name));
         }
-      })
-      .finally(() => {
-        removeLoading(pendingSlot.kind, pendingSlot.slotIndex);
-      });
+        setFailed(pendingSlot.kind, pendingSlot.slotIndex, false);
+        invalidateInspectionOverview(state.rental_id);
+      } else {
+        setFailed(pendingSlot.kind, pendingSlot.slotIndex, true);
+      }
+    } catch (err) {
+      console.error("mechanic exterior fallback pushFiles failed:", err);
+      setFailed(pendingSlot.kind, pendingSlot.slotIndex, true);
+    } finally {
+      removeLoading(pendingSlot.kind, pendingSlot.slotIndex);
+    }
   };
 
   // primary активен ровно когда все 6 базовых ракурсов сняты —
@@ -492,25 +601,28 @@ export function ExteriorStep({
           {BASE_SLOTS.map((slot, i) => {
             const done = isBaseSlotDone(i);
             const isLoading = loadingSlots.has(i);
+            const isFailed = !done && !isLoading && failedSlots.has(i);
             // URL фото этого ракурса (если бэк уже отдал его в overview).
-            // Может отсутствовать сразу после съёмки — пока overview не
-            // refetch'нулся; в этом случае рисуем галочку как fallback.
             const photoIdx = baseSlotIdxByKey.get(slot.key);
             const photoUrl =
               photoIdx !== undefined ? baseViewerItems[photoIdx]?.url : null;
 
-            // Взаимоисключающие state-классы: loading / thumb / done / empty.
+            // Приоритет: loading → failed → done+thumb → done → empty.
             const stateCls = isLoading
               ? styles.slotLoading
-              : done && photoUrl
-                ? styles.slotThumb
-                : done
-                  ? styles.slotDone
-                  : styles.slotEmpty;
+              : isFailed
+                ? styles.slotError
+                : done && photoUrl
+                  ? styles.slotThumb
+                  : done
+                    ? styles.slotDone
+                    : styles.slotEmpty;
             const onClick = () => {
               if (done && photoIdx !== undefined && photoUrl) {
                 setBaseViewerIndex(photoIdx);
               } else {
+                // Retry для failed попадает сюда же — fireBase сам
+                // чистит failedSlots перед новой попыткой.
                 void fireBase(i);
               }
             };
@@ -532,13 +644,14 @@ export function ExteriorStep({
                     aria-hidden
                     className={styles.spin}
                   />
+                ) : isFailed ? (
+                  <>
+                    <RotateCw size={18} strokeWidth={2.5} aria-hidden />
+                    <span className={styles.slotNum} aria-hidden>
+                      !
+                    </span>
+                  </>
                 ) : done && photoUrl ? (
-                  // Под фото — акцентная галочка как fallback. Пока
-                  // RetryImage в холде (2s) и в ретраях, картинка
-                  // невидима (opacity 0), родительский акцент-фон с
-                  // галочкой даёт визуальный сигнал «снято». Когда
-                  // картинка догрузилась — она плавно появляется
-                  // поверх галочки.
                   <>
                     <Check
                       size={20}
@@ -550,11 +663,6 @@ export function ExteriorStep({
                       src={photoUrl}
                       className={styles.slotThumbImg}
                       onFinalError={(e) => {
-                        // Все ретраи исчерпаны — img уже opacity 0,
-                        // галочка-fallback остаётся видна. Класс
-                        // `.slotThumbBroken` усиливает фон, чтоб
-                        // явно сигнализировать «фото есть, но не
-                        // доехало».
                         e.currentTarget.parentElement?.classList.add(
                           styles.slotThumbBroken,
                         );
@@ -634,11 +742,17 @@ export function ExteriorStep({
               }
               if (i === damageDone) {
                 const isLoading = loadingDamageSlots.has(i);
+                const isFailed = !isLoading && failedDamageSlots.has(i);
+                const stateClass = isLoading
+                  ? styles.damageAddLoading
+                  : isFailed
+                    ? styles.damageAddError
+                    : "";
                 return (
                   <button
                     key={i}
                     type="button"
-                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
+                    className={`${styles.damageAdd} ${stateClass}`}
                     onClick={() => void fireDamage()}
                     disabled={isLoading}
                     aria-label={tDamages("addAria")}
@@ -651,6 +765,8 @@ export function ExteriorStep({
                         aria-hidden
                         className={styles.spin}
                       />
+                    ) : isFailed ? (
+                      <AlertCircle size={22} strokeWidth={2} aria-hidden />
                     ) : (
                       <Plus size={22} strokeWidth={2} aria-hidden />
                     )}

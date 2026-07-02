@@ -99,6 +99,10 @@ export function stepHeaderKeys(
       // были внутри GuideCard'а. Здесь подняли их в page-header, чтобы
       // карточка не дублировала заголовок (как сделано в фото-шагах).
       return { title: "guide.title", desc: "guide.subtitle" };
+    case "complete":
+      // Финальный шаг: title/desc подняты в page-header, чтобы
+      // complete-step body не дублировал заголовок.
+      return { title: "complete.title", desc: "complete.desc" };
     default:
       return null;
   }

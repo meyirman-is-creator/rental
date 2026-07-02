@@ -135,11 +135,9 @@
   "complete": {
     "title": "Thank you!",
     "desc": "Rate the trip to help us improve.",
-    "totalLabel": "Rental total",
     "ratingLabel": "Rate the trip",
-    "like": "Liked",
-    "dislike": "Disliked",
-    "commentLabel": "Comment (optional)",
+    "starAria": "Rating {n} of 5",
+    "commentLabel": "Comment to support (optional)",
     "submit": "Finish",
     "submitting": "Saving…",
     "debtRedirect": "Insufficient balance — clear your debt and try again.",

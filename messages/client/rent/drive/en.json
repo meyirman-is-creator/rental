@@ -184,6 +184,7 @@
     "guide": "Read the guide",
     "contractReturn": "Sign return act",
     "complete": "Finish rental",
+    "reviewAndComplete": "Leave a review and finish",
     "settleDebt": "Settle debt"
   },
   "footer": {

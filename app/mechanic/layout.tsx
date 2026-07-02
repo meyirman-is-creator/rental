@@ -59,9 +59,11 @@ function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
 
   useMechanicFleet();
   // Pull-to-refresh «потяни сверху вниз → reload». Удобный ручной
-  // refresh без отдельной кнопки (полезен после редкого расхождения
-  // /me или fleet-кэша).
-  const pull = usePullToRefresh();
+  // refresh без отдельной кнопки. На карте механика отключён — там
+  // reload вешается на отдельную кнопку в ZoomControls, симметрично
+  // клиентской карте, чтобы жест сверху не конфликтовал с картой.
+  const isMechanicMapActive = pathname === "/mechanic/vehicles/map";
+  const pull = usePullToRefresh({ enabled: !isMechanicMapActive });
 
   return (
     <div className={styles.layout}>

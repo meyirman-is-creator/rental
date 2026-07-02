@@ -32,3 +32,23 @@ export const MECHANIC_TERMS_DOC_HTML_PATH = "/docs/html";
 export function mechanicTermsDocUrl(file: string): string {
   return `${MECHANIC_TERMS_DOC_HTML_PATH}/${file}`;
 }
+
+/**
+ * Маппинг `contract_type` (из ответа `/mechanic-inspections/{id}` — поле
+ * `contracts.items[].contract_type`) на статический HTML-шаблон в
+ * `public/docs/html/`. View/Download на странице деталей осмотра теперь
+ * читают локальные файлы напрямую, без похода на бэк.
+ */
+export const INSPECTION_CONTRACT_LOCAL_FILES: Record<string, string> = {
+  rental_main_contract: "rental_main_contract.html",
+  appendix_7_1: "acceptance_certificate.html",
+  appendix_7_2: "return_certificate.html",
+};
+
+/** null, если contract_type незнакомый — тогда вызывающий сам решает
+ *  (например, fallback на бэк или просто ошибка). */
+export function inspectionContractLocalFile(
+  contractType: string,
+): string | null {
+  return INSPECTION_CONTRACT_LOCAL_FILES[contractType] ?? null;
+}

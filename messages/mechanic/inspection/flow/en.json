@@ -173,7 +173,10 @@
     "statusUnknown": "No data",
     "hint": "Make sure the car is locked before moving on.",
     "action": "Lock doors",
-    "actionPending": "Locking…"
+    "actionPending": "Locking…",
+    "hintOpen": "Unlock the doors to get inside for the interior inspection.",
+    "actionOpen": "Unlock doors",
+    "actionOpenPending": "Unlocking…"
   },
   "complete": {
     "title": "Complete inspection",

@@ -7,7 +7,9 @@
     "fallbackCar": "正在检查的车辆",
     "status": {
       "issued": "钥匙已发放",
-      "hidden": "钥匙已隐藏"
+      "hidden": "钥匙已隐藏",
+      "locked": "已锁",
+      "unlocked": "已开"
     },
     "labels": {
       "showKey": "显示钥匙",
@@ -15,13 +17,25 @@
       "lock": "锁定车门",
       "unlock": "解锁车门"
     },
+    "tap": {
+      "open": "开锁",
+      "close": "锁定"
+    },
+    "display": {
+      "readyStatus": "可以启动"
+    },
     "state": {
       "issuedTitle": "钥匙已交给车辆",
       "issuedSub": "可以启动发动机",
       "hiddenTitle": "钥匙已隐藏",
-      "hiddenSub": "发动机启动已被阻止"
+      "hiddenSub": "发动机启动已被阻止",
+      "lockedTitle": "车门已锁",
+      "lockedSub": "车辆已锁定",
+      "unlockedTitle": "车门已开",
+      "unlockedSub": "可以上车"
     },
-    "hint": "钥匙控制发动机启动 · 锁仅控制车门"
+    "hint": "钥匙控制发动机启动 · 锁仅控制车门",
+    "hintLocked": "检查结束前车锁保持锁定。"
   },
   "route": {
     "title": "行车记录",
@@ -50,5 +64,9 @@
     "photosBefore": "租赁前照片",
     "photosAfter": "租赁后照片",
     "emptyHint": "此车辆尚未有已完成的租赁。"
+  },
+  "footer": {
+    "hide": "隐藏面板",
+    "show": "显示面板"
   }
 }

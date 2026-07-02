@@ -1,25 +1,28 @@
+// Экран занимает ровно высоту viewport'а. Flex-column: .head сверху
+// (flex-shrink: 0), .main в середине (flex: 1 — тянется), StepFooter
+// внутри шага снизу (тоже flex-shrink: 0, см. step-footer.module.scss).
+// Тот же паттерн, что у MechanicBottomNav в mechanic-layout — все
+// три компонента естественные flex-дети, ни один не `position: fixed`.
 .screen {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
-  // MechanicBottomNav на этом маршруте скрыт (см. app/mechanic/layout.tsx,
-  // BOTTOM_NAV_DISABLED_PATTERNS), поэтому компенсирующий padding-bottom
-  // больше не нужен — экран и primary-кнопка StepFooter занимают всю
-  // высоту вьюпорта.
+  height: 100dvh;
   background: var(--bg);
   color: var(--text-1);
 }
 
 // Шапка: «Назад» + title/desc текущего фото-шага (если есть).
-// Title/desc раньше рисовались в body каждого фото-шага — теперь они
-// здесь, в page-header, рядом с кнопкой возврата. На контракт-шагах
-// и start/complete/done — title-блок не рендерится (headerKeys=null),
-// шапка остаётся как раньше с одной кнопкой.
+// Естественный flex-child, не fixed. Скролл контента (внутри шага) под
+// ней не пробегает — head/main разделяет границей.
 .head {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: max(12px, env(safe-area-inset-top)) 20px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  z-index: 30;
 }
 
 .back {
@@ -62,10 +65,8 @@
   color: var(--text-1);
   line-height: 1.25;
   margin: 0;
-  // На узких экранах — однострочный ellipsis, чтобы хедер не раздувался.
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .desc {
@@ -73,11 +74,14 @@
   color: var(--text-3);
   line-height: 1.35;
   margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
+// Основная область между head и footer. Заполняет всё оставшееся
+// пространство flex-column'а. `min-height: 0` обязателен, чтобы
+// внутренний `.body` шага мог самостоятельно скроллить (иначе flex
+// child'ы игнорируют overflow и распирают родителя).
 .main {
   display: flex;
   flex-direction: column;

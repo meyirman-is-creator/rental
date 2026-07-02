@@ -56,6 +56,8 @@ export interface RentalChecklist {
   before_damage_interior: ChecklistCountEntry;
   after_damage_exterior: ChecklistCountEntry;
   after_damage_interior: ChecklistCountEntry;
+  /** Финальный шаг «оценка»: ok=true после POST /complete с rating. */
+  complete: ChecklistFlagEntry;
 }
 
 export interface RentalMoney {

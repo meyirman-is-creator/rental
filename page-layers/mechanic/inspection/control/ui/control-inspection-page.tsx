@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useInspectionOverview } from "@/page-layers/mechanic/inspection/overview/model/use-inspection-overview";
 import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
@@ -44,6 +46,10 @@ export function ControlInspectionPage({ rentalId }: Props) {
   // (для ProgressHeader) живут во flow-namespace'е.
   const tOverview = useTranslations("mechanicInspectionOverview");
   const tFlow = useTranslations("mechanicInspectionFlow");
+  // Показ футера: по дефолту открыт, тапом по chevron-tab механик
+  // может свернуть, чтобы контент пульта занимал больше высоты.
+  // Состояние локальное — при перезаходе на экран футер снова видимый.
+  const [footerOpen, setFooterOpen] = useState<boolean>(true);
   const overview = useInspectionOverview(rentalId);
   const {
     car,
@@ -117,32 +123,53 @@ export function ControlInspectionPage({ rentalId }: Props) {
         <LastRenterBlock renter={lastRenter} rental={lastRental} />
       </main>
 
-      <div className={styles.stickyFooter}>
-        {/* Прогресс фазы — тот же ProgressHeader, что в overview/flow:
-            свёрнутый вид показывает «Текущий шаг · N/total · ▾» с тонкой
-            полосой; разворачивается тапом в полный чек-лист. На IN_USE
-            это всегда after-фаза. */}
-        {nextStep ? (
-          <div className={styles.progress}>
-            <ProgressHeader
-              steps={getPhaseSteps(nextStep).map((s) => ({
-                key: s,
-                label: tFlow(`phaseLabels.${s.replace(/\./g, "-")}`),
-              }))}
-              currentIndex={Math.max(
-                0,
-                getPhaseSteps(nextStep).indexOf(nextStep),
-              )}
-            />
-          </div>
-        ) : null}
+      <div
+        className={`${styles.stickyFooter} ${footerOpen ? "" : styles.stickyFooterHidden}`}
+      >
+        {/* Ручка сверху — chevron-tab. Всегда видима, тапом переключает
+            видимость футера. Когда footer свёрнут — footerBody схлопывается
+            через max-height/padding, tab остаётся торчать над MechanicBottomNav. */}
         <button
           type="button"
-          className={styles.primary}
-          onClick={() => router.push(`/mechanic/inspection/${rentalId}/flow`)}
+          className={styles.footerTab}
+          onClick={() => setFooterOpen((v) => !v)}
+          aria-label={footerOpen ? t("footer.hide") : t("footer.show")}
+          aria-expanded={footerOpen}
         >
-          {tOverview(`cta.${nextStep ?? "continue"}`)}
+          {footerOpen ? (
+            <ChevronDown size={16} strokeWidth={2.4} aria-hidden />
+          ) : (
+            <ChevronUp size={16} strokeWidth={2.4} aria-hidden />
+          )}
         </button>
+
+        <div className={styles.footerBody}>
+          {/* Прогресс фазы — тот же ProgressHeader, что в overview/flow:
+              свёрнутый вид показывает «Текущий шаг · N/total · ▾» с тонкой
+              полосой; разворачивается тапом в полный чек-лист. На IN_USE
+              это всегда after-фаза. */}
+          {nextStep ? (
+            <div className={styles.progress}>
+              <ProgressHeader
+                steps={getPhaseSteps(nextStep).map((s) => ({
+                  key: s,
+                  label: tFlow(`phaseLabels.${s.replace(/\./g, "-")}`),
+                }))}
+                currentIndex={Math.max(
+                  0,
+                  getPhaseSteps(nextStep).indexOf(nextStep),
+                )}
+              />
+            </div>
+          ) : null}
+          <button
+            type="button"
+            className={styles.primary}
+            onClick={() => router.push(`/mechanic/inspection/${rentalId}/flow`)}
+          >
+            {tOverview(`cta.${nextStep ?? "continue"}`)}
+          </button>
+        </div>
       </div>
     </div>
   );

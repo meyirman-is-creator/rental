@@ -135,11 +135,9 @@
   "complete": {
     "title": "感谢使用!",
     "desc": "请评价以帮助我们改进。",
-    "totalLabel": "租赁总额",
     "ratingLabel": "为本次行程评分",
-    "like": "喜欢",
-    "dislike": "不喜欢",
-    "commentLabel": "评论(可选)",
+    "starAria": "评分 {n}/5",
+    "commentLabel": "给客服的评论(可选)",
     "submit": "完成",
     "submitting": "保存中…",
     "debtRedirect": "余额不足 — 请先结算欠款再试。",

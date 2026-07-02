@@ -1,9 +1,3 @@
-// Пульт ключа — стилизованный брелок с тремя кликабельными зонами.
-// Композиция 1-в-1 с макетом `Пульт ключа (offline).html`.
-// Тематика — через CSS-переменные `globals.css`; bg карточки чуть
-// тёплый (теплая бежевая палитра макета). В тёмной теме переключаемся
-// на тёмную базу без потери семантики цветов состояний.
-
 .card {
   background: #f6f3f0;
   border: 1px solid #ebe6e1;
@@ -18,8 +12,6 @@
   background: var(--surface);
   border-color: rgba(255, 255, 255, 0.06);
 }
-
-// ─── Header ───────────────────────────────────────────────────────────
 
 .header {
   display: flex;
@@ -112,298 +104,429 @@
   border-radius: 50%;
 }
 
+.statusLocked,
 .statusIssued {
   color: #1f8a57;
 }
+.statusLocked .statusDot,
 .statusIssued .statusDot {
   background: #2e9d67;
 }
 
+.statusUnlocked,
 .statusHidden {
   color: #b33a38;
 }
+.statusUnlocked .statusDot,
 .statusHidden .statusDot {
   background: #cf5b57;
 }
 
+:global([data-theme="dark"]) .statusLocked,
 :global([data-theme="dark"]) .statusIssued {
   color: #4ade80;
 }
+:global([data-theme="dark"]) .statusLocked .statusDot,
 :global([data-theme="dark"]) .statusIssued .statusDot {
   background: #4ade80;
 }
+:global([data-theme="dark"]) .statusUnlocked,
 :global([data-theme="dark"]) .statusHidden {
   color: #ff7e8e;
 }
+:global([data-theme="dark"]) .statusUnlocked .statusDot,
 :global([data-theme="dark"]) .statusHidden .statusDot {
   background: #ff7e8e;
 }
 
-// ─── Key stage ────────────────────────────────────────────────────────
-
 .stage {
   position: relative;
   background: #fff;
-  border: 1px solid #ece7e2;
+  border: 1px solid #ddd6cd;
   border-radius: 20px;
-  padding: 18px;
+  padding: 20px 18px 18px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
 }
 
 :global([data-theme="dark"]) .stage {
   background: var(--bg);
-  border-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
-// Размеры сцены подняты ~×1.4 относительно макета — на пульте брелок
-// должен быть «осязаемый», а не миниатюра. Все координаты ниже
-// (zones, leader-линии, label-плашки) выведены пропорционально.
-.scene {
+/* Контейнер ключа — фиксирует форму. Пропорции и координаты
+   выверены под референс-макет (aspect-ratio 300/462). */
+.keyFrame {
   position: relative;
-  height: 470px;
-  margin-bottom: 10px;
-}
-
-// Брелок — НИЖНИЙ ЛЕВЫЙ край сцены, фиксированная ширина. Раньше был
-// центрирован; теперь освобождает правую сторону под колонку лейблов
-// и leader-линий, ассиметричная композиция читается компактнее.
-.fob {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 138px;
-  z-index: 2;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 300 / 462;
+  margin: 0 auto;
+  overflow: visible;
   user-select: none;
-  pointer-events: none;
 }
 
-// Лезвие — выезжает из верха брелока. Центр лезвия = центр fob'а
-// (fob_half - blade_half = 69 - 16.5 = 52.5).
-.blade {
+/* Ключ занимает центральные 80% ширины и стартует с 10% сверху,
+   оставляя полосу под ряд лейблов сверху. */
+.keyImg {
   position: absolute;
-  left: 52.5px;
-  top: 34px;
-  width: 33px;
-  z-index: 1;
-  transform: translateY(124px);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-  user-select: none;
+  left: 10%;
+  top: 10%;
+  width: 80%;
+  height: auto;
   pointer-events: none;
+  -webkit-user-drag: none;
 }
 
-.bladeOut {
-  transform: translateY(0);
+/* -------- Чёрный дисплей ключа -------- */
+
+.display {
+  position: absolute;
+  left: 23%;
+  top: 42%;
+  width: 54%;
+  height: 17%;
+  border-radius: 7%;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-// Слой с кликабельными зонами и лейблами поверх брелока.
-.overlay {
+.watermark {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.09);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: clamp(13px, 3.4vw, 22px);
+  letter-spacing: 0.32em;
+  opacity: 1;
+  transition: opacity 0.4s ease;
 }
 
-// SVG с тремя <circle> точно над физическими кнопками брелока.
-// viewBox 266×614 не менялся — SVG масштабируется по ширине контейнера.
-// Контейнер на той же ширине, что fob (138×319), прижат к левому краю.
-.zones {
+.watermarkFaded {
+  opacity: 0.05;
+}
+
+.displayActive {
   position: absolute;
-  left: 0;
-  top: 154px;
-  width: 138px;
-  height: 319px;
-  overflow: visible;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 4px;
+  text-align: center;
+  color: #f2eee7;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-.zone {
+.displayActiveOn {
+  opacity: 1;
+}
+
+.modelLine {
+  font-size: clamp(7px, 1.6vw, 10px);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(242, 238, 231, 0.6);
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.readyLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(9px, 2.1vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f6f3f0;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 6px rgba(74, 222, 128, 0.75);
+  flex-shrink: 0;
+}
+
+/* Свечение краёв дисплея — визуальный сигнал "give_key прошёл". */
+.glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    120% 90% at 50% 50%,
+    rgba(74, 222, 128, 0) 55%,
+    rgba(74, 222, 128, 0.18) 78%,
+    rgba(74, 222, 128, 0.35) 100%
+  );
+  box-shadow:
+    inset 0 0 14px rgba(74, 222, 128, 0.18),
+    inset 0 0 30px rgba(74, 222, 128, 0.1);
+}
+
+.glowOn {
+  opacity: 1;
+}
+
+/* -------- Интерактивные зоны ключа --------
+   Хиты — видимые кольца-кнопки с лёгкой заливкой (референс-макет). */
+
+.hit {
+  position: absolute;
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
   cursor: pointer;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.12s ease, filter 0.15s ease;
+  z-index: 5;
+  transition:
+    transform 0.12s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
   outline: none;
 }
 
-.zone:hover {
-  transform: scale(1.05);
-  filter: brightness(1.13);
+.hit:active:not(:disabled) {
+  transform: scale(0.94);
 }
 
-.zone:active {
-  transform: scale(0.96);
+.hit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
-// Outline-стили: активное состояние закрашено + жирный stroke;
-// неактивное — полупрозрачный dashed-контур.
-.zoneRoundActive {
-  fill: rgba(221, 138, 51, 0.32);
-  stroke: #ffc983;
-  stroke-width: 6;
-  stroke-linejoin: round;
+.hit:focus-visible {
+  outline: 2px solid rgba(241, 124, 23, 0.6);
+  outline-offset: 2px;
 }
 
-.zoneRoundIdle {
-  fill: rgba(0, 0, 0, 0.04);
-  stroke: rgba(120, 120, 120, 0.6);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-dasharray: 10 8;
+.hitLogo {
+  left: 39.2%;
+  top: 15%;
+  width: 22%;
+  border: 3.5px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.24);
 }
 
-.zoneClosedActive {
-  fill: rgba(207, 91, 87, 0.34);
-  stroke: #ea918d;
-  stroke-width: 6;
-  stroke-linejoin: round;
+.hitLogo:hover:not(:disabled),
+.hitLogo:focus-visible:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.95);
 }
 
-.zoneClosedIdle {
-  fill: rgba(0, 0, 0, 0.04);
-  stroke: rgba(120, 120, 120, 0.6);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-dasharray: 10 8;
+.hitUnlock {
+  left: 14%;
+  top: 22.6%;
+  width: 14%;
+  border: 1.5px solid rgba(74, 222, 128, 0.75);
+  background: rgba(74, 222, 128, 0.1);
 }
 
-.zoneOpenActive {
-  fill: rgba(46, 157, 103, 0.34);
-  stroke: #7fcba0;
-  stroke-width: 6;
-  stroke-linejoin: round;
+.hitUnlock:hover:not(:disabled),
+.hitUnlock:focus-visible:not(:disabled) {
+  border-color: #1f8a57;
+  background: rgba(74, 222, 128, 0.22);
 }
 
-.zoneOpenIdle {
-  fill: rgba(0, 0, 0, 0.04);
-  stroke: rgba(120, 120, 120, 0.6);
-  stroke-width: 5;
-  stroke-linejoin: round;
-  stroke-dasharray: 10 8;
+.hitLock {
+  left: 71.7%;
+  top: 22.6%;
+  width: 14%;
+  border: 1.5px solid rgba(255, 120, 120, 0.75);
+  background: rgba(255, 90, 90, 0.1);
 }
 
-:global([data-theme="dark"]) .zoneRoundIdle,
-:global([data-theme="dark"]) .zoneClosedIdle,
-:global([data-theme="dark"]) .zoneOpenIdle {
-  fill: rgba(255, 255, 255, 0.06);
-  stroke: rgba(255, 255, 255, 0.5);
+.hitLock:hover:not(:disabled),
+.hitLock:focus-visible:not(:disabled) {
+  border-color: #b33a38;
+  background: rgba(255, 90, 90, 0.22);
 }
 
-// Dotted-leader: каждая линия идёт строго от правого края своей
-// кнопки на брелке к её лейблу справа. Высота (top) совпадает с
-// центром кнопки в сцене (cy*319/614 + 154 px от верха), правый
-// конец прижат через `right: 130px` ≈ ширина лейбла + небольшой gap,
-// так что линия аккуратно подходит к началу шилдика.
+:global([data-theme="dark"]) .hitUnlock:hover:not(:disabled),
+:global([data-theme="dark"]) .hitUnlock:focus-visible:not(:disabled) {
+  border-color: #4ade80;
+}
+
+:global([data-theme="dark"]) .hitLock:hover:not(:disabled),
+:global([data-theme="dark"]) .hitLock:focus-visible:not(:disabled) {
+  border-color: #ff7e8e;
+}
+
+/* -------- Пунктирные выноски (вертикальные) -------- */
+
 .leader {
   position: absolute;
-  height: 0;
-  border-top: 1.5px dotted #d7d1c9;
   pointer-events: none;
+  transition: border-color 0.2s ease, opacity 0.2s ease;
 }
 
-:global([data-theme="dark"]) .leader {
-  border-top-color: rgba(255, 255, 255, 0.22);
+.leaderLogo {
+  left: 50%;
+  top: 4%;
+  height: 10.5%;
+  width: 0;
+  border-left: 2.5px dashed #b8b0a7;
+  transform: translateX(-50%);
 }
 
-// Координаты left = (cx + r) * 138 / 266 + ~6px gap от правого края
-// кнопки. Сами зоны SVG: cy 45 / 167 / 314 в viewBox 614 → scene-y
-// 177 / 241 / 317 (плюс top:154 SVG-контейнера).
-.leaderToggle {
-  left: 78px;
-  right: 132px;
-  top: 177px;
+.leaderUnlock {
+  left: 20.8%;
+  top: 11%;
+  height: 11.6%;
+  width: 0;
+  border-left: 2.5px dashed rgba(31, 138, 87, 0.55);
+  transform: translateX(-50%);
 }
 
-.leaderClose {
-  left: 101px;
-  right: 132px;
-  top: 241px;
+.leaderLock {
+  left: 79%;
+  top: 11%;
+  height: 11.6%;
+  width: 0;
+  border-left: 2.5px dashed rgba(179, 58, 56, 0.55);
+  transform: translateX(-50%);
 }
 
-.leaderOpen {
-  left: 103px;
-  right: 132px;
-  top: 317px;
+:global([data-theme="dark"]) .leaderLogo {
+  border-left-color: #fff;
+}
+:global([data-theme="dark"]) .leaderUnlock {
+  border-left-color: rgba(74, 222, 128, 0.55);
+}
+:global([data-theme="dark"]) .leaderLock {
+  border-left-color: rgba(255, 126, 142, 0.55);
 }
 
-// Текстовые лейблы рядом с каждой зоной. Совмещение с зонами — клик
-// по лейблу = клик по своей кнопке (button-элемент, не <a>).
-.label {
+.hit:hover:not(:disabled) + .leaderLogo,
+.hit:focus-visible:not(:disabled) + .leaderLogo {
+  border-left-color: #1b1a18;
+}
+.hit:hover:not(:disabled) + .leaderUnlock,
+.hit:focus-visible:not(:disabled) + .leaderUnlock {
+  border-left-color: #1f8a57;
+}
+.hit:hover:not(:disabled) + .leaderLock,
+.hit:focus-visible:not(:disabled) + .leaderLock {
+  border-left-color: #b33a38;
+}
+
+:global([data-theme="dark"]) .hit:hover:not(:disabled) + .leaderLogo,
+:global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leaderLogo {
+  border-left-color: var(--text-1);
+}
+:global([data-theme="dark"]) .hit:hover:not(:disabled) + .leaderUnlock,
+:global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leaderUnlock {
+  border-left-color: #4ade80;
+}
+:global([data-theme="dark"]) .hit:hover:not(:disabled) + .leaderLock,
+:global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leaderLock {
+  border-left-color: #ff7e8e;
+}
+
+/* -------- Лейблы-капсулы над зонами -------- */
+
+.hint {
   position: absolute;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  cursor: pointer;
-  background: #fff;
-  border: 1px solid #ece7e2;
-  border-radius: 11px;
-  padding: 9px 13px;
-  font-family: inherit;
-  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
   font-size: 12.5px;
-  line-height: 1;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.06);
-  transition: transform 0.12s ease, border-color 0.15s ease,
-    box-shadow 0.15s ease, background 0.15s ease;
-}
-
-.label:hover {
-  transform: translateY(-1px);
-  border-color: #d9d3cc;
-  box-shadow: 0 4px 11px rgba(0, 0, 0, 0.09);
-}
-
-.label:active {
-  transform: scale(0.97);
-}
-
-.label:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-:global([data-theme="dark"]) .label {
-  background: var(--surface-2);
-  border-color: rgba(255, 255, 255, 0.06);
-  box-shadow: var(--elevation-1);
-}
-
-:global([data-theme="dark"]) .label:hover {
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
-// Каждый лейбл анкорится к правому краю сцены и стоит ровно на y-
-// уровне центра своей кнопки. label-высота ~36px → top = (cy_scene
-// − 18). Это синхронизирует dotted-leader (он на cy_scene) с центром
-// шилдика.
-.labelToggle {
-  right: 0;
-  top: 159px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: #1b1a18;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #ece7e2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.labelClose {
-  right: 0;
-  top: 223px;
-  color: #b33a38;
+:global([data-theme="dark"]) .hint {
+  color: var(--text-1);
+  background: rgba(32, 31, 38, 0.92);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
-.labelOpen {
-  right: 0;
-  top: 299px;
+/* Три лейбла в ряд сверху, каждый над своей зоной, translateX(-50%). */
+.hintLogo {
+  left: 50%;
+  top: -1.5%;
+  transform: translateX(-50%);
+}
+
+.hintUnlock {
+  left: 14.8%;
+  top: 6%;
+  transform: translateX(-50%);
   color: #1f8a57;
 }
 
-:global([data-theme="dark"]) .labelToggle {
-  color: var(--text-1);
-}
-:global([data-theme="dark"]) .labelClose {
-  color: #ff7e8e;
-}
-:global([data-theme="dark"]) .labelOpen {
+:global([data-theme="dark"]) .hintUnlock {
   color: #4ade80;
 }
 
-// ─── Title + sub (под сценой) ─────────────────────────────────────────
+.hintLock {
+  left: 81.5%;
+  top: 6%;
+  transform: translateX(-50%);
+  color: #b33a38;
+}
+
+:global([data-theme="dark"]) .hintLock {
+  color: #ff7e8e;
+}
+
+.hit:hover:not(:disabled) + .leader + .hintLogo,
+.hit:focus-visible:not(:disabled) + .leader + .hintLogo {
+  color: #000;
+}
+.hit:hover:not(:disabled) + .leader + .hintUnlock,
+.hit:focus-visible:not(:disabled) + .leader + .hintUnlock {
+  color: #145d3a;
+}
+.hit:hover:not(:disabled) + .leader + .hintLock,
+.hit:focus-visible:not(:disabled) + .leader + .hintLock {
+  color: #832826;
+}
+
+:global([data-theme="dark"]) .hit:hover:not(:disabled) + .leader + .hintLogo,
+:global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leader + .hintLogo {
+  color: #fff;
+}
+:global([data-theme="dark"]) .hit:hover:not(:disabled) + .leader + .hintUnlock,
+:global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leader + .hintUnlock {
+  color: #86efac;
+}
+:global([data-theme="dark"]) .hit:hover:not(:disabled) + .leader + .hintLock,
+:global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leader + .hintLock {
+  color: #ffa2ae;
+}
+
+/* -------- Нижний блок подписи -------- */
 
 .titleBlock {
   text-align: center;
@@ -431,26 +554,23 @@
   color: var(--muted);
 }
 
-// ─── Footer hint ──────────────────────────────────────────────────────
-
-.hint {
+.bottomHint {
   font-weight: 500;
   font-size: 11.5px;
   line-height: 1.35;
   color: #b8b0a7;
   text-align: center;
+  margin: 0;
 }
 
-:global([data-theme="dark"]) .hint {
+:global([data-theme="dark"]) .bottomHint {
   color: var(--muted);
 }
-
-// ─── Error (под пультом) ──────────────────────────────────────────────
 
 .error {
   font-size: 13px;
   color: var(--danger);
   background: var(--danger-soft);
-  border-radius: var(--r-md);
+  border-radius: 12px;
   padding: 10px 12px;
 }

@@ -1,6 +1,5 @@
-// Финальный экран (COMPLETED / CANCELLED). Цвета — через CSS-токены
-// для текста и rgba-микс для семантических иконок-кругов; раньше были
-// хардкод hex'ы, в dark-теме всё сливалось с фоном.
+// Финальный экран (COMPLETED / CANCELLED). Flex-column: .body растягивается
+// и внутри скроллит, StepFooter (если есть) — flex-shrink: 0 снизу.
 .wrap {
   display: flex;
   flex-direction: column;
@@ -8,13 +7,14 @@
   min-height: 0;
   background: var(--bg);
   color: var(--text-1);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 40px 20px;
-  padding-bottom: calc(290px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   align-items: center;

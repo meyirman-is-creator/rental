@@ -7,7 +7,6 @@ import { useTranslations } from "next-intl";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
 import type { RentalNextStep } from "@/entities/client/rent/flow";
 import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
-import { useCompleteRent } from "@/features/client/rent/flow/complete/use-complete";
 import { useStartReturn } from "@/features/client/rent/drive/start-return/hooks/use-start-return";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
 import { useRentRoute } from "@/features/client/rent/drive/route/hooks/use-rent-route";
@@ -47,7 +46,6 @@ export function RentDrivePage({ rentalId }: Props) {
   const stateRentalId = data?.return_started_at != null ? rentalId : "";
   const { state } = useRentState(stateRentalId);
   const { run: startRet, pending: returning } = useStartReturn(rentalId);
-  const { run: completeRun, pending: completing } = useCompleteRent(rentalId);
   const {
     data: telemetry,
     pending: telemetryPending,
@@ -55,7 +53,6 @@ export function RentDrivePage({ rentalId }: Props) {
   } = useRentTelemetry(rentalId);
   const { data: route } = useRentRoute(rentalId);
   const [extendOpen, setExtendOpen] = useState(false);
-  const [completeError, setCompleteError] = useState<string | null>(null);
   // Показ футера: по дефолту открыт, тапом по chevron-tab юзер может
   // свернуть, чтобы карта/маршрут занимали больше высоты. Состояние
   // локальное — при перезаходе на экран футер снова видимый.
@@ -74,20 +71,10 @@ export function RentDrivePage({ rentalId }: Props) {
     router.push(`/client/rent/${rentalId}/flow`);
   };
 
-  const onComplete = async () => {
-    setCompleteError(null);
-    try {
-      await completeRun({});
-      router.replace("/client/trips");
-    } catch (e) {
-      const msg = e instanceof Error ? e.message : String(e);
-      // Бэк отказал из-за долга — пускаем в /flow, settle_debt подхватит.
-      if (msg.includes("negative_balance_at_complete")) {
-        router.push(`/client/rent/${rentalId}/flow`);
-      } else {
-        setCompleteError(msg);
-      }
-    }
+  // /complete со Drive больше не дёргаем: rating обязателен, форма
+  // оценки живёт на CompleteStep во /flow. Кнопка ниже роутит туда.
+  const onGoToReview = () => {
+    router.push(`/client/rent/${rentalId}/flow`);
   };
 
   const { car, is_owner, started_at, tariff } = data;
@@ -189,18 +176,19 @@ export function RentDrivePage({ rentalId }: Props) {
   // Лейбл primary-кнопки:
   //  - до старта возврата (return_started_at == null) — статичный
   //    «Завершить аренду» (один CTA, ведёт в /flow через onReturn).
-  //  - после старта — берём подпись текущего шага из `labelForStep`
-  //    (Сделать селфи / Подписать акт возврата / …), либо «Завершить
-  //    аренду» когда всё закрыто и можно дёргать /complete.
+  //  - после старта — подпись текущего шага из `labelForStep`.
+  //  - когда всё закрыто и можно финализировать — «Оставьте отзыв и
+  //    завершите аренду»: кнопка роутит во /flow, где CompleteStep
+  //    собирает rating/comment и дёргает POST /api/v2/rent/{id}/complete.
   const primaryLabel = canFinishHere
-    ? t("progress.complete")
+    ? t("progress.reviewAndComplete")
     : !returnAlreadyStarted
       ? t("progress.complete")
       : nextStep
         ? labelForStep(nextStep)
-        : t("progress.complete");
-  const primaryDisabled = canFinishHere ? completing : returning;
-  const primaryClick = canFinishHere ? onComplete : onReturn;
+        : t("progress.reviewAndComplete");
+  const primaryDisabled = canFinishHere ? false : returning;
+  const primaryClick = canFinishHere ? onGoToReview : onReturn;
 
   return (
     <div className={styles.page}>
@@ -284,9 +272,6 @@ export function RentDrivePage({ rentalId }: Props) {
               onExtend={() => setExtendOpen(true)}
             />
           )}
-          {completeError ? (
-            <p className={styles.primaryError}>{completeError}</p>
-          ) : null}
           <button
             type="button"
             className={styles.primary}

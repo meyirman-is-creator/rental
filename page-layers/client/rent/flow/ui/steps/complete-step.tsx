@@ -2,11 +2,15 @@
 
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { ThumbsDown, ThumbsUp } from "lucide-react";
+import { Star } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { getRentState, setRentState } from "@/entities/client/rent/flow";
 import { useCompleteRent } from "@/features/client/rent/flow/complete/use-complete";
+import { useSendRentCommand } from "@/features/client/rent/flow/command/hooks/use-send-rent-command";
+import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
+import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
+import { LockStatusBar } from "@/widgets/client/rent/flow/lock-status-bar";
 import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
 import styles from "./complete-step.module.scss";
@@ -21,6 +25,14 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
   const [rating, setRating] = useState<number | null>(null);
   const [comment, setComment] = useState("");
   const [debtRedirect, setDebtRedirect] = useState(false);
+
+  // Симметрично шагу фото кузова: показываем реальное состояние замков
+  // и даём ручной slide-to-confirm на close_locks. Клиент мог открыть
+  // машину в паузе между актом возврата и оценкой — тогда без ручного
+  // close_locks машина осталась бы разблокированной после /complete.
+  const telemetry = useRentTelemetry(rentalId);
+  const cmd = useSendRentCommand(rentalId);
+  const closeLocksPending = cmd.pending === "close_locks";
 
   const onSubmit = async () => {
     if (rating == null) return;
@@ -56,14 +68,16 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
         <h2 className={styles.title}>{t("complete.title")}</h2>
         <p className={styles.desc}>{t("complete.desc")}</p>
 
-        {!state.is_owner && state.money.final_total > 0 ? (
-          <section className={styles.totalCard}>
-            <p className={styles.totalLabel}>{t("complete.totalLabel")}</p>
-            <p className={styles.totalValue}>
-              {state.money.final_total} ₸
-            </p>
-          </section>
-        ) : null}
+        <LockStatusBar
+          data={telemetry.data}
+          pending={closeLocksPending}
+          onClose={() => void cmd.send("close_locks")}
+        />
+        <VehicleStateCard
+          data={telemetry.data}
+          pending={telemetry.pending}
+          onRefresh={() => void telemetry.refresh()}
+        />
 
         <div className={styles.ratingLabel}>
           <span>{t("complete.ratingLabel")}</span>
@@ -71,27 +85,32 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
             *
           </span>
         </div>
-        <div className={styles.rating}>
-          <button
-            type="button"
-            className={`${styles.thumbBtn} ${styles.thumbBtnLike} ${rating === 5 ? styles.thumbBtnActive : ""}`}
-            onClick={() => setRating(5)}
-            aria-pressed={rating === 5}
-            aria-label={t("complete.like")}
-          >
-            <ThumbsUp size={22} strokeWidth={2.2} aria-hidden />
-            <span>{t("complete.like")}</span>
-          </button>
-          <button
-            type="button"
-            className={`${styles.thumbBtn} ${styles.thumbBtnDislike} ${rating === 1 ? styles.thumbBtnActive : ""}`}
-            onClick={() => setRating(1)}
-            aria-pressed={rating === 1}
-            aria-label={t("complete.dislike")}
-          >
-            <ThumbsDown size={22} strokeWidth={2.2} aria-hidden />
-            <span>{t("complete.dislike")}</span>
-          </button>
+        <div
+          className={styles.stars}
+          role="radiogroup"
+          aria-label={t("complete.ratingLabel")}
+        >
+          {[1, 2, 3, 4, 5].map((n) => {
+            const filled = rating != null && n <= rating;
+            return (
+              <button
+                key={n}
+                type="button"
+                role="radio"
+                aria-checked={rating === n}
+                aria-label={t("complete.starAria", { n })}
+                className={`${styles.starBtn} ${filled ? styles.starOn : ""}`}
+                onClick={() => setRating(n)}
+              >
+                <Star
+                  size={34}
+                  strokeWidth={1.8}
+                  fill={filled ? "currentColor" : "none"}
+                  aria-hidden
+                />
+              </button>
+            );
+          })}
         </div>
 
         <label className={styles.field}>

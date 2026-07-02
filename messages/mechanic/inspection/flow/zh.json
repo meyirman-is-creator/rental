@@ -173,7 +173,10 @@
     "statusUnknown": "暂无数据",
     "hint": "继续之前请确认车辆已锁好。",
     "action": "锁定车门",
-    "actionPending": "上锁中…"
+    "actionPending": "上锁中…",
+    "hintOpen": "请解锁车门，以便进入车内检查内饰。",
+    "actionOpen": "解锁车门",
+    "actionOpenPending": "解锁中…"
   },
   "complete": {
     "title": "完成检查",

@@ -6,7 +6,9 @@ import { useTranslations } from "next-intl";
 import type { InspectionState } from "@/entities/mechanic/inspection/flow";
 import { useCompleteInspection } from "@/features/mechanic/inspection/flow/complete/hooks/use-complete-inspection";
 import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
+import { useSendCommand } from "@/features/mechanic/inspection/flow/command/hooks/use-send-command";
 import { VehicleStateCard } from "@/widgets/mechanic/inspection/flow/vehicle-state";
+import { LockStatusBar } from "@/widgets/mechanic/inspection/flow/lock-status-bar";
 import {
   StepFooter,
   type StepFooterProgress,
@@ -31,12 +33,27 @@ export function CompleteStep({ state, progress }: Props) {
   // Polling 2 с по умолчанию (см. use-telemetry-warning). VehicleStateCard
   // сама считает 7 проверок из data.* и красит pill.
   const telemetry = useTelemetryWarning(state.rental_id, { enabled: true });
+  // Ручная команда close_locks на финальном шаге — симметрично exterior:
+  // после guide.read авто-close уже прошёл, но на этом шаге механик может
+  // ещё раз проверить/перезакрыть двери перед /complete. Один слайдер
+  // на всё, состояние тянем из общего useKeyRemoteState/useSendCommand.
+  const cmd = useSendCommand(state.rental_id);
+  const closeLocksPending = cmd.pending === "close_locks";
 
   return (
     <div className={styles.wrap} data-scroll-container>
       <div className={styles.body}>
-        <h2 className={styles.title}>{t("title")}</h2>
-        <p className={styles.desc}>{t("desc")}</p>
+        {/* title/desc вынесены в page-header (inspection-flow) через
+            stepHeaderKeys("complete") → { "complete.title", "complete.desc" }. */}
+
+        {/* Ручная close_locks на финальном шаге. Слайдер защищает от
+            случайного нажатия. VehicleStateCard ниже покажет реальный
+            статус после того, как команда отработает. */}
+        <LockStatusBar
+          data={telemetry.data}
+          pending={closeLocksPending}
+          onClose={() => void cmd.send("close_locks")}
+        />
 
         <VehicleStateCard
           data={telemetry.data}

@@ -1,4 +1,5 @@
-// Скролл-контейнер — сам .wrap; StepFooter `position: fixed` снизу.
+// Flex-column: .body растягивается и внутри скроллит, StepFooter
+// остаётся flex-shrink: 0 снизу — ничего не компенсируем.
 .wrap {
   display: flex;
   flex-direction: column;
@@ -6,14 +7,14 @@
   min-height: 0;
   background: var(--bg);
   color: var(--text-1);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
-// padding-bottom компенсирует fixed-футер.
 .body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 12px 20px;
-  padding-bottom: calc(290px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 14px;

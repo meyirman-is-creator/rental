@@ -184,6 +184,7 @@
     "guide": "阅读指南",
     "contractReturn": "签署归还证书",
     "complete": "完成租赁",
+    "reviewAndComplete": "留下评价并结束租赁",
     "settleDebt": "清偿欠款"
   },
   "footer": {

@@ -1,6 +1,5 @@
-import { authFetch } from "@/entities/auth/session";
-import { getRestApiOrigin } from "@/shared/network";
 import {
+  inspectionContractLocalFile,
   mechanicTermsDocUrl,
   type MechanicTermsLegalDocKey,
   MECHANIC_TERMS_LEGAL_DOCS,
@@ -31,18 +30,37 @@ export function legalDocumentSource(
 }
 
 /**
- * Filled-in inspection contract from backend (with mechanic + rental + car
- * data substituted). Requires Bearer auth, so we use `authFetch`.
+ * Inspection contract viewer источник. Раньше ходил на бэк за
+ * заполненным HTML, теперь читает статический шаблон из `public/docs/html/`
+ * по маппингу `contract_type → file`. Bearer больше не нужен.
+ * `inspectionId` оставлен в подписи, чтобы не ломать существующие
+ * вызовы, но фактически не используется в URL.
  */
 export function inspectionContractSource(
   inspectionId: string,
   contractType: string,
 ): MechanicDocumentSource {
-  const url = `${getRestApiOrigin()}/api/v2/mechanic-inspections/${encodeURIComponent(inspectionId)}/contracts/${encodeURIComponent(contractType)}`;
+  const file = inspectionContractLocalFile(contractType);
+  if (!file) {
+    return {
+      key: `inspection-contract-missing:${contractType}`,
+      load: () => {
+        throw new Error(`unknown contract_type: ${contractType}`);
+      },
+    };
+  }
+  // Ключ включает inspectionId — чтобы кэш вьювера различал одинаковый
+  // шаблон, открытый из разных осмотров (если появится персонализация).
+  const url = mechanicTermsDocUrl(file);
   return {
     key: `inspection-contract:${inspectionId}:${contractType}`,
     async load() {
-      const res = await authFetch(url, { method: "GET" });
+      const res = await fetch(url, {
+        method: "GET",
+        headers: { Accept: "text/html" },
+        cache: "no-cache",
+      });
+      if (!res.ok) throw new Error(String(res.status));
       return res.text();
     },
   };

@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import Image from "next/image";
-import { Camera, Check, Loader2, Plus } from "lucide-react";
+import { AlertCircle, Camera, Check, Loader2, Plus, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { PhotoPhase } from "@/entities/client/rent/flow";
 import {
@@ -190,9 +190,27 @@ export function InteriorStep({
   const [loadingDamageSlots, setLoadingDamageSlots] = useState<Set<number>>(
     new Set(),
   );
+  // Слоты, чья последняя попытка загрузки упала (throw / timeout / false).
+  // При тапе на такой слот — retry (fireBase сам чистит failed перед новой
+  // попыткой).
+  const [failedSlots, setFailedSlots] = useState<Set<number>>(new Set());
+  const [failedDamageSlots, setFailedDamageSlots] = useState<Set<number>>(
+    new Set(),
+  );
   const cameraBusyRef = useRef(false);
 
+  // Защита от setState после unmount — pushFiles может идти минуту, юзер
+  // может уйти с шага раньше.
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
   const addLoading = (kind: "base" | "damage", i: number) => {
+    if (!mountedRef.current) return;
     if (kind === "base") {
       setLoadingSlots((prev) => new Set(prev).add(i));
     } else {
@@ -200,6 +218,7 @@ export function InteriorStep({
     }
   };
   const removeLoading = (kind: "base" | "damage", i: number) => {
+    if (!mountedRef.current) return;
     if (kind === "base") {
       setLoadingSlots((prev) => {
         const next = new Set(prev);
@@ -213,6 +232,16 @@ export function InteriorStep({
         return next;
       });
     }
+  };
+  const setFailed = (kind: "base" | "damage", i: number, failed: boolean) => {
+    if (!mountedRef.current) return;
+    const setter = kind === "base" ? setFailedSlots : setFailedDamageSlots;
+    setter((prev) => {
+      const next = new Set(prev);
+      if (failed) next.add(i);
+      else next.delete(i);
+      return next;
+    });
   };
 
   const captureLabel = useMemo(() => {
@@ -230,6 +259,7 @@ export function InteriorStep({
 
     setActiveAngle(tPhoto(`interior.slots.${slot.key}` as const));
     addLoading("base", slotIndex);
+    setFailed("base", slotIndex, false);
     cameraBusyRef.current = true;
     pendingSlotRef.current = {
       kind: "base",
@@ -238,38 +268,48 @@ export function InteriorStep({
       slotIndex,
     };
 
-    const cap = await baseUpload.captureOnly({ count: 1 });
-    setActiveAngle(null);
-    cameraBusyRef.current = false;
+    // Верхний try/catch/finally: при ЛЮБОМ throw лоадер снимется, камера
+    // разлочится, слот пометится failed. handedOffToFallback гасит finally
+    // на fallback-пути (cleanup сделает handleFallbackChange или cancel-watcher).
+    let handedOffToFallback = false;
+    try {
+      const cap = await baseUpload.captureOnly({ count: 1 });
+      setActiveAngle(null);
 
-    if (cap.kind === "fallback") {
-      fallbackInputRef.current?.click();
-      return;
-    }
-    if (cap.kind === "empty") {
-      removeLoading("base", slotIndex);
-      pendingSlotRef.current = null;
-      return;
-    }
+      if (cap.kind === "fallback") {
+        handedOffToFallback = true;
+        armFallbackCancelWatch();
+        fallbackInputRef.current?.click();
+        return;
+      }
+      if (cap.kind === "empty") {
+        return;
+      }
 
-    void baseUpload
-      .pushFiles(cap.files, slotPayload)
-      .then((ok) => {
-        if (ok) {
-          setLocalBaseDone((prev) => new Set(prev).add(slot.key));
-          // Форс-рефетч /overview: свежие `photos_before/after` принесут URL
-          // только что загруженного фото — слот перерисуется в .slotThumb
-          // с превью, а флаги `after_interior.have/ok` в /state обновит
-          // Drive-страница через свой поллинг.
-          invalidateRentOverview(rentalId);
-        }
-      })
-      .finally(() => {
+      const ok = await baseUpload.pushFiles(cap.files, slotPayload);
+      if (ok) {
+        setLocalBaseDone((prev) => new Set(prev).add(slot.key));
+        setFailed("base", slotIndex, false);
+        // Форс-рефетч /overview: свежие `photos_before/after` принесут URL
+        // только что загруженного фото — слот перерисуется в .slotThumb
+        // с превью.
+        invalidateRentOverview(rentalId);
+      } else {
+        setFailed("base", slotIndex, true);
+      }
+    } catch (e) {
+      console.error("interior fireBase failed:", e);
+      setFailed("base", slotIndex, true);
+    } finally {
+      if (!handedOffToFallback) {
         removeLoading("base", slotIndex);
+        cameraBusyRef.current = false;
+        setActiveAngle(null);
         if (pendingSlotRef.current?.slotIndex === slotIndex) {
           pendingSlotRef.current = null;
         }
-      });
+      }
+    }
   };
 
   const fireDamage = async () => {
@@ -284,6 +324,7 @@ export function InteriorStep({
 
     setActiveAngle(tDamages("captureTitle"));
     addLoading("damage", slotIndex);
+    setFailed("damage", slotIndex, false);
     cameraBusyRef.current = true;
     pendingSlotRef.current = {
       kind: "damage",
@@ -292,39 +333,94 @@ export function InteriorStep({
       slotIndex,
     };
 
-    const cap = await damageUpload.captureOnly({ count: 1 });
-    setActiveAngle(null);
-    cameraBusyRef.current = false;
+    let handedOffToFallback = false;
+    try {
+      const cap = await damageUpload.captureOnly({ count: 1 });
+      setActiveAngle(null);
 
-    if (cap.kind === "fallback") {
-      fallbackInputRef.current?.click();
-      return;
-    }
-    if (cap.kind === "empty") {
-      removeLoading("damage", slotIndex);
-      pendingSlotRef.current = null;
-      return;
-    }
+      if (cap.kind === "fallback") {
+        handedOffToFallback = true;
+        armFallbackCancelWatch();
+        fallbackInputRef.current?.click();
+        return;
+      }
+      if (cap.kind === "empty") {
+        return;
+      }
 
-    void damageUpload
-      .pushFiles(cap.files, slotPayload)
-      .then((ok) => {
-        if (ok) {
-          setLocalDamageDone((prev) => new Set(prev).add(slotName));
-          invalidateRentOverview(rentalId);
-        }
-      })
-      .finally(() => {
+      const ok = await damageUpload.pushFiles(cap.files, slotPayload);
+      if (ok) {
+        setLocalDamageDone((prev) => new Set(prev).add(slotName));
+        setFailed("damage", slotIndex, false);
+        invalidateRentOverview(rentalId);
+      } else {
+        setFailed("damage", slotIndex, true);
+      }
+    } catch (e) {
+      console.error("interior fireDamage failed:", e);
+      setFailed("damage", slotIndex, true);
+    } finally {
+      if (!handedOffToFallback) {
         removeLoading("damage", slotIndex);
+        cameraBusyRef.current = false;
+        setActiveAngle(null);
         if (pendingSlotRef.current?.slotIndex === slotIndex) {
           pendingSlotRef.current = null;
         }
-      });
+      }
+    }
   };
+
+  // File picker `<input type="file">` не гарантированно шлёт onchange
+  // при отмене (iOS, старые Android). Ловим отмену через нативный
+  // `cancel` event на input + резервный ultimate таймаут 90с.
+  const cancelWatchRef = useRef<{
+    onCancel: () => void;
+    timeout: ReturnType<typeof setTimeout>;
+  } | null>(null);
+
+  const clearFallbackWatch = () => {
+    const w = cancelWatchRef.current;
+    if (!w) return;
+    fallbackInputRef.current?.removeEventListener("cancel", w.onCancel);
+    clearTimeout(w.timeout);
+    cancelWatchRef.current = null;
+  };
+
+  const armFallbackCancelWatch = () => {
+    clearFallbackWatch();
+    const input = fallbackInputRef.current;
+    if (!input) return;
+    const onCancel = () => {
+      const pending = pendingSlotRef.current;
+      if (pending) {
+        removeLoading(pending.kind, pending.slotIndex);
+        pendingSlotRef.current = null;
+        cameraBusyRef.current = false;
+        setActiveAngle(null);
+      }
+      clearFallbackWatch();
+    };
+    const timeout = setTimeout(() => {
+      const pending = pendingSlotRef.current;
+      if (pending) {
+        removeLoading(pending.kind, pending.slotIndex);
+        pendingSlotRef.current = null;
+        cameraBusyRef.current = false;
+        setActiveAngle(null);
+      }
+      clearFallbackWatch();
+    }, 90000);
+    input.addEventListener("cancel", onCancel);
+    cancelWatchRef.current = { onCancel, timeout };
+  };
+
+  useEffect(() => clearFallbackWatch, []);
 
   const handleFallbackChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const picked = Array.from(e.target.files ?? []);
     e.target.value = "";
+    clearFallbackWatch();
     const pendingSlot = pendingSlotRef.current;
     pendingSlotRef.current = null;
     cameraBusyRef.current = false;
@@ -338,21 +434,25 @@ export function InteriorStep({
     const slotPayload = { name: pendingSlot.name, index: pendingSlot.index };
     const targetUpload = pendingSlot.kind === "base" ? baseUpload : damageUpload;
 
-    void targetUpload
-      .pushFiles([picked[0]], slotPayload)
-      .then((ok) => {
-        if (ok) {
-          if (pendingSlot.kind === "base") {
-            setLocalBaseDone((prev) => new Set(prev).add(pendingSlot.name));
-          } else {
-            setLocalDamageDone((prev) => new Set(prev).add(pendingSlot.name));
-          }
-          invalidateRentOverview(rentalId);
+    try {
+      const ok = await targetUpload.pushFiles([picked[0]], slotPayload);
+      if (ok) {
+        if (pendingSlot.kind === "base") {
+          setLocalBaseDone((prev) => new Set(prev).add(pendingSlot.name));
+        } else {
+          setLocalDamageDone((prev) => new Set(prev).add(pendingSlot.name));
         }
-      })
-      .finally(() => {
-        removeLoading(pendingSlot.kind, pendingSlot.slotIndex);
-      });
+        setFailed(pendingSlot.kind, pendingSlot.slotIndex, false);
+        invalidateRentOverview(rentalId);
+      } else {
+        setFailed(pendingSlot.kind, pendingSlot.slotIndex, true);
+      }
+    } catch (err) {
+      console.error("interior fallback pushFiles failed:", err);
+      setFailed(pendingSlot.kind, pendingSlot.slotIndex, true);
+    } finally {
+      removeLoading(pendingSlot.kind, pendingSlot.slotIndex);
+    }
   };
 
   const primaryLabel =
@@ -371,11 +471,6 @@ export function InteriorStep({
       <MyPhotosPanel items={panelItems} />
 
       <div className={styles.body}>
-        <div className={styles.header}>
-          <h1 className={styles.title}>{title}</h1>
-          <p className={styles.desc}>{t(`photo.${phase}.interior.desc`)}</p>
-        </div>
-
         {phase === "after" ? (
           <VehicleStateCard
             data={telemetry.data}
@@ -396,21 +491,25 @@ export function InteriorStep({
           {SEAT_SLOTS.map((slot, i) => {
             const done = isBaseSlotDone(i);
             const isLoading = loadingSlots.has(i);
+            const isFailed = !done && !isLoading && failedSlots.has(i);
             const photoIdx = baseSlotIdxByKey.get(slot.key);
             const photoUrl =
               photoIdx !== undefined ? baseViewerItems[photoIdx]?.url : null;
 
             const stateCls = isLoading
               ? styles.slotLoading
-              : done && photoUrl
-                ? styles.slotThumb
-                : done
-                  ? styles.slotDone
-                  : styles.slotEmpty;
+              : isFailed
+                ? styles.slotError
+                : done && photoUrl
+                  ? styles.slotThumb
+                  : done
+                    ? styles.slotDone
+                    : styles.slotEmpty;
             const onClick = () => {
               if (done && photoIdx !== undefined && photoUrl) {
                 setBaseViewerIndex(photoIdx);
               } else {
+                // Retry для failed — fireBase сам чистит failedSlots.
                 void fireBase(i);
               }
             };
@@ -432,6 +531,13 @@ export function InteriorStep({
                     aria-hidden
                     className={styles.spin}
                   />
+                ) : isFailed ? (
+                  <>
+                    <RotateCw size={18} strokeWidth={2.5} aria-hidden />
+                    <span className={styles.slotNum} aria-hidden>
+                      !
+                    </span>
+                  </>
                 ) : done && photoUrl ? (
                   <>
                     <Check
@@ -443,6 +549,10 @@ export function InteriorStep({
                     <RetryImage
                       src={photoUrl}
                       className={styles.slotThumbImg}
+                      // Без стартового холда — превью появляется сразу
+                      // как только overview рефетч принёс URL. Если WebP
+                      // ещё не готов, RetryImage сам ретраит с backoff.
+                      initialDelayMs={0}
                       onFinalError={(e) => {
                         e.currentTarget.parentElement?.classList.add(
                           styles.slotThumbBroken,
@@ -497,6 +607,7 @@ export function InteriorStep({
                       src={photoUrl}
                       className={styles.damageThumbImg}
                       loading="lazy"
+                      initialDelayMs={0}
                       onFinalError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
@@ -506,11 +617,17 @@ export function InteriorStep({
               }
               if (i === damageDone) {
                 const isLoading = loadingDamageSlots.has(i);
+                const isFailed = !isLoading && failedDamageSlots.has(i);
+                const stateClass = isLoading
+                  ? styles.damageAddLoading
+                  : isFailed
+                    ? styles.damageAddError
+                    : "";
                 return (
                   <button
                     key={i}
                     type="button"
-                    className={`${styles.damageAdd} ${isLoading ? styles.damageAddLoading : ""}`}
+                    className={`${styles.damageAdd} ${stateClass}`}
                     onClick={() => void fireDamage()}
                     disabled={isLoading}
                     aria-label={tDamages("addAria")}
@@ -523,6 +640,8 @@ export function InteriorStep({
                         aria-hidden
                         className={styles.spin}
                       />
+                    ) : isFailed ? (
+                      <AlertCircle size={22} strokeWidth={2} aria-hidden />
                     ) : (
                       <Plus size={22} strokeWidth={2} aria-hidden />
                     )}

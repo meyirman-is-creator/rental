@@ -1,5 +1,5 @@
-// Скролл-контейнер — сам .wrap. Внутри тело без overflow, а StepFooter
-// делает `position: sticky; bottom: 0` (см. step-footer.module.scss).
+// Flex-column: .body растягивается и внутри скроллит, StepFooter —
+// flex-shrink: 0 снизу; ничего не компенсируем.
 .wrap {
   display: flex;
   flex-direction: column;
@@ -7,16 +7,14 @@
   min-height: 0;
   background: var(--bg);
   color: var(--text-1);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
-// StepFooter — `position: fixed` снизу экрана; компенсируем его высоту
-// внизу тела, иначе контент уезжает под primary-кнопку. 180px ≈
-// progress 32 + primary 52 + padding 32 + воздух — с запасом на secondary.
 .body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 20px;
-  padding-bottom: calc(290px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 20px;

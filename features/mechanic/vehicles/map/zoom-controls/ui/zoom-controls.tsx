@@ -1,16 +1,22 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { LocateFixed, Minus, Plus } from "lucide-react";
+import { LocateFixed, Minus, Plus, RefreshCw } from "lucide-react";
 import styles from "./zoom-controls.module.scss";
 
 interface Props {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onLocate: () => void;
+  onReload: () => void;
 }
 
-export function ZoomControls({ onZoomIn, onZoomOut, onLocate }: Props) {
+export function ZoomControls({
+  onZoomIn,
+  onZoomOut,
+  onLocate,
+  onReload,
+}: Props) {
   const t = useTranslations("mechanicVehiclesMap");
 
   return (
@@ -39,6 +45,15 @@ export function ZoomControls({ onZoomIn, onZoomOut, onLocate }: Props) {
         title={t("myLocation")}
       >
         <LocateFixed size={22} strokeWidth={2} aria-hidden />
+      </button>
+      <button
+        type="button"
+        className={styles.btn}
+        onClick={onReload}
+        aria-label={t("reload")}
+        title={t("reload")}
+      >
+        <RefreshCw size={20} strokeWidth={2} aria-hidden />
       </button>
     </div>
   );

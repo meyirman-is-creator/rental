@@ -19,6 +19,20 @@ import { setInspectionState } from "@/entities/mechanic/inspection/flow";
 // в этом хуке, чтобы оба варианта (native + browser-fallback) шли через
 // одну точку и одинаково апдейтили Redux.
 
+// Дефолтный таймаут `pushFiles` — 60 c. С хорошим соединением аплоад
+// одного фото занимает 1-3 c; 60 c — верхняя граница для 3G/edge,
+// дальше шансов на успех уже нет и логичнее сообщить об ошибке, чем
+// бесконечно крутить лоадер. Компонент может переопределить через
+// `pushFiles(..., { timeoutMs })`.
+const DEFAULT_PUSH_TIMEOUT_MS = 60000;
+
+class UploadTimeoutError extends Error {
+  constructor(timeoutMs: number) {
+    super(`upload timeout after ${timeoutMs}ms`);
+    this.name = "UploadTimeoutError";
+  }
+}
+
 type CameraType = "front" | "back";
 
 const CAMERA_BY_CATEGORY: Record<PhotoCategory, CameraType> = {
@@ -246,20 +260,36 @@ export function useUploadStep(args: {
   // pushFiles: только PATCH /photos. Не трогает pending — лоадер
   // живёт в потребителе (per-slot Set), несколько уплоадов могут
   // лететь параллельно. Возвращает успех/неуспех.
+  //
+  // opts.timeoutMs — если бэк/сеть висят, отдаём наверх ошибку через
+  // Promise.race с таймером. Реальный HTTP-запрос остаётся в fly
+  // (мы его не aborts'им), но результат уже не влияет на UI.
   const pushFiles = useCallback(
     async (
       files: File[],
       slot?: { name: string; index: number },
+      opts?: { timeoutMs?: number },
     ): Promise<boolean> => {
       if (!files.length) return false;
+      const timeoutMs = opts?.timeoutMs ?? DEFAULT_PUSH_TIMEOUT_MS;
+      let timer: ReturnType<typeof setTimeout> | null = null;
       try {
-        const res = await uploadPhotos(args.rentalId, {
+        const uploadPromise = uploadPhotos(args.rentalId, {
           phase: args.phase,
           category: args.category,
           files,
           overwriteSelfie: false,
           slot,
         });
+        const res = await new Promise<Awaited<typeof uploadPromise>>(
+          (resolve, reject) => {
+            timer = setTimeout(
+              () => reject(new UploadTimeoutError(timeoutMs)),
+              timeoutMs,
+            );
+            uploadPromise.then(resolve, reject);
+          },
+        );
         // Лок UI-позиции степпера до dispatch, иначе новый next_step
         // утаскивает фронт вперёд (та же причина, что в sendFiles).
         args.onUploadDone?.();
@@ -269,6 +299,8 @@ export function useUploadStep(args: {
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
         return false;
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps

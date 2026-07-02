@@ -5,35 +5,17 @@
   min-height: 0;
   background: var(--bg);
   color: var(--text-1);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .body {
-  padding: 16px 20px 170px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 20px 24px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-}
-
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-1);
-  margin: 0;
-}
-
-.desc {
-  font-size: 13px;
-  color: var(--text-3);
-  line-height: 1.5;
-  margin: 0;
 }
 
 .carCard {
@@ -124,6 +106,26 @@
   box-shadow:
     0 0 0 4px rgba(241, 124, 23, 0.35),
     0 6px 18px -6px var(--accent-glow);
+}
+
+// Слот в состоянии ошибки: последняя попытка pushFiles/захвата упала
+// или сработал таймаут. По тапу — retry.
+.slotError {
+  background: var(--danger);
+  color: #ffffff;
+  border-color: var(--bg);
+  box-shadow:
+    0 0 0 4px var(--danger-soft),
+    0 6px 18px -6px rgba(179, 58, 56, 0.4);
+  cursor: pointer;
+}
+
+:global([data-theme="dark"]) .slotError {
+  background: var(--danger);
+  color: #ffffff;
+  box-shadow:
+    0 0 0 4px rgba(255, 126, 142, 0.28),
+    0 6px 18px -6px rgba(0, 0, 0, 0.55);
 }
 
 @keyframes interiorSlotSpin {
@@ -292,6 +294,15 @@
   background: var(--accent-tint);
   color: var(--accent);
   cursor: wait;
+  opacity: 1;
+}
+
+.damageAddError {
+  border-style: solid;
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  cursor: pointer;
   opacity: 1;
 }
 

@@ -1,6 +1,6 @@
-// Скролл — на .wrap; StepFooter sticky к низу. Цвета — через CSS-токены,
-// чтобы и light, и dark тема работали без переопределений (раньше были
-// хардкод hex'ы, в dark тексты сливались с фоном — отсюда «main не видно»).
+// Flex-column: .body растягивается и внутри скроллит, StepFooter —
+// flex-shrink: 0 снизу. Цвета — через CSS-токены, чтобы light/dark
+// работали без переопределений.
 .wrap {
   display: flex;
   flex-direction: column;
@@ -8,30 +8,17 @@
   min-height: 0;
   background: var(--bg);
   color: var(--text-1);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 .body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 20px;
-  padding-bottom: calc(290px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.title {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-1);
-  margin: 0;
-}
-
-.desc {
-  font-size: 13px;
-  color: var(--text-3);
-  line-height: 1.5;
-  margin: 0;
 }
 
 // Подпись над like/dislike — «Оцените состояние машины *». Целиком
