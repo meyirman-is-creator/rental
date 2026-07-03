@@ -31,7 +31,9 @@
     "chauffeurBodyguard": "Add-on: bodyguard",
     "prevPhoto": "Previous photo",
     "nextPhoto": "Next photo",
-    "photo": "Photo {number}"
+    "photo": "Photo {number}",
+    "notifyMe": "Notify me when it's free",
+    "notifyMeSubscribed": "We'll notify you when it's free"
   },
   "empty": "Nothing found",
   "loadError": "Failed to load list",

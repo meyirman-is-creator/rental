@@ -31,7 +31,9 @@
     "chauffeurBodyguard": "Қосымша: күзетші",
     "prevPhoto": "Алдыңғы фото",
     "nextPhoto": "Келесі фото",
-    "photo": "Фото {number}"
+    "photo": "Фото {number}",
+    "notifyMe": "Босағанда еске салу",
+    "notifyMeSubscribed": "Босағанда хабарлаймыз"
   },
   "empty": "Ештеңе табылмады",
   "loadError": "Тізімді жүктеу мүмкін болмады",

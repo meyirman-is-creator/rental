@@ -1,4 +1,5 @@
 import { getRestApiOrigin, publicGetJson } from "@/shared/network";
+import { getAccessToken } from "@/entities/auth/session";
 import {
   EMPTY_CHAUFFEUR_INFO,
   type AppShowcaseCarPublicItem,
@@ -7,14 +8,24 @@ import {
   type ShowcaseCarBase,
 } from "../model/showcase-types";
 
+/**
+ * Витрина публичная и кэшируется на бэке, поэтому базово ходим без Bearer'а —
+ * ответ приходит из общего кэша Redis. Но токен, если он есть, всё-таки шлём:
+ * без него бэк отдаст `is_subscribed=false` для всех машин (публичный ответ),
+ * с ним — накладывает реальные подписки текущего пользователя поверх кэша.
+ * Токен опциональный — на выходе никакого 401 (см. `get_optional_current_user`).
+ */
 export async function fetchShowcaseCars(
   collection = "default",
   signal?: AbortSignal,
 ): Promise<AppShowcaseCarPublicItem[]> {
   const origin = getRestApiOrigin();
   const url = `${origin}/api/v2/app-showcase/cars?collection=${encodeURIComponent(collection)}`;
+  const token = getAccessToken();
+  const headers = token ? { Authorization: `Bearer ${token}` } : undefined;
   const data = await publicGetJson<AppShowcaseCarsPublicResponse>(url, {
     signal,
+    headers,
   });
   return data.cars ?? [];
 }
@@ -96,5 +107,6 @@ export function mapShowcaseItemToBase(
     rental_deadline: item.rental_deadline ?? null,
     chauffeur: normalizeChauffeur(item.chauffeur),
     show_on_client_map: item.show_on_client_map ?? true,
+    is_subscribed: item.is_subscribed ?? false,
   };
 }

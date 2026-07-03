@@ -73,4 +73,6 @@ export interface Car {
   is_new?: boolean;
   rental_deadline?: string | null;
   show_on_client_map?: boolean;
+  /** Подписан ли текущий пользователь на уведомление «машина освободилась». */
+  is_subscribed?: boolean;
 }

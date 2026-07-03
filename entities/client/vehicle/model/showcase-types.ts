@@ -43,6 +43,12 @@ export interface AppShowcaseCarPublicItem {
   rental_deadline?: string | null;
   chauffeur?: AppShowcaseChauffeurInfo | null;
   show_on_client_map?: boolean | null;
+  /**
+   * Подписан ли ТЕКУЩИЙ пользователь на уведомление о доступности этой машины
+   * (SCRUM-364). Без токена в запросе — всегда `false` (эндпоинт публичный),
+   * с токеном — накладывается per-user поверх кэша.
+   */
+  is_subscribed?: boolean;
 }
 
 export interface AppShowcaseCarsPublicResponse {
@@ -87,6 +93,8 @@ export interface ShowcaseCarBase {
   rental_deadline: string | null;
   chauffeur: AppShowcaseChauffeurInfo;
   show_on_client_map: boolean;
+  /** См. `AppShowcaseCarPublicItem.is_subscribed`. */
+  is_subscribed: boolean;
 }
 
 export const EMPTY_CHAUFFEUR_INFO: AppShowcaseChauffeurInfo = {

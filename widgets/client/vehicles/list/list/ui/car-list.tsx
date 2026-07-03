@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { IoCarSportOutline } from "react-icons/io5";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import { BookOnMapButton } from "@/features/client/vehicles/list/book-on-map";
+import { SubscribeNotifyButton } from "@/features/client/vehicles/list/subscribe-notify";
 import { CarListCardStatus } from "./car-list-card-status";
 import { CarListCardPrices } from "./car-list-card-prices";
 import { CarListCardChauffeurOnly } from "./car-list-card-chauffeur-only";
@@ -171,6 +172,9 @@ function CarListCardRegular({
           <BookOnMapButton car={car} />
         </div>
       )}
+      <div className={styles.cardNotify}>
+        <SubscribeNotifyButton car={car} />
+      </div>
     </div>
   );
 }

@@ -85,6 +85,18 @@ const vehiclesSlice = createSlice({
     clearShowcaseLive(state) {
       state.showcase.liveById = {};
     },
+    /**
+     * Обновить `is_subscribed` для одной машины (SCRUM-364). Используется хуком
+     * подписки для оптимистичного апдейта — до и после ответа сервера.
+     */
+    setCarSubscriptionState(
+      state,
+      action: PayloadAction<{ id: string; is_subscribed: boolean }>,
+    ) {
+      const base = state.showcase.baseById[action.payload.id];
+      if (!base) return;
+      base.is_subscribed = action.payload.is_subscribed;
+    },
   },
 });
 
@@ -96,5 +108,6 @@ export const {
   setShowcase,
   applyPositions,
   clearShowcaseLive,
+  setCarSubscriptionState,
 } = vehiclesSlice.actions;
 export default vehiclesSlice.reducer;

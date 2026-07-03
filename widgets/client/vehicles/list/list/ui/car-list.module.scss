@@ -327,6 +327,12 @@
   margin-top: 12px;
 }
 
+/* ─── Notify me row (subscription bell) ────────────────── */
+.cardNotify {
+  margin-top: 10px;
+  display: flex;
+}
+
 /* ─── Skeleton ─────────────────────────────────────────── */
 .cardSkeleton {
   pointer-events: none;

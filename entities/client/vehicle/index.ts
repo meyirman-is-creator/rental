@@ -40,6 +40,7 @@ export {
   setShowcase,
   applyPositions,
   clearShowcaseLive,
+  setCarSubscriptionState,
 } from "./model/vehicles.slice";
 export { default as vehiclesReducer } from "./model/vehicles.slice";
 
@@ -69,6 +70,8 @@ export {
   fetchShowcaseCars,
   mapShowcaseItemToBase,
 } from "./api/get-showcase-cars";
+export { setCarSubscription } from "./api/set-car-subscription";
+export type { CarSubscriptionResponse } from "./api/set-car-subscription";
 export { connectCarPositions } from "./api/positions-socket";
 export { useVehiclesSubscription } from "./hooks/use-vehicles-subscription";
 export {
