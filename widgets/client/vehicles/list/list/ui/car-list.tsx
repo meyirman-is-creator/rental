@@ -8,6 +8,7 @@ import { IoCarSportOutline } from "react-icons/io5";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import { BookOnMapButton } from "@/features/client/vehicles/list/book-on-map";
 import { SubscribeNotifyButton } from "@/features/client/vehicles/list/subscribe-notify";
+import { PlayExhaustButton } from "@/features/client/vehicles/list/play-exhaust";
 import { CarListCardStatus } from "./car-list-card-status";
 import { CarListCardPrices } from "./car-list-card-prices";
 import { CarListCardChauffeurOnly } from "./car-list-card-chauffeur-only";
@@ -159,6 +160,11 @@ function CarListCardRegular({
         </div>
         <span className={styles.cardPlate}>{car.plate_number}</span>
       </div>
+      {car.audio_url && (
+        <div className={styles.cardExhaust}>
+          <PlayExhaustButton audioUrl={car.audio_url} />
+        </div>
+      )}
       <CarListCardPrices
         price_per_minute={car.price_per_minute}
         price_per_hour={car.price_per_hour}

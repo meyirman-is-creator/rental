@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useInspectionOverview } from "@/page-layers/mechanic/inspection/overview/model/use-inspection-overview";
+import { useInspectionOverview } from "@/features/mechanic/inspection/overview";
 import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
 import { useInspectionRoute } from "@/features/mechanic/inspection/control/route/use-inspection-route";
 import { VehicleStateCard } from "@/widgets/mechanic/inspection/flow/vehicle-state";
@@ -12,7 +12,7 @@ import { InspectionRouteSheet } from "@/widgets/mechanic/inspection/control/rout
 import { LastRenterBlock } from "@/widgets/mechanic/inspection/control/last-renter-block";
 import { KeyRemoteCard } from "@/widgets/mechanic/inspection/control/key-remote-card";
 import { ProgressHeader } from "@/widgets/mechanic/inspection/flow/progress-header/ui/progress-header";
-import { getPhaseSteps } from "@/page-layers/mechanic/inspection/flow/model/step-meta";
+import { getPhaseSteps } from "@/entities/mechanic/inspection/flow";
 import styles from "./control-inspection-page.module.scss";
 
 interface Props {

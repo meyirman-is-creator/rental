@@ -8,7 +8,7 @@ import { setInspectionState } from "@/entities/mechanic/inspection/flow";
 // /start — на 400 бэк отдаёт человекочитаемый detail (чего не хватает).
 // Просто пробрасываем сообщение в error — степпер покажет, а next_step
 // подсветит, на каком шаге механик не закрылся.
-export function useStartInspectionV2(rentalId: string) {
+export function useStartInspection(rentalId: string) {
   const dispatch = useAppDispatch();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);

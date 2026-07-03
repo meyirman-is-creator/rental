@@ -1,6 +1,12 @@
-// Features overview-страницы. Сейчас остался только дубль
-// `useInspectionState` (см. ./state) — он нужен на случай live-refetch'а
-// после действий из flow. Клиент `/my-active` переехал в
-// `entities/mechanic/inspection/my-active` (это data-fetch, место в
-// entities).
-export { useInspectionState } from "./state/hooks/use-inspection-state";
+// Overview-фичи (адаптеры под UI):
+//   - useInspectionOverview  — единый источник данных overview-страницы,
+//     склеивает /overview + fleet-снимок.
+//   - useInspectionState     — reexport из shared/state (single source).
+export { useInspectionOverview } from "./model/use-inspection-overview";
+export type {
+  InspectionOverviewCar,
+  InspectionOverviewCoords,
+  InspectionOverviewLite,
+  InspectionOverviewRenter,
+} from "./model/use-inspection-overview";
+export { useInspectionState } from "../shared/state";

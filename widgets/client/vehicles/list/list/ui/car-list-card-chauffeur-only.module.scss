@@ -172,6 +172,15 @@
   margin-top: 12px;
 }
 
+.cardExhaust {
+  margin-top: 12px;
+  display: flex;
+
+  > * {
+    width: 100%;
+  }
+}
+
 @media (min-width: 768px) {
   .card {
     margin-bottom: 0;

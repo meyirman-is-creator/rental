@@ -3,7 +3,7 @@
 import { Wrench } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { InspectionState } from "@/entities/mechanic/inspection/flow";
-import { useStartInspectionV2 } from "@/features/mechanic/inspection/flow/start/hooks/use-start-inspection";
+import { useStartInspection } from "@/features/mechanic/inspection/flow/start/hooks/use-start-inspection";
 import {
   StepFooter,
   type StepFooterProgress,
@@ -17,7 +17,7 @@ interface Props {
 
 export function StartStep({ state, progress }: Props) {
   const t = useTranslations("mechanicInspectionFlow.start");
-  const { start, pending, error } = useStartInspectionV2(state.rental_id);
+  const { start, pending, error } = useStartInspection(state.rental_id);
 
   return (
     <div className={styles.wrap} data-scroll-container>

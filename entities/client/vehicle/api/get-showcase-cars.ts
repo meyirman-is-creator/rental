@@ -108,5 +108,6 @@ export function mapShowcaseItemToBase(
     chauffeur: normalizeChauffeur(item.chauffeur),
     show_on_client_map: item.show_on_client_map ?? true,
     is_subscribed: item.is_subscribed ?? false,
+    audio_url: item.audio_url ?? null,
   };
 }

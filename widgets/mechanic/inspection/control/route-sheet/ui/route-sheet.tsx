@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LuFileText, LuMapPin } from "react-icons/lu";
 import { useTranslations } from "next-intl";
 import type { InspectionRoute } from "@/entities/mechanic/inspection/control";
-import { ContractViewer } from "@/features/mechanic/inspection/flow/sign/ui/contract-viewer";
+import { ContractViewer } from "@/widgets/mechanic/inspection/flow/contract-viewer";
 import type {
   ContractCarData,
   ContractRenterData,

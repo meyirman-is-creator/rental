@@ -3,11 +3,11 @@
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useInspectionState } from "@/features/mechanic/inspection/flow/state/hooks/use-inspection-state";
+import { useInspectionState } from "@/features/mechanic/inspection/shared/state";
 import { useInspectionOverviewData } from "@/entities/mechanic/inspection/overview";
 import { ScrollDownHint } from "@/shared/ui/scroll-down-hint";
-import { getPhaseSteps, stepHeaderKeys } from "../model/step-meta";
-import { useStepperPosition } from "../model/use-stepper-position";
+import { getPhaseSteps, stepHeaderKeys } from "@/entities/mechanic/inspection/flow";
+import { useStepperPosition } from "@/features/mechanic/inspection/flow/stepper";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
 import styles from "./inspection-flow.module.scss";
 

@@ -2,15 +2,12 @@ import type { MechanicInspectionStatus } from "./types";
 
 export type { MechanicInspectionStatus };
 
-export interface MechanicInspectionDetailCar {
-  id: string;
-  name: string;
-  plate_number: string | null;
-  color: string | null;
+import type { MechanicInspectionCarBase } from "@/entities/mechanic/inspection/shared/types/car";
+// Detail расширяет базу (list-shape) техпаспортом и полной галереей.
+export interface MechanicInspectionDetailCar extends MechanicInspectionCarBase {
   year: number | null;
   body_type: string | null;
   vin: string | null;
-  cover_photo: string | null;
   photos: string[];
 }
 
@@ -41,10 +38,8 @@ export interface MechanicInspectionDetailRoutePreview {
   has_route: boolean;
 }
 
-export type MechanicInspectionContractType =
-  | "rental_main_contract"
-  | "appendix_7_1"
-  | "appendix_7_2";
+import type { InspectionContractType } from "@/entities/mechanic/inspection/shared/types/contract";
+export type MechanicInspectionContractType = InspectionContractType;
 
 export interface MechanicInspectionContractInfo {
   contract_type: MechanicInspectionContractType | string;

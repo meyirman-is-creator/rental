@@ -1,0 +1,221 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+:global([data-theme="dark"]) .hero {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.heroPhotoWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: linear-gradient(160deg, #2a2d35 0%, #14161b 100%);
+}
+
+.heroPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.heroPhotoPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8e9eb;
+}
+
+.heroPhotoOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%),
+    radial-gradient(120% 90% at 100% 100%, rgba(241, 124, 23, 0.32) 0%, rgba(241, 124, 23, 0) 60%);
+}
+
+.heroEyebrow {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: inline-flex;
+  padding: 4px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--r-pill);
+}
+
+.heroStatus {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text-1);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+:global([data-theme="dark"]) .heroStatus {
+  background: rgba(20, 20, 20, 0.85);
+  color: #fafafa;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.heroBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 2px 4px 0;
+}
+
+.heroTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.018em;
+  line-height: 1.2;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:global([data-theme="dark"]) .heroTitle {
+  color: #fafafa;
+}
+
+.heroMetaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.heroChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: capitalize;
+}
+
+:global([data-theme="dark"]) .heroChip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.heroPlate {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 4px 9px;
+  background: #ffcb05;
+  border-radius: 5px;
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.statusCompleted {
+  background: rgba(21, 128, 61, 0.14);
+  color: #15803d;
+}
+
+:global([data-theme="dark"]) .statusCompleted {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+}
+
+.statusInProgress {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+:global([data-theme="dark"]) .statusInProgress {
+  background: rgba(241, 124, 23, 0.16);
+  color: var(--accent);
+}
+
+.statusPending {
+  background: rgba(202, 138, 4, 0.14);
+  color: #ca8a04;
+}
+
+:global([data-theme="dark"]) .statusPending {
+  background: rgba(250, 204, 21, 0.18);
+  color: #facc15;
+}
+
+.statusCancelled {
+  background: rgba(220, 38, 38, 0.14);
+  color: #b91c1c;
+}
+
+:global([data-theme="dark"]) .statusCancelled {
+  background: rgba(239, 68, 68, 0.18);
+  color: #f87171;
+}
+
+@media (min-width: 768px) {
+  .heroPhotoWrap {
+    aspect-ratio: 21 / 10;
+  }
+  .heroTitle {
+    font-size: 21px;
+  }
+}

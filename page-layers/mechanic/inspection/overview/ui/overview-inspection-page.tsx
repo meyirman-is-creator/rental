@@ -2,7 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import type { NextStep } from "@/entities/mechanic/inspection/flow";
+import {
+  getPhaseSteps,
+  type NextStep,
+} from "@/entities/mechanic/inspection/flow";
 import {
   ActionFooter,
   OverviewInspectionSkeleton,
@@ -13,8 +16,7 @@ import {
   LastRenterReview,
   TwoGisLink,
 } from "@/widgets/mechanic/inspection/overview";
-import { getPhaseSteps } from "@/page-layers/mechanic/inspection/flow/model/step-meta";
-import { useInspectionOverview } from "../model/use-inspection-overview";
+import { useInspectionOverview } from "@/features/mechanic/inspection/overview";
 import styles from "./overview-inspection-page.module.scss";
 
 interface Props {

@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import {
   useMechanicInspectionsList,
   useMechanicInspectionsMonths,
-  type MechanicInspectionListItem,
 } from "@/entities/mechanic/inspection/list";
-import { useMechanicInspectionsMonthSelector } from "@/features/mechanic/inspections/list/month-selector";
+import { useSelectMonth } from "@/features/mechanic/inspections/list/select-month";
+import { useInspectionsFilter } from "@/features/mechanic/inspections/list/filter";
 import { useMechanicHeaderTitle } from "@/features/mechanic/shared";
 import { ThemeToggle } from "@/widgets/shared/theme-toggle";
 import {
@@ -17,25 +17,9 @@ import {
   MechanicInspectionsList,
   MechanicInspectionsMonthPicker,
   MechanicInspectionsMonthStats,
-  type MechanicInspectionsListFilter,
 } from "@/widgets/mechanic/inspections/list";
 import { MechanicInspectionsListSkeleton } from "./mechanic-inspections-list-skeleton";
 import styles from "./mechanic-inspections-list-page.module.scss";
-
-function filterInspections(
-  items: MechanicInspectionListItem[],
-  filter: MechanicInspectionsListFilter,
-): MechanicInspectionListItem[] {
-  if (filter === "completed") {
-    return items.filter((it) => it.status === "COMPLETED");
-  }
-  if (filter === "inProgress") {
-    return items.filter(
-      (it) => it.status === "IN_USE" || it.status === "PENDING",
-    );
-  }
-  return items;
-}
 
 export function MechanicInspectionsListPage() {
   const router = useRouter();
@@ -63,8 +47,6 @@ export function MechanicInspectionsListPage() {
     right: headerRight,
   });
 
-  const [filter, setFilter] = useState<MechanicInspectionsListFilter>("all");
-
   const {
     months,
     defaultSelection,
@@ -74,7 +56,7 @@ export function MechanicInspectionsListPage() {
   } = useMechanicInspectionsMonths();
 
   const { selection, selectOption, isSelected } =
-    useMechanicInspectionsMonthSelector(defaultSelection);
+    useSelectMonth(defaultSelection);
 
   const {
     selected,
@@ -87,10 +69,8 @@ export function MechanicInspectionsListPage() {
     year: selection?.year ?? null,
   });
 
-  const filteredInspections = useMemo(
-    () => filterInspections(inspections, filter),
-    [inspections, filter],
-  );
+  const { filter, setFilter, filtered: filteredInspections } =
+    useInspectionsFilter(inspections);
 
   if (monthsLoading && months.length === 0) {
     return (

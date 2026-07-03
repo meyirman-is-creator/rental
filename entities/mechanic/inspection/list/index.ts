@@ -41,7 +41,6 @@ export { fetchMechanicInspectionDetail } from "./api/get-mechanic-inspection-det
 export { fetchMechanicInspectionRoute } from "./api/get-mechanic-inspection-route";
 export { downloadMechanicInspectionContract } from "./api/download-mechanic-inspection-contract";
 export { useMechanicInspectionDetail } from "./hooks/use-mechanic-inspection-detail";
-export { useMechanicInspectionRoute } from "./hooks/use-mechanic-inspection-route";
 
 // ─── Legacy redux-slice ────────────────────────────────────────────
 // Хранит результат `fetchInspections` для старых widget'ов

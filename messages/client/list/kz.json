@@ -33,7 +33,9 @@
     "nextPhoto": "Келесі фото",
     "photo": "Фото {number}",
     "notifyMe": "Босағанда еске салу",
-    "notifyMeSubscribed": "Босағанда хабарлаймыз"
+    "notifyMeSubscribed": "Босағанда хабарлаймыз",
+    "exhaustPlay": "Дыбысын тыңдау",
+    "exhaustStop": "Тоқтату"
   },
   "empty": "Ештеңе табылмады",
   "loadError": "Тізімді жүктеу мүмкін болмады",

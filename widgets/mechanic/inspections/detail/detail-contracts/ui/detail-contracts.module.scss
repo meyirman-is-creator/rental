@@ -1,0 +1,313 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: 14px 16px;
+}
+
+:global([data-theme="dark"]) .card {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.cardTitle {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+:global([data-theme="dark"]) .cardTitle {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.commentText {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-2);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+:global([data-theme="dark"]) .commentText {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contractList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.contractItem {
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.12s,
+    box-shadow 0.15s;
+}
+
+:global([data-theme="dark"]) .contractItem {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.contractItemClickable {
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(241, 124, 23, 0.18);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(241, 124, 23, 0.28);
+  }
+
+  &:active {
+    transform: scale(0.995);
+    background: var(--surface-3);
+  }
+}
+
+:global([data-theme="dark"]) .contractItemClickable {
+  &:hover {
+    background: #1c1c1c;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(241, 124, 23, 0.22);
+  }
+
+  &:active {
+    background: #242424;
+  }
+}
+
+.contractItem[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.contractIcon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-md);
+  background:
+    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.45) 0%, transparent 65%),
+    var(--accent-tint);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(241, 124, 23, 0.22);
+  box-shadow: 0 4px 14px rgba(241, 124, 23, 0.18);
+}
+
+:global([data-theme="dark"]) .contractIcon {
+  background:
+    radial-gradient(120% 130% at 100% 110%, rgba(241, 124, 23, 0.4) 0%, transparent 65%),
+    rgba(241, 124, 23, 0.18);
+  border-color: rgba(241, 124, 23, 0.32);
+}
+
+.contractBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contractTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.contractTitle {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:global([data-theme="dark"]) .contractTitle {
+  color: #fafafa;
+}
+
+.contractStatusPill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px 2px 6px;
+  border-radius: var(--r-pill);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.contractStatusPillSigned {
+  background: rgba(21, 128, 61, 0.14);
+  color: #15803d;
+}
+
+:global([data-theme="dark"]) .contractStatusPillSigned {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ade80;
+}
+
+.contractStatusPillUnsigned {
+  background: rgba(202, 138, 4, 0.14);
+  color: #ca8a04;
+}
+
+:global([data-theme="dark"]) .contractStatusPillUnsigned {
+  background: rgba(250, 204, 21, 0.18);
+  color: #facc15;
+}
+
+.contractMeta {
+  font-size: 11.5px;
+  color: var(--text-3);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:global([data-theme="dark"]) .contractMeta {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.contractActions {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.contractActionBtn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+
+  &:hover {
+    background: var(--surface-2);
+    border-color: var(--line-3);
+  }
+
+  &:active {
+    transform: scale(0.94);
+    background: var(--surface-3);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(241, 124, 23, 0.28);
+  }
+}
+
+:global([data-theme="dark"]) .contractActionBtn {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+
+  &:hover {
+    background: #1c1c1c;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  &:active {
+    background: #242424;
+  }
+}
+
+.contractActionBtnView {
+  background: var(--accent-tint);
+  border-color: rgba(241, 124, 23, 0.32);
+  color: var(--accent);
+
+  &:hover {
+    background: rgba(241, 124, 23, 0.18);
+    border-color: rgba(241, 124, 23, 0.45);
+    color: var(--accent-pressed);
+  }
+}
+
+:global([data-theme="dark"]) .contractActionBtnView {
+  background: rgba(241, 124, 23, 0.16);
+  border-color: rgba(241, 124, 23, 0.32);
+  color: var(--accent);
+
+  &:hover {
+    background: rgba(241, 124, 23, 0.24);
+    border-color: rgba(241, 124, 23, 0.5);
+  }
+}
+
+.contractActionBtnDownload {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(241, 124, 23, 0.28);
+
+  &:hover {
+    background: var(--accent-pressed);
+    border-color: var(--accent-pressed);
+    color: #fff;
+  }
+}
+
+:global([data-theme="dark"]) .contractActionBtnDownload {
+  box-shadow: 0 4px 14px rgba(241, 124, 23, 0.32);
+}
+
+.contractActionBtnDisabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}

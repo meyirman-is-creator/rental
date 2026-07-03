@@ -2,20 +2,15 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
+import type { InspectionsListFilter } from "@/features/mechanic/inspections/list/filter";
 import styles from "@/page-layers/mechanic/inspections/list/ui/mechanic-inspections-list-page.module.scss";
 
-export type MechanicInspectionsListFilter = "all" | "inProgress" | "completed";
-
 interface MechanicInspectionsFiltersProps {
-  value: MechanicInspectionsListFilter;
-  onChange: (value: MechanicInspectionsListFilter) => void;
+  value: InspectionsListFilter;
+  onChange: (value: InspectionsListFilter) => void;
 }
 
-const OPTIONS: MechanicInspectionsListFilter[] = [
-  "all",
-  "inProgress",
-  "completed",
-];
+const OPTIONS: InspectionsListFilter[] = ["all", "inProgress", "completed"];
 
 export function MechanicInspectionsFilters({
   value,

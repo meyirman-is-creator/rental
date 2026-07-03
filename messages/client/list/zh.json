@@ -33,7 +33,9 @@
     "nextPhoto": "下一张照片",
     "photo": "照片 {number}",
     "notifyMe": "空闲时提醒我",
-    "notifyMeSubscribed": "空闲时会通知您"
+    "notifyMeSubscribed": "空闲时会通知您",
+    "exhaustPlay": "试听排气声",
+    "exhaustStop": "停止"
   },
   "empty": "未找到",
   "loadError": "加载列表失败",

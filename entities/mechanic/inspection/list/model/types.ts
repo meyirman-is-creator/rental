@@ -1,19 +1,12 @@
-// V2 list эндпоинт (`/api/v2/mechanic-inspections/list`) теперь отдаёт
-// канонический статус, общий для всего V2: PENDING / IN_USE / COMPLETED
-// / CANCELLED (см. `inspection_public_status` на бэке).
-export type MechanicInspectionStatus =
-  | "PENDING"
-  | "IN_USE"
-  | "COMPLETED"
-  | "CANCELLED";
+// Статус осмотра из V2 list эндпоинта — алиас `InspectionPublicStatus`
+// из shared/types (единый источник правды по 4 каноническим значениям).
+import type { InspectionPublicStatus } from "@/entities/mechanic/inspection/shared/types/common";
+export type MechanicInspectionStatus = InspectionPublicStatus;
 
-export interface MechanicInspectionCar {
-  id: string;
-  name: string;
-  plate_number: string | null;
-  color: string | null;
-  cover_photo: string | null;
-}
+import type { MechanicInspectionCarBase } from "@/entities/mechanic/inspection/shared/types/car";
+// Историческое имя `MechanicInspectionCar` = `MechanicInspectionCarBase`.
+// Оставлен как алиас, чтобы не менять API list/model.
+export type MechanicInspectionCar = MechanicInspectionCarBase;
 
 export interface MechanicInspectionListItem {
   id: string;

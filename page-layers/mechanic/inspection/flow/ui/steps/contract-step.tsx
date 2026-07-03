@@ -8,7 +8,7 @@ import type {
   InspectionState,
 } from "@/entities/mechanic/inspection/flow";
 import { useSignContract } from "@/features/mechanic/inspection/flow/sign/hooks/use-sign-contract";
-import { ContractViewer } from "@/features/mechanic/inspection/flow/sign/ui/contract-viewer";
+import { ContractViewer } from "@/widgets/mechanic/inspection/flow/contract-viewer";
 import type {
   ContractCarData,
   ContractRenterData,

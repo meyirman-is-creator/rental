@@ -167,6 +167,16 @@
   right: 8px;
 }
 
+/* Ряд с кнопкой «Послушать звук выхлопа» — под .cardBottom, во всю ширину. */
+.cardExhaust {
+  margin-top: 10px;
+  display: flex;
+
+  > * {
+    width: 100%;
+  }
+}
+
 .cardPhotoDots {
   position: absolute;
   bottom: 10px;

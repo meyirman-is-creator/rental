@@ -33,7 +33,9 @@
     "nextPhoto": "Следующее фото",
     "photo": "Фото {number}",
     "notifyMe": "Напомнить, когда освободится",
-    "notifyMeSubscribed": "Уведомим, когда освободится"
+    "notifyMeSubscribed": "Уведомим, когда освободится",
+    "exhaustPlay": "Послушать выхлоп",
+    "exhaustStop": "Остановить"
   },
   "empty": "Ничего не найдено",
   "loadError": "Не удалось загрузить список",

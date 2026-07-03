@@ -1,4 +1,1 @@
-export {
-  MechanicInspectionsFilters,
-  type MechanicInspectionsListFilter,
-} from "./ui/filters";
+export { MechanicInspectionsFilters } from "./ui/filters";

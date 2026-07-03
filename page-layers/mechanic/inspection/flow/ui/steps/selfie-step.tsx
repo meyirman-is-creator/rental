@@ -8,7 +8,7 @@ import type {
   InspectionState,
   PhotoPhase,
 } from "@/entities/mechanic/inspection/flow";
-import { useUploadStep } from "@/features/mechanic/inspection/flow/photos/hooks/use-upload-step";
+import { useUploadStep } from "@/features/mechanic/inspection/flow/upload-photo";
 import {
   StepFooter,
   type StepFooterProgress,

@@ -33,7 +33,9 @@
     "nextPhoto": "Next photo",
     "photo": "Photo {number}",
     "notifyMe": "Notify me when it's free",
-    "notifyMeSubscribed": "We'll notify you when it's free"
+    "notifyMeSubscribed": "We'll notify you when it's free",
+    "exhaustPlay": "Listen to exhaust",
+    "exhaustStop": "Stop"
   },
   "empty": "Nothing found",
   "loadError": "Failed to load list",

@@ -8,6 +8,7 @@ import {
   BookOnMapButton,
   useBookOnMap,
 } from "@/features/client/vehicles/list/book-on-map";
+import { PlayExhaustButton } from "@/features/client/vehicles/list/play-exhaust";
 import { CarListCardStatus } from "./car-list-card-status";
 import styles from "./car-list-card-chauffeur-only.module.scss";
 
@@ -74,6 +75,11 @@ export function CarListCardChauffeurOnly({ car, PhotoSlider }: Props) {
           {t("onlyWithChauffeur")}
         </span>
       </div>
+      {car.audio_url && (
+        <div className={styles.cardExhaust}>
+          <PlayExhaustButton audioUrl={car.audio_url} />
+        </div>
+      )}
 
       <div className={styles.pricingTwoCols}>
         <div className={styles.pricingColumn}>

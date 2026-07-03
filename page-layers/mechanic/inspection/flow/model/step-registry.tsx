@@ -10,8 +10,8 @@ import type { InspectionOverview } from "@/entities/mechanic/inspection/overview
 import type { StepFooterProgress } from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import { ContractStep } from "../ui/steps/contract-step";
 import { SelfieStep } from "../ui/steps/selfie-step";
-import { ExteriorStep } from "../ui/steps/exterior-step";
-import { InteriorStep } from "../ui/steps/interior-step";
+import { ExteriorStep } from "@/widgets/mechanic/inspection/flow/photo-steps/exterior-step";
+import { InteriorStep } from "@/widgets/mechanic/inspection/flow/photo-steps/interior-step";
 import { StartStep } from "../ui/steps/start-step";
 import { GuideStep } from "../ui/steps/guide-step";
 import { CompleteStep } from "../ui/steps/complete-step";

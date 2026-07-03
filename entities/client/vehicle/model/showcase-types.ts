@@ -49,6 +49,12 @@ export interface AppShowcaseCarPublicItem {
    * с токеном — накладывается per-user поверх кэша.
    */
   is_subscribed?: boolean;
+  /**
+   * Звук выхлопа машины (SCRUM-365). Прямой публичный URL на аудио в том же
+   * сторедже, что и фото. `null` — аудио не загружено; кнопку «послушать выхлоп»
+   * скрывать.
+   */
+  audio_url?: string | null;
 }
 
 export interface AppShowcaseCarsPublicResponse {
@@ -95,6 +101,8 @@ export interface ShowcaseCarBase {
   show_on_client_map: boolean;
   /** См. `AppShowcaseCarPublicItem.is_subscribed`. */
   is_subscribed: boolean;
+  /** Звук выхлопа (SCRUM-365). `null` — аудио не загружено, кнопку скрыть. */
+  audio_url: string | null;
 }
 
 export const EMPTY_CHAUFFEUR_INFO: AppShowcaseChauffeurInfo = {

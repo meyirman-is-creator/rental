@@ -2,16 +2,11 @@
 // NextStep — enum-граница: переименование шага на бэке должно ронять
 // сборку фронта (несуществующий ключ STEP_REGISTRY), а не падать в проде.
 
-// Публичный статус осмотра. Бэк (V2) канонизирует все варианты в эти 4
-// значения через `inspection_public_status` (см. azv_motors_backend_v2/
-// app/api_v2/mechanic_inspections/pipeline.py). До v3 бэк отдавал IN_USE из
-// /state и IN_PROGRESS из /overview/list — теперь везде один и тот же
-// статус, фронт может строить роутер прямо по этому полю.
-export type InspectionStatus =
-  | "PENDING"
-  | "IN_USE"
-  | "COMPLETED"
-  | "CANCELLED";
+// Публичный статус осмотра — алиас `InspectionPublicStatus` из shared/types.
+// Модуль flow/ использовал имя `InspectionStatus` исторически (роутер /flow
+// строится прямо по этому полю); физически это тот же union из 4 значений.
+import type { InspectionPublicStatus } from "@/entities/mechanic/inspection/shared/types/common";
+export type InspectionStatus = InspectionPublicStatus;
 
 export type NextStep =
   | "contract.main"
@@ -72,10 +67,8 @@ export interface InspectionState {
   next_step: NextStep | null;
 }
 
-export type ContractType =
-  | "rental_main_contract"
-  | "appendix_7_1"
-  | "appendix_7_2";
+import type { InspectionContractType } from "@/entities/mechanic/inspection/shared/types/contract";
+export type ContractType = InspectionContractType;
 
 export type PhotoPhase = "before" | "after";
 export type PhotoCategory =

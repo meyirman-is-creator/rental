@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { OverviewInspectionPage } from "@/page-layers/mechanic/inspection/overview";
 import { ControlInspectionPage } from "@/page-layers/mechanic/inspection/control";
-import { useInspectionOverview } from "@/page-layers/mechanic/inspection/overview/model/use-inspection-overview";
+import { useInspectionOverview } from "@/features/mechanic/inspection/overview";
 import { OverviewInspectionSkeleton } from "@/widgets/mechanic/inspection/overview";
 import styles from "./inspection-status-router.module.scss";
 

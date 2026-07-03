@@ -61,6 +61,7 @@ export const selectShowcaseVehicles = createSelector(
         show_on_client_map:
           live?.show_on_client_map ?? base.show_on_client_map,
         is_subscribed: base.is_subscribed,
+        audio_url: base.audio_url ?? null,
       });
     }
     return result;

@@ -1,4 +1,5 @@
 export * from "./model/types";
+export * from "./model/step-meta";
 export {
   setInspectionState,
   setInspectionPending,
