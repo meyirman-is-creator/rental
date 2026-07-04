@@ -87,6 +87,22 @@
   width: 100%;
   border: none;
   background: #ffffff;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  color: #191919;
+  // HTML договоров содержит собственные inline-стили (таблицы, отступы,
+  // шрифты). Обрезаем «шапку» документа (<html>/<head>/<body>) через
+  // dangerouslySetInnerHTML — браузер нормализует. Прячем горизонтальный
+  // overflow, чтобы длинные таблицы не выпирали за экран.
+  overflow-x: hidden;
+  word-wrap: break-word;
+
+  img,
+  table {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 .footer {

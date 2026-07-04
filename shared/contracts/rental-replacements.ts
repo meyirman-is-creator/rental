@@ -70,6 +70,9 @@ const RULES: Array<[RegExp, (c: ContractContext) => string]> = [
   [/\$\{user\.first_name\}/g,            (c) => c.renter?.firstName ?? ""],
   [/\$\{user\.last_name\}/g,             (c) => c.renter?.lastName ?? ""],
   [/\$\{full_name\}/g,                   (c) => fullName(c.renter)],
+  // ${renter} встречается в теле rental_main_contract («…и ${renter}…»)
+  // как ФИО арендатора — то же значение, что и ${full_name}.
+  [/\$\{renter\}/g,                      (c) => fullName(c.renter)],
   [/\$\{login\}/g,                       (c) => c.renter?.phoneNumber ?? ""],
   [/\$\{client_id\}/g,                   (c) => c.renter?.id ?? ""],
   [/\$\{digital_signature\}/g,           (c) => c.renter?.digitalSignature ?? ""],
