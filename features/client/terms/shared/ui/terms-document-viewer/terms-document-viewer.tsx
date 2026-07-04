@@ -66,13 +66,14 @@ export function TermsDocumentViewer({
       );
     }
     if (html) {
-      // Iframe полностью изолирует стили и шрифты документа от внешнего приложения.
+      // Раньше был <iframe srcDoc={html}> — в нативном WebView (Android/iOS)
+      // srcdoc с большим HTML договора не рендерился. Прямая вставка
+      // через dangerouslySetInnerHTML работает стабильно (проверено в
+      // azv-webview). Источник — public/docs/html, доверенный.
       return (
-        <iframe
+        <div
           className={styles.docIframe}
-          title={title}
-          srcDoc={html}
-          sandbox="allow-same-origin"
+          dangerouslySetInnerHTML={{ __html: html }}
         />
       );
     }

@@ -47,6 +47,26 @@ function fullName(r: ContractRenterData | null): string {
     .join(" ");
 }
 
+// Перевод строковых значений `CarBodyType` (бэк отдаёт «SEDAN», «SUV»…) в
+// русскоязычные формы для контракта. Совпадает с mapping'ом из
+// azv-webview/RentalContractViewer.translateBodyType. Если тип не в
+// словаре — оставляем исходное значение, чтобы не терять данные.
+const BODY_TYPE_RU: Record<string, string> = {
+  SEDAN: "Седан",
+  SUV: "Внедорожник",
+  CROSSOVER: "Кроссовер",
+  COUPE: "Купе",
+  HATCHBACK: "Хэтчбек",
+  CONVERTIBLE: "Кабриолет",
+  WAGON: "Универсал",
+  MINIBUS: "Микроавтобус",
+  ELECTRIC: "Электромобиль",
+};
+function translateBodyType(v: string | null | undefined): string {
+  if (!v) return "";
+  return BODY_TYPE_RU[v.toUpperCase()] ?? v;
+}
+
 // Имя плейсхолдера → как взять значение из контекста. Шаблоны
 // используют переменное число подчёркиваний между фигурными скобками
 // ({___car_name_____}, {______car_vin_________}), поэтому матчим
@@ -59,7 +79,7 @@ const RULES: Array<[RegExp, (c: ContractContext) => string]> = [
   [/\{_*car_plate_number_*\}/g,          (c) => c.car?.plateNumber ?? ""],
   [/\{_*car_id_*\}/g,                    (c) => c.car?.id ?? ""],
   [/\{_*car_year_*\}/g,                  (c) => (c.car?.year != null ? String(c.car.year) : "")],
-  [/\{_*car_body_type_*\}/g,             (c) => c.car?.bodyType ?? ""],
+  [/\{_*car_body_type_*\}/g,             (c) => translateBodyType(c.car?.bodyType)],
   [/\{_*car_vin_*\}/g,                   (c) => c.car?.vin ?? ""],
   [/\{_*car_color_*\}/g,                 (c) => c.car?.color ?? ""],
   [/\{_*insurance_policy_number_*\}/g,   (c) => c.car?.insurancePolicyNumber ?? ""],

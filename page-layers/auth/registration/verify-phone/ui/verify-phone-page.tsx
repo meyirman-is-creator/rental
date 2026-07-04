@@ -16,11 +16,10 @@ export function VerifyPhonePage() {
   const t = useTranslations("authRegistrationVerify");
   const tCommon = useTranslations("common");
 
+  const phoneNumber = v.displayPhone || "+7 (771) 465 25 16";
   const description = (
     <>
-      {t("descriptionLine1", {
-        phoneNumber: v.displayPhone || "+7 (771) 465 25 16",
-      })}
+      {t("channelHint", { phoneNumber })}
       <br />
       {t("descriptionLine2")}
     </>

@@ -228,6 +228,18 @@
   border: none;
   display: block;
   background: #fff;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px;
+  color: #191919;
+  word-wrap: break-word;
+
+  img,
+  table {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 .footer {

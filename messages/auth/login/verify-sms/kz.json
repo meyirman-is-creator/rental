@@ -1,6 +1,7 @@
 {
   "headline": "СМС коды",
   "descriptionLine1": "Біз {phoneNumber} нөміріне код жібердік",
+  "channelHint": "Кодты WhatsApp немесе SMS арқылы {phoneNumber} нөміріне жібереміз",
   "descriptionLine2": "Кодты ешкімге бермеңіз.",
   "resendPrompt": "Кодты <seconds>{count}</seconds> секундтан кейін қайта жібере аласыз",
   "resendReady": "Кодты қайта жіберу",

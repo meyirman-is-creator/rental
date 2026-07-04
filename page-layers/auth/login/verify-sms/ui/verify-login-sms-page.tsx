@@ -15,9 +15,8 @@ export function VerifyLoginSmsPage() {
   const t = useTranslations("authLoginVerify");
   const tCommon = useTranslations("common");
 
-  const descriptionLine1 = t("descriptionLine1", {
-    phoneNumber: v.displayPhone || "+7 (771) 465 25 16",
-  });
+  const phoneNumber = v.displayPhone || "+7 (771) 465 25 16";
+  const channelHint = t("channelHint", { phoneNumber });
 
   const resendWaitingContent = t.rich("resendPrompt", {
     count: v.resendSeconds,
@@ -41,7 +40,7 @@ export function VerifyLoginSmsPage() {
 
       <VerifyLoginSmsForm
         headline={t("headline")}
-        descriptionLine1={descriptionLine1}
+        channelHint={channelHint}
         descriptionLine2={t("descriptionLine2")}
         changePhoneLabel={t("changePhone")}
         showChangePhoneLink={Boolean(v.displayPhone)}

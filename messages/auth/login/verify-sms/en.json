@@ -1,6 +1,7 @@
 {
   "headline": "SMS code",
   "descriptionLine1": "We sent a code to {phoneNumber}",
+  "channelHint": "We'll send the code via WhatsApp or SMS to {phoneNumber}",
   "descriptionLine2": "Do not share the code with anyone.",
   "resendPrompt": "You can resend the code in <seconds>{count}</seconds> seconds",
   "resendReady": "Resend code",

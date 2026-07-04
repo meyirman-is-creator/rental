@@ -5,7 +5,8 @@ import styles from "./verify-login-sms-form.module.scss";
 
 export interface VerifyLoginSmsFormProps {
   headline: string;
-  descriptionLine1: string;
+  /** Подсказка о канале доставки кода — WhatsApp / SMS с номером телефона. */
+  channelHint?: string;
   descriptionLine2: string;
   changePhoneLabel: string;
   showChangePhoneLink: boolean;
@@ -32,7 +33,7 @@ export interface VerifyLoginSmsFormProps {
 
 export function VerifyLoginSmsForm({
   headline,
-  descriptionLine1,
+  channelHint,
   descriptionLine2,
   changePhoneLabel,
   showChangePhoneLink,
@@ -57,7 +58,9 @@ export function VerifyLoginSmsForm({
     <form className={styles.content} onSubmit={onSubmit}>
       <h1 className={styles.headline}>{headline}</h1>
       <div className={styles.description}>
-        <p className={styles.descriptionMain}>{descriptionLine1}</p>
+        {channelHint && (
+          <p className={styles.descriptionMain}>{channelHint}</p>
+        )}
         {showChangePhoneLink && (
           <p className={styles.descriptionChange}>
             <Link href={changePhoneHref} className={styles.changePhoneLink}>
