@@ -14,13 +14,6 @@
   position: relative;
 }
 
-/* Когда app-header спрятан (fleet-list, inspection flow и т.п.) — контент
-   упирается в системную панель iPhone. Кроме карты, где UI сам держит
-   safe-area через оверлеи. */
-.contentSafeTop {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
 .appHeader {
   display: grid;
   grid-template-columns: 44px 1fr auto;

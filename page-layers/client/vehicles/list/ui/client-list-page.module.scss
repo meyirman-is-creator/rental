@@ -6,6 +6,7 @@
   background: var(--bg);
   color: var(--text-1);
   overflow: hidden;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 /* ─── Toolbar (search + filters + count) ───────────────── */

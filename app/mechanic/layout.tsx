@@ -50,7 +50,6 @@ function MechanicAppHeaderBar() {
 function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
   const [supportOpen, setSupportOpen] = useState(false);
   const pathname = usePathname();
-  const { hidden: headerHiddenByPage } = useMechanicAppHeader();
   const headerDisabled =
     HEADER_DISABLED_PATHS.has(pathname ?? "") ||
     HEADER_DISABLED_PREFIXES.some((p) => (pathname ?? "").startsWith(p));
@@ -66,12 +65,6 @@ function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
   const isMechanicMapActive = pathname === "/mechanic/vehicles/map";
   const pull = usePullToRefresh({ enabled: !isMechanicMapActive });
 
-  // На страницах без app-header (fleet-list через setHeader hidden,
-  // inspection flow через префикс) контент упирается в system UI
-  // iPhone — добавляем safe-area top. На карте отступ не нужен.
-  const headerAbsent = headerDisabled || headerHiddenByPage;
-  const contentNeedsSafeAreaTop = headerAbsent && !isMechanicMapActive;
-
   return (
     <div className={styles.layout}>
       <PullToRefreshIndicator
@@ -80,13 +73,7 @@ function MechanicLayoutInner({ children }: { children: React.ReactNode }) {
         progress={pull.progress}
       />
       {headerDisabled ? null : <MechanicAppHeaderBar />}
-      <main
-        className={`${styles.content}${
-          contentNeedsSafeAreaTop ? ` ${styles.contentSafeTop}` : ""
-        }`}
-      >
-        {children}
-      </main>
+      <main className={styles.content}>{children}</main>
       {bottomNavDisabled ? null : (
         <MechanicBottomNav onSupportClick={() => setSupportOpen(true)} />
       )}

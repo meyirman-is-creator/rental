@@ -4,7 +4,7 @@
 // удобен, и pill-форма с накладным бейджем-счётчиком.
 .trigger {
   position: fixed;
-  top: max(14px, env(safe-area-inset-top, 0px));
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
   right: max(14px, env(safe-area-inset-right, 0px));
   z-index: 50;
   display: inline-flex;
