@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import {
   ProgressHeader,
   type ProgressHeaderStep,
-} from "@/widgets/client/rent/flow/progress-header";
+} from "@/widgets/client/rent/shared/progress-header";
 import styles from "./step-footer.module.scss";
 
 export interface StepFooterProgress {

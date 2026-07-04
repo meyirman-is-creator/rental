@@ -1,9 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Clock3, AlertCircle, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
+import {
+  DEFAULT_PAID_RATE,
+  FREE_WAITING_MINUTES,
+  computeTopup,
+} from "@/entities/client/rent/shared/money";
+import { useClock } from "@/shared/lib/time";
 import styles from "./car-info-header.module.scss";
 
 interface Props {
@@ -16,10 +22,6 @@ interface Props {
   waitingPricePerMinute?: number;
   walletBalance?: number | null;
 }
-
-const FREE_WAITING_MINUTES = 15;
-const DEFAULT_PAID_RATE = 100;
-const TOPUP_BUFFER_MINUTES = 3;
 
 export function CarInfoHeader({
   name,
@@ -89,13 +91,8 @@ function WaitingTimer({
   walletBalance: number | null;
 }) {
   const t = useTranslations("clientRentOverview");
-  const [, setTick] = useState(0);
+  useClock();
   const [fallbackStart] = useState(() => Date.now());
-
-  useEffect(() => {
-    const id = setInterval(() => setTick((x) => x + 1), 1000);
-    return () => clearInterval(id);
-  }, []);
 
   const parsed = startedAt ? new Date(startedAt).getTime() : NaN;
   const startedMs = Number.isFinite(parsed) ? parsed : fallbackStart;
@@ -126,9 +123,7 @@ function WaitingTimer({
   const balance = walletBalance ?? 0;
   const netBalance = balance - accruedFee;
   const inDebt = netBalance < 0;
-  const topupAmount = inDebt
-    ? Math.abs(netBalance) + TOPUP_BUFFER_MINUTES * ratePerMinute
-    : 0;
+  const topupAmount = inDebt ? computeTopup(Math.abs(netBalance), ratePerMinute) : 0;
 
   return (
     <div className={`${styles.waiting} ${styles.waitingPaid}`}>

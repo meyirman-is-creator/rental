@@ -8,7 +8,7 @@ import { ContractViewer } from "@/widgets/mechanic/inspection/flow/contract-view
 import type {
   ContractCarData,
   ContractRenterData,
-} from "@/features/mechanic/inspection/flow/sign/lib";
+} from "@/shared/contracts";
 import styles from "./route-sheet.module.scss";
 
 interface Props {

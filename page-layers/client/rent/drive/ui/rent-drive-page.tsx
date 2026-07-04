@@ -6,6 +6,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
 import type { RentalNextStep } from "@/entities/client/rent/flow";
+import { AFTER_PHASE_STEPS } from "@/entities/client/rent/flow";
 import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
 import { useStartReturn } from "@/features/client/rent/drive/start-return/hooks/use-start-return";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
@@ -14,27 +15,13 @@ import { ExtendSheet } from "@/widgets/client/rent/drive/extend-sheet/ui/extend-
 import { KeyRemoteCard } from "@/widgets/client/rent/drive/key-remote-card/ui/key-remote-card";
 import { RouteSheet } from "@/widgets/client/rent/drive/route-sheet/ui/route-sheet";
 import { RentTimerCard } from "@/widgets/client/rent/drive/rent-timer";
-import { ProgressHeader } from "@/widgets/client/rent/drive/progress-header";
+import { ProgressHeader } from "@/widgets/client/rent/shared/progress-header";
 import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
 import styles from "./rent-drive-page.module.scss";
 
 interface Props {
   rentalId: string;
 }
-
-// Дефолтный порядок after-фазы для ProgressHeader, пока не пришёл
-// серверный `after_phase_steps` (он уже учитывает 10-мин окно для
-// `settle_debt`). Дублируется из rent/flow/model/step-meta намеренно —
-// сосед-страницу не реюзим, чтобы не плодить кросс-импорт page-layers.
-const AFTER_PHASE_STEPS: RentalNextStep[] = [
-  "photos.after.selfie",
-  "photos.after.interior",
-  "guide.read",
-  "photos.after.exterior",
-  "contract.return",
-  "complete",
-  "settle_debt",
-];
 
 export function RentDrivePage({ rentalId }: Props) {
   const router = useRouter();
@@ -261,7 +248,7 @@ export function RentDrivePage({ rentalId }: Props) {
 
         <div className={styles.footerInner}>
           {returnAlreadyStarted ? (
-            <ProgressHeader steps={afterSteps} currentIndex={currentIndex} />
+            <ProgressHeader steps={afterSteps} currentIndex={currentIndex} compact />
           ) : (
             <RentTimerCard
               startedAt={started_at}

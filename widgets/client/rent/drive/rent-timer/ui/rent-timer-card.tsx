@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Clock3 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { RentalType } from "@/entities/client/rent/flow";
+import { minutesAccrued } from "@/entities/client/rent/shared/money";
+import { formatTenge, useClock } from "@/shared/lib/time";
 import styles from "./rent-timer-card.module.scss";
 
 interface Props {
@@ -28,14 +30,8 @@ export function RentTimerCard({
   onExtend,
 }: Props) {
   const t = useTranslations("clientRentDrive.rentTimer");
-  const [, setTick] = useState(0);
+  useClock();
   const [units, setUnits] = useState<UnitsMode>("compact");
-
-  useEffect(() => {
-    if (!startedAt) return;
-    const id = setInterval(() => setTick((x) => x + 1), 1000);
-    return () => clearInterval(id);
-  }, [startedAt]);
 
   if (!startedAt) return null;
 
@@ -324,15 +320,6 @@ function DaysVariant({
       ) : null}
     </button>
   );
-}
-
-function minutesAccrued(totalSeconds: number): number {
-  return Math.ceil(Math.max(0, totalSeconds) / 60);
-}
-
-function formatTenge(value: number): string {
-  const safe = Math.max(0, Math.round(value));
-  return `${safe}₸`;
 }
 
 function formatMmSs(totalSeconds: number): string {

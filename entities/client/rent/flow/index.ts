@@ -21,6 +21,18 @@ export {
 } from "./model/rent.slice";
 
 export {
+  useRentMutation,
+  type RentMutationOptions,
+  type RentMutationResult,
+} from "./model/mutation";
+
+export {
+  parseRentError,
+  type RentError,
+  type RentErrorCode,
+} from "./model/errors";
+
+export {
   selectRentState,
   selectRentPending,
   selectRentError,
@@ -40,3 +52,14 @@ export {
   v2Url,
   v2Base,
 } from "./api";
+
+export {
+  STEP_ORDER,
+  BEFORE_PHASE_STEPS,
+  AFTER_PHASE_STEPS,
+  BEFORE_STEPS,
+  stepIndex,
+  getPhaseSteps,
+  stepHeaderKeys,
+  stepProgress,
+} from "./model/step-meta";
