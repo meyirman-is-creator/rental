@@ -134,11 +134,14 @@ export function ContractViewer({
           ) : loadError ? (
             <div className={styles.err}>{loadError}</div>
           ) : (
-            <iframe
+            // Раньше был <iframe srcDoc={html}> — в нативном WebView
+            // (Android/iOS) srcdoc с большим HTML договора не рендерится.
+            // Прямая вставка через dangerouslySetInnerHTML работает
+            // стабильно (паттерн из azv-webview). HTML собирается из
+            // public/ + applyContractReplacements — источник доверенный.
+            <div
               className={styles.frame}
-              title={title}
-              sandbox=""
-              srcDoc={html ?? ""}
+              dangerouslySetInnerHTML={{ __html: html ?? "" }}
             />
           )}
         </div>

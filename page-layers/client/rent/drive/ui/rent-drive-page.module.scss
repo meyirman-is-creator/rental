@@ -13,6 +13,9 @@
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 14px 14px 130px;
+  // Safe-area сверху: во время активной аренды (страница с пультом
+  // ключа) app-header скрыт, контент упирается в статус-бар iPhone.
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
   display: flex;
   flex-direction: column;
   gap: 12px;
