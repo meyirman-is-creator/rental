@@ -12,7 +12,7 @@ import { ContractViewer } from "@/widgets/mechanic/inspection/flow/contract-view
 import type {
   ContractCarData,
   ContractRenterData,
-} from "@/features/mechanic/inspection/flow/sign/lib";
+} from "@/shared/contracts";
 import {
   StepFooter,
   type StepFooterProgress,

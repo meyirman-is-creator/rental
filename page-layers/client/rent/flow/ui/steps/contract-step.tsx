@@ -8,11 +8,11 @@ import { selectUser } from "@/entities/auth/session";
 import type { ContractType } from "@/entities/client/rent/flow";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
 import { useSignRentContract } from "@/features/client/rent/flow/sign/use-sign-contract";
-import { ContractViewer } from "@/features/client/rent/flow/sign/ui";
+import { ContractViewer } from "@/features/client/rent/shared/contract-viewer";
 import type {
   ContractCarData,
   ContractRenterData,
-} from "@/features/client/rent/flow/sign/lib";
+} from "@/shared/contracts";
 import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
 import styles from "./contract-step.module.scss";
@@ -113,6 +113,7 @@ export function ContractStep({
         car={car}
         renter={renter}
         rentalId={rentalId}
+        i18nNamespace="clientRentFlow.contract.viewer"
       />
     </div>
   );

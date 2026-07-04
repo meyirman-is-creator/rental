@@ -9,7 +9,7 @@ import {
   todayKzDate,
   type ContractCarData,
   type ContractRenterData,
-} from "@/features/mechanic/inspection/flow/sign/lib";
+} from "@/shared/contracts";
 import styles from "./contract-viewer.module.scss";
 
 export interface ContractViewerProps {

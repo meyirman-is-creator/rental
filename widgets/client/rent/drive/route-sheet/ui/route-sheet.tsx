@@ -7,11 +7,11 @@ import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
 import type { RentRoute } from "@/entities/client/rent/drive";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
-import { ContractViewer } from "@/features/client/rent/drive/sign/ui";
+import { ContractViewer } from "@/features/client/rent/shared/contract-viewer";
 import type {
   ContractCarData,
   ContractRenterData,
-} from "@/features/client/rent/drive/sign/lib";
+} from "@/shared/contracts";
 import styles from "./route-sheet.module.scss";
 
 interface Props {
@@ -93,6 +93,7 @@ export function RouteSheet({ route, rentalId, signedReturnAct = false }: Props) 
         car={car}
         renter={renter}
         rentalId={rentalId}
+        i18nNamespace="clientRentDrive.contract.viewer"
       />
     </section>
   );

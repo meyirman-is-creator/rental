@@ -1,9 +1,4 @@
 export {
-  ProgressHeader,
-  type ProgressHeaderStep,
-  type ProgressHeaderProps,
-} from "./progress-header";
-export {
   StepFooter,
   type StepFooterProgress,
   type StepFooterProps,

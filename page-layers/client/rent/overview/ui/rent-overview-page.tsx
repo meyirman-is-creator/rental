@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { RentalNextStep } from "@/entities/client/rent/flow";
+import { getPhaseSteps } from "@/entities/client/rent/flow";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
 import { useCancelRent } from "@/features/client/rent/overview/cancel/hooks/use-cancel";
 import {
@@ -15,7 +16,6 @@ import {
   TariffInfoCard,
   TwoGisLink,
 } from "@/widgets/client/rent/overview";
-import { getPhaseSteps } from "@/page-layers/client/rent/flow/model/step-meta";
 import styles from "./rent-overview-page.module.scss";
 
 interface Props {

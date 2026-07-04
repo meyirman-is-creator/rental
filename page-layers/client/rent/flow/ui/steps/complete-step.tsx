@@ -5,18 +5,20 @@ import { useDispatch } from "react-redux";
 import { Car, MessageSquare, Smartphone, Star } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { getRentState, setRentState } from "@/entities/client/rent/flow";
+import {
+  getRentState,
+  parseRentError,
+  setRentState,
+} from "@/entities/client/rent/flow";
 import { useCompleteRent } from "@/features/client/rent/flow/complete/use-complete";
 import { useSendRentCommand } from "@/features/client/rent/flow/command/hooks/use-send-rent-command";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
-import { useSubmitAppFeedback } from "@/features/client/app-feedback";
+import { useSubmitAppFeedback } from "@/features/client/rent/drive/app-feedback";
 import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
 import { LockStatusBar } from "@/widgets/client/rent/flow/lock-status-bar";
 import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
 import styles from "./complete-step.module.scss";
-
-const DEBT_ERROR_MARKER = "negative_balance_at_complete";
 
 export function CompleteStep({ state, rentalId, progress }: StepProps) {
   const t = useTranslations("clientRentFlow");
@@ -97,11 +99,8 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
     ]);
 
     if (tripResult.status === "rejected") {
-      const msg =
-        tripResult.reason instanceof Error
-          ? tripResult.reason.message
-          : String(tripResult.reason);
-      if (msg.includes(DEBT_ERROR_MARKER)) {
+      const parsed = parseRentError(tripResult.reason);
+      if (parsed.code === "negative_balance_at_complete") {
         // Блокируем «Завершить» сразу, чтобы юзер не спамил 409 в цикле.
         setDebtRedirect(true);
         // Форс-рефетч state — бэк ДОЛЖЕН вернуть next_step="settle_debt"

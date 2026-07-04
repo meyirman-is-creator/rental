@@ -4,17 +4,15 @@ import { useEffect, useState } from "react";
 import { Loader2, RotateCw, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
+import {
+  TOPUP_BUFFER_MINUTES,
+  computeTopup,
+} from "@/entities/client/rent/shared/money";
+import { formatTengeAmount as formatMoney } from "@/shared/lib/time";
 import { useSettleDebt } from "@/features/client/rent/flow/settle/use-settle-debt";
 import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
 import styles from "./settle-debt-step.module.scss";
-
-const DEBT_BUFFER_MINUTES = 3;
-
-// Тенге без копеек и без разрядных пробелов — сплошным числом.
-function formatMoney(value: number): string {
-  return String(Math.round(value));
-}
 
 export function SettleDebtStep({
   state,
@@ -50,7 +48,7 @@ export function SettleDebtStep({
     money.effective_balance < 0
       ? Math.abs(money.effective_balance)
       : Math.max(0, money.shortfall);
-  const topupAmount = debtAbs + DEBT_BUFFER_MINUTES * ratePerMinute;
+  const topupAmount = computeTopup(debtAbs, ratePerMinute);
   const hasDebt = money.effective_balance < 0 || money.shortfall > 0;
 
   const onRefresh = async () => {
@@ -161,7 +159,7 @@ export function SettleDebtStep({
           <p className={styles.note}>
             {t("settleDebt.note", {
               shortfall: formatMoney(debtAbs),
-              minutes: String(DEBT_BUFFER_MINUTES),
+              minutes: String(TOPUP_BUFFER_MINUTES),
               rate: formatMoney(ratePerMinute),
             })}
           </p>

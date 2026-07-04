@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
-import { getPhaseSteps, stepHeaderKeys } from "../model/step-meta";
+import { getPhaseSteps, stepHeaderKeys } from "@/entities/client/rent/flow";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
 import { useStepperPosition } from "../model/use-stepper-position";
 import styles from "./rent-flow.module.scss";
