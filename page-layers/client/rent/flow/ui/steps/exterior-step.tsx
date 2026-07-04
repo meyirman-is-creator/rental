@@ -47,6 +47,9 @@ export function ExteriorStep({
   const tDamages = useTranslations("clientRentFlow.photo.damages");
 
   const title = t(`photo.${phase}.exterior.title`);
+  // Развёрнутый заголовок для нативной камеры — в шапке экрана
+  // остаётся короткий `title`.
+  const cameraTitle = t(`photo.${phase}.exterior.captureLabel`);
 
   const slotLabel = useCallback(
     (key: string) => tPhoto(`exterior.slots.${key}` as const),
@@ -71,7 +74,7 @@ export function ExteriorStep({
     damageLimit: DAMAGE_LIMIT,
     urlSegmentBase: "car",
     urlSegmentDamage: "damage_exterior",
-    photoTitle: title,
+    photoTitle: cameraTitle,
     damagePhotoTitle: tDamages("captureTitle"),
     slotLabel,
     fallbackSlotLabel: tPhoto("exterior.slots.front"),

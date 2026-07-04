@@ -38,6 +38,9 @@ export function SelfieStep({
   const ok = entry?.ok ?? false;
 
   const photoTitle = t(`photo.${phase}.selfie.title`);
+  // Инструкция на нативной камере — развёрнутая версия из captureLabel
+  // (в шапке экрана остаётся короткий title).
+  const cameraTitle = t(`photo.${phase}.selfie.captureLabel`);
 
   const {
     captureAndUpload,
@@ -50,7 +53,7 @@ export function SelfieStep({
   } = useSelfieUpload({
     rentalId,
     phase,
-    photoTitle,
+    photoTitle: cameraTitle,
     onUploadDone,
   });
 

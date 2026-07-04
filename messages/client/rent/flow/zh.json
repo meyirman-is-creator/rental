@@ -45,24 +45,48 @@
   },
   "photo": {
     "before": {
-      "selfie": { "title": "自拍", "desc": "请拿驾照自拍。" },
-      "exterior": { "title": "车身", "desc": "拍摄车身六个角度。" },
-      "interior": { "title": "内饰", "desc": "拍摄四个座位。" }
+      "selfie": {
+        "title": "自拍",
+        "desc": "以租用的车为背景自拍。",
+        "captureLabel": "与车合影"
+      },
+      "exterior": {
+        "title": "车身",
+        "desc": "拍摄车身六个角度。",
+        "captureLabel": "车身照片"
+      },
+      "interior": {
+        "title": "内饰",
+        "desc": "拍摄四个座位。",
+        "captureLabel": "车内照片"
+      }
     },
     "after": {
-      "selfie": { "title": "最后自拍", "desc": "结束行程后自拍。" },
-      "exterior": { "title": "结束车身", "desc": "再次拍摄车身角度。" },
-      "interior": { "title": "结束内饰", "desc": "再次拍摄座位。" }
+      "selfie": {
+        "title": "最后自拍",
+        "desc": "结束行程后以车为背景自拍。",
+        "captureLabel": "行程结束后的自拍"
+      },
+      "exterior": {
+        "title": "结束车身",
+        "desc": "再次拍摄车身角度。",
+        "captureLabel": "行程后的车身照片"
+      },
+      "interior": {
+        "title": "结束内饰",
+        "desc": "再次拍摄座位。",
+        "captureLabel": "行程后的车内照片"
+      }
     },
     "capture": "拍照",
     "retake": "重拍",
     "uploading": "上传中…",
     "next": "下一步",
-    "selfieTip": "请手持驾照自拍。面部与证件必须清晰可见。",
+    "selfieTip": "以租用的车为背景自拍。面部必须清晰可见。",
     "reshootSelfie": "重拍自拍",
-    "reviewSelfieHint": "请确保面部与驾照清晰可见。",
+    "reviewSelfieHint": "请确保面部清晰可见。",
     "alreadyUploaded": "自拍已上传",
-    "stencilInstruction": "将面部和证件对准取景框",
+    "stencilInstruction": "将面部对准取景框",
     "placeholder": "照片将通过原生相机或相册上传。",
     "exterior": {
       "slots": {

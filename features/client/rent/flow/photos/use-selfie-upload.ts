@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useDispatch } from "react-redux";
 import { NativeCamera } from "@/shared/utils/native-camera";
-import { SELFIE_WITH_DOCUMENT_STENCIL } from "@/shared/constants/camera-stencils";
+import { SELFIE_STENCIL } from "@/shared/constants/camera-stencils";
 import type { StencilConfig } from "@/shared/types/stencil";
 import {
   uploadRentPhotos,
@@ -91,7 +91,7 @@ export function useSelfieUpload(args: {
   );
 
   const captureAndUpload = useCallback(async () => {
-    const stencil = SELFIE_WITH_DOCUMENT_STENCIL;
+    const stencil = SELFIE_STENCIL;
     const prefix = `${args.phase}_selfie`;
 
     if (!NativeCamera.isAvailable()) {
@@ -122,7 +122,7 @@ export function useSelfieUpload(args: {
   }, [args.phase, args.photoTitle, clearStencilSoon, sendFiles]);
 
   const reshootSelfie = useCallback(async () => {
-    const stencil = SELFIE_WITH_DOCUMENT_STENCIL;
+    const stencil = SELFIE_STENCIL;
     const prefix = `${args.phase}_selfie`;
 
     if (!NativeCamera.isAvailable()) {

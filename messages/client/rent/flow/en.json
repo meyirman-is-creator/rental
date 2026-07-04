@@ -45,24 +45,48 @@
   },
   "photo": {
     "before": {
-      "selfie": { "title": "Selfie", "desc": "Take a selfie with your driver license." },
-      "exterior": { "title": "Exterior", "desc": "Capture 6 angles of the car body." },
-      "interior": { "title": "Interior", "desc": "Capture 4 seats." }
+      "selfie": {
+        "title": "Selfie",
+        "desc": "Take a selfie with the rented car in the background.",
+        "captureLabel": "Selfie with the car"
+      },
+      "exterior": {
+        "title": "Exterior",
+        "desc": "Capture 6 angles of the car body.",
+        "captureLabel": "Car exterior photo"
+      },
+      "interior": {
+        "title": "Interior",
+        "desc": "Capture 4 seats.",
+        "captureLabel": "Car interior photo"
+      }
     },
     "after": {
-      "selfie": { "title": "Final selfie", "desc": "Take a selfie after the trip." },
-      "exterior": { "title": "Exterior after", "desc": "Capture exterior angles again." },
-      "interior": { "title": "Interior after", "desc": "Capture seats again." }
+      "selfie": {
+        "title": "Final selfie",
+        "desc": "Take a selfie with the car after the trip.",
+        "captureLabel": "Selfie after the trip"
+      },
+      "exterior": {
+        "title": "Exterior after",
+        "desc": "Capture exterior angles again.",
+        "captureLabel": "Exterior photo after the trip"
+      },
+      "interior": {
+        "title": "Interior after",
+        "desc": "Capture seats again.",
+        "captureLabel": "Interior photo after the trip"
+      }
     },
     "capture": "Take photo",
     "retake": "Retake",
     "uploading": "Uploading…",
     "next": "Next",
-    "selfieTip": "Take a selfie holding your driver's license. Both face and document must be clearly visible.",
+    "selfieTip": "Take a selfie with the rented car in the background. Your face must be clearly visible.",
     "reshootSelfie": "Retake selfie",
-    "reviewSelfieHint": "Make sure your face and the driver's license are sharp.",
+    "reviewSelfieHint": "Make sure your face is sharp.",
     "alreadyUploaded": "Selfie uploaded",
-    "stencilInstruction": "Align face and document with the frame",
+    "stencilInstruction": "Align your face with the frame",
     "placeholder": "Photos will be taken via native camera or gallery.",
     "exterior": {
       "slots": {

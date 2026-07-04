@@ -17,7 +17,6 @@ import { getRedirectAfterLogin } from "@/entities/auth/registration";
 import { useAppDispatch } from "@/shared/lib/hooks";
 import { fetchMe } from "@/entities/auth/session";
 import { formatPhoneForDisplay, parsePhoneFromSearch } from "../lib/phone-display";
-import { tryGetGeoForVerify } from "@/entities/auth/session";
 
 const CODE_LENGTH = 4;
 const RESEND_COOLDOWN_SEC = 300;
@@ -98,8 +97,9 @@ export function useVerifyPhone() {
       setError(null);
 
       try {
-        const geo = await tryGetGeoForVerify();
-        await verifyCode(phone, codeString, geo);
+        // Не запрашиваем геолокацию на регистрации: бэк принимает
+        // verify_code без координат (см. entities/auth/session/api/verify-code.ts:15).
+        await verifyCode(phone, codeString);
         dispatch(fetchMe());
 
         const me = await getMe();

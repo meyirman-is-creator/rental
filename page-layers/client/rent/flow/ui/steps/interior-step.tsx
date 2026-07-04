@@ -45,6 +45,9 @@ export function InteriorStep({
   const tDamages = useTranslations("clientRentFlow.photo.damagesInterior");
 
   const title = t(`photo.${phase}.interior.title`);
+  // Развёрнутый заголовок для нативной камеры — в шапке экрана
+  // остаётся короткий `title`.
+  const cameraTitle = t(`photo.${phase}.interior.captureLabel`);
 
   const slotLabel = useCallback(
     (key: string) => tPhoto(`interior.slots.${key}` as const),
@@ -69,7 +72,7 @@ export function InteriorStep({
     damageLimit: DAMAGE_LIMIT,
     urlSegmentBase: "interior",
     urlSegmentDamage: "damage_interior",
-    photoTitle: title,
+    photoTitle: cameraTitle,
     damagePhotoTitle: tDamages("captureTitle"),
     slotLabel,
     fallbackSlotLabel: tPhoto("interior.slots.seat-front-left"),
