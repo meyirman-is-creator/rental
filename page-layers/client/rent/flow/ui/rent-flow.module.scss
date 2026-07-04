@@ -8,6 +8,11 @@
   height: 100dvh;
   background: var(--bg);
   color: var(--text-1);
+  // Safe-area держим на уровне корня, а не .head. Иначе на iOS при
+  // открытии/закрытии модалки (`.backdrop` с fixed inset:0) браузер
+  // пересчитывает env(safe-area-inset-top) и padding у .head «уходит».
+  padding-top: env(safe-area-inset-top, 0px);
+  box-sizing: border-box;
 }
 
 // Шапка: «Назад» + title/desc текущего шага (если есть).
@@ -18,7 +23,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: max(12px, env(safe-area-inset-top)) 20px 12px;
+  padding: 12px 20px;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
   z-index: 30;

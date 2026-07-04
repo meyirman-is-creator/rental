@@ -35,6 +35,9 @@
   // сверху) + MechanicBottomNav + safe-area. Поднимали со 170, потому
   // что в футер добавилась шапка прогресса.
   padding: 16px 16px 150px;
+  // Safe-area сверху: во время активного осмотра (страница с пультом
+  // ключа) app-header скрыт, контент упирается в статус-бар iPhone.
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
 }
 
 

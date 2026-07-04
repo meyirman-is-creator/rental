@@ -6,6 +6,9 @@
   background: var(--bg);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  // Safe-area сверху: на fleet-list app-header скрыт (setHeader hidden),
+  // контент упирается в статус-бар iPhone.
+  padding-top: env(safe-area-inset-top, 0px);
 
   &::-webkit-scrollbar {
     display: none;
