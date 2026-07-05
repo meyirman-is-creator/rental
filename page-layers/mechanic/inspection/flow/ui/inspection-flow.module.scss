@@ -9,10 +9,13 @@
   height: 100dvh;
   background: var(--bg);
   color: var(--text-1);
-  // Safe-area держим на уровне корня, а не .head. Иначе на iOS при
-  // открытии/закрытии модалки (`.backdrop` с fixed inset:0) браузер
-  // пересчитывает env(safe-area-inset-top) и padding у .head «уходит».
-  padding-top: env(safe-area-inset-top, 0px);
+  // Safe-area на уровне корня, а не .head. Плюс — берём ЗАМОРОЖЕННОЕ
+  // значение из CSS-переменной (см. `useSafeAreaFreeze` в Providers).
+  // На iOS Safari/WKWebView после закрытия full-screen модалки
+  // (`.backdrop { position: fixed; inset: 0 }`) env(safe-area-inset-top)
+  // может «залипнуть» на 0 до reload — из-за этого шапка теряет
+  // верхний отступ и лезет под notch. Заморозка обходит баг.
+  padding-top: var(--safe-area-top-frozen, env(safe-area-inset-top, 0px));
   box-sizing: border-box;
 }
 
