@@ -17,6 +17,9 @@ type Props = {
   expanded: boolean;
   onExpandToggle: () => void;
   onClose: () => void;
+  /** Показать баннер «Ваша аренда» на карточке. Флаг ставит page-layer,
+   *  сверяя `car.plate_number` с `user.activeRental.carPlateNumber`. */
+  isMyRental?: boolean;
 };
 
 export function ClientVehicleDetailSheet({
@@ -24,6 +27,7 @@ export function ClientVehicleDetailSheet({
   expanded,
   onExpandToggle,
   onClose,
+  isMyRental = false,
 }: Props) {
   const t = useTranslations("clientMap.sheet");
   const sheetRef = useRef<HTMLDivElement>(null);
@@ -105,7 +109,12 @@ export function ClientVehicleDetailSheet({
         </button>
       </div>
 
-      <ClientVehicleDetail car={car} layout="sheet" expanded={expanded} />
+      <ClientVehicleDetail
+        car={car}
+        layout="sheet"
+        expanded={expanded}
+        isMyRental={isMyRental}
+      />
     </div>
   );
 }

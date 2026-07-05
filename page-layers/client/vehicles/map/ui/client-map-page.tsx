@@ -20,6 +20,7 @@ import {
   useShowcaseWithPositions,
   carStatusBucket,
 } from "@/entities/client/vehicle";
+import { selectUser } from "@/entities/auth/session";
 import { useSelectVehicleOnMap } from "@/features/client/vehicles/map/select-on-map";
 import type { ClientMapViewState } from "@/features/client/map/lib/map-view-state";
 import { Plus, Minus, LocateFixed, RefreshCw, Info, X } from "lucide-react";
@@ -108,16 +109,31 @@ export function ClientMapPage() {
   }, []);
 
   const vehicles = useAppSelector(selectShowcaseVehicles);
+  // Активная аренда клиента — приходит в /me как активный `active_rental`.
+  // Бэк уже сжимает витрину и WS до одной машины, но фронт-фильтр по-прежнему
+  // рубит «не FREE», и своя арендованная машина (обычно RESERVED / IN_USE)
+  // просто не попадает в `validCars`. Пропускаем её мимо фильтра.
+  const user = useAppSelector(selectUser);
+  const activeRental = user?.activeRental ?? null;
+  const myRentalPlate = activeRental?.carPlateNumber ?? null;
   const validCars = useMemo(
     () =>
-      vehicles.filter(
-        (c) =>
-          c.latitude != null &&
-          c.longitude != null &&
-          carStatusBucket(c.status) === "free" &&
-          c.show_on_client_map !== false,
-      ),
-    [vehicles],
+      vehicles.filter((c) => {
+        if (c.latitude == null || c.longitude == null) return false;
+        if (c.show_on_client_map === false) return false;
+        const isMine =
+          myRentalPlate != null && c.plate_number === myRentalPlate;
+        if (isMine) return true;
+        return carStatusBucket(c.status) === "free";
+      }),
+    [vehicles, myRentalPlate],
+  );
+  const myRentalCar = useMemo(
+    () =>
+      myRentalPlate
+        ? vehicles.find((c) => c.plate_number === myRentalPlate) ?? null
+        : null,
+    [vehicles, myRentalPlate],
   );
 
   const [viewState, setViewState] = useState<ClientMapViewState>(INITIAL_VIEW);
@@ -182,6 +198,18 @@ export function ClientMapPage() {
   useEffect(() => {
     if (!selectedCar) setSheetExpanded(false);
   }, [selectedCar]);
+
+  // Автоселект своей арендованной машины: как только она подгружена и юзер
+  // ничего сам не выбрал — открываем bottom-sheet на ней. Один раз за сессию
+  // (пока не сменит выбор руками).
+  const autoSelectedRef = React.useRef<string | null>(null);
+  useEffect(() => {
+    if (!myRentalCar) return;
+    if (autoSelectedRef.current === myRentalCar.id) return;
+    if (selectedCar && selectedCar.id !== myRentalCar.id) return;
+    autoSelectedRef.current = myRentalCar.id;
+    dispatch(setSelectedCar(myRentalCar));
+  }, [myRentalCar, selectedCar, dispatch]);
 
   useEffect(() => {
     const lat = selectedCar?.latitude;
@@ -357,6 +385,9 @@ export function ClientMapPage() {
           onClose={handleCloseSheet}
           expanded={sheetExpanded}
           onExpandToggle={handleExpandToggle}
+          isMyRental={
+            myRentalPlate != null && selectedCar.plate_number === myRentalPlate
+          }
         />
       )}
     </div>

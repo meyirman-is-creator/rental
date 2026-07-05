@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import type { Car } from "@/entities/client/vehicle";
 import { cn } from "@/shared/lib/utils";
 import {
@@ -24,6 +25,8 @@ type Props = {
   initialView?: DriverView | null;
   onDriverViewChange?: (view: DriverView) => void;
   expanded?: boolean;
+  /** Отметить карточку как «Ваша аренда» — баннер над фотографиями. */
+  isMyRental?: boolean;
 };
 
 export function ClientVehicleDetail({
@@ -33,7 +36,9 @@ export function ClientVehicleDetail({
   initialView,
   onDriverViewChange,
   expanded,
+  isMyRental = false,
 }: Props) {
+  const tSheet = useTranslations("clientMap.sheet");
   const [driverView, setDriverView] = useDriverView(car, initialView);
   const isChauffeur = driverView === "chauffeur";
   const both = isBoth(car);
@@ -53,6 +58,11 @@ export function ClientVehicleDetail({
           isChauffeur && styles.contentScrollChauffeur
         )}
       >
+        {isMyRental && (
+          <div className={styles.myRentalBanner} role="status">
+            {tSheet("yourRental")}
+          </div>
+        )}
         {car.photos && car.photos.length > 0 && (
           <VehiclePhotoSlider photos={car.photos} name={car.name} />
         )}

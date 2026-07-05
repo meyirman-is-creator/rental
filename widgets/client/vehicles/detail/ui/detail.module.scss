@@ -23,6 +23,27 @@
   }
 }
 
+/* Баннер «Ваша аренда» — акцентная плашка над фото. Появляется, когда
+   `car.plate_number` совпал с `user.activeRental.carPlateNumber`. */
+.myRentalBanner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-pressed) 100%
+  );
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  align-self: flex-start;
+  box-shadow: 0 6px 18px -8px var(--accent-glow);
+}
+
 .stickyHeader {
   position: sticky;
   top: 0;

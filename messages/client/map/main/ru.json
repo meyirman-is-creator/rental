@@ -46,7 +46,8 @@
   "sheet": {
     "collapse": "Свернуть",
     "expand": "Развернуть",
-    "close": "Закрыть"
+    "close": "Закрыть",
+    "yourRental": "Ваша аренда"
   },
   "tariff": {
     "minute": "Минута",

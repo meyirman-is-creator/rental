@@ -46,7 +46,8 @@
   "sheet": {
     "collapse": "收起",
     "expand": "展开",
-    "close": "关闭"
+    "close": "关闭",
+    "yourRental": "您的租赁"
   },
   "tariff": {
     "minute": "分钟",

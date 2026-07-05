@@ -46,7 +46,8 @@
   "sheet": {
     "collapse": "Жию",
     "expand": "Жаю",
-    "close": "Жабу"
+    "close": "Жабу",
+    "yourRental": "Сіздің жалғау"
   },
   "tariff": {
     "minute": "Минут",

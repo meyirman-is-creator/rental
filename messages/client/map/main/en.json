@@ -46,7 +46,8 @@
   "sheet": {
     "collapse": "Collapse",
     "expand": "Expand",
-    "close": "Close"
+    "close": "Close",
+    "yourRental": "Your rental"
   },
   "tariff": {
     "minute": "Minute",
