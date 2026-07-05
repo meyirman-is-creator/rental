@@ -251,8 +251,46 @@ function rewrapBody(html) {
     .replace(/<\/body>/i, "</div>");
 }
 
+// Убрать «мобильный шелл» из rental_main_contract.html: экспорт Google
+// Docs зачем-то содержит `@media (max-width: 768px)` с
+// `.c34 { position: fixed; inset:0; overflow: hidden }` и
+// `.c34-scroll { overflow-y: auto }`. Внутри нашего viewer'а это
+// создаёт второй скролл-контейнер поверх `.frame`. Разметочный
+// `<div class="c34-scroll">` оставляем — без CSS-правил он просто no-op.
+function stripMobileShell(css) {
+  const marker = "@media (max-width: 768px)";
+  const at = css.indexOf(marker);
+  if (at === -1) return css;
+  // ищем закрывающую `}` учитывая вложенность (внутри есть `.c34 { … }`)
+  let i = css.indexOf("{", at);
+  if (i === -1) return css;
+  let depth = 1;
+  i++;
+  while (i < css.length && depth > 0) {
+    const c = css[i];
+    if (c === "{") depth++;
+    else if (c === "}") depth--;
+    i++;
+  }
+  return css.slice(0, at) + css.slice(i);
+}
+
+// В правилах `.doc-content { ... }` вычистить `-webkit-overflow-scrolling:
+// touch;` — это legacy iOS-хинт, вне контекста реального overflow:auto
+// иногда триггерит доп-инерцию/зону скролла.
+function stripWebkitScrollingHint(css) {
+  return css.replace(/\s*-webkit-overflow-scrolling:\s*touch;?/g, "");
+}
+
+function cleanStyles(html) {
+  return html.replace(
+    /<style\b[^>]*>([\s\S]*?)<\/style>/gi,
+    (match, css) => match.replace(css, stripWebkitScrollingHint(stripMobileShell(css))),
+  );
+}
+
 function processHtml(html) {
-  return rewrapBody(scopeStyles(html));
+  return rewrapBody(cleanStyles(scopeStyles(html)));
 }
 
 async function main() {
