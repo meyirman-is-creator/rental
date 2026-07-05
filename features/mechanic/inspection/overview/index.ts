@@ -7,6 +7,5 @@ export type {
   InspectionOverviewCar,
   InspectionOverviewCoords,
   InspectionOverviewLite,
-  InspectionOverviewRenter,
 } from "./model/use-inspection-overview";
 export { useInspectionState } from "../shared/state";

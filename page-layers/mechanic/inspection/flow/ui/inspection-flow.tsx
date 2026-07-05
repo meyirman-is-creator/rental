@@ -8,6 +8,9 @@ import { useInspectionOverviewData } from "@/entities/mechanic/inspection/overvi
 import { ScrollDownHint } from "@/shared/ui/scroll-down-hint";
 import { getPhaseSteps, stepHeaderKeys } from "@/entities/mechanic/inspection/flow";
 import { useStepperPosition } from "@/features/mechanic/inspection/flow/stepper";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
+import type { ContractRenterData } from "@/shared/contracts";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
 import styles from "./inspection-flow.module.scss";
 
@@ -27,6 +30,20 @@ export function InspectionFlow({ rentalId }: Props) {
   const { data: overview, refetch: refetchOverview } =
     useInspectionOverviewData(rentalId);
   const { current, clearOverride, lockHere } = useStepperPosition(state);
+  // Механик — «Арендатор» в шапке договоров осмотра: он и есть сторона,
+  // подписывающая акты. Раньше сюда шёл `overview.lastRenter` (прошлый
+  // клиент машины) и в контракт вместо механика подставлялось чужое ФИО.
+  const currentUser = useAppSelector(selectUser);
+  const signingRenter: ContractRenterData | null = currentUser
+    ? {
+        id: currentUser.id,
+        firstName: currentUser.firstName,
+        lastName: currentUser.lastName,
+        middleName: currentUser.middleName,
+        phoneNumber: currentUser.phone,
+        digitalSignature: currentUser.digitalSignature,
+      }
+    : null;
 
   if (loading && !state) {
     return <div className={styles.loader}>{t("loading")}</div>;
@@ -113,7 +130,7 @@ export function InspectionFlow({ rentalId }: Props) {
             photosBefore={overview?.mechanicPhotosBefore ?? []}
             photosAfter={overview?.mechanicPhotosAfter ?? []}
             car={overview?.car ?? null}
-            renter={overview?.lastRenter ?? null}
+            renter={signingRenter}
             rentalId={state.rental_id}
           />
         ) : null}

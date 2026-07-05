@@ -7,6 +7,7 @@ import type {
   NextStep,
 } from "@/entities/mechanic/inspection/flow";
 import type { InspectionOverview } from "@/entities/mechanic/inspection/overview";
+import type { ContractRenterData } from "@/shared/contracts";
 import type { StepFooterProgress } from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import { ContractStep } from "../ui/steps/contract-step";
 import { SelfieStep } from "../ui/steps/selfie-step";
@@ -36,10 +37,11 @@ export interface StepProps {
    *  подгрузки overview — договор всё равно показывается, плейсхолдеры
    *  остаются пустыми. */
   car: InspectionOverview["car"] | null;
-  /** Данные арендатора из overview.lastRenter — нужны ContractStep'у
-   *  для пре-филла `${full_name}`, `${login}`, `${client_id}`,
-   *  `${digital_signature}` во всех трёх договорах. */
-  renter: InspectionOverview["lastRenter"] | null;
+  /** Механик, подписывающий акты осмотра. Собирается в inspection-flow
+   *  из `session.user`, чтобы в шаблоне договора отобразились ФИО и
+   *  цифровая подпись именно того, кто ведёт осмотр, а не прошлого
+   *  арендатора машины. */
+  renter: ContractRenterData | null;
   /** SID активного осмотра — для `${rental_id}` / `${rent_id}`.
    *  Берётся из `state.rental_id`, доступен сразу. */
   rentalId: string | null;

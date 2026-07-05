@@ -7,6 +7,9 @@ import { useTranslations } from "next-intl";
 import { useInspectionOverview } from "@/features/mechanic/inspection/overview";
 import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
 import { useInspectionRoute } from "@/features/mechanic/inspection/control/route/use-inspection-route";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
+import type { ContractRenterData } from "@/shared/contracts";
 import { VehicleStateCard } from "@/widgets/mechanic/inspection/flow/vehicle-state";
 import { InspectionRouteSheet } from "@/widgets/mechanic/inspection/control/route-sheet";
 import { LastRenterBlock } from "@/widgets/mechanic/inspection/control/last-renter-block";
@@ -58,11 +61,25 @@ export function ControlInspectionPage({ rentalId }: Props) {
     inspectionLimitSeconds,
     nextStep,
     lastRenter,
-    lastRenterRaw,
     lastRental,
     loading,
     error,
   } = overview;
+
+  // Механик — сторона, подписывающая акт «приёма-передачи», поэтому в
+  // шапку договора идут ЕГО данные из `session.user`, а не прошлый
+  // арендатор машины (тот показывается ниже в LastRenterBlock).
+  const currentUser = useAppSelector(selectUser);
+  const signingRenter: ContractRenterData | null = currentUser
+    ? {
+        id: currentUser.id,
+        firstName: currentUser.firstName,
+        lastName: currentUser.lastName,
+        middleName: currentUser.middleName,
+        phoneNumber: currentUser.phone,
+        digitalSignature: currentUser.digitalSignature,
+      }
+    : null;
 
   // Polling: телеметрия 12 с (под план 10–15 с), маршрут 15 с.
   const telemetry = useTelemetryWarning(rentalId, {
@@ -110,7 +127,7 @@ export function ControlInspectionPage({ rentalId }: Props) {
           data={route.data}
           startedAt={startedAt}
           car={car}
-          renter={lastRenterRaw}
+          renter={signingRenter}
           rentalId={rentalId}
         />
 

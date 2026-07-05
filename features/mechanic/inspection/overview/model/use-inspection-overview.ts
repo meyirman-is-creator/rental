@@ -25,8 +25,6 @@ export interface InspectionOverviewCoords {
 // (`ContractCarData` в `ContractViewer` ждёт year/bodyType/vin/color/
 // insurancePolicyNumber).
 export type InspectionOverviewCar = EntityCar;
-/** Полные данные арендатора из overview — нужны для пре-филла договоров. */
-export type InspectionOverviewRenter = EntityLastRenter;
 
 export interface InspectionOverviewLite {
   status: InspectionOverviewStatus;
@@ -35,10 +33,6 @@ export interface InspectionOverviewLite {
   coords: InspectionOverviewCoords | null;
   /** Адаптировано к FleetRenter, чтобы LastRenterReview не разводил типов. */
   lastRenter: FleetRenter | null;
-  /** Полный renter из /overview (camelCase) — нужен `ContractViewer`'у
-   *  на пульте, чтобы подставить `digitalSignature`/`firstName`/... в
-   *  HTML-шаблон акта. null до загрузки. */
-  lastRenterRaw: InspectionOverviewRenter | null;
   /** Адаптировано к LastRental по той же причине. */
   lastRental: LastRental | null;
   photosBefore: string[];
@@ -90,7 +84,6 @@ export function useInspectionOverview(rentalId: string): InspectionOverviewLite 
       },
       coords: null,
       lastRenter: null,
-      lastRenterRaw: null,
       lastRental: null,
       photosBefore: [],
       photosAfter: [],
@@ -114,7 +107,6 @@ export function useInspectionOverview(rentalId: string): InspectionOverviewLite 
       ? { lat: data.coords.latitude, lon: data.coords.longitude }
       : null,
     lastRenter: adaptRenter(data.lastRenter),
-    lastRenterRaw: data.lastRenter,
     lastRental: adaptRental(data.lastRental),
     photosBefore: data.lastRental?.photosBefore ?? [],
     photosAfter: data.lastRental?.photosAfter ?? [],
