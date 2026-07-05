@@ -1,3 +1,4 @@
+import { getAccessToken } from "@/entities/auth/session";
 import { getWsApiOrigin } from "@/shared/network";
 import type {
   CarPosition,
@@ -21,7 +22,15 @@ export function connectCarPositions({
   onSnapshot,
   onStatus,
 }: ConnectOptions): SocketHandle {
-  const url = `${getWsApiOrigin()}/ws/cars/positions`;
+  // Собираем URL при КАЖДОМ open() — реконнект после token-refresh'а
+  // (401 в REST) подтянет свежий cookie сам. Бэк обрабатывает битый или
+  // отсутствующий токен fail-open: сокет всё равно живёт и отдаёт полный
+  // снапшот, поэтому падать от отсутствия токена нельзя.
+  const buildUrl = (): string => {
+    const base = `${getWsApiOrigin()}/ws/cars/positions`;
+    const token = getAccessToken();
+    return token ? `${base}?token=${encodeURIComponent(token)}` : base;
+  };
 
   let socket: WebSocket | null = null;
   let pingTimer: ReturnType<typeof setInterval> | null = null;
@@ -54,7 +63,7 @@ export function connectCarPositions({
     if (closedByUser) return;
     onStatus?.("connecting");
     try {
-      socket = new WebSocket(url);
+      socket = new WebSocket(buildUrl());
     } catch {
       onStatus?.("disconnected");
       scheduleReconnect();
