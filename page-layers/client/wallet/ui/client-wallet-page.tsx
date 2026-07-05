@@ -2,10 +2,11 @@
 
 import React, { useLayoutEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import { useClientAppHeader } from "@/shared/lib/client-app-header";
 import { ThemeToggle } from "@/widgets/shared/theme-toggle";
+import { launchForteTopup, type PayForteLang } from "@/features/pay/forte";
 import {
   useWalletBalance,
   useWalletTransactions,
@@ -30,10 +31,16 @@ import {
 } from "./client-wallet-skeleton";
 import styles from "./client-wallet-page.module.scss";
 
+function pickForteLang(locale: string): PayForteLang {
+  if (locale === "kz" || locale === "en") return locale;
+  return "ru";
+}
+
 export function ClientWalletPage() {
   const router = useRouter();
   const t = useTranslations("clientWallet");
   const tCommon = useTranslations("common");
+  const locale = useLocale();
   const { setHeader } = useClientAppHeader();
 
   const [kind, setKind] = useState<WalletTxKind>("all");
@@ -102,7 +109,13 @@ export function ClientWalletPage() {
                 bonus={balance?.bonus_balance ?? 0}
               />
               <TopupPanel
-                onTopup={() => handleRefreshAll()}
+                onTopup={(amount) => {
+                  launchForteTopup({
+                    amount,
+                    returnUrl: "/client/wallet",
+                    language: pickForteLang(locale),
+                  });
+                }}
                 onOpenPaymentTerms={() => setPaymentPdfOpen(true)}
               />
               <PromoPanel onApplied={() => handleRefreshAll()} />

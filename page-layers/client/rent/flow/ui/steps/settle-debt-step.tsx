@@ -121,7 +121,7 @@ export function SettleDebtStep({
           <button
             type="button"
             className={styles.topupBtn}
-            onClick={topup}
+            onClick={() => topup(topupAmount)}
             aria-label={t("settleDebt.ctaWithAmount", {
               amount: formatMoney(topupAmount),
             })}

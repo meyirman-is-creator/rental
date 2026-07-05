@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback } from "react";
-import { useRouter } from "next/navigation";
+import { useLocale } from "next-intl";
 import { useDispatch } from "react-redux";
 import {
   getRentState,
@@ -9,22 +9,34 @@ import {
   setRentPending,
   setRentState,
 } from "@/entities/client/rent/flow";
+import { launchForteTopup, type PayForteLang } from "@/features/pay/forte";
 
-// «Погасить долг» — своего эндпоинта нет. Клиент уходит на /client/wallet
-// (?return=...), пополняет кошелёк, возвращается, и мы делаем GET /state.
-// Бэк, увидев `effective_balance >= 0`, отдаёт `next_step = "complete"`.
+// «Погасить долг» — своего эндпоинта нет. Клиент открывает /pay/forte
+// в СИСТЕМНОМ БРАУЗЕРЕ (Chrome/Safari) через `launchForteTopup` —
+// напрямую, без промежуточной остановки на /client/wallet. 3DS-редиректы
+// банков после Forte уходят на неизвестные домены, WebView их не
+// пропустит — flow нужен вне WebView. После оплаты юзер возвращается
+// в приложение и мы делаем GET /state; бэк, увидев `effective_balance
+// >= 0`, отдаёт `next_step = "complete"`.
 //
 // Этот хук:
-//   topup() — навигация на wallet с return-url
-//   refresh() — после возврата (вызвать на mount страницы settle_debt)
+//   topup(amount) — открывает Forte-пополнение в Chrome с needed суммой
+//   refresh()     — вызвать на mount страницы settle_debt (и после возврата)
 export function useSettleDebt(rentalId: string) {
-  const router = useRouter();
   const dispatch = useDispatch();
+  const locale = useLocale();
 
-  const topup = useCallback(() => {
-    const back = `/client/rent/${rentalId}/flow`;
-    router.push(`/client/wallet?return=${encodeURIComponent(back)}`);
-  }, [rentalId, router]);
+  const topup = useCallback(
+    (amount: number) => {
+      const back = `/client/rent/${rentalId}/flow`;
+      launchForteTopup({
+        amount,
+        returnUrl: back,
+        language: pickForteLang(locale),
+      });
+    },
+    [rentalId, locale],
+  );
 
   const refresh = useCallback(async () => {
     dispatch(setRentPending({ rentalId, pending: true }));
@@ -42,4 +54,9 @@ export function useSettleDebt(rentalId: string) {
   }, [rentalId, dispatch]);
 
   return { topup, refresh };
+}
+
+function pickForteLang(locale: string): PayForteLang {
+  if (locale === "kz" || locale === "en") return locale;
+  return "ru";
 }
