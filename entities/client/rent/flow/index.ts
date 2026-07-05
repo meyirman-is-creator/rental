@@ -44,6 +44,7 @@ export {
   cancelRental,
   signRentContract,
   ackRentGuide,
+  startRentalRide,
   startReturn,
   extendRental,
   completeRental,

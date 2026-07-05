@@ -3,6 +3,7 @@ export { reserveRental, type ReserveBody } from "./reserve";
 export { cancelRental } from "./cancel";
 export { signRentContract } from "./sign-contract";
 export { ackRentGuide } from "./ack-guide";
+export { startRentalRide } from "./start-ride";
 export { startReturn } from "./start-return";
 export { extendRental } from "./extend";
 export { completeRental } from "./complete";

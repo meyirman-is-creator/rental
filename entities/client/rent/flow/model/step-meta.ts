@@ -21,14 +21,15 @@ export const STEP_ORDER: RentalNextStep[] = [
 ];
 
 // Шаги до момента, когда «аренда пошла». `contract.handover` (подпись
-// appendix_7_1) на бэке автоматически переводит RESERVED → IN_USE. Шаг
-// `start` оставлен как safety-fallback, если auto-старт не сработал.
+// appendix_7_1) фиксирует акт передачи, а `start` дёргает
+// POST /rent/{id}/start — списывает advance и переводит RESERVED → IN_USE.
 export const BEFORE_PHASE_STEPS: RentalNextStep[] = [
   "contract.main",
   "photos.before.selfie",
   "photos.before.exterior",
   "photos.before.interior",
   "contract.handover",
+  "start",
 ];
 
 // Шаги после возврата машины (`POST /return/start` сдвинул pipeline в
@@ -55,10 +56,7 @@ export function stepIndex(step: RentalNextStep): number {
 }
 
 // Какой массив шагов показывать в ProgressHeader для текущего шага.
-// `start` сейчас не должен встречаться (auto-start через 7_1), но если
-// бэк-гонка всё же его вернул — относим к before-фазе.
 export function getPhaseSteps(step: RentalNextStep): RentalNextStep[] {
-  if (step === "start") return BEFORE_PHASE_STEPS;
   if (BEFORE_PHASE_STEPS.includes(step)) return BEFORE_PHASE_STEPS;
   return AFTER_PHASE_STEPS;
 }
@@ -132,12 +130,6 @@ export function stepHeaderKeys(
 export function stepProgress(
   step: RentalNextStep,
 ): { current: number; total: number } {
-  if (step === "start") {
-    return {
-      current: BEFORE_PHASE_STEPS.length,
-      total: BEFORE_PHASE_STEPS.length,
-    };
-  }
   const beforeIdx = BEFORE_PHASE_STEPS.indexOf(step);
   if (beforeIdx >= 0) {
     return { current: beforeIdx + 1, total: BEFORE_PHASE_STEPS.length };

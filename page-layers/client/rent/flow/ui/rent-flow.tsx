@@ -37,7 +37,7 @@ export function RentFlow({ rentalId }: Props) {
       return;
     }
     if (state.status === "IN_USE" && state.next_step == null) {
-      // Авто-старт через 7_1 вернул IN_USE без next_step → клиент в езде.
+      // Нажатие «Старт» вернуло IN_USE без next_step → клиент в езде.
       // НО: если мы залочены на settle_debt (пользователь только что
       // погасил долг и pull-to-refresh принёс state без next_step) —
       // оставляем его здесь, чтобы он мог нажать «Завершить аренду».
