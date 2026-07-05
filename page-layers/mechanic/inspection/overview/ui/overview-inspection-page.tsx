@@ -7,7 +7,6 @@ import {
   type NextStep,
 } from "@/entities/mechanic/inspection/flow";
 import {
-  ActionFooter,
   OverviewInspectionSkeleton,
   CarInfoHeader,
   CarPhotoSlider,
@@ -16,6 +15,7 @@ import {
   LastRenterReview,
   TwoGisLink,
 } from "@/widgets/mechanic/inspection/overview";
+import { StepFooter } from "@/widgets/mechanic/inspection/flow/step-footer/ui/step-footer";
 import { useInspectionOverview } from "@/features/mechanic/inspection/overview";
 import styles from "./overview-inspection-page.module.scss";
 
@@ -142,10 +142,13 @@ export function OverviewInspectionPage({ rentalId }: Props) {
       </main>
 
       <div className={styles.stickyFooter}>
-        <ActionFooter
+        {/* Единый StepFooter — тот же, что в /flow-визарде. Даёт «сквозной»
+            visual: юзер переходит из overview в flow, видит идентичный
+            футер с той же CTA-кнопкой, прогрессом и safe-area. */}
+        <StepFooter
           primaryLabel={cta.label}
           onPrimary={onPrimary}
-          progress={progress}
+          progress={progress ?? undefined}
         />
       </div>
     </div>

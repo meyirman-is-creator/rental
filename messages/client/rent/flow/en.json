@@ -194,9 +194,9 @@
     }
   },
   "start": {
-    "title": "Auto-start failed",
-    "desc": "Try signing the handover act again.",
-    "cta": "Continue"
+    "title": "Ready to start",
+    "desc": "After confirmation the advance will be charged and the rental will begin.",
+    "cta": "Start the trip"
   },
   "done": {
     "title": "Done",

@@ -15,7 +15,11 @@
   padding: 14px 14px 130px;
   // Safe-area сверху: во время активной аренды (страница с пультом
   // ключа) app-header скрыт, контент упирается в статус-бар iPhone.
-  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  // Берём ЗАМОРОЖЕННОЕ значение из CSS-переменной (см. useSafeAreaFreeze
+  // в Providers). На iOS env(safe-area-inset-top) «залипает» на 0
+  // после full-screen модалки договора — из-за этого при закрытии
+  // ContractViewer верхний отступ пропадал.
+  padding-top: calc(14px + var(--safe-area-top-frozen, env(safe-area-inset-top, 0px)));
   display: flex;
   flex-direction: column;
   gap: 12px;

@@ -24,9 +24,14 @@ interface PendingSlot {
   slotIndex: number;
 }
 
+// Дебаунс инвалидации /overview — при быстрой серии успехов вместо
+// множества рефетчей делаем один.
+const OVERVIEW_INVALIDATE_DEBOUNCE_MS = 400;
+
 // Вся non-render логика interior-step. Архитектурно идентична exterior:
 // два uploadStep'а (сиденья + damage), локальные Set-ы для мгновенного
-// UI-фидбэка, per-slot loading/failed, сериализация камеры, fallback-input.
+// UI-фидбэка, per-slot loading/failed, сериализация КАМЕРЫ через ref
+// (upload'ы параллельные), fallback-input watcher.
 export function useInteriorStep(args: {
   state: InspectionState;
   phase: PhotoPhase;
@@ -127,6 +132,9 @@ export function useInteriorStep(args: {
     new Set(),
   );
 
+  // Сериализуем ТОЛЬКО фазу захвата камеры (нативная камера одна). После
+  // получения файла ref отпускается, а pushFiles уходит в фон — можно
+  // сразу тапнуть на следующий слот и запустить новый захват параллельно.
   const cameraBusyRef = useRef(false);
   const pendingSlotRef = useRef<PendingSlot | null>(null);
 
@@ -164,6 +172,27 @@ export function useInteriorStep(args: {
     });
   };
 
+  // Debounced overview refetch (аналог из exterior-step).
+  const overviewInvalidateTimerRef = useRef<ReturnType<
+    typeof setTimeout
+  > | null>(null);
+  const scheduleOverviewInvalidation = () => {
+    if (overviewInvalidateTimerRef.current) {
+      clearTimeout(overviewInvalidateTimerRef.current);
+    }
+    overviewInvalidateTimerRef.current = setTimeout(() => {
+      overviewInvalidateTimerRef.current = null;
+      invalidateInspectionOverview(args.state.rental_id);
+    }, OVERVIEW_INVALIDATE_DEBOUNCE_MS);
+  };
+  useEffect(() => {
+    return () => {
+      if (overviewInvalidateTimerRef.current) {
+        clearTimeout(overviewInvalidateTimerRef.current);
+      }
+    };
+  }, []);
+
   const cancelWatchRef = useRef<{
     onCancel: () => void;
     timeout: ReturnType<typeof setTimeout>;
@@ -199,6 +228,42 @@ export function useInteriorStep(args: {
 
   useEffect(() => clearFallbackWatch, []);
 
+  // Аплоад в фоне — слот остаётся в loadingSlots до ответа бэка;
+  // failedSlots перекрашивает при ошибке; localBaseDone / localDamageDone —
+  // при успехе.
+  const backgroundPush = (
+    kind: "base" | "damage",
+    slotIndex: number,
+    slotKey: string,
+    files: File[],
+    slotPayload: { name: string; index: number },
+  ) => {
+    const uploader = kind === "base" ? baseUpload : damageUpload;
+    uploader
+      .pushFiles(files, slotPayload)
+      .then((ok) => {
+        if (!mountedRef.current) return;
+        if (ok) {
+          if (kind === "base") {
+            setLocalBaseDone((prev) => new Set(prev).add(slotKey));
+          } else {
+            setLocalDamageDone((prev) => new Set(prev).add(slotKey));
+          }
+          setFailed(kind, slotIndex, false);
+          scheduleOverviewInvalidation();
+        } else {
+          setFailed(kind, slotIndex, true);
+        }
+      })
+      .catch((e) => {
+        console.error(`mechanic interior background push (${kind}) failed:`, e);
+        if (mountedRef.current) setFailed(kind, slotIndex, true);
+      })
+      .finally(() => {
+        if (mountedRef.current) removeLoading(kind, slotIndex);
+      });
+  };
+
   const fireBase = async (slotIndex: number) => {
     if (cameraBusyRef.current) return;
     if (isBaseSlotDone(slotIndex)) return;
@@ -218,40 +283,48 @@ export function useInteriorStep(args: {
       slotIndex,
     };
 
-    let handedOffToFallback = false;
+    let cap;
     try {
-      const cap = await baseUpload.captureOnly({ count: 1 });
-      setActiveAngle(null);
-
-      if (cap.kind === "fallback") {
-        handedOffToFallback = true;
-        armFallbackCancelWatch();
-        args.fallbackInputRef.current?.click();
-        return;
-      }
-      if (cap.kind === "empty") return;
-
-      const ok = await baseUpload.pushFiles(cap.files, slotPayload);
-      if (ok) {
-        setLocalBaseDone((prev) => new Set(prev).add(slot.key));
-        setFailed("base", slotIndex, false);
-        invalidateInspectionOverview(args.state.rental_id);
-      } else {
-        setFailed("base", slotIndex, true);
-      }
+      cap = await baseUpload.captureOnly({ count: 1 });
     } catch (e) {
-      console.error("mechanic interior fireBase failed:", e);
+      console.error("mechanic interior fireBase capture failed:", e);
       setFailed("base", slotIndex, true);
-    } finally {
-      if (!handedOffToFallback) {
-        removeLoading("base", slotIndex);
-        cameraBusyRef.current = false;
-        setActiveAngle(null);
-        if (pendingSlotRef.current?.slotIndex === slotIndex) {
-          pendingSlotRef.current = null;
-        }
+      removeLoading("base", slotIndex);
+      cameraBusyRef.current = false;
+      setActiveAngle(null);
+      if (pendingSlotRef.current?.slotIndex === slotIndex) {
+        pendingSlotRef.current = null;
       }
+      return;
     }
+
+    setActiveAngle(null);
+
+    // Fallback: управление уходит в скрытый <input type="file">.
+    // cameraBusyRef держим — cleanup сделает handleFallbackChange или
+    // armFallbackCancelWatch.
+    if (cap.kind === "fallback") {
+      armFallbackCancelWatch();
+      args.fallbackInputRef.current?.click();
+      return;
+    }
+
+    if (cap.kind === "empty") {
+      removeLoading("base", slotIndex);
+      cameraBusyRef.current = false;
+      if (pendingSlotRef.current?.slotIndex === slotIndex) {
+        pendingSlotRef.current = null;
+      }
+      return;
+    }
+
+    // Захват завершён → камера свободна для следующего тапа. Upload в фон.
+    cameraBusyRef.current = false;
+    if (pendingSlotRef.current?.slotIndex === slotIndex) {
+      pendingSlotRef.current = null;
+    }
+
+    backgroundPush("base", slotIndex, slot.key, cap.files, slotPayload);
   };
 
   const fireDamage = async () => {
@@ -275,43 +348,47 @@ export function useInteriorStep(args: {
       slotIndex,
     };
 
-    let handedOffToFallback = false;
+    let cap;
     try {
-      const cap = await damageUpload.captureOnly({ count: 1 });
-      setActiveAngle(null);
-
-      if (cap.kind === "fallback") {
-        handedOffToFallback = true;
-        armFallbackCancelWatch();
-        args.fallbackInputRef.current?.click();
-        return;
-      }
-      if (cap.kind === "empty") return;
-
-      const ok = await damageUpload.pushFiles(cap.files, slotPayload);
-      if (ok) {
-        setLocalDamageDone((prev) => new Set(prev).add(slotName));
-        setFailed("damage", slotIndex, false);
-        invalidateInspectionOverview(args.state.rental_id);
-      } else {
-        setFailed("damage", slotIndex, true);
-      }
+      cap = await damageUpload.captureOnly({ count: 1 });
     } catch (e) {
-      console.error("mechanic interior fireDamage failed:", e);
+      console.error("mechanic interior fireDamage capture failed:", e);
       setFailed("damage", slotIndex, true);
-    } finally {
-      if (!handedOffToFallback) {
-        removeLoading("damage", slotIndex);
-        cameraBusyRef.current = false;
-        setActiveAngle(null);
-        if (pendingSlotRef.current?.slotIndex === slotIndex) {
-          pendingSlotRef.current = null;
-        }
+      removeLoading("damage", slotIndex);
+      cameraBusyRef.current = false;
+      setActiveAngle(null);
+      if (pendingSlotRef.current?.slotIndex === slotIndex) {
+        pendingSlotRef.current = null;
       }
+      return;
     }
+
+    setActiveAngle(null);
+
+    if (cap.kind === "fallback") {
+      armFallbackCancelWatch();
+      args.fallbackInputRef.current?.click();
+      return;
+    }
+
+    if (cap.kind === "empty") {
+      removeLoading("damage", slotIndex);
+      cameraBusyRef.current = false;
+      if (pendingSlotRef.current?.slotIndex === slotIndex) {
+        pendingSlotRef.current = null;
+      }
+      return;
+    }
+
+    cameraBusyRef.current = false;
+    if (pendingSlotRef.current?.slotIndex === slotIndex) {
+      pendingSlotRef.current = null;
+    }
+
+    backgroundPush("damage", slotIndex, slotName, cap.files, slotPayload);
   };
 
-  const handleFallbackChange = async (e: ChangeEvent<HTMLInputElement>) => {
+  const handleFallbackChange = (e: ChangeEvent<HTMLInputElement>) => {
     const picked = Array.from(e.target.files ?? []);
     e.target.value = "";
     clearFallbackWatch();
@@ -326,28 +403,14 @@ export function useInteriorStep(args: {
     }
 
     const slotPayload = { name: pendingSlot.name, index: pendingSlot.index };
-    const targetUpload =
-      pendingSlot.kind === "base" ? baseUpload : damageUpload;
-
-    try {
-      const ok = await targetUpload.pushFiles([picked[0]], slotPayload);
-      if (ok) {
-        if (pendingSlot.kind === "base") {
-          setLocalBaseDone((prev) => new Set(prev).add(pendingSlot.name));
-        } else {
-          setLocalDamageDone((prev) => new Set(prev).add(pendingSlot.name));
-        }
-        setFailed(pendingSlot.kind, pendingSlot.slotIndex, false);
-        invalidateInspectionOverview(args.state.rental_id);
-      } else {
-        setFailed(pendingSlot.kind, pendingSlot.slotIndex, true);
-      }
-    } catch (err) {
-      console.error("mechanic interior fallback pushFiles failed:", err);
-      setFailed(pendingSlot.kind, pendingSlot.slotIndex, true);
-    } finally {
-      removeLoading(pendingSlot.kind, pendingSlot.slotIndex);
-    }
+    // Аплоад в фоне — юзер сразу может тапнуть на другой слот.
+    backgroundPush(
+      pendingSlot.kind,
+      pendingSlot.slotIndex,
+      pendingSlot.name,
+      [picked[0]],
+      slotPayload,
+    );
   };
 
   return {

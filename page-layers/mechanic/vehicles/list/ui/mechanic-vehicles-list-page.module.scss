@@ -6,9 +6,9 @@
   background: var(--bg);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  // Safe-area сверху: на fleet-list app-header скрыт (setHeader hidden),
-  // контент упирается в статус-бар iPhone.
-  padding-top: env(safe-area-inset-top, 0px);
+  // Safe-area сверху теперь съедает сам sticky toolbar (см.
+  // mechanic-vehicle-toolbar.module.scss). Так его background закрывает
+  // полосу статус-бара и через неё не просвечивает список при скролле.
 
   &::-webkit-scrollbar {
     display: none;

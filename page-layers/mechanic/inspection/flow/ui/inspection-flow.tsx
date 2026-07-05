@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ChevronLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -140,6 +141,37 @@ export function InspectionFlow({ rentalId }: Props) {
           Сама находит `.wrap` активного шага по `data-scroll-container`
           и подстраивает bottom-офсет по высоте `data-step-footer-root`. */}
       <ScrollDownHint ariaLabel={t("scrollDown")} />
+
+      {/* Прелоад ассетов фото-шагов на КОРНЕВОМ уровне flow — независимо
+          от того, на каком шаге юзер сейчас (contract-main, selfie,
+          exterior, interior). Next.js оптимизатор при монтировании
+          скачивает и кэширует оптимизированные варианты, поэтому к
+          моменту, когда шаг открывается, изображения уже в disk cache
+          и рендерятся мгновенно. Контейнер 1×1 px off-screen —
+          не влияет на layout и a11y. */}
+      <div className={styles.preloadHidden} aria-hidden>
+        <Image
+          src="/pipeline/selfie_example.png"
+          alt=""
+          width={240}
+          height={240}
+          priority
+        />
+        <Image
+          src="/pipeline/car_exterior.png"
+          alt=""
+          width={680}
+          height={1000}
+          priority
+        />
+        <Image
+          src="/pipeline/car_interior.png"
+          alt=""
+          width={680}
+          height={1000}
+          priority
+        />
+      </div>
     </div>
   );
 }

@@ -4,6 +4,11 @@
   z-index: 5;
   background: var(--bg);
   padding: 12px 16px 14px;
+  // Safe-area сверху: toolbar sticky к верху экрана, при скролле должен
+  // «съедать» полосу статус-бара своим фоном, иначе через неё просвечивает
+  // содержимое списка (карточки, скроллящиеся под toolbar).
+  // Заморож. переменная — обходит iOS-баг с залипанием env() после overlay.
+  padding-top: calc(12px + var(--safe-area-top-frozen, env(safe-area-inset-top, 0px)));
   display: flex;
   flex-direction: column;
   gap: 12px;
