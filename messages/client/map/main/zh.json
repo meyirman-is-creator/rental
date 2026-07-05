@@ -91,6 +91,17 @@
     "userAgreement": "用户协议"
   },
   "book": "预订 · {price}",
+  "bookDialog": {
+    "title": "预订条款",
+    "tariff": {
+      "minute": "分钟计费",
+      "hour": "小时租 {count} 小时",
+      "day": "日租 {count} 天"
+    },
+    "desc": "• 前 15 分钟等待免费。\n• 之后按分钟费率计费。\n• 取消已确认的预订需支付 2,000 ₸。",
+    "confirm": "确认",
+    "cancel": "取消"
+  },
   "chauffeurBadge": "含司机",
   "driverMode": {
     "classic": "无司机",

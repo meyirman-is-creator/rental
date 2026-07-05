@@ -21,6 +21,8 @@ type Props = {
   forceCalcOpen?: boolean;
   onTariffChange?: (tariff: ClassicTariff) => void;
   expanded?: boolean;
+  /** У пользователя уже есть активная аренда — CTA «Забронировать» disabled. */
+  hasActiveRental?: boolean;
 };
 
 export function ClassicSection({
@@ -29,6 +31,7 @@ export function ClassicSection({
   forceCalcOpen,
   onTariffChange,
   expanded = true,
+  hasActiveRental = false,
 }: Props) {
   const t = useTranslations("clientMap.calcTrip");
   const [tariff, setTariff] = useClassicTariff();
@@ -77,6 +80,10 @@ export function ClassicSection({
         onBook={book}
         layout={layout}
         loading={pending}
+        tariff={tariff}
+        hours={calc.hours}
+        days={calc.days}
+        hasActiveRental={hasActiveRental}
       />
 
       <ReserveErrorDialog error={bookError} onClose={clearError} />

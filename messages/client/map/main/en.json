@@ -91,6 +91,17 @@
     "userAgreement": "User agreement"
   },
   "book": "Book · {price}",
+  "bookDialog": {
+    "title": "Booking terms",
+    "tariff": {
+      "minute": "Per-minute tariff",
+      "hour": "Hourly {count, plural, one {# hour} other {# hours}}",
+      "day": "Daily {count, plural, one {# day} other {# days}}"
+    },
+    "desc": "• First 15 minutes of waiting are free.\n• After that waiting is charged by the minute.\n• Cancelling a confirmed booking: 2,000 ₸.",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
   "chauffeurBadge": "With driver",
   "driverMode": {
     "classic": "Without driver",

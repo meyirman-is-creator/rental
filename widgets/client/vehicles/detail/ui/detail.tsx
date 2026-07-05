@@ -27,6 +27,8 @@ type Props = {
   expanded?: boolean;
   /** Отметить карточку как «Ваша аренда» — баннер над фотографиями. */
   isMyRental?: boolean;
+  /** У пользователя уже есть активная аренда — CTA «Забронировать» disabled. */
+  hasActiveRental?: boolean;
 };
 
 export function ClientVehicleDetail({
@@ -37,6 +39,7 @@ export function ClientVehicleDetail({
   onDriverViewChange,
   expanded,
   isMyRental = false,
+  hasActiveRental = false,
 }: Props) {
   const tSheet = useTranslations("clientMap.sheet");
   const [driverView, setDriverView] = useDriverView(car, initialView);
@@ -82,6 +85,7 @@ export function ClientVehicleDetail({
             layout={layout}
             forceCalcOpen={forceCalcOpen}
             expanded={showFull}
+            hasActiveRental={hasActiveRental}
           />
         )}
 

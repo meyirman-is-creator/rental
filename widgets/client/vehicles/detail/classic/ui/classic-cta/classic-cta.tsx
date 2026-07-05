@@ -1,9 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { cn, formatPrice } from "@/shared/lib/utils";
+import { ConfirmDialog } from "@/widgets/client/rent/overview";
 import type { DetailLayout } from "../../../model/detail.types";
+import type { ClassicTariff } from "../../model/classic.types";
 import styles from "./classic-cta.module.scss";
 
 type Props = {
@@ -11,21 +13,85 @@ type Props = {
   onBook: () => void;
   layout: DetailLayout;
   loading?: boolean;
+  /** Выбранный тариф — показываем в диалоге акцентным бейджем. */
+  tariff: ClassicTariff;
+  /** Количество часов (актуально для tariff="hour"). */
+  hours: number;
+  /** Количество дней (актуально для tariff="day"). */
+  days: number;
+  /** У пользователя уже есть активная аренда — блокируем «Забронировать»,
+   *  вторую бронь клиент не может открыть. */
+  hasActiveRental?: boolean;
 };
 
-export function ClassicCta({ total, onBook, layout, loading }: Props) {
+export function ClassicCta({
+  total,
+  onBook,
+  layout,
+  loading,
+  tariff,
+  hours,
+  days,
+  hasActiveRental = false,
+}: Props) {
   const t = useTranslations("clientMap");
+  const [dialogOpen, setDialogOpen] = useState(false);
   const fixed = layout === "sheet";
+
+  const tariffLabel = (() => {
+    switch (tariff) {
+      case "minute":
+        return t("bookDialog.tariff.minute");
+      case "hour":
+        return t("bookDialog.tariff.hour", { count: hours });
+      case "day":
+        return t("bookDialog.tariff.day", { count: days });
+    }
+  })();
+
+  // Перед POST /reserve показываем правила ожидания и штрафа за отмену —
+  // это критичный факт для юзера (2 000 ₸ за отмену подтверждённой брони).
+  // Тариф в шапке — акцентным цветом, чтобы юзер видел, что подтверждает.
+  const handleClick = () => {
+    if (loading) return;
+    setDialogOpen(true);
+  };
+
+  const handleConfirm = () => {
+    setDialogOpen(false);
+    onBook();
+  };
+
+  const dialogDescription = (
+    <>
+      <span className={styles.tariffBadge}>{tariffLabel}</span>
+      <span className={styles.rules}>{t("bookDialog.desc")}</span>
+    </>
+  );
+
   return (
-    <div className={cn(styles.wrap, fixed && styles.wrapSheetFixed)}>
-      <button
-        type="button"
-        className={styles.button}
-        onClick={onBook}
-        disabled={loading}
-      >
-        {t("book", { price: formatPrice(total) })}
-      </button>
-    </div>
+    <>
+      <div className={cn(styles.wrap, fixed && styles.wrapSheetFixed)}>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={handleClick}
+          disabled={loading || hasActiveRental}
+        >
+          {t("book", { price: formatPrice(total) })}
+        </button>
+      </div>
+
+      <ConfirmDialog
+        open={dialogOpen}
+        title={t("bookDialog.title")}
+        description={dialogDescription}
+        confirmLabel={t("bookDialog.confirm")}
+        cancelLabel={t("bookDialog.cancel")}
+        onConfirm={handleConfirm}
+        onCancel={() => setDialogOpen(false)}
+        busy={loading}
+      />
+    </>
   );
 }

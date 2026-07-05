@@ -388,6 +388,7 @@ export function ClientMapPage() {
           isMyRental={
             myRentalPlate != null && selectedCar.plate_number === myRentalPlate
           }
+          hasActiveRental={activeRental != null}
         />
       )}
     </div>

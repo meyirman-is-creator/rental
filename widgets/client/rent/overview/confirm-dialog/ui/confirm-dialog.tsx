@@ -7,7 +7,8 @@ import styles from "./confirm-dialog.module.scss";
 interface Props {
   open: boolean;
   title?: string;
-  description?: string;
+  /** Строка либо ReactNode (для сложной вёрстки с бэйджами/списками). */
+  description?: React.ReactNode;
   confirmLabel: string;
   cancelLabel: string;
   onConfirm: () => void;
@@ -61,7 +62,7 @@ export function ConfirmDialog({
         aria-modal="true"
       >
         {title ? <h2 className={styles.title}>{title}</h2> : null}
-        {description ? <p className={styles.desc}>{description}</p> : null}
+        {description ? <div className={styles.desc}>{description}</div> : null}
         <div className={styles.actions}>
           <button
             type="button"
