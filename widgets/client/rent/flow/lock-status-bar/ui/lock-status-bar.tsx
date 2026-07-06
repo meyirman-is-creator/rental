@@ -261,8 +261,12 @@ export function LockStatusBar({ data, pending, onClose, mode = "close" }: Props)
 // У клиентской RentTelemetry per-door идёт только `*_open` (нет
 // `*_locked`), поэтому логика чуть отличается от механской:
 //   central_locks_locked — приоритет; если null — смотрим на двери.
-//   Все двери закрыты (*_open === false) → замки считаем закрытыми.
-//   Хоть одна открыта → однозначно открыты. Иначе — неизвестно.
+//   Хоть одна открыта → однозначно НЕ заперто.
+//   Иначе (все двери закрыты, но central_locks_locked=null) —
+//   неизвестно: закрытая дверь не значит запертую (её можно
+//   открыть ручкой снаружи, если сигналка не активна). Раньше
+//   тут возвращали `true` и UI лгал «Замки закрыты», когда
+//   реально замок был открыт после open_locks.
 function deriveLocked(data: RentTelemetry | null): boolean | null {
   if (!data) return null;
   if (data.central_locks_locked != null) {
@@ -274,7 +278,6 @@ function deriveLocked(data: RentTelemetry | null): boolean | null {
     data.rear_left_door_open,
     data.rear_right_door_open,
   ];
-  if (doors.every((d) => d === false)) return true;
   if (doors.some((d) => d === true)) return false;
   return null;
 }

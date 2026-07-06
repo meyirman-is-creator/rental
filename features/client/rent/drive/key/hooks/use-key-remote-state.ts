@@ -46,7 +46,11 @@ export function useKeyRemoteState(
   const [pending, setPending] = useState<ManualCommand | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const locked = telemetry != null ? deriveLocked(telemetry) : optimisticLocked;
+  // Если telemetry не даёт однозначного сигнала (central_locks_locked=null,
+  // двери все прикрыты) — используем optimisticLocked, который отражает
+  // последнее подтверждённое действие клиента (unlock / lock CTA).
+  const derived = deriveLocked(telemetry);
+  const locked = derived ?? optimisticLocked;
 
   // Сигналы напрямую из чек-листа /state, без опоры на `next_step`
   // (тот может быть null уже когда вся after-фаза закрыта, но статус
@@ -157,18 +161,25 @@ function triggerHaptic(command: ManualCommand): void {
   }
 }
 
-function deriveLocked(telemetry: RentTelemetry | null): boolean {
-  if (!telemetry) return true;
+function deriveLocked(telemetry: RentTelemetry | null): boolean | null {
+  if (!telemetry) return null;
   if (telemetry.central_locks_locked != null) {
     return Boolean(telemetry.central_locks_locked);
   }
+  // Клиентская telemetry знает только `*_open` (в отличие от
+  // механической, где идёт `*_locked`). Открытая дверь → однозначно
+  // не заперто. Закрытые двери о замке ничего не говорят: их можно
+  // прикрыть при открытом замке. Раньше тут возвращали `true` при
+  // всех закрытых — UI лгал «Двери заперты» после
+  // rental_main_contract.open_locks, когда клиент подходил к машине.
+  // Возвращаем `null` в неопределённости — вызывающий откатится на
+  // `optimisticLocked` (последнее подтверждённое действие клиента).
   const doors = [
     telemetry.front_left_door_open,
     telemetry.front_right_door_open,
     telemetry.rear_left_door_open,
     telemetry.rear_right_door_open,
   ];
-  if (doors.every((d) => d === false)) return true;
   if (doors.some((d) => d === true)) return false;
-  return true;
+  return null;
 }
