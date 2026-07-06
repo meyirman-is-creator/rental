@@ -19,13 +19,19 @@ interface UseKeyRemoteResult extends State {
   unlock: () => Promise<void>;
   /** Toggle ключа недоступен по чек-листу after-фазы:
    *   - owner: после первой загруженной фотки салона (after_interior.have ≥ 1);
-   *   - рентер: после успешного селфи (after_selfie.ok === true).
-   *  До этих событий клиент может выдавать/скрывать ключ (в т.ч. в обычной
-   *  езде, пока чек-лист ещё пустой/нулевой). */
+   *   - рентер: после успешного селфи (after_selfie.ok === true);
+   *   - обе роли: после нажатия «Вернуть машину» (return_started_at != null),
+   *     иначе owner мог бы перевыдать ключ уже после старта возврата, а
+   *     бэк `send_manual_command` возвращает 409 `return_already_started`. */
   toggleKeyDisabled: boolean;
-  /** Команды open_locks / close_locks недоступны после ack guide.read —
-   *  замки заперты до завершения аренды. UI делает кнопки disabled. */
-  locksDisabled: boolean;
+  /** Открытие замков (`open_locks`) запрещено в фазе возврата
+   *  (`return_started_at != null` → 409 `return_already_started`) и
+   *  после ack guide.read (`guideRead` → 409 `locks_sealed_until_complete`). */
+  unlockDisabled: boolean;
+  /** Закрытие замков (`close_locks`) запрещено только после ack guide.read
+   *  (замки автоматически заперты до /complete, gate B на бэке). В фазе
+   *  возврата close_locks идёт как ручной retry — бэк его разрешает. */
+  lockDisabled: boolean;
 }
 
 interface KeyGateFlags {
@@ -33,6 +39,9 @@ interface KeyGateFlags {
   selfieDone: boolean;
   interiorHasPhoto: boolean;
   guideRead: boolean;
+  /** `state.return_started_at != null` — клиент нажал «Вернуть машину».
+   *  Бэк с этого момента режет open_locks и give_key/take_key. */
+  returnStarted: boolean;
 }
 
 export function useKeyRemoteState(
@@ -40,7 +49,8 @@ export function useKeyRemoteState(
   telemetry: RentTelemetry | null,
   flags: KeyGateFlags,
 ): UseKeyRemoteResult {
-  const { isOwner, selfieDone, interiorHasPhoto, guideRead } = flags;
+  const { isOwner, selfieDone, interiorHasPhoto, guideRead, returnStarted } =
+    flags;
   const [issued, setIssued] = useState<boolean>(false);
   const [optimisticLocked, setOptimisticLocked] = useState<boolean>(true);
   const [pending, setPending] = useState<ManualCommand | null>(null);
@@ -55,13 +65,20 @@ export function useKeyRemoteState(
   // Сигналы напрямую из чек-листа /state, без опоры на `next_step`
   // (тот может быть null уже когда вся after-фаза закрыта, но статус
   // ещё IN_USE — на индекс шага опираться нельзя).
-  const toggleKeyDisabled = isOwner ? interiorHasPhoto : selfieDone;
-  const locksDisabled = guideRead;
+  const toggleKeyDisabled =
+    returnStarted || (isOwner ? interiorHasPhoto : selfieDone);
+  // gate C на бэке (return_already_started) режет open_locks в возврате;
+  // gate B (locks_sealed_until_complete) — все команды после guide.ack.
+  const unlockDisabled = returnStarted || guideRead;
+  // close_locks запрещён только после guide.ack (bug 8 приведёт бэк в
+  // соответствие); в фазе возврата остаётся ручной retry — полезно
+  // если авто-close_locks на guide.ack не долетел.
+  const lockDisabled = guideRead;
 
   // После take_key объективно ключ скрыт; после close_locks замки заперты.
   // Производное состояние, чтобы UI не «мигал» промежуточным значением.
   const effectiveIssued = toggleKeyDisabled ? false : issued;
-  const effectiveLocked = locksDisabled ? true : locked;
+  const effectiveLocked = lockDisabled ? true : locked;
 
   const runCommand = useCallback(
     async (
@@ -98,24 +115,24 @@ export function useKeyRemoteState(
   }, [issued, runCommand, toggleKeyDisabled]);
 
   const lock = useCallback(async () => {
-    if (locksDisabled) return;
+    if (lockDisabled) return;
     const prev = optimisticLocked;
     await runCommand(
       "close_locks",
       () => setOptimisticLocked(true),
       () => setOptimisticLocked(prev),
     );
-  }, [runCommand, optimisticLocked, locksDisabled]);
+  }, [runCommand, optimisticLocked, lockDisabled]);
 
   const unlock = useCallback(async () => {
-    if (locksDisabled) return;
+    if (unlockDisabled) return;
     const prev = optimisticLocked;
     await runCommand(
       "open_locks",
       () => setOptimisticLocked(false),
       () => setOptimisticLocked(prev),
     );
-  }, [runCommand, optimisticLocked, locksDisabled]);
+  }, [runCommand, optimisticLocked, unlockDisabled]);
 
   return {
     issued: effectiveIssued,
@@ -126,7 +143,8 @@ export function useKeyRemoteState(
     lock,
     unlock,
     toggleKeyDisabled,
-    locksDisabled,
+    unlockDisabled,
+    lockDisabled,
   };
 }
 

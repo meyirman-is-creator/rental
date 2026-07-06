@@ -189,6 +189,7 @@ export function RentDrivePage({ rentalId }: Props) {
           selfieDone={selfieDone}
           interiorHasPhoto={interiorHasPhoto}
           guideRead={guideRead}
+          returnStarted={returnAlreadyStarted}
         />
 
         {/* Во время возврата таймер в `.main` — отсчитывает остаток,

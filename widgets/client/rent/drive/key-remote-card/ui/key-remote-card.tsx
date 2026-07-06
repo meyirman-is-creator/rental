@@ -22,6 +22,12 @@ interface Props {
   /** `checklist.guide_read.ok` — после ack гайда замки залочены до
    *  завершения аренды. */
   guideRead: boolean;
+  /** `state.return_started_at != null` — клиент нажал «Вернуть машину».
+   *  С этого момента бэк режет open_locks (409 return_already_started)
+   *  и give_key/take_key. Нужно, чтобы UI не рендерил кнопку unlock,
+   *  на которую юзер тапал и получал невнятную «Не удалось отправить
+   *  команду». Кнопка lock (close_locks) остаётся живой. */
+  returnStarted: boolean;
 }
 
 export function KeyRemoteCard({
@@ -33,6 +39,7 @@ export function KeyRemoteCard({
   selfieDone,
   interiorHasPhoto,
   guideRead,
+  returnStarted,
 }: Props) {
   const t = useTranslations("clientRentDrive.keyRemote");
   const {
@@ -44,12 +51,14 @@ export function KeyRemoteCard({
     lock,
     unlock,
     toggleKeyDisabled,
-    locksDisabled,
+    unlockDisabled,
+    lockDisabled,
   } = useKeyRemoteState(rentalId, telemetry, {
     isOwner,
     selfieDone,
     interiorHasPhoto,
     guideRead,
+    returnStarted,
   });
 
   const toggleBusy = pending === "give_key" || pending === "take_key";
@@ -165,7 +174,7 @@ export function KeyRemoteCard({
             </>
           ) : null}
 
-          {!locksDisabled ? (
+          {!unlockDisabled ? (
             <>
               <button
                 type="button"
@@ -184,7 +193,11 @@ export function KeyRemoteCard({
               <span className={`${styles.hint} ${styles.hintUnlock}`}>
                 {t("tap.open")}
               </span>
+            </>
+          ) : null}
 
+          {!lockDisabled ? (
+            <>
               <button
                 type="button"
                 className={`${styles.hit} ${styles.hitLock}`}
@@ -231,7 +244,7 @@ export function KeyRemoteCard({
       </div>
 
       <p className={styles.bottomHint}>
-        {locksDisabled ? t("hintLocked") : t("hint")}
+        {lockDisabled ? t("hintLocked") : t("hint")}
       </p>
 
       {error ? <p className={styles.error}>{t("error")}</p> : null}
