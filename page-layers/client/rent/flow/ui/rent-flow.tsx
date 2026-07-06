@@ -2,6 +2,7 @@
 
 import { ChevronLeft } from "lucide-react";
 import { useEffect } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
@@ -135,6 +136,37 @@ export function RentFlow({ rentalId }: Props) {
           </div>
         )}
       </main>
+
+      {/* Прелоад pipeline-ассетов на корневом уровне flow: селфи-пример
+          и фоны кузова/салона используются на before- и after-фазах
+          одинаково. Next.js оптимизатор при монтировании скачивает и
+          кэширует их — к моменту, когда фото-шаг открывается, растр
+          уже в disk cache и рендерится мгновенно. Контейнер 1×1 px
+          off-screen — не влияет на layout и a11y. Портировано 1:1 с
+          `page-layers/mechanic/inspection/flow/ui/inspection-flow.tsx`. */}
+      <div className={styles.preloadHidden} aria-hidden>
+        <Image
+          src="/pipeline/selfie_example.png"
+          alt=""
+          width={240}
+          height={240}
+          priority
+        />
+        <Image
+          src="/pipeline/car_exterior.png"
+          alt=""
+          width={680}
+          height={1000}
+          priority
+        />
+        <Image
+          src="/pipeline/car_interior.png"
+          alt=""
+          width={680}
+          height={1000}
+          priority
+        />
+      </div>
     </div>
   );
 }

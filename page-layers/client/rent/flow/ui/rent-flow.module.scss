@@ -106,3 +106,20 @@
   margin-top: 8px;
   color: var(--danger);
 }
+
+// Off-screen контейнер для прелоада pipeline-ассетов. Портирован из
+// `page-layers/mechanic/inspection/flow/ui/inspection-flow.module.scss`.
+// На шагах селфи/кузова/салона картинки появятся мгновенно из disk
+// cache, независимо от того, с какого шага юзер начал (contract-main,
+// selfie и т.п.). 1×1 px, opacity:0, left:-9999 — не влияет на layout.
+.preloadHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  left: -9999px;
+  top: 0;
+  user-select: none;
+}
