@@ -12,6 +12,7 @@ import { useStepperPosition } from "@/features/mechanic/inspection/flow/stepper"
 import { useAppSelector } from "@/shared/lib/hooks";
 import { selectUser } from "@/entities/auth/session";
 import type { ContractRenterData } from "@/shared/contracts";
+import { MechanicCommandStatusProvider } from "@/widgets/mechanic/inspection/shared/command-overlay";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
 import styles from "./inspection-flow.module.scss";
 
@@ -22,6 +23,18 @@ interface Props {
 // Главный экран осмотра. Один экран, степ-машина на state.next_step.
 // Никаких отдельных роутов на шаг.
 export function InspectionFlow({ rentalId }: Props) {
+  return (
+    <MechanicCommandStatusProvider>
+      <InspectionFlowInner rentalId={rentalId} />
+    </MechanicCommandStatusProvider>
+  );
+}
+
+// Provider на корне flow: overlay `command-overlay` рендерится над
+// всем экраном, `useTrackMechanicCommand` в шагах и виджетах шлёт
+// туда состояния. Каждый шаг остаётся ответственен за сами вызовы
+// команд — Provider только собирает pending/error/success в overlay.
+function InspectionFlowInner({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("mechanicInspectionFlow");
   const { state, loading, error } = useInspectionState(rentalId);

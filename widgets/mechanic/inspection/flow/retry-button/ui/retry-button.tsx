@@ -4,6 +4,7 @@ import { RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ManualCommand } from "@/entities/mechanic/inspection/flow";
 import { useSendCommand } from "@/features/mechanic/inspection/flow/command/hooks/use-send-command";
+import { useTrackMechanicCommand } from "@/widgets/mechanic/inspection/shared/command-overlay";
 import styles from "./retry-button.module.scss";
 
 export function RetryButton(props: {
@@ -12,6 +13,7 @@ export function RetryButton(props: {
 }) {
   const t = useTranslations("mechanicInspectionFlow.retry");
   const { send, pending, error } = useSendCommand(props.rentalId);
+  useTrackMechanicCommand(pending, error);
   const busy = pending === props.command;
 
   return (

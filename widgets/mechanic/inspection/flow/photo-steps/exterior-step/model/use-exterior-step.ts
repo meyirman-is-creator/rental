@@ -15,6 +15,7 @@ import { invalidateInspectionOverview } from "@/entities/mechanic/inspection/ove
 import { useUploadStep } from "@/features/mechanic/inspection/flow/upload-photo";
 import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
 import { useSendCommand } from "@/features/mechanic/inspection/flow/command/hooks/use-send-command";
+import { useTrackMechanicCommand } from "@/widgets/mechanic/inspection/shared/command-overlay";
 import { BASE_SLOTS, BASE_TOTAL, DAMAGE_LIMIT } from "../lib/slots";
 
 interface PendingSlot {
@@ -121,6 +122,7 @@ export function useExteriorStep(args: {
     enabled: args.phase === "after",
   });
   const cmd = useSendCommand(args.state.rental_id);
+  useTrackMechanicCommand(cmd.pending, cmd.error);
   const closeLocksPending = cmd.pending === "close_locks";
 
   const [activeAngle, setActiveAngle] = useState<string | null>(null);

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
 import { getPhaseSteps, stepHeaderKeys } from "@/entities/client/rent/flow";
+import { ClientCommandStatusProvider } from "@/widgets/client/rent/shared/command-overlay";
 import { DONE_COMPONENT, STEP_REGISTRY } from "../model/step-registry";
 import { useStepperPosition } from "../model/use-stepper-position";
 import styles from "./rent-flow.module.scss";
@@ -22,6 +23,17 @@ interface Props {
 //   IN_USE && next_step == null → /client/rent/[id]  (Drive)
 //   иначе → рендерит STEP_REGISTRY[next_step]
 export function RentFlow({ rentalId }: Props) {
+  return (
+    <ClientCommandStatusProvider>
+      <RentFlowInner rentalId={rentalId} />
+    </ClientCommandStatusProvider>
+  );
+}
+
+// Provider на корне flow: overlay `command-overlay` рендерится над
+// всем экраном, `useTrackClientCommand` в photo-шагах / complete /
+// LockStatusBar шлёт туда pending / success / failed.
+function RentFlowInner({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("clientRentFlow");
   const { state, error } = useRentState(rentalId);

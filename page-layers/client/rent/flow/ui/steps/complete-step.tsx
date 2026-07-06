@@ -12,6 +12,7 @@ import {
 } from "@/entities/client/rent/flow";
 import { useCompleteRent } from "@/features/client/rent/flow/complete/use-complete";
 import { useSendRentCommand } from "@/features/client/rent/flow/command/hooks/use-send-rent-command";
+import { useTrackClientCommand } from "@/widgets/client/rent/shared/command-overlay";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
 import { useSubmitAppFeedback } from "@/features/client/rent/drive/app-feedback";
 import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
@@ -45,6 +46,7 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
   // close_locks машина осталась бы разблокированной после /complete.
   const telemetry = useRentTelemetry(rentalId);
   const cmd = useSendRentCommand(rentalId);
+  useTrackClientCommand(cmd.pending, cmd.error);
   const closeLocksPending = cmd.pending === "close_locks";
 
   const trimmedTripComment = tripComment.trim();

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import type { PhotoPhase } from "@/entities/client/rent/flow";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
 import { useSendRentCommand } from "@/features/client/rent/flow/command/hooks/use-send-rent-command";
+import { useTrackClientCommand } from "@/widgets/client/rent/shared/command-overlay";
 import { usePhotoSlots } from "@/features/client/rent/flow/photos/use-photo-slots";
 import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
 import { LockStatusBar } from "@/widgets/client/rent/flow/lock-status-bar";
@@ -96,6 +97,7 @@ export function ExteriorStep({
   // даёт ручной slide-to-confirm.
   const telemetry = useRentTelemetry(rentalId, { enabled: phase === "after" });
   const cmd = useSendRentCommand(rentalId);
+  useTrackClientCommand(cmd.pending, cmd.error);
   const closeLocksPending = cmd.pending === "close_locks";
 
   return (

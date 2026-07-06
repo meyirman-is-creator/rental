@@ -4,6 +4,7 @@ import { Car } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { RentTelemetry } from "@/entities/client/rent/drive";
 import { useKeyRemoteState } from "@/features/client/rent/drive/key/hooks/use-key-remote-state";
+import { useTrackClientCommand } from "@/widgets/client/rent/shared/command-overlay";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./key-remote-card.module.scss";
 
@@ -60,6 +61,9 @@ export function KeyRemoteCard({
     guideRead,
     returnStarted,
   });
+  // Отправляем состояния команды в full-screen overlay клиента
+  // (`ClientCommandStatusProvider` живёт на корне Drive-страницы).
+  useTrackClientCommand(pending, error);
 
   const toggleBusy = pending === "give_key" || pending === "take_key";
   const lockBusy = pending === "close_locks";

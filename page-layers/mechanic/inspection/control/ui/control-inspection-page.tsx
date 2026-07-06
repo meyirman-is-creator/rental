@@ -15,6 +15,7 @@ import { InspectionRouteSheet } from "@/widgets/mechanic/inspection/control/rout
 import { LastRenterBlock } from "@/widgets/mechanic/inspection/control/last-renter-block";
 import { KeyRemoteCard } from "@/widgets/mechanic/inspection/control/key-remote-card";
 import { ProgressHeader } from "@/widgets/mechanic/inspection/flow/progress-header/ui/progress-header";
+import { MechanicCommandStatusProvider } from "@/widgets/mechanic/inspection/shared/command-overlay";
 import { getPhaseSteps } from "@/entities/mechanic/inspection/flow";
 import styles from "./control-inspection-page.module.scss";
 
@@ -41,6 +42,17 @@ interface Props {
 // Все read-only данные берутся из useInspectionOverview — он шарит кэш
 // со status-роутером, второй сетевой запрос не делается.
 export function ControlInspectionPage({ rentalId }: Props) {
+  return (
+    <MechanicCommandStatusProvider>
+      <ControlInspectionPageInner rentalId={rentalId} />
+    </MechanicCommandStatusProvider>
+  );
+}
+
+// Provider на корне пульта: overlay доступен для `KeyRemoteCard` (три
+// команды open/close/give/take) и любых будущих ручных дёрганий машины
+// из этого экрана.
+function ControlInspectionPageInner({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("mechanicInspectionControl");
   // Адаптивный label CTA — берём из overview-namespace'а, чтобы не

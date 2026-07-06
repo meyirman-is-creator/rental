@@ -16,6 +16,7 @@ import { KeyRemoteCard } from "@/widgets/client/rent/drive/key-remote-card/ui/ke
 import { RouteSheet } from "@/widgets/client/rent/drive/route-sheet/ui/route-sheet";
 import { RentTimerCard } from "@/widgets/client/rent/drive/rent-timer";
 import { ProgressHeader } from "@/widgets/client/rent/shared/progress-header";
+import { ClientCommandStatusProvider } from "@/widgets/client/rent/shared/command-overlay";
 import { VehicleStateCard } from "@/widgets/client/rent/drive/vehicle-state";
 import styles from "./rent-drive-page.module.scss";
 
@@ -24,6 +25,19 @@ interface Props {
 }
 
 export function RentDrivePage({ rentalId }: Props) {
+  return (
+    <ClientCommandStatusProvider>
+      <RentDrivePageInner rentalId={rentalId} />
+    </ClientCommandStatusProvider>
+  );
+}
+
+// Provider на корне Drive: KeyRemoteCard (open/close/give/take)
+// и LockStatusBar / VehicleStateCard во время return-фазы дёргают
+// команды через `useKeyRemoteState` / `useSendRentCommand`, а
+// `useTrackClientCommand` внутри соответствующих виджетов отдаёт
+// pending/success/failed этому провайдеру.
+function RentDrivePageInner({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("clientRentDrive");
   const { data } = useRentOverviewData(rentalId);

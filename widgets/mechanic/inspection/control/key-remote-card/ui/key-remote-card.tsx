@@ -7,6 +7,7 @@ import type {
   NextStep,
 } from "@/entities/mechanic/inspection/flow";
 import { useKeyRemoteState } from "@/features/mechanic/inspection/control/key/use-key-remote-state";
+import { useTrackMechanicCommand } from "@/widgets/mechanic/inspection/shared/command-overlay";
 import { InspectionTimer } from "@/widgets/mechanic/inspection/overview";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import styles from "./key-remote-card.module.scss";
@@ -59,6 +60,9 @@ export function KeyRemoteCard({
     toggleKeyDisabled,
     locksDisabled,
   } = useKeyRemoteState(rentalId, telemetry, nextStep);
+  // Отправляем pending/error в полноэкранный overlay
+  // (`MechanicCommandStatusProvider` живёт на корне пульта).
+  useTrackMechanicCommand(pending, error);
 
   const toggleBusy = pending === "give_key" || pending === "take_key";
   const lockBusy = pending === "close_locks";

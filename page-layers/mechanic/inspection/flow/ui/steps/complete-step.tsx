@@ -7,6 +7,7 @@ import type { InspectionState } from "@/entities/mechanic/inspection/flow";
 import { useCompleteInspection } from "@/features/mechanic/inspection/flow/complete/hooks/use-complete-inspection";
 import { useTelemetryWarning } from "@/features/mechanic/inspection/flow/complete/hooks/use-telemetry-warning";
 import { useSendCommand } from "@/features/mechanic/inspection/flow/command/hooks/use-send-command";
+import { useTrackMechanicCommand } from "@/widgets/mechanic/inspection/shared/command-overlay";
 import { VehicleStateCard } from "@/widgets/mechanic/inspection/flow/vehicle-state";
 import { LockStatusBar } from "@/widgets/mechanic/inspection/flow/lock-status-bar";
 import {
@@ -38,6 +39,7 @@ export function CompleteStep({ state, progress }: Props) {
   // ещё раз проверить/перезакрыть двери перед /complete. Один слайдер
   // на всё, состояние тянем из общего useKeyRemoteState/useSendCommand.
   const cmd = useSendCommand(state.rental_id);
+  useTrackMechanicCommand(cmd.pending, cmd.error);
   const closeLocksPending = cmd.pending === "close_locks";
 
   return (
