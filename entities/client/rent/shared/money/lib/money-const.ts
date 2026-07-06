@@ -10,7 +10,7 @@ export const FREE_WAITING_MINUTES = 15;
  * на «долг + BUFFER минут по текущему тарифу», чтобы не уйти в минус
  * сразу после возврата на экран.
  */
-export const TOPUP_BUFFER_MINUTES = 3;
+export const TOPUP_BUFFER_MINUTES = 5;
 
 /**
  * Дефолт тарифа минуты, если бэк не отдал `car.prices.per_minute`.
