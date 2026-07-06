@@ -8,7 +8,10 @@ import {
   TOPUP_BUFFER_MINUTES,
   computeTopup,
 } from "@/entities/client/rent/shared/money";
-import { formatTengeAmount as formatMoney } from "@/shared/lib/time";
+import {
+  formatTengeAmount as formatMoney,
+  formatTengeSigned,
+} from "@/shared/lib/time";
 import { useSettleDebt } from "@/features/client/rent/flow/settle/use-settle-debt";
 import { StepFooter } from "@/widgets/client/rent/flow";
 import type { StepProps } from "../../model/step-registry";
@@ -96,13 +99,22 @@ export function SettleDebtStep({
               деньги ЕСТЬ, но их не хватает под финальный счёт. Раньше
               показывали только `−shortfall` под лейблом «Баланс», что
               путало (казалось будто сам кошелёк в минусе). */}
+          {/* Кошелёк рендерим через `formatTengeSigned`: если списание
+              превысило остаток, `wallet_balance` уходит в минус, и юзер
+              должен явно видеть «-N ₸», а не клэмпнутый «0 ₸» — иначе
+              на экране «Кошелёк 0 / К оплате 0 / Не хватает 843947»,
+              что физически необъяснимо. */}
           <div className={styles.rows}>
             <div className={styles.row}>
               <span className={styles.rowLabel}>
                 {t("settleDebt.walletRow")}
               </span>
-              <span className={styles.rowValue}>
-                {formatMoney(money.wallet_balance)} ₸
+              <span
+                className={`${styles.rowValue} ${
+                  money.wallet_balance < 0 ? styles.rowValueNegative : ""
+                }`}
+              >
+                {formatTengeSigned(money.wallet_balance)} ₸
               </span>
             </div>
             <div className={styles.row}>
