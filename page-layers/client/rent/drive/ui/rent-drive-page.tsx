@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRentOverviewData } from "@/entities/client/rent/overview";
 import type { RentalNextStep } from "@/entities/client/rent/flow";
@@ -40,6 +41,7 @@ export function RentDrivePage({ rentalId }: Props) {
 function RentDrivePageInner({ rentalId }: Props) {
   const router = useRouter();
   const t = useTranslations("clientRentDrive");
+  const tShare = useTranslations("clientRentStorySticker");
   const { data } = useRentOverviewData(rentalId);
   // `/state` подтягиваем только после старта возврата (`return_started_at`
   // в overview). До этого вся drive-страница обходится одним /overview:
@@ -274,6 +276,13 @@ function RentDrivePageInner({ rentalId }: Props) {
               onExtend={() => setExtendOpen(true)}
             />
           )}
+          <Link
+            href={`/client/rent/${rentalId}/drive/story-sticker`}
+            className={styles.shareTrip}
+          >
+            <Share2 size={16} strokeWidth={2} aria-hidden />
+            <span>{tShare("drivePanel.cta")}</span>
+          </Link>
           <button
             type="button"
             className={styles.primary}

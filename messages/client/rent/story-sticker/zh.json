@@ -1,0 +1,32 @@
+{
+  "title": "分享你的行程",
+  "subtitle": "选择背景并发布到快拍",
+  "loading": "正在准备卡片…",
+  "loadError": "无法加载卡片。",
+  "retry": "重试",
+  "back": "返回",
+  "background": {
+    "title": "背景",
+    "azvOrange": "AZV 橙色",
+    "black": "黑色",
+    "white": "白色",
+    "sunset": "日落",
+    "night": "夜晚",
+    "aurora": "极光"
+  },
+  "share": {
+    "cta": "分享行程",
+    "preparing": "正在准备图片…",
+    "success": "已分享",
+    "cancelled": "已取消",
+    "error": "分享失败，请重试。",
+    "desktopHint": "用手机扫描二维码或下载图片",
+    "download": "下载图片",
+    "downloadFilename": "azv-story.jpg",
+    "qrHint": "会在手机上打开页面，系统分享面板会显示 Instagram、WhatsApp 等应用。",
+    "close": "关闭"
+  },
+  "drivePanel": {
+    "cta": "分享行程"
+  }
+}

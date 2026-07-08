@@ -1,0 +1,59 @@
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 62vh;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+  margin: 0 auto;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  transition: background 0.25s ease;
+}
+
+.sticker {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  max-width: 82%;
+  height: auto;
+  object-fit: contain;
+}
+
+.overlayCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.errorOverlay {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.retryBtn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}

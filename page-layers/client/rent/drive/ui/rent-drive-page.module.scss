@@ -124,3 +124,31 @@
     box-shadow: none;
   }
 }
+
+/* «Поделиться поездкой» — вторичная кнопка над primary. Ссылкой,
+   чтобы обычный тап на мобилке сразу открывал next.js-роут без JS-задержки. */
+.shareTrip {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s, transform 0.12s;
+}
+
+.shareTrip:active {
+  transform: scale(0.98);
+  background: var(--accent-glow);
+  color: var(--accent-pressed);
+}

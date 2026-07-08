@@ -1,0 +1,33 @@
+{
+  "_review": "kz strings — draft, needs native speaker review",
+  "title": "Сапарды бөлісу",
+  "subtitle": "Фонды таңдап, сторисқа жариялаңыз",
+  "loading": "Карточка дайындалып жатыр…",
+  "loadError": "Карточканы жүктеу мүмкін болмады.",
+  "retry": "Қайталау",
+  "back": "Артқа",
+  "background": {
+    "title": "Фон",
+    "azvOrange": "AZV Orange",
+    "black": "Қара",
+    "white": "Ақ",
+    "sunset": "Батыс",
+    "night": "Түн",
+    "aurora": "Аврора"
+  },
+  "share": {
+    "cta": "Сапарды бөлісу",
+    "preparing": "Сурет дайындалып жатыр…",
+    "success": "Жіберілді",
+    "cancelled": "Тоқтатылды",
+    "error": "Бөлісу сәтсіз аяқталды. Қайталап көріңіз.",
+    "desktopHint": "Смартфоннан QR-ды сканерлеңіз немесе суретті жүктеп алыңыз",
+    "download": "Суретті жүктеу",
+    "downloadFilename": "azv-story.jpg",
+    "qrHint": "Телефонда бет ашылады, жүйенің share-мәзірі Instagram, WhatsApp және басқа қосымшаларды ұсынады.",
+    "close": "Жабу"
+  },
+  "drivePanel": {
+    "cta": "Сапарды бөлісу"
+  }
+}

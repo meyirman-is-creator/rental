@@ -1,0 +1,32 @@
+{
+  "title": "Share your trip",
+  "subtitle": "Pick a background and post to your story",
+  "loading": "Preparing the card…",
+  "loadError": "Could not load the card.",
+  "retry": "Retry",
+  "back": "Back",
+  "background": {
+    "title": "Background",
+    "azvOrange": "AZV Orange",
+    "black": "Black",
+    "white": "White",
+    "sunset": "Sunset",
+    "night": "Night",
+    "aurora": "Aurora"
+  },
+  "share": {
+    "cta": "Share trip",
+    "preparing": "Preparing image…",
+    "success": "Shared",
+    "cancelled": "Cancelled",
+    "error": "Sharing failed. Please try again.",
+    "desktopHint": "Scan the QR from your phone or download the image",
+    "download": "Download image",
+    "downloadFilename": "azv-story.jpg",
+    "qrHint": "Opens a page on your phone where the system share sheet offers Instagram, WhatsApp and other apps.",
+    "close": "Close"
+  },
+  "drivePanel": {
+    "cta": "Share trip"
+  }
+}

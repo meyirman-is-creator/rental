@@ -1,0 +1,161 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 12px 16px;
+  /* Bottom-nav клиента = 64px + safe-area. Плюс небольшой отступ,
+     чтобы CTA не липла к нижней плашке. */
+  padding-bottom: calc(24px + 64px + env(safe-area-inset-bottom, 0px));
+}
+
+.header {
+  /* Прибиваем шапку к верху скролл-контейнера страницы (page-layer .scroll).
+     Отрицательные отступы + padding-фикс — чтобы фон плашки шёл от края
+     до края, а внутренние отступы совпадали с .wrap. */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: -12px -16px 0;
+  padding: 12px 16px;
+  background: var(--bg);
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.backBtn {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s;
+}
+
+.backBtn:active {
+  background: var(--surface-2);
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  /* Выравниваем сабтайтл под тайтлом с учётом ширины кнопки-назад. */
+  padding-left: 44px;
+}
+
+.cta {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r-lg);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.12s, opacity 0.15s;
+}
+
+.cta:disabled {
+  background: var(--accent);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.cta:not(:disabled):active {
+  transform: scale(0.98);
+  background: var(--accent-pressed);
+}
+
+/* Desktop fallback panel */
+.fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+}
+
+:global([data-theme="dark"]) .fallback {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.fallbackHint {
+  font-size: 13px;
+  color: var(--text-3);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.fallbackActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fallbackDownload {
+  flex: 1 1 auto;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+}
+
+.fallbackLink {
+  flex: 1 1 auto;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--text-1);
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fallbackClose {
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 10px;
+  cursor: pointer;
+}
