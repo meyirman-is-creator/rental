@@ -70,6 +70,11 @@ const vehiclesSlice = createSlice({
         if (!state.showcase.baseById[p.i]) continue;
         const showOnClientMap =
           p.m ?? p.show_on_client_map ?? null;
+        const rawFuel = p.f ?? p.fuel_level ?? null;
+        const fuelLevel =
+          typeof rawFuel === "number" && Number.isFinite(rawFuel)
+            ? rawFuel
+            : null;
         state.showcase.liveById[p.i] = {
           latitude: p.la,
           longitude: p.lo,
@@ -77,6 +82,7 @@ const vehiclesSlice = createSlice({
           speed: p.s,
           status: p.st,
           rental_deadline: p.d ?? null,
+          fuel_level: fuelLevel,
           updatedAt,
           show_on_client_map: showOnClientMap,
         };

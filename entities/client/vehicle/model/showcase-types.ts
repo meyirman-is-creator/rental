@@ -39,6 +39,11 @@ export interface AppShowcaseCarPublicItem {
   rating?: number | null;
   transmission_type?: string | null;
   year?: number | null;
+  /**
+   * Уровень топлива / заряд батареи (0–100). Для ДВС — остаток бака,
+   * для электро — заряд. `null`, если телеметрии нет.
+   */
+  fuel_level?: number | null;
   status?: string | null;
   rental_deadline?: string | null;
   chauffeur?: AppShowcaseChauffeurInfo | null;
@@ -69,6 +74,8 @@ export interface ShowcaseLiveFields {
   speed: number | null;
   status: string | null;
   rental_deadline: string | null;
+  /** Живой уровень топлива / заряд батареи (0–100). null = телеметрии нет. */
+  fuel_level: number | null;
   updatedAt: string | null;
   show_on_client_map: boolean | null;
 }
@@ -95,6 +102,8 @@ export interface ShowcaseCarBase {
   rating: number | null;
   transmission_type: string | null;
   year: number | null;
+  /** Уровень топлива / заряд (0–100). Базовое значение с REST; лайв — из WS. */
+  fuel_level: number | null;
   status: string;
   rental_deadline: string | null;
   chauffeur: AppShowcaseChauffeurInfo;

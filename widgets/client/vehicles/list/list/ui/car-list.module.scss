@@ -234,6 +234,27 @@
   text-overflow: ellipsis;
 }
 
+.cardBottomRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fuelBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+
+  svg {
+    color: var(--muted);
+  }
+}
+
 .cardPlate {
   display: inline-flex;
   align-items: center;

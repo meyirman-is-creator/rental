@@ -30,7 +30,7 @@ export const selectShowcaseVehicles = createSelector(
         latitude: live?.latitude ?? null,
         longitude: live?.longitude ?? null,
         course: live?.course ?? null,
-        fuel_level: null,
+        fuel_level: live?.fuel_level ?? base.fuel_level ?? null,
         price_per_minute: base.price_per_minute,
         price_per_hour: base.price_per_hour,
         price_per_day: base.price_per_day,

@@ -5,7 +5,12 @@ import { Car, carStatusBucket } from "@/entities/client/vehicle";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { useTranslations } from "next-intl";
 import { IoCarSportOutline } from "react-icons/io5";
-import { MdChevronLeft, MdChevronRight } from "react-icons/md";
+import {
+  MdBatteryChargingFull,
+  MdChevronLeft,
+  MdChevronRight,
+  MdLocalGasStation,
+} from "react-icons/md";
 import { BookOnMapButton } from "@/features/client/vehicles/list/book-on-map";
 import { SubscribeNotifyButton } from "@/features/client/vehicles/list/subscribe-notify";
 import { PlayExhaustButton } from "@/features/client/vehicles/list/play-exhaust";
@@ -158,7 +163,19 @@ function CarListCardRegular({
             </span>
           )}
         </div>
-        <span className={styles.cardPlate}>{car.plate_number}</span>
+        <div className={styles.cardBottomRight}>
+          {car.fuel_level != null && (
+            <span className={styles.fuelBadge}>
+              {car.body_type === "ELECTRIC" ? (
+                <MdBatteryChargingFull size={14} aria-hidden />
+              ) : (
+                <MdLocalGasStation size={14} aria-hidden />
+              )}
+              {Math.round(car.fuel_level)}%
+            </span>
+          )}
+          <span className={styles.cardPlate}>{car.plate_number}</span>
+        </div>
       </div>
       {car.audio_url && (
         <div className={styles.cardExhaust}>

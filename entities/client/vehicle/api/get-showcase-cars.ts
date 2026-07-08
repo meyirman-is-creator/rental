@@ -103,6 +103,10 @@ export function mapShowcaseItemToBase(
     rating: item.rating ?? null,
     transmission_type: item.transmission_type ?? null,
     year: item.year ?? null,
+    fuel_level:
+      typeof item.fuel_level === "number" && Number.isFinite(item.fuel_level)
+        ? item.fuel_level
+        : null,
     status: (item.status ?? "FREE").toString(),
     rental_deadline: item.rental_deadline ?? null,
     chauffeur: normalizeChauffeur(item.chauffeur),

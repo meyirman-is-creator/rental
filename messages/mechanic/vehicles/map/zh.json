@@ -48,7 +48,7 @@
     }
   },
   "findNearest": {
-    "cta": "查找附近车辆",
+    "cta": "查找最近的车辆",
     "picker": {
       "title": "查找什么？",
       "rental": "租用中",
