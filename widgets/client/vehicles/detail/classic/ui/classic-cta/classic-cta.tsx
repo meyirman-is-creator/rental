@@ -10,7 +10,7 @@ import styles from "./classic-cta.module.scss";
 
 type Props = {
   total: number;
-  onBook: () => void;
+  onBook: (opts: { hours: number; days: number }) => void;
   layout: DetailLayout;
   loading?: boolean;
   /** Выбранный тариф — показываем в диалоге акцентным бейджем. */
@@ -59,7 +59,7 @@ export function ClassicCta({
 
   const handleConfirm = () => {
     setDialogOpen(false);
-    onBook();
+    onBook({ hours, days });
   };
 
   const dialogDescription = (

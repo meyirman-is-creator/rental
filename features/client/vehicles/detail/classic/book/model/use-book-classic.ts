@@ -21,6 +21,23 @@ function toRentV2Type(t: RentalTariffType): RentalType {
   return "minutes";
 }
 
+export interface BookClassicOptions {
+  /** Часов аренды — обязательно для tariff="hour". */
+  hours?: number;
+  /** Дней аренды — обязательно для tariff="day". */
+  days?: number;
+}
+
+// duration для rent v2: часы — для hours, дни — для days, minutes без.
+function resolveDuration(
+  tariff: RentalTariffType,
+  opts: BookClassicOptions,
+): number | null {
+  if (tariff === "hour") return Math.max(1, Math.round(opts.hours ?? 1));
+  if (tariff === "day") return Math.max(1, Math.round(opts.days ?? 1));
+  return null;
+}
+
 // Типизированная ошибка бронирования. Бэк возвращает body с
 // `detail: { reason, required, available, ... }` для гард-случаев.
 export type ReserveErrorReason =
@@ -88,26 +105,29 @@ export function useBookClassic(car: Car, tariff: RentalTariffType) {
   const [error, setError] = useState<ReserveError | null>(null);
   const [pending, setPending] = useState(false);
 
-  const book = useCallback(async () => {
-    setPending(true);
-    setError(null);
-    try {
-      const fresh = await reserveRental({
-        car_id: car.id,
-        rental_type: toRentV2Type(tariff),
-        duration: null,
-      });
-      dispatch(setRentState(fresh));
-      await dispatch(fetchMe());
-      router.push(`/client/rent/${fresh.rental_id}`);
-      return true;
-    } catch (e) {
-      setError(parseReserveError(e));
-      return false;
-    } finally {
-      setPending(false);
-    }
-  }, [car.id, tariff, dispatch, router]);
+  const book = useCallback(
+    async (opts: BookClassicOptions = {}) => {
+      setPending(true);
+      setError(null);
+      try {
+        const fresh = await reserveRental({
+          car_id: car.id,
+          rental_type: toRentV2Type(tariff),
+          duration: resolveDuration(tariff, opts),
+        });
+        dispatch(setRentState(fresh));
+        await dispatch(fetchMe());
+        router.push(`/client/rent/${fresh.rental_id}`);
+        return true;
+      } catch (e) {
+        setError(parseReserveError(e));
+        return false;
+      } finally {
+        setPending(false);
+      }
+    },
+    [car.id, tariff, dispatch, router],
+  );
 
   const clearError = useCallback(() => setError(null), []);
 
