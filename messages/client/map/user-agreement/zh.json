@@ -49,7 +49,6 @@
     "driverRequirements": {
       "title": "6. 驾驶员要求",
       "age": { "label": "年龄", "value": "18岁以上" },
-      "drivingExperience": { "label": "驾龄", "value": "2年以上" },
       "documents": { "label": "证件", "value": "护照 + 驾照" },
       "violations": { "label": "违规", "value": "无严重违规" }
     },

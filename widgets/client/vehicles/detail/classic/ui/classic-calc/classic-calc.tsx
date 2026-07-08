@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   MdAdd,
   MdRemove,
@@ -200,9 +201,9 @@ export function ClassicCalc({
                 {t("doorOpeningNote", { price: formatPrice(pricing.openPrice) })}
               </p>
 
-              <button type="button" className={styles.calcWalletBtn}>
+              <Link href="/client/wallet" className={styles.calcWalletBtn}>
                 {t("topUpWallet")}
-              </button>
+              </Link>
 
               <button
                 type="button"

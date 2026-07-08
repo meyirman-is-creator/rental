@@ -270,6 +270,9 @@
 }
 
 .calcWalletBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   padding: 14px;
   background: transparent;
@@ -278,6 +281,8 @@
   border-radius: var(--r-lg);
   font-size: 15px;
   font-weight: 600;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
   transition: background 0.2s, color 0.2s, transform 0.15s;
   -webkit-tap-highlight-color: transparent;

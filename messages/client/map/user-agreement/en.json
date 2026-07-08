@@ -49,7 +49,6 @@
     "driverRequirements": {
       "title": "6. Driver Requirements",
       "age": { "label": "Age", "value": "18+ years" },
-      "drivingExperience": { "label": "Driving experience", "value": "2+ years" },
       "documents": { "label": "Documents", "value": "Passport + License" },
       "violations": { "label": "Violations", "value": "No serious violations" }
     },

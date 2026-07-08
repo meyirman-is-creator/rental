@@ -2,7 +2,6 @@
 
 import React from "react";
 import { useTranslations } from "next-intl";
-import { CreditCard } from "lucide-react";
 import { formatTenge } from "../../filter-transactions";
 import {
   TOPUP_QUICK_AMOUNTS,
@@ -68,11 +67,6 @@ export function TopupPanel({ onTopup, onOpenPaymentTerms }: TopupPanelProps) {
         onClick={() => hasAmount && onTopup?.(amount)}
       >
         {hasAmount ? t("ctaWithAmount", { amount: formatTenge(amount) }) : t("cta")}
-      </button>
-
-      <button type="button" className={styles.payBtn}>
-        <CreditCard size={14} strokeWidth={1.8} aria-hidden />
-        <span>{t("card")}</span>
       </button>
 
       {onOpenPaymentTerms ? (

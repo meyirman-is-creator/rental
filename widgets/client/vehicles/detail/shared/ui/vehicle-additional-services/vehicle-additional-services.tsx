@@ -10,7 +10,7 @@ import {
 import { ClientMapOpenUserAgreement } from "@/features/client/contract/open-user-agreement";
 import styles from "./vehicle-additional-services.module.scss";
 
-const SUPPORT_PHONE = "+77027227583";
+const SUPPORT_PHONE = "+77066070006";
 
 export function VehicleAdditionalServices() {
   const t = useTranslations("clientMap.additionalServices");

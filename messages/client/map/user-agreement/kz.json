@@ -49,7 +49,6 @@
     "driverRequirements": {
       "title": "6. Жүргізушіге қойылатын талаптар",
       "age": { "label": "Жасы", "value": "18 жастан" },
-      "drivingExperience": { "label": "Жүргізу тәжірибесі", "value": "2 жылдан" },
       "documents": { "label": "Құжаттар", "value": "Паспорт + ЖК" },
       "violations": { "label": "Бұзушылықтар", "value": "Ауыр бұзушылықтардың болмауы" }
     },

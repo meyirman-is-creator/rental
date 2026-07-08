@@ -105,10 +105,6 @@ export function ClientMapOpenUserAgreement({ onClose }: { onClose: () => void })
                 <dd>{t("driverRequirements.age.value")}</dd>
               </div>
               <div>
-                <dt>{t("driverRequirements.drivingExperience.label")}</dt>
-                <dd>{t("driverRequirements.drivingExperience.value")}</dd>
-              </div>
-              <div>
                 <dt>{t("driverRequirements.documents.label")}</dt>
                 <dd>{t("driverRequirements.documents.value")}</dd>
               </div>

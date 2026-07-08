@@ -290,30 +290,41 @@
   }
 }
 
+/* Машина БЕЗ водителя (classic) — оранжевая метка в обеих темах */
 .markerLabel {
-  background: var(--surface);
-  border: 1px solid var(--line-2);
+  background: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: 8px;
   padding: 4px 8px;
   margin-bottom: 4px;
   text-align: center;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 6px rgba(241, 124, 23, 0.45);
   white-space: nowrap;
   display: flex;
   flex-direction: column;
   gap: 1px;
   transition: all 0.2s;
+
+  .markerName,
+  .markerPlate {
+    color: #fff;
+  }
 }
 
 :global([data-theme="dark"]) .markerLabel {
-  background: #1c1c1c;
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+  background: var(--accent);
+  border-color: var(--accent);
+
+  .markerName,
+  .markerPlate {
+    color: #fff;
+  }
 }
 
+/* Выбранная машина без водителя — тёмно-оранжевый */
 .markerLabelSelected {
-  background: #000;
-  border-color: #000;
+  background: var(--accent-pressed);
+  border-color: var(--accent-pressed);
 
   .markerName,
   .markerPlate {
@@ -322,45 +333,73 @@
 }
 
 :global([data-theme="dark"]) .markerLabelSelected {
-  background: #fff;
-  border-color: #fff;
-
-  .markerName,
-  .markerPlate {
-    color: #000;
-  }
-}
-
-/* Машина с водителем — оранжевая метка */
-.markerLabelChauffeur {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 1px 6px rgba(241, 124, 23, 0.45);
-
-  .markerName,
-  .markerPlate {
-    color: #fff;
-  }
-}
-
-:global([data-theme="dark"]) .markerLabelChauffeur {
-  background: var(--accent);
-  border-color: var(--accent);
-
-  .markerName,
-  .markerPlate {
-    color: #fff;
-  }
-}
-
-/* Выбранная машина с водителем — приоритет у "selected" поверх "chauffeur" */
-.markerLabel.markerLabelChauffeur.markerLabelSelected {
   background: var(--accent-pressed);
   border-color: var(--accent-pressed);
 
   .markerName,
   .markerPlate {
     color: #fff;
+  }
+}
+
+/* Машина С ВОДИТЕЛЕМ (chauffeur) — фон совпадает с темой:
+   светлая тема → светлый фон, тёмная тема → тёмный фон. */
+.markerLabelChauffeur {
+  background: var(--surface);
+  border-color: var(--line-2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+
+  .markerName {
+    color: var(--text-1);
+  }
+
+  .markerPlate {
+    color: var(--muted-2);
+  }
+}
+
+:global([data-theme="dark"]) .markerLabelChauffeur {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+
+  .markerName {
+    color: #fafafa;
+  }
+
+  .markerPlate {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+/* Выбранная машина с водителем — оранжевый ободок поверх темы. */
+.markerLabel.markerLabelChauffeur.markerLabelSelected {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(241, 124, 23, 0.35),
+    0 1px 6px rgba(0, 0, 0, 0.15);
+
+  .markerName {
+    color: var(--text-1);
+  }
+
+  .markerPlate {
+    color: var(--muted-2);
+  }
+}
+
+:global([data-theme="dark"]) .markerLabel.markerLabelChauffeur.markerLabelSelected {
+  background: #1c1c1c;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(241, 124, 23, 0.35),
+    0 1px 6px rgba(0, 0, 0, 0.55);
+
+  .markerName {
+    color: #fafafa;
+  }
+
+  .markerPlate {
+    color: rgba(255, 255, 255, 0.7);
   }
 }
 
