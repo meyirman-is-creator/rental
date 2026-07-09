@@ -73,7 +73,7 @@ export default function ClientLayout({
           {children}
         </main>
 
-        {!isRentalFlow && <ClientStatusBanner />}
+        {!isRentalFlow && !isRentOverview && <ClientStatusBanner />}
 
         {!isRentalFlow && (
           <ClientBottomNav
