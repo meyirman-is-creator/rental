@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import {
   MdAdd,
   MdRemove,
@@ -12,9 +11,10 @@ import {
   MdCreditCard,
   MdHelpOutline,
 } from "react-icons/md";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { Car } from "@/entities/client/vehicle";
 import { cn, formatPrice } from "@/shared/lib/utils";
+import { launchForteTopup, type PayForteLang } from "@/features/pay/forte";
 import type { ClassicTariff } from "../../model/classic.types";
 import {
   CLASSIC_DAY_DISCOUNT_TIERS,
@@ -22,6 +22,11 @@ import {
   type ClassicPricing,
 } from "../../lib/compute-classic-pricing";
 import styles from "./classic-calc.module.scss";
+
+function pickForteLang(locale: string): PayForteLang {
+  if (locale === "kz" || locale === "en") return locale;
+  return "ru";
+}
 
 type Props = {
   car: Car;
@@ -57,8 +62,22 @@ export function ClassicCalc({
   forceOpen,
 }: Props) {
   const t = useTranslations("clientMap.calcTrip");
+  const locale = useLocale();
   const [open, setOpen] = useState(true);
   const [flipped, setFlipped] = useState(false);
+
+  const handleTopUp = () => {
+    const amount = Math.max(1, Math.round(pricing.total));
+    const returnUrl =
+      typeof window !== "undefined"
+        ? window.location.pathname + window.location.search
+        : "/client/wallet";
+    launchForteTopup({
+      amount,
+      returnUrl,
+      language: pickForteLang(locale),
+    });
+  };
 
   useEffect(() => {
     if (forceOpen) setOpen(true);
@@ -148,14 +167,23 @@ export function ClassicCalc({
               {tariff === "day" && (
                 <div className={styles.calcDayDiscountBlock}>
                   <h5 className={styles.calcDayDiscountTitle}>{t("discountsTitle")}</h5>
-                  {CLASSIC_DAY_DISCOUNT_TIERS.map(({ minDays, percent }) => (
-                    <div key={minDays} className={styles.calcDayDiscountRow}>
-                      <span>{t("discountFrom", { minDays })}</span>
-                      <span className={styles.calcDayDiscountPercent}>
-                        {t("discountPercent", { percent })}
-                      </span>
-                    </div>
-                  ))}
+                  {CLASSIC_DAY_DISCOUNT_TIERS.map(({ minDays, percent }) => {
+                    const active = days >= minDays;
+                    return (
+                      <div
+                        key={minDays}
+                        className={cn(
+                          styles.calcDayDiscountRow,
+                          active && styles.calcDayDiscountRowActive
+                        )}
+                      >
+                        <span>{t("discountFrom", { minDays })}</span>
+                        <span className={styles.calcDayDiscountPercent}>
+                          {t("discountPercent", { percent })}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
@@ -185,10 +213,12 @@ export function ClassicCalc({
                     </span>
                   </div>
                 )}
-                <div className={styles.calcRow}>
-                  <span>{t("doorOpening")}</span>
-                  <span className={styles.calcRowValue}>{formatPrice(pricing.openPrice)}</span>
-                </div>
+                {tariff !== "day" && (
+                  <div className={styles.calcRow}>
+                    <span>{t("doorOpening")}</span>
+                    <span className={styles.calcRowValue}>{formatPrice(pricing.openPrice)}</span>
+                  </div>
+                )}
               </div>
 
               <div className={styles.calcTotal}>
@@ -196,14 +226,20 @@ export function ClassicCalc({
                 <span className={styles.calcTotalValue}>{formatPrice(pricing.total)}</span>
               </div>
 
-              <p className={styles.calcNote}>
-                <MdInfoOutline size={16} aria-hidden />
-                {t("doorOpeningNote", { price: formatPrice(pricing.openPrice) })}
-              </p>
+              {tariff !== "day" && (
+                <p className={styles.calcNote}>
+                  <MdInfoOutline size={16} aria-hidden />
+                  {t("doorOpeningNote", { price: formatPrice(pricing.openPrice) })}
+                </p>
+              )}
 
-              <Link href="/client/wallet" className={styles.calcWalletBtn}>
+              <button
+                type="button"
+                className={styles.calcWalletBtn}
+                onClick={handleTopUp}
+              >
                 {t("topUpWallet")}
-              </Link>
+              </button>
 
               <button
                 type="button"

@@ -24,8 +24,10 @@
 
 .scroll {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   padding: 16px 16px max(24px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;

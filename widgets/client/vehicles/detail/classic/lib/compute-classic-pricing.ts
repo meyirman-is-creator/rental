@@ -49,7 +49,10 @@ export function computeClassicPricing(args: {
       ? Math.round((tripBase * dayDiscountPercent) / 100)
       : 0;
   const trip = tripBase - dayDiscountAmount;
-  const total = trip + car.open_price;
+  // Суточный тариф: старт поездки НЕ входит в стоимость (см. бэк
+  // `calc_required_balance` / `compute_advance` для RentalType.DAYS).
+  const openPrice = tariff === "day" ? 0 : car.open_price;
+  const total = trip + openPrice;
 
   return {
     tripBase,
@@ -57,7 +60,7 @@ export function computeClassicPricing(args: {
     dayDiscountAmount,
     trip,
     deposit: CLASSIC_DEPOSIT,
-    openPrice: car.open_price,
+    openPrice,
     total,
   };
 }

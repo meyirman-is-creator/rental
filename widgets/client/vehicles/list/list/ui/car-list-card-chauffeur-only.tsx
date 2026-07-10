@@ -31,11 +31,11 @@ export function CarListCardChauffeurOnly({ car, PhotoSlider }: Props) {
   const isNew = Boolean(car.is_new);
   const isKzt = c.chauffeur_currency.toUpperCase() === "KZT";
 
-  const fmt = (minor: number) => {
-    const value = Math.round(minor / 100);
+  const fmt = (amount: number) => {
+    const value = Math.round(amount);
     return isKzt
       ? formatPrice(value)
-      : `${value} ${c.chauffeur_currency}`;
+      : `${value.toLocaleString("ru-KZ")} ${c.chauffeur_currency}`;
   };
 
   return (

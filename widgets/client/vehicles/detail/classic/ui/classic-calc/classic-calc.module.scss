@@ -186,10 +186,20 @@
   align-items: center;
   font-size: 14px;
   color: var(--text-3);
+  padding: 4px 8px;
+  margin: 0 -8px;
+  border-radius: var(--r-sm);
+  transition: background 0.2s;
 
   &:not(:last-child) {
-    margin-bottom: 6px;
+    margin-bottom: 2px;
   }
+}
+
+.calcDayDiscountRowActive {
+  background: var(--accent-glow);
+  color: var(--text-1);
+  font-weight: 600;
 }
 
 .calcDayDiscountPercent {
