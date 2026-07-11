@@ -74,3 +74,13 @@
 .rules {
   white-space: pre-line;
 }
+
+// Подсказка под задизейбленной кнопкой — объясняет, почему бронь без
+// водителя недоступна и что можно арендовать с водителем.
+.roleHint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+  text-align: center;
+}

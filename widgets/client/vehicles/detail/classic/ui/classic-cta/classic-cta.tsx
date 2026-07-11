@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { cn, formatPrice } from "@/shared/lib/utils";
+import { useAppSelector } from "@/shared/lib/hooks";
+import { selectUser } from "@/entities/auth/session";
 import { ConfirmDialog } from "@/widgets/client/rent/overview";
 import type { DetailLayout } from "../../../model/detail.types";
 import type { ClassicTariff } from "../../model/classic.types";
@@ -35,6 +37,12 @@ export function ClassicCta({
   hasActiveRental = false,
 }: Props) {
   const t = useTranslations("clientMap");
+  const viewer = useAppSelector(selectUser);
+  // Аренда без водителя доступна только пользователям с ролью `user`
+  // (полностью одобрены). Остальным (client / REJECTFIRST / mechanic / ...)
+  // предлагаем аренду с водителем — chauffeur-CTA остаётся активным.
+  const canBookWithoutChauffeur =
+    (viewer?.role ?? "").toLowerCase() === "user";
   const [dialogOpen, setDialogOpen] = useState(false);
   const fixed = layout === "sheet";
 
@@ -69,6 +77,11 @@ export function ClassicCta({
     </>
   );
 
+  const disabled = loading || hasActiveRental || !canBookWithoutChauffeur;
+  const buttonLabel = canBookWithoutChauffeur
+    ? t("book", { price: formatPrice(total) })
+    : t("bookOnlyForUsers");
+
   return (
     <>
       <div className={cn(styles.wrap, fixed && styles.wrapSheetFixed)}>
@@ -76,10 +89,17 @@ export function ClassicCta({
           type="button"
           className={styles.button}
           onClick={handleClick}
-          disabled={loading || hasActiveRental}
+          disabled={disabled}
+          aria-disabled={disabled}
+          title={
+            !canBookWithoutChauffeur ? t("bookOnlyForUsersHint") : undefined
+          }
         >
-          {t("book", { price: formatPrice(total) })}
+          {buttonLabel}
         </button>
+        {!canBookWithoutChauffeur ? (
+          <p className={styles.roleHint}>{t("bookOnlyForUsersHint")}</p>
+        ) : null}
       </div>
 
       <ConfirmDialog

@@ -91,6 +91,8 @@
     "userAgreement": "用户协议"
   },
   "book": "预订 · {price}",
+  "bookOnlyForUsers": "无司机租赁不可用",
+  "bookOnlyForUsersHint": "无司机预订仅对已通过审核的用户开放。您仍可预订带司机的租赁。",
   "bookDialog": {
     "title": "预订条款",
     "tariff": {

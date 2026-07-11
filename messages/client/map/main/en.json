@@ -91,6 +91,8 @@
     "userAgreement": "User agreement"
   },
   "book": "Book · {price}",
+  "bookOnlyForUsers": "Rental without chauffeur unavailable",
+  "bookOnlyForUsersHint": "Booking without chauffeur is available only to approved users. You can still rent this vehicle with a chauffeur.",
   "bookDialog": {
     "title": "Booking terms",
     "tariff": {
