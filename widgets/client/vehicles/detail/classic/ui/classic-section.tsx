@@ -34,7 +34,7 @@ export function ClassicSection({
   hasActiveRental = false,
 }: Props) {
   const t = useTranslations("clientMap.calcTrip");
-  const [tariff, setTariff] = useClassicTariff();
+  const [tariff, setTariff] = useClassicTariff(car);
   const calc = useClassicCalc(car, tariff);
   const { book, error: bookError, clearError, pending } = useBookClassic(
     car,
