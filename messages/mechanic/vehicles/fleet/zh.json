@@ -70,11 +70,18 @@
     "tariff": "费率",
     "phone": "电话",
     "openRental": "打开租赁",
+    "photosBefore": "租赁前照片",
     "photosAfter": "租赁后照片",
+    "startTitle": "租期开始",
     "endTitle": "租期结束",
     "endWithBalance": "已考虑账户余额",
     "packageEnd": "套餐至",
-    "overtime": "超时"
+    "overtime": "超时",
+    "tariffType": {
+      "minutes": "按分钟",
+      "hours": "按小时",
+      "days": "按天"
+    }
   },
   "projection": {
     "title": "租期结束",

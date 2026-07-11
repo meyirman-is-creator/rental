@@ -82,6 +82,14 @@
   overflow: hidden;
 }
 
+.exhaust {
+  display: flex;
+
+  > * {
+    width: 100%;
+  }
+}
+
 .photoOverlay {
   position: absolute;
   inset: 0;

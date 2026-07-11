@@ -69,6 +69,7 @@ export function MechanicVehiclesListPage() {
       : null;
 
   const [filter, setFilter] = useState<VehiclesFilter>("all");
+  const [search, setSearch] = useState("");
 
   // delivery handlers (карточки доставки в списке)
   const acceptDelivery = useAcceptDelivery();
@@ -104,10 +105,16 @@ export function MechanicVehiclesListPage() {
       setHeader({ title: null, left: null, right: null, hidden: false });
   }, [setHeader]);
 
-  const filtered = useMemo(
-    () => applyVehiclesFilter(vehicles, filter),
-    [vehicles, filter],
-  );
+  const filtered = useMemo(() => {
+    const byFilter = applyVehiclesFilter(vehicles, filter);
+    const q = search.trim().toLowerCase();
+    if (!q) return byFilter;
+    return byFilter.filter(
+      (v) =>
+        v.name.toLowerCase().includes(q) ||
+        v.plateNumber.toLowerCase().includes(q),
+    );
+  }, [vehicles, filter, search]);
 
   const handleRetry = useCallback(() => {
     void refresh();
@@ -120,6 +127,8 @@ export function MechanicVehiclesListPage() {
         onFilterChange={setFilter}
         vehicles={vehicles}
         filteredCount={filtered.length}
+        search={search}
+        onSearchChange={setSearch}
       />
 
       {error ? (

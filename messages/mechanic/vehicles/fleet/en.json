@@ -70,11 +70,18 @@
     "tariff": "Tariff",
     "phone": "Phone",
     "openRental": "Open rental",
+    "photosBefore": "Photos before rental",
     "photosAfter": "Photos after rental",
+    "startTitle": "Rental started",
     "endTitle": "Rental ends",
     "endWithBalance": "Adjusted for remaining balance",
     "packageEnd": "Package until",
-    "overtime": "Overtime"
+    "overtime": "Overtime",
+    "tariffType": {
+      "minutes": "Per minute",
+      "hours": "Per hour",
+      "days": "Per day"
+    }
   },
   "projection": {
     "title": "Rental ends",

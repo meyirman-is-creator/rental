@@ -52,6 +52,8 @@ export interface FleetRenter {
   selfieUrl: string | null;
   tariff: string | null;
   rentalId: string | null;
+  /** ISO-строка момента старта текущей аренды (нужно для endBlock). */
+  startTime: string | null;
   photosBefore: string[];
   photosAfter: string[];
 }
@@ -105,6 +107,8 @@ export interface FleetVehicle {
   fuelLevel: number | null;
   status: FleetVehicleStatus;
   photos: string[];
+  /** Прямой публичный URL аудио «выхлопа» (SCRUM-365). null — аудио нет. */
+  audioUrl: string | null;
   openPrice: number;
   fleetGroup: FleetGroup;
   statusLabel: string | null;

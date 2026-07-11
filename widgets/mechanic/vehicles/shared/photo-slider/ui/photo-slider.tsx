@@ -4,6 +4,10 @@ import { useMemo, useState } from "react";
 import { IoCarSportOutline } from "react-icons/io5";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import { getImageUrl } from "@/shared/utils/imageUtils";
+import {
+  MechanicPhotoViewer,
+  useMechanicPhotoViewer,
+} from "@/features/mechanic/profile";
 import styles from "./photo-slider.module.scss";
 
 interface Props {
@@ -13,6 +17,7 @@ interface Props {
 
 export function PhotoSlider({ photos, alt = "" }: Props) {
   const [index, setIndex] = useState(0);
+  const viewer = useMechanicPhotoViewer();
   const urls = useMemo(
     () => photos.map((p) => getImageUrl(p)).filter(Boolean) as string[],
     [photos],
@@ -31,15 +36,26 @@ export function PhotoSlider({ photos, alt = "" }: Props) {
   const hasMultiple = urls.length > 1;
   const prev = () => setIndex((i) => (i - 1 + urls.length) % urls.length);
   const next = () => setIndex((i) => (i + 1) % urls.length);
+  const openFullscreen = () => viewer.openPhotos(urls, index, alt);
 
   return (
     <div className={styles.wrap}>
-      <img
-        src={urls[index] ?? urls[0]}
-        alt={alt}
-        className={styles.image}
-        decoding="async"
-      />
+      <button
+        type="button"
+        className={styles.imageBtn}
+        onClick={(e) => {
+          e.stopPropagation();
+          openFullscreen();
+        }}
+        aria-label={alt || "photo"}
+      >
+        <img
+          src={urls[index] ?? urls[0]}
+          alt={alt}
+          className={styles.image}
+          decoding="async"
+        />
+      </button>
       {hasMultiple ? (
         <>
           <button
@@ -80,6 +96,17 @@ export function PhotoSlider({ photos, alt = "" }: Props) {
           </div>
         </>
       ) : null}
+
+      <MechanicPhotoViewer
+        open={viewer.isOpen}
+        urls={viewer.viewer?.urls}
+        index={viewer.viewer?.index}
+        onIndexChange={viewer.setIndex}
+        title={viewer.viewer?.title}
+        onClose={viewer.closePhoto}
+        closeAriaLabel={alt || "close"}
+        zoomable
+      />
     </div>
   );
 }

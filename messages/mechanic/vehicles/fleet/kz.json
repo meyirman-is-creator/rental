@@ -70,11 +70,18 @@
     "tariff": "Тариф",
     "phone": "Телефон",
     "openRental": "Жалдауды ашу",
+    "photosBefore": "Жалдау алдындағы суреттер",
     "photosAfter": "Жалдаудан кейінгі суреттер",
+    "startTitle": "Жалдау басталуы",
     "endTitle": "Жалдау аяқталуы",
     "endWithBalance": "Шоттағы балансты ескере отырып",
     "packageEnd": "Тариф бойынша",
-    "overtime": "Овертайм"
+    "overtime": "Овертайм",
+    "tariffType": {
+      "minutes": "Минуттық",
+      "hours": "Сағаттық",
+      "days": "Тәуліктік"
+    }
   },
   "projection": {
     "title": "Жалдау аяқталуы",

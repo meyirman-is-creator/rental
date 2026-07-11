@@ -70,11 +70,18 @@
     "tariff": "Тариф",
     "phone": "Телефон",
     "openRental": "Открыть аренду",
+    "photosBefore": "Фото до аренды",
     "photosAfter": "Фото после аренды",
+    "startTitle": "Начало аренды",
     "endTitle": "Завершение аренды",
     "endWithBalance": "С учётом баланса на счёте",
     "packageEnd": "По тарифу до",
-    "overtime": "Овертайм"
+    "overtime": "Овертайм",
+    "tariffType": {
+      "minutes": "Поминутный",
+      "hours": "Почасовой",
+      "days": "Суточный"
+    }
   },
   "projection": {
     "title": "Завершение аренды",

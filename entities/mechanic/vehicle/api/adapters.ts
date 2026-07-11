@@ -108,6 +108,7 @@ interface RenterRaw {
   selfie_url?: unknown;
   tariff?: unknown;
   rental_id?: unknown;
+  start_time?: unknown;
   photos_before?: unknown;
   photos_after?: unknown;
 }
@@ -125,6 +126,7 @@ function mapRenter(raw: RenterRaw | null | undefined): FleetRenter | null {
     selfieUrl: str(raw.selfie_url),
     tariff: str(raw.tariff),
     rentalId: str(raw.rental_id),
+    startTime: str(raw.start_time),
     photosBefore: parsePhotos(raw.photos_before),
     photosAfter: parsePhotos(raw.photos_after),
   };
@@ -220,6 +222,7 @@ interface VehicleRaw {
   fuel_level?: unknown;
   status?: unknown;
   photos?: unknown;
+  audio_url?: unknown;
   open_price?: unknown;
   fleet_group?: unknown;
   status_label?: unknown;
@@ -254,6 +257,7 @@ function mapVehicle(raw: VehicleRaw): FleetVehicle | null {
     fuelLevel: num(raw.fuel_level),
     status: str(raw.status) ?? "FREE",
     photos: parsePhotos(raw.photos),
+    audioUrl: str(raw.audio_url),
     openPrice: num(raw.open_price) ?? 0,
     fleetGroup,
     statusLabel: str(raw.status_label),

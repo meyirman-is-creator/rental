@@ -14,6 +14,7 @@ import {
   PhotoSlider,
   VehicleStatusChip,
 } from "@/widgets/mechanic/vehicles/shared";
+import { PlayExhaustButton } from "@/features/client/vehicles/list/play-exhaust";
 import { RenterMini } from "../blocks/renter-mini";
 import { RentalProjectionMini } from "../blocks/rental-projection-mini";
 import { InspectionProgress } from "../blocks/inspection-progress";
@@ -124,6 +125,12 @@ export function MechanicVehicleCard({
         <PhotoSlider photos={vehicle.photos} alt={vehicle.name} />
         {isOccupied ? <div className={styles.photoOverlay} aria-hidden /> : null}
       </div>
+
+      {vehicle.audioUrl ? (
+        <div className={styles.exhaust}>
+          <PlayExhaustButton audioUrl={vehicle.audioUrl} />
+        </div>
+      ) : null}
 
       <div className={styles.bottom}>
         <div className={styles.left}>

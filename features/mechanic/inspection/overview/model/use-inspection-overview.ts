@@ -136,6 +136,7 @@ function adaptRenter(src: EntityLastRenter | null): FleetRenter | null {
     selfieUrl: src.selfieUrl,
     tariff: src.tariff,
     rentalId: null,
+    startTime: null,
     photosBefore: [],
     photosAfter: [],
   };

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { LuUser, LuClock, LuTimer } from "react-icons/lu";
+import { LuUser, LuClock, LuTimer, LuPlay, LuTag } from "react-icons/lu";
 import {
   formatDeadlineTime,
   formatRenterFullName,
@@ -15,6 +15,17 @@ import {
   useMechanicPhotoViewer,
 } from "@/features/mechanic/profile";
 import styles from "./renter-block.module.scss";
+
+type TariffKey = "minutes" | "hours" | "days";
+
+function normalizeTariff(raw: string | null): TariffKey | null {
+  if (!raw) return null;
+  const v = raw.toLowerCase();
+  if (v.startsWith("minute")) return "minutes";
+  if (v.startsWith("hour")) return "hours";
+  if (v.startsWith("day")) return "days";
+  return null;
+}
 
 interface Props {
   renter: FleetRenter;
@@ -31,6 +42,9 @@ export function RenterBlock({ renter, projection, variant = "renter" }: Props) {
   const fullName = formatRenterFullName(renter);
   const avatar = renter.selfieUrl ? getImageUrl(renter.selfieUrl) : null;
   const photoViewer = useMechanicPhotoViewer();
+  const tariffKey = normalizeTariff(renter.tariff);
+  const tariffLabel = tariffKey ? t(`tariffType.${tariffKey}`) : renter.tariff;
+  const startTime = renter.startTime ? formatDeadlineTime(renter.startTime) : null;
 
   // Главное число — реальное время окончания аренды с учётом баланса.
   // packageEnd (по тарифу) показываем только если он отличается от
@@ -75,16 +89,11 @@ export function RenterBlock({ renter, projection, variant = "renter" }: Props) {
         )}
         <div className={styles.info}>
           <span className={styles.name}>{fullName || "—"}</span>
-          {!isOwner && renter.tariff ? (
-            <span className={styles.tariff}>
-              {t("tariff")}: {renter.tariff}
-            </span>
-          ) : null}
         </div>
         <CallButton phoneNumber={renter.phoneNumber} />
       </div>
 
-      {!isOwner && showEndBlock ? (
+      {!isOwner && (showEndBlock || startTime || tariffLabel) ? (
         <div className={styles.endBlock}>
           <div className={styles.endHeader}>
             <span className={styles.endTitle}>{t("endTitle")}</span>
@@ -105,7 +114,27 @@ export function RenterBlock({ renter, projection, variant = "renter" }: Props) {
             </div>
           ) : null}
 
-          <span className={styles.endHint}>{t("endWithBalance")}</span>
+          {effectiveEnd ? (
+            <span className={styles.endHint}>{t("endWithBalance")}</span>
+          ) : null}
+
+          {startTime ? (
+            <div className={styles.row}>
+              <span className={styles.rowLabel}>
+                <LuPlay size={14} aria-hidden /> {t("startTitle")}
+              </span>
+              <span className={styles.rowValue}>{startTime}</span>
+            </div>
+          ) : null}
+
+          {tariffLabel ? (
+            <div className={styles.row}>
+              <span className={styles.rowLabel}>
+                <LuTag size={14} aria-hidden /> {t("tariff")}
+              </span>
+              <span className={styles.rowValue}>{tariffLabel}</span>
+            </div>
+          ) : null}
 
           {showPackageRow ? (
             <div className={styles.row}>
@@ -115,6 +144,35 @@ export function RenterBlock({ renter, projection, variant = "renter" }: Props) {
               <span className={styles.rowValue}>{packageEnd}</span>
             </div>
           ) : null}
+        </div>
+      ) : null}
+
+      {!isOwner && renter.photosBefore.length > 0 ? (
+        <div>
+          <p className={styles.photosTitle}>{t("photosBefore")}</p>
+          <div className={styles.photosScroll}>
+            {renter.photosBefore.map((url, i) => (
+              <button
+                key={`before-${url}-${i}`}
+                type="button"
+                className={styles.thumb}
+                onClick={() =>
+                  photoViewer.openPhotos(
+                    renter.photosBefore,
+                    i,
+                    t("photosBefore"),
+                  )
+                }
+                aria-label={t("photosBefore")}
+              >
+                <img
+                  src={getImageUrl(url) ?? url}
+                  alt=""
+                  className={styles.thumbImg}
+                />
+              </button>
+            ))}
+          </div>
         </div>
       ) : null}
 
