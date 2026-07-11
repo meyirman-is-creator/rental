@@ -1376,6 +1376,10 @@
   align-items: center;
   justify-content: center;
   padding: 52px 80px 96px;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .lightboxImage {
@@ -1389,6 +1393,9 @@
   border-radius: var(--r-md);
   user-select: none;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+  transform-origin: center center;
+  will-change: transform;
+  -webkit-user-drag: none;
 }
 
 .lightboxClose {

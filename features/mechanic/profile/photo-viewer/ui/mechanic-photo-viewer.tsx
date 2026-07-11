@@ -27,7 +27,10 @@ export interface MechanicPhotoViewerProps {
   closeAriaLabel: string;
   prevAriaLabel?: string;
   nextAriaLabel?: string;
-  /** Включить pinch/двойной-тап zoom + drag; клик по фото не закрывает. */
+  /**
+   * @deprecated Zoom всегда включён — оставлено для обратной совместимости.
+   * Клик по фото не закрывает окно; закрытие — только по кнопке × / Esc.
+   */
   zoomable?: boolean;
 }
 
@@ -59,8 +62,11 @@ export function MechanicPhotoViewer({
   closeAriaLabel,
   prevAriaLabel = "Previous photo",
   nextAriaLabel = "Next photo",
-  zoomable = false,
+  // Zoom всегда включён — prop оставлен для обратной совместимости, значение
+  // игнорируется (см. обсуждение в task #16).
+  zoomable: _zoomable = true,
 }: MechanicPhotoViewerProps) {
+  void _zoomable;
   const [mounted, setMounted] = useState(false);
   const [transform, setTransform] = useState<Transform>(IDENTITY);
   const [animate, setAnimate] = useState(false);
@@ -174,7 +180,6 @@ export function MechanicPhotoViewer({
 
   const handlePointerDown = useCallback(
     (e: React.PointerEvent) => {
-      if (!zoomable) return;
       const box = boxRef.current;
       if (!box) return;
       box.setPointerCapture(e.pointerId);
@@ -207,12 +212,11 @@ export function MechanicPhotoViewer({
         };
       }
     },
-    [zoomable, transform.scale, transform.x, transform.y],
+    [transform.scale, transform.x, transform.y],
   );
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent) => {
-      if (!zoomable) return;
       if (!pointersRef.current.has(e.pointerId)) return;
       pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
@@ -250,12 +254,11 @@ export function MechanicPhotoViewer({
         );
       }
     },
-    [zoomable, transform.scale, clampPan],
+    [transform.scale, clampPan],
   );
 
   const handlePointerUp = useCallback(
     (e: React.PointerEvent) => {
-      if (!zoomable) return;
       pointersRef.current.delete(e.pointerId);
       if (pointersRef.current.size < 2) pinchStartRef.current = null;
       if (pointersRef.current.size === 0) {
@@ -278,19 +281,18 @@ export function MechanicPhotoViewer({
         }
       }
     },
-    [zoomable, transform.scale, resetTransform, zoomTo],
+    [transform.scale, resetTransform, zoomTo],
   );
 
   const handleWheel = useCallback(
     (e: React.WheelEvent) => {
-      if (!zoomable) return;
       if (!e.ctrlKey && !e.metaKey && Math.abs(e.deltaY) < 8) return;
       const delta = -e.deltaY;
       const factor = Math.exp(delta * 0.0015);
       setAnimate(false);
       zoomTo(transform.scale * factor, { x: e.clientX, y: e.clientY });
     },
-    [zoomable, transform.scale, zoomTo],
+    [transform.scale, zoomTo],
   );
 
   if (!open || !currentUrl?.trim() || !mounted) return null;
@@ -324,39 +326,28 @@ export function MechanicPhotoViewer({
         </button>
       </div>
       <div className={styles.body}>
-        {zoomable ? (
-          <div
-            ref={boxRef}
-            className={styles.zoomBox}
-            style={{ touchAction: isZoomed ? "none" : "pan-y" }}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-            onWheel={handleWheel}
-          >
-            <img
-              src={src}
-              alt=""
-              className={styles.image}
-              style={{
-                transform: `translate3d(${transform.x}px, ${transform.y}px, 0) scale(${transform.scale})`,
-                transition: animate ? "transform 0.2s ease" : "none",
-                cursor: isZoomed ? "grab" : "zoom-in",
-              }}
-              draggable={false}
-            />
-          </div>
-        ) : (
-          <button
-            type="button"
-            className={styles.imageBtn}
-            onClick={onClose}
-            aria-label={closeAriaLabel}
-          >
-            <img src={src} alt="" className={styles.image} />
-          </button>
-        )}
+        <div
+          ref={boxRef}
+          className={styles.zoomBox}
+          style={{ touchAction: isZoomed ? "none" : "pan-y" }}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onWheel={handleWheel}
+        >
+          <img
+            src={src}
+            alt=""
+            className={styles.image}
+            style={{
+              transform: `translate3d(${transform.x}px, ${transform.y}px, 0) scale(${transform.scale})`,
+              transition: animate ? "transform 0.2s ease" : "none",
+              cursor: isZoomed ? "grab" : "zoom-in",
+            }}
+            draggable={false}
+          />
+        </div>
         {hasMany && !isZoomed ? (
           <>
             <button
