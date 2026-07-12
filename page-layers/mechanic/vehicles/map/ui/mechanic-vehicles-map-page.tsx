@@ -95,6 +95,10 @@ export function MechanicVehiclesMapPage() {
     MECHANIC_MAP_DEFAULT_VIEW_STATE,
   );
   const [filter, setFilter] = useState<FleetFilter>("all");
+  const [showLabels, setShowLabels] = useState(true);
+  const handleToggleLabels = useCallback(() => {
+    setShowLabels((s) => !s);
+  }, []);
 
   // Геолокацию не запрашиваем автоматически — разрешение всплывает только
   // при клике на кнопку «Моё местоположение» в ZoomControls (симметрично
@@ -332,6 +336,7 @@ export function MechanicVehiclesMapPage() {
           onVehicleClick={selectOnMap}
           mapboxAccessToken={token}
           userPosition={userPosition}
+          showLabels={showLabels}
         >
           {findNearest.state.stage === "ready" ? (
             <RouteOverlay
@@ -364,6 +369,8 @@ export function MechanicVehiclesMapPage() {
         onZoomOut={handleZoomOut}
         onLocate={handleLocate}
         onReload={handleReload}
+        showLabels={showLabels}
+        onToggleLabels={handleToggleLabels}
       />
 
       {showFab ? <FindNearestFab onClick={handleFindNearestOpen} /> : null}

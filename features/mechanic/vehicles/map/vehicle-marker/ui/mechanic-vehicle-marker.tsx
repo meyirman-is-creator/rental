@@ -13,9 +13,15 @@ interface Props {
   vehicle: FleetVehicle;
   isSelected: boolean;
   onClick: (vehicle: FleetVehicle) => void;
+  showLabel?: boolean;
 }
 
-export function MechanicVehicleMarker({ vehicle, isSelected, onClick }: Props) {
+export function MechanicVehicleMarker({
+  vehicle,
+  isSelected,
+  onClick,
+  showLabel = true,
+}: Props) {
   const { resolved } = useTheme();
   const markerImg =
     resolved === "dark" ? "/carmarker_dark.png" : "/carmarker_light.png";
@@ -61,57 +67,53 @@ export function MechanicVehicleMarker({ vehicle, isSelected, onClick }: Props) {
           minHeight: `${markerSize.h + 16}px`,
         }}
       >
+        {showLabel ? (
+          <div
+            className={styles.label}
+            style={{
+              top: `${-markerSize.h + 30}px`,
+              backgroundColor: labelColors.backgroundColor,
+              borderColor: labelColors.borderColor,
+              color: labelColors.textColor,
+              fontSize: `${labelFontSize}px`,
+            }}
+          >
+            <span className={styles.labelName}>{vehicle.name}</span>
+            {vehicle.plateNumber ? (
+              <span className={styles.labelPlate}>{vehicle.plateNumber}</span>
+            ) : null}
+            {isMoving ? (
+              <span className={styles.labelSpeed}>{speedKmh} км/ч</span>
+            ) : null}
+          </div>
+        ) : null}
         <div
-          className={styles.label}
-          style={{
-            top: `${-markerSize.h + 30}px`,
-            backgroundColor: labelColors.backgroundColor,
-            borderColor: labelColors.borderColor,
-            color: labelColors.textColor,
-            fontSize: `${labelFontSize}px`,
-          }}
-        >
-          <span className={styles.labelName}>{vehicle.name}</span>
-          {vehicle.plateNumber ? (
-            <span className={styles.labelPlate}>{vehicle.plateNumber}</span>
-          ) : null}
-          {isMoving ? (
-            <span className={styles.labelSpeed}>{speedKmh} км/ч</span>
-          ) : null}
-        </div>
-        <div
-          className={`${styles.imageBox} ${isSelected ? styles.imageBoxSelected : ""}`}
+          className={styles.imageBox}
           style={{
             width: `${markerSize.w}px`,
             height: `${markerSize.h}px`,
             border: `${borderWidth}px solid ${statusColor}`,
+            transform: `rotate(${rotation}deg) scale(${isSelected ? 1.14 : 1})`,
+            transition: "transform 300ms linear",
           }}
         >
-          <div
-            className={styles.rotator}
-            style={{
-              transform: `rotate(${rotation}deg)`,
-              transition: "transform 300ms linear",
-            }}
-          >
-            {hasCourse ? (
-              <svg
-                className={styles.directionArrow}
-                viewBox="0 0 12 10"
-                width="12"
-                height="10"
-                aria-hidden="true"
-              >
-                <polygon points="6,0 12,10 0,10" fill={statusColor} />
-              </svg>
-            ) : null}
-            <img
-              className={styles.image}
-              src={markerImg}
-              alt=""
-              loading="lazy"
-            />
-          </div>
+          {hasCourse ? (
+            <svg
+              className={styles.directionArrow}
+              viewBox="0 0 12 10"
+              width="12"
+              height="10"
+              aria-hidden="true"
+            >
+              <polygon points="6,0 12,10 0,10" fill={statusColor} />
+            </svg>
+          ) : null}
+          <img
+            className={styles.image}
+            src={markerImg}
+            alt=""
+            loading="lazy"
+          />
         </div>
       </div>
     </Marker>

@@ -7,6 +7,8 @@
   "zoomOut": "Отдалить",
   "myLocation": "Моё местоположение",
   "reload": "Обновить",
+  "showLabels": "Показать плашки",
+  "hideLabels": "Скрыть плашки",
   "closePanel": "Закрыть панель",
   "legend": {
     "title": "Легенда",

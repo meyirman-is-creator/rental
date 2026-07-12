@@ -31,6 +31,7 @@ export interface MechanicMapViewProps {
   onVehicleClick: (vehicle: FleetVehicle) => void;
   mapboxAccessToken: string;
   userPosition?: { latitude: number; longitude: number } | null;
+  showLabels?: boolean;
   children?: React.ReactNode;
 }
 
@@ -42,6 +43,7 @@ export function MechanicMapView({
   onVehicleClick,
   mapboxAccessToken,
   userPosition,
+  showLabels = true,
   children,
 }: MechanicMapViewProps) {
   const { resolved } = useTheme();
@@ -79,6 +81,7 @@ export function MechanicMapView({
               vehicle={v}
               isSelected={selectedId === v.id}
               onClick={onVehicleClick}
+              showLabel={showLabels}
             />
           ))}
           {children}

@@ -7,6 +7,8 @@
   "zoomOut": "Zoom out",
   "myLocation": "My location",
   "reload": "Reload",
+  "showLabels": "Show labels",
+  "hideLabels": "Hide labels",
   "closePanel": "Close panel",
   "legend": {
     "title": "Legend",

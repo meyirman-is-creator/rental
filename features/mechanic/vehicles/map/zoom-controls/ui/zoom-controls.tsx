@@ -1,7 +1,14 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { LocateFixed, Minus, Plus, RefreshCw } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  LocateFixed,
+  Minus,
+  Plus,
+  RefreshCw,
+} from "lucide-react";
 import styles from "./zoom-controls.module.scss";
 
 interface Props {
@@ -9,6 +16,8 @@ interface Props {
   onZoomOut: () => void;
   onLocate: () => void;
   onReload: () => void;
+  showLabels: boolean;
+  onToggleLabels: () => void;
 }
 
 export function ZoomControls({
@@ -16,8 +25,11 @@ export function ZoomControls({
   onZoomOut,
   onLocate,
   onReload,
+  showLabels,
+  onToggleLabels,
 }: Props) {
   const t = useTranslations("mechanicVehiclesMap");
+  const labelsTitle = showLabels ? t("hideLabels") : t("showLabels");
 
   return (
     <div className={styles.controls} role="group">
@@ -36,6 +48,20 @@ export function ZoomControls({
         aria-label={t("zoomOut")}
       >
         <Minus size={20} strokeWidth={2} aria-hidden />
+      </button>
+      <button
+        type="button"
+        className={styles.btn}
+        onClick={onToggleLabels}
+        aria-label={labelsTitle}
+        title={labelsTitle}
+        aria-pressed={showLabels}
+      >
+        {showLabels ? (
+          <Eye size={20} strokeWidth={2} aria-hidden />
+        ) : (
+          <EyeOff size={20} strokeWidth={2} aria-hidden />
+        )}
       </button>
       <button
         type="button"
