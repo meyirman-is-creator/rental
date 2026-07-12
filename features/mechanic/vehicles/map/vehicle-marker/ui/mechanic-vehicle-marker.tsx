@@ -33,6 +33,16 @@ export function MechanicVehicleMarker({ vehicle, isSelected, onClick }: Props) {
 
   const borderWidth = isSelected ? 3 : 2;
 
+  const speedKmh =
+    vehicle.speed != null && Number.isFinite(vehicle.speed)
+      ? Math.round(vehicle.speed)
+      : null;
+  const isMoving = speedKmh != null && speedKmh > 0;
+  const hasCourse = vehicle.course != null && Number.isFinite(vehicle.course);
+  // При стоянке Course залипает с прошлого пакета, но это последнее валидное
+  // направление — оставляем стрелку в этой ориентации, чтобы UI не «сбрасывался».
+  const rotation = hasCourse ? (vehicle.course as number) : 0;
+
   return (
     <Marker
       longitude={vehicle.longitude}
@@ -65,6 +75,9 @@ export function MechanicVehicleMarker({ vehicle, isSelected, onClick }: Props) {
           {vehicle.plateNumber ? (
             <span className={styles.labelPlate}>{vehicle.plateNumber}</span>
           ) : null}
+          {isMoving ? (
+            <span className={styles.labelSpeed}>{speedKmh} км/ч</span>
+          ) : null}
         </div>
         <div
           className={`${styles.imageBox} ${isSelected ? styles.imageBoxSelected : ""}`}
@@ -74,12 +87,31 @@ export function MechanicVehicleMarker({ vehicle, isSelected, onClick }: Props) {
             border: `${borderWidth}px solid ${statusColor}`,
           }}
         >
-          <img
-            className={styles.image}
-            src={markerImg}
-            alt=""
-            loading="lazy"
-          />
+          <div
+            className={styles.rotator}
+            style={{
+              transform: `rotate(${rotation}deg)`,
+              transition: "transform 300ms linear",
+            }}
+          >
+            {hasCourse ? (
+              <svg
+                className={styles.directionArrow}
+                viewBox="0 0 12 10"
+                width="12"
+                height="10"
+                aria-hidden="true"
+              >
+                <polygon points="6,0 12,10 0,10" fill={statusColor} />
+              </svg>
+            ) : null}
+            <img
+              className={styles.image}
+              src={markerImg}
+              alt=""
+              loading="lazy"
+            />
+          </div>
         </div>
       </div>
     </Marker>
