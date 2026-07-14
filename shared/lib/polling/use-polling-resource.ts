@@ -5,8 +5,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export interface UsePollingResourceArgs<T> {
   /** Ключ, при смене которого поллинг перезапускается (обычно rentalId). */
   key: string;
-  /** Запрос ресурса. Может кидать/возвращать промис. */
+  /** Запрос ресурса (обычный GET). Может кидать/возвращать промис. */
   fetcher: (key: string) => Promise<T>;
+  /** Force-refresh (обычно POST /.../refresh). Обходит кеш backend'а и
+   *  дёргает live-запрос к внешнему провайдеру. Используется кнопкой
+   *  «Обновить» на UI: `hardRefresh()`. */
+  hardFetcher?: (key: string) => Promise<T>;
   enabled?: boolean;
   /** Базовый интервал между тиками, мс. */
   intervalMs?: number;
@@ -20,8 +24,11 @@ export interface PollingResourceState<T> {
   data: T | null;
   pending: boolean;
   error: string | null;
-  /** Мгновенный fetch: сбрасывает backoff и таймер, дёргает tick сейчас. */
+  /** Мгновенный fetch тем же fetcher'ом: сбрасывает backoff и таймер. */
   refresh: () => Promise<void>;
+  /** Force-refresh через POST endpoint (если задан `hardFetcher`).
+   *  При отсутствии `hardFetcher` работает как обычный `refresh`. */
+  hardRefresh: () => Promise<void>;
 }
 
 /**
@@ -38,6 +45,7 @@ export interface PollingResourceState<T> {
 export function usePollingResource<T>({
   key,
   fetcher,
+  hardFetcher,
   enabled = true,
   intervalMs = 12_000,
   maxBackoffMs = 30_000,
@@ -116,5 +124,36 @@ export function usePollingResource<T>({
     await tickRef.current();
   }, [intervalMs]);
 
-  return { ...state, refresh };
+  const hardRefresh = useCallback(async () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    if (!hardFetcher || !key) {
+      // Fallback: если force-refresh не сконфигурирован, работаем как
+      // обычный refresh — юзер по крайней мере получит свежий кэш.
+      backoffRef.current = intervalMs;
+      await tickRef.current();
+      return;
+    }
+    abortRef.current?.abort();
+    abortRef.current = new AbortController();
+    setState((s) => ({ ...s, pending: true }));
+    try {
+      const data = await hardFetcher(key);
+      backoffRef.current = intervalMs;
+      setState({ data, pending: false, error: null });
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : `${errorTag}_refresh_failed`;
+      setState((s) => ({ ...s, pending: false, error: msg }));
+    } finally {
+      // Резюмируем нормальный поллинг после force-refresh (в т.ч. на ошибке —
+      // следующий обычный tick подтянет свежие данные из кеша).
+      if (timerRef.current === null) {
+        timerRef.current = window.setTimeout(
+          () => void tickRef.current(),
+          backoffRef.current,
+        );
+      }
+    }
+  }, [hardFetcher, key, intervalMs, errorTag]);
+
+  return { ...state, refresh, hardRefresh };
 }

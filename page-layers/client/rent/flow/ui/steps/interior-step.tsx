@@ -118,7 +118,7 @@ export function InteriorStep({
             <VehicleStateCard
               data={telemetry.data}
               pending={telemetry.pending}
-              onRefresh={() => void telemetry.refresh()}
+              onRefresh={() => void telemetry.hardRefresh()}
             />
           </>
         ) : null}

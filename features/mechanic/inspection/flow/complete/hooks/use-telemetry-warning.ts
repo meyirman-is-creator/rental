@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { authFetch } from "@/entities/auth/session";
+import { refreshInspectionTelemetry } from "@/entities/mechanic/inspection/flow";
 import { getRestApiOrigin } from "@/shared/network";
 import type { InspectionTelemetry } from "@/entities/mechanic/inspection/flow";
 
@@ -170,5 +171,34 @@ export function useTelemetryWarning(
     return null;
   }, [rentalId, fetchOnce]);
 
-  return { data, pending, refresh };
+  // `hardRefresh()` — POST /telemetry/refresh: обходит кеш backend'а,
+  // дёргает live-запрос к GLONASS через cars_v2 /vehicles/refresh/{imei}.
+  // Используется кнопкой «Обновить» на VehicleStateCard, когда обычный GET
+  // возвращает залипший капот/двери. 429 (rate-limit) → оставляем `data`
+  // как есть и просим фронт показать cooldown.
+  const hardRefresh = useCallback(async () => {
+    if (!rentalId) return null;
+    abortRef.current?.abort();
+    setPending(true);
+    try {
+      const t = await refreshInspectionTelemetry(rentalId);
+      if (!aliveRef.current) return null;
+      setData(t);
+      backoffRef.current = intervalMs;
+    } catch (err) {
+      if (!aliveRef.current) return null;
+      // Оставляем предыдущий snapshot: юзер увидит старые данные вместо
+      // «нет данных» — это лучше UX, чем прыжок в error-state после
+      // короткого 429.
+      backoffRef.current = Math.min(backoffRef.current * 2, MAX_BACKOFF_MS);
+      // Пробрасываем ошибку наверх — VehicleStateCard решает как показать
+      // (например: показать toast «Слишком часто, подождите N сек»).
+      throw err;
+    } finally {
+      if (aliveRef.current) setPending(false);
+    }
+    return null;
+  }, [rentalId, intervalMs]);
+
+  return { data, pending, refresh, hardRefresh };
 }

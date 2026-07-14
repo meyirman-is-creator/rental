@@ -1,6 +1,7 @@
 export { postAcceptInspection } from "./accept";
 export { getInspectionState } from "./get-state";
 export { getInspectionTelemetry } from "./get-telemetry";
+export { refreshInspectionTelemetry } from "./refresh-telemetry";
 export { signContract } from "./sign-contract";
 export { uploadPhotos } from "./upload-photos";
 export { startInspection } from "./start";

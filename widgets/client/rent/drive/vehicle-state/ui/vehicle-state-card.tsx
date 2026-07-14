@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Minus, RotateCcw, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { RentTelemetry } from "@/entities/client/rent/drive";
@@ -11,6 +11,8 @@ import styles from "./vehicle-state-card.module.scss";
 const AUTOSCROLL_PX_PER_FRAME = 0.5;
 // Сколько ждать после последнего касания/wheel'а, чтобы вернуть авто-скролл.
 const AUTOSCROLL_RESUME_MS = 2000;
+// Client-side cooldown после нажатия кнопки «Обновить».
+const REFRESH_COOLDOWN_MS = 5_000;
 
 export interface VehicleStateCardProps {
   data: RentTelemetry | null;
@@ -33,6 +35,23 @@ export function VehicleStateCard({
 
   const checks = computeChecks(data, (key) => t(key));
   const summary = summarize(data, pending);
+
+  // 5-сек cooldown после клика (см. mechanic-copy для деталей).
+  const [cooldownUntil, setCooldownUntil] = useState(0);
+  const [nowTs, setNowTs] = useState(() => Date.now());
+  useEffect(() => {
+    if (cooldownUntil <= nowTs) return;
+    const id = window.setInterval(() => setNowTs(Date.now()), 250);
+    return () => window.clearInterval(id);
+  }, [cooldownUntil, nowTs]);
+  const cooldownLeftMs = Math.max(0, cooldownUntil - nowTs);
+  const cooldownActive = cooldownLeftMs > 0;
+  const refreshDisabled = pending || cooldownActive;
+  const handleRefreshClick = useCallback(() => {
+    if (refreshDisabled) return;
+    onRefresh();
+    setCooldownUntil(Date.now() + REFRESH_COOLDOWN_MS);
+  }, [refreshDisabled, onRefresh]);
 
   const pillCls = `${styles.pill} ${
     summary.kind === "ok"
@@ -100,11 +119,15 @@ export function VehicleStateCard({
         <button
           type="button"
           className={styles.refreshBtn}
-          onClick={onRefresh}
-          disabled={pending}
+          onClick={handleRefreshClick}
+          disabled={refreshDisabled}
           aria-busy={pending || undefined}
           aria-label={t("refresh")}
-          title={t("refresh")}
+          title={
+            cooldownActive
+              ? `${t("refresh")} (${Math.ceil(cooldownLeftMs / 1000)}s)`
+              : t("refresh")
+          }
         >
           <RotateCcw
             size={16}

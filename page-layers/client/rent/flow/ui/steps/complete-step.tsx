@@ -342,7 +342,7 @@ export function CompleteStep({ state, rentalId, progress }: StepProps) {
         <VehicleStateCard
           data={telemetry.data}
           pending={telemetry.pending}
-          onRefresh={() => void telemetry.refresh()}
+          onRefresh={() => void telemetry.hardRefresh()}
         />
       </div>
 

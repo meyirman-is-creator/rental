@@ -115,7 +115,7 @@ export function ExteriorStep({
             <VehicleStateCard
               data={telemetry.data}
               pending={telemetry.pending}
-              onRefresh={() => void telemetry.refresh()}
+              onRefresh={() => void telemetry.hardRefresh()}
             />
           </>
         ) : null}

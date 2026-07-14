@@ -60,7 +60,7 @@ export function CompleteStep({ state, progress }: Props) {
         <VehicleStateCard
           data={telemetry.data}
           pending={telemetry.pending}
-          onRefresh={() => void telemetry.refresh()}
+          onRefresh={() => void telemetry.hardRefresh()}
         />
 
         <div className={styles.ratingLabel}>

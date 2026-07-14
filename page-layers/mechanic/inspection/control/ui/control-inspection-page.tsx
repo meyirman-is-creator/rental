@@ -146,7 +146,7 @@ function ControlInspectionPageInner({ rentalId }: Props) {
         <VehicleStateCard
           data={telemetry.data}
           pending={telemetry.pending}
-          onRefresh={() => void telemetry.refresh()}
+          onRefresh={() => void telemetry.hardRefresh()}
         />
 
         <LastRenterBlock renter={lastRenter} rental={lastRental} />
