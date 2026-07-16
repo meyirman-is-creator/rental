@@ -3,7 +3,6 @@ import type { NextRequest } from "next/server";
 import { mapUserMeToMiddlewareMe } from "@/entities/auth/me";
 import {
   LOCALE_COOKIE_KEY,
-  LOCALE_COOKIE_MAX_AGE,
   detectLocaleFromAcceptLanguage,
 } from "@/shared/lib/locale";
 import type { Locale } from "@/i18n/config";
@@ -304,15 +303,16 @@ function isSecondMvdReject(role: string | null): boolean {
 }
 
 /**
- * Автодетект локали из `Accept-Language` при первом входе:
- * если cookie `locale` ещё не выставлена, парсим язык телефона/браузера и
- * сохраняем. Возвращает выбранную локаль, если её нужно записать в
- * Set-Cookie на ответе (иначе null — cookie уже была). Также прокидывает
- * значение в `request.cookies`, чтобы `getRequestConfig` (server component
- * на этом же запросе) увидел уже определённую локаль, а не дефолтную.
+ * Автодетект локали из `Accept-Language` на КАЖДОМ входе в приложение.
+ * Парсим язык телефона/браузера и подкладываем в `request.cookies`, чтобы
+ * `getRequestConfig` этого же запроса взял свежую локаль (а не старую из
+ * прошлой сессии). Возвращённое значение затем пишется на ответе как
+ * session cookie — она умирает при закрытии приложения, поэтому на новом
+ * входе снова прогоняется детект и подхватывается язык, актуальный на этот
+ * момент. Ручной свитчер продолжает работать в пределах SPA-сессии до
+ * ближайшей полной перезагрузки страницы.
  */
-function ensureLocaleCookie(request: NextRequest): Locale | null {
-  if (request.cookies.get(LOCALE_COOKIE_KEY)?.value) return null;
+function resolveAutoLocale(request: NextRequest): Locale {
   const detected = detectLocaleFromAcceptLanguage(
     request.headers.get("accept-language"),
   );
@@ -322,14 +322,30 @@ function ensureLocaleCookie(request: NextRequest): Locale | null {
 
 function applyLocaleCookie(response: NextResponse, locale: Locale): void {
   response.cookies.set(LOCALE_COOKIE_KEY, locale, {
-    maxAge: LOCALE_COOKIE_MAX_AGE,
+    // Session cookie: без maxAge/expires — сгорает при закрытии
+    // вкладки/приложения. На следующем входе автодетект прогонится заново.
     path: "/",
     sameSite: "lax",
   });
 }
 
+/**
+ * RSC/prefetch — служебные запросы Next.js внутри уже открытого SPA.
+ * Для них перезаписывать локаль не надо: пользователь ничего «нового»
+ * не открывал, cookie уже установлена от предыдущего full-page запроса,
+ * лишний Set-Cookie только затрёт ручной выбор в разгар навигации.
+ */
+function isInternalNavigation(request: NextRequest): boolean {
+  return (
+    request.headers.get("RSC") === "1" ||
+    request.headers.get("Next-Router-Prefetch") !== null
+  );
+}
+
 export async function middleware(request: NextRequest) {
-  const autoLocale = ensureLocaleCookie(request);
+  const autoLocale = isInternalNavigation(request)
+    ? null
+    : resolveAutoLocale(request);
   const response = await runAppFlow(request);
   if (autoLocale) applyLocaleCookie(response, autoLocale);
   return response;
