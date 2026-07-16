@@ -1,9 +1,10 @@
 import { getRequestConfig } from "next-intl/server";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { readFile } from "fs/promises";
 import { join } from "path";
-import { defaultLocale, type Locale, locales } from "./config";
+import { type Locale, locales } from "./config";
 import { NAMESPACES } from "./namespaces";
+import { detectLocaleFromAcceptLanguage } from "@/shared/lib/locale";
 
 const MESSAGES_DIR = join(process.cwd(), "messages");
 
@@ -35,9 +36,14 @@ function deepMerge(
 export default getRequestConfig(async () => {
   const cookieStore = await cookies();
   const raw = cookieStore.get("locale")?.value;
+  // Cookie — источник правды (её выставляет middleware при первом заходе
+  // либо пользователь через свитчер). Если её нет (страницы вне matcher
+  // middleware: `/`, `/pay`, `/wallet`, либо самая первая RSC-загрузка) —
+  // авто-детектим из `Accept-Language` браузера/телефона; для языков вне
+  // ru/en/kz/zh detectLocaleFromAcceptLanguage сам вернёт `en`.
   const locale: Locale = locales.includes(raw as Locale)
     ? (raw as Locale)
-    : defaultLocale;
+    : detectLocaleFromAcceptLanguage((await headers()).get("accept-language"));
 
   const entries = Object.entries(NAMESPACES);
   const loaded = await Promise.all(

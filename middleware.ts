@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { mapUserMeToMiddlewareMe } from "@/entities/auth/me";
+import {
+  LOCALE_COOKIE_KEY,
+  LOCALE_COOKIE_MAX_AGE,
+  detectLocaleFromAcceptLanguage,
+} from "@/shared/lib/locale";
+import type { Locale } from "@/i18n/config";
 
 const ACCESS_TOKEN_KEY = "azv_access_token";
 const REFRESH_TOKEN_KEY = "azv_refresh_token";
@@ -297,7 +303,39 @@ function isSecondMvdReject(role: string | null): boolean {
   return (role ?? "").toUpperCase() === "REJECTSECOND";
 }
 
+/**
+ * Автодетект локали из `Accept-Language` при первом входе:
+ * если cookie `locale` ещё не выставлена, парсим язык телефона/браузера и
+ * сохраняем. Возвращает выбранную локаль, если её нужно записать в
+ * Set-Cookie на ответе (иначе null — cookie уже была). Также прокидывает
+ * значение в `request.cookies`, чтобы `getRequestConfig` (server component
+ * на этом же запросе) увидел уже определённую локаль, а не дефолтную.
+ */
+function ensureLocaleCookie(request: NextRequest): Locale | null {
+  if (request.cookies.get(LOCALE_COOKIE_KEY)?.value) return null;
+  const detected = detectLocaleFromAcceptLanguage(
+    request.headers.get("accept-language"),
+  );
+  request.cookies.set(LOCALE_COOKIE_KEY, detected);
+  return detected;
+}
+
+function applyLocaleCookie(response: NextResponse, locale: Locale): void {
+  response.cookies.set(LOCALE_COOKIE_KEY, locale, {
+    maxAge: LOCALE_COOKIE_MAX_AGE,
+    path: "/",
+    sameSite: "lax",
+  });
+}
+
 export async function middleware(request: NextRequest) {
+  const autoLocale = ensureLocaleCookie(request);
+  const response = await runAppFlow(request);
+  if (autoLocale) applyLocaleCookie(response, autoLocale);
+  return response;
+}
+
+async function runAppFlow(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
 
   const isClientNavigation =
