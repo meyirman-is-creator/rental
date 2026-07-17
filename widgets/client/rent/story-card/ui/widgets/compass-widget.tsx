@@ -49,18 +49,21 @@ export function CompassWidget({ dataUrl, heading, settings }: CompassWidgetProps
         className={styles.disc}
         style={{ borderColor: ringColor, borderWidth: `${ringWidth}px` }}
       >
-        {/* Слой 1: карта */}
-        <div className={styles.map} style={{ transform: rotateOut }}>
-          {/* Blob/data-URL без Image Optimization — используем <img>. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={dataUrl}
-            alt=""
-            aria-hidden
-            draggable={false}
-            className={styles.mapImg}
-          />
-        </div>
+        {/* Слой 1: карта. Без данных (нет гео/mapbox) карта пропускается,
+            остаётся тёмный фон диска — компас всё равно виден. */}
+        {dataUrl && (
+          <div className={styles.map} style={{ transform: rotateOut }}>
+            {/* Blob/data-URL без Image Optimization — используем <img>. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={dataUrl}
+              alt=""
+              aria-hidden
+              draggable={false}
+              className={styles.mapImg}
+            />
+          </div>
+        )}
 
         {/* Слой 2: кольцо букв (опционально). Ring вращается с картой,
             буквы контр-вращаются и остаются вертикальными. */}

@@ -8,18 +8,36 @@
   "back": "Артқа",
   "photo": {
     "title": "Сторис үшін кадр түсіріңіз",
+    "headerTitle": "Сапарыңызды Stories-ке бөлісіп, бонус алыңыз",
     "subtitle": "Фото карточканың фоны болады. Формат 9:16 — портреттік, Stories сияқты.",
     "frameHint": "9:16",
     "takePhoto": "Фото түсіру",
     "fromGallery": "Галереядан таңдау"
   },
   "editor": {
+    "headerTitle": "Сторис безендіру",
     "retake": "Қайта түсіру",
     "shareCta": "Stories-ке бөлісу",
     "enableCompass": "Компасты қосу",
     "resetLayout": "Қалпына келтіру",
     "resetPhoto": "Фотоны қалпына келтіру",
     "editCompass": "Компасты баптау",
+    "compassScaleUp": "Компасты үлкейту",
+    "compassScaleDown": "Компасты кішірейту",
+    "editRoute": "Картаны баптау",
+    "routeScaleUp": "Картаны үлкейту",
+    "routeScaleDown": "Картаны кішірейту",
+    "routeSheet": {
+      "title": "Картаны баптау",
+      "cancel": "Болдырмау",
+      "done": "Дайын",
+      "mapStyle": "Карта стилі",
+      "pathColor": "Маршрут түсі",
+      "startPinColor": "Старт түсі",
+      "endPinColor": "Финиш түсі",
+      "noPreview": "Алдын ала қарау үшін деректер жоқ",
+      "fit": "Бүкіл маршрутты көрсету"
+    },
     "compassSheet": {
       "title": "Компасты баптау",
       "cancel": "Бас тарту",
@@ -56,7 +74,7 @@
   "chipBar": {
     "title": "Виджеттер",
     "compass": "Компас",
-    "route": "Маршрут",
+    "route": "Карта",
     "heroSpeed": "Жылдамдық",
     "distance": "Қашықтық",
     "duration": "Уақыт",

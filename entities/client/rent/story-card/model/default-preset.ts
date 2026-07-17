@@ -4,12 +4,13 @@ import type { WidgetPlacement, WidgetKind } from "./types";
 // канва — плохой UX (промпт п.4 этапа "Редактор"), поэтому карточка
 // сразу должна выглядеть как на референсе.
 //
-// Логотип в этом списке НЕТ: он всегда рендерится сверху по центру и не
-// участвует в drag/add/remove.
+// Логотип теперь такой же виджет — лежит первым (левый верхний угол).
+// В chip-bar он не показывается, но его позицию можно менять пальцем.
 //
 // Порядок в массиве влияет только на z-order (последние поверх первых),
 // потому что мы стакаем через position:absolute.
 export const DEFAULT_WIDGET_PLACEMENTS: WidgetPlacement[] = [
+  { id: "logo",      kind: "logo",      xPct: 22, yPct: 9, variant: "none" },
   { id: "compass",   kind: "compass",   xPct: 82, yPct: 14, variant: "dark" },
   { id: "route",     kind: "route",     xPct: 50, yPct: 32 },
   { id: "heroSpeed", kind: "heroSpeed", xPct: 50, yPct: 52 },

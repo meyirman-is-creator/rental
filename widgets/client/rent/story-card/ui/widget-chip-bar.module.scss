@@ -3,7 +3,7 @@
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
 .section {
@@ -14,33 +14,43 @@
 
 .sectionLabel {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--muted);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding-left: 2px;
+  padding-left: 4px;
 }
 
-.styleRow {
+:global([data-theme="dark"]) .sectionLabel {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.chipRow {
   display: flex;
   gap: 10px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 4px 2px;
+  /* Прижимаем к левому краю: тайлы всегда стартуют слева, лишние —
+     скроллятся вправо. Центрирование раньше давало странный визуал
+     на широких экранах, когда одна-две плитки болтались в центре. */
+  justify-content: flex-start;
 }
 
-.styleRow::-webkit-scrollbar {
+.chipRow::-webkit-scrollbar {
   display: none;
 }
 
+/* Круглый тайл под визуал компас-диска: тёмный фон + светлый обод.
+   data-active="true" — акцентный бордер + glow, "false" — приглушённый.
+   Клик по тайлу — toggle add/remove виджета на канве. */
 .styleTile {
   flex: 0 0 auto;
   width: 56px;
   height: 56px;
   border-radius: 50%;
   cursor: pointer;
-  border: 2px solid transparent;
   padding: 0;
   position: relative;
   overflow: hidden;
@@ -48,7 +58,15 @@
   align-items: center;
   justify-content: center;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+  transition:
+    transform 0.12s,
+    border-color 0.15s,
+    box-shadow 0.15s,
+    opacity 0.15s;
+  /* Совпадает с компас-диском (см. compass-widget .disc). */
+  background: rgba(0, 0, 0, 0.42);
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 .styleTile:active {
@@ -57,46 +75,24 @@
 
 .styleTile[data-active="true"] {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-glow);
+  box-shadow:
+    0 0 0 3px var(--accent-glow),
+    0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
-/* CSS-эскиз каждого стиля — быстрая визуальная подсказка. Реальные тайлы
-   не грузим (иначе 4 mapbox-инстанса подряд), эскиз даёт достаточно
-   информации для выбора. */
-.style_dark {
-  background:
-    radial-gradient(circle at 30% 30%, #2a2a2a 0%, transparent 55%),
-    linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-}
-.style_light {
-  background:
-    radial-gradient(circle at 30% 30%, #ffffff 0%, transparent 55%),
-    linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 100%);
-}
-.style_streets {
-  background:
-    linear-gradient(135deg, #cfe6ff 0%, #f6efe0 55%, #d7ecd7 100%);
-}
-.style_satellite {
-  background:
-    radial-gradient(circle at 65% 35%, #6a8e5a 0%, transparent 60%),
-    linear-gradient(140deg, #2f4a2f 0%, #6b6551 60%, #8f7c56 100%);
+.styleTile[data-active="false"] {
+  opacity: 0.55;
 }
 
 .styleTileMark {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.12);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-}
-
-.style_light .styleTileMark {
-  background: rgba(255, 255, 255, 0.85);
-  color: #0a0a0a;
 }
 
 .editTile {
@@ -112,60 +108,39 @@
   justify-content: center;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s, transform 0.12s, border-color 0.15s;
+  transition: background 0.15s, transform 0.12s, border-color 0.15s, color 0.15s, opacity 0.15s;
 }
 
-.editTile:active {
-  transform: scale(0.94);
+.editTile:hover:not(:disabled) {
   background: var(--surface-2);
+  border-color: var(--line-3);
+  color: var(--text-1);
+}
+
+.editTile:active:not(:disabled) {
+  transform: scale(0.94);
+  background: var(--surface-3);
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.chipRow {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 4px 2px;
+.editTile:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
-.chipRow::-webkit-scrollbar {
-  display: none;
+:global([data-theme="dark"]) .editTile {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.7);
 }
 
-.chip {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-  color: var(--text-1);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    background 0.15s,
-    border-color 0.15s,
-    color 0.15s,
-    transform 0.12s;
+:global([data-theme="dark"]) .editTile:hover:not(:disabled) {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fafafa;
 }
 
-.chip:active {
-  transform: scale(0.97);
-}
-
-.chip[data-active="true"] {
-  background: var(--accent-tint);
-  border-color: var(--accent);
-  color: var(--accent-pressed);
-}
-
-:global([data-theme="dark"]) .chip[data-active="true"] {
-  color: #fff;
+:global([data-theme="dark"]) .editTile:active:not(:disabled) {
+  background: #242424;
 }

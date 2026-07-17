@@ -4,15 +4,111 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 20px;
+  gap: 18px;
   /* Единая внутренняя ширина всех секций — canvas центрируется, controls
      занимает всю ширину сцены. max-width уместен для планшетов, чтобы
      страница не растягивалась во весь экран. */
   width: 100%;
   max-width: 420px;
   margin: 0 auto;
-  padding: 16px;
-  padding-bottom: calc(24px + 64px + env(safe-area-inset-bottom, 0px));
+  padding: 0 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  color: var(--text-1);
+  min-height: 100%;
+}
+
+/* Локальный header (см. photo-picker .header) — дизайн-язык совпадает
+   с /client/wallet appHeader: grid 44px | 1fr | auto, safe-area, тонкий
+   border-bottom, iconBtn 38×38 с --r-md. */
+.header {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  margin: 0 -16px;
+  padding: max(8px, env(safe-area-inset-top)) 12px 10px;
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  z-index: 50;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.headerRightSpacer {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-1);
+  text-align: center;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.headerIconBtn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+  padding: 0;
+}
+
+.headerIconBtn:hover {
+  background: var(--surface-2);
+  border-color: var(--line-3);
+}
+
+.headerIconBtn:active {
+  transform: scale(0.94);
+  background: var(--surface-3);
+}
+
+:global([data-theme="dark"]) .headerIconBtn {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+}
+
+:global([data-theme="dark"]) .headerIconBtn:hover {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Canvas — самая яркая секция, идёт первой. Небольшой отступ по бокам
@@ -31,21 +127,27 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  padding: 10px 16px;
   border-radius: var(--r-pill);
-  border: 1px solid var(--line-2);
-  background: var(--surface);
-  color: var(--text-1);
+  border: 1px solid var(--accent);
+  background: var(--accent-tint);
+  color: var(--accent-pressed);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.15s, transform 0.12s;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+  box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
 .hint:active {
   transform: scale(0.98);
-  background: var(--surface-2);
+  background: var(--accent-tint);
+}
+
+:global([data-theme="dark"]) .hint {
+  color: #fff;
+  background: rgba(241, 124, 23, 0.16);
 }
 
 /* ─────────────────────────── Controls block ───────────────────────────── */
@@ -67,7 +169,13 @@
   padding: 6px;
   border-radius: var(--r-lg);
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--elevation-1);
+}
+
+:global([data-theme="dark"]) .toolbar {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .toolBtn {
@@ -115,11 +223,18 @@
   padding: 10px 14px;
   border-radius: var(--r-md);
   background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--muted);
+  border: 1px solid var(--line-2);
+  color: var(--text-3);
   font-size: 12px;
   font-weight: 600;
   text-align: center;
+  letter-spacing: 0.01em;
+}
+
+:global([data-theme="dark"]) .shareStatus {
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 /* ─────────────────────────── Share slider ─────────────────────────── */
@@ -134,7 +249,10 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
-  justify-content: center;
+  /* safe center: центрируем, пока влезает; когда контента больше ширины —
+     прижимаем к старту, чтобы левый край не уходил за scroll-origin
+     (иначе первый тайл нельзя доскроллить). */
+  justify-content: safe center;
 }
 
 .shareRow::-webkit-scrollbar {

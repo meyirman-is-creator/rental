@@ -123,17 +123,38 @@ export function usePointerDrag({
     [onMove, onScale, placement.id],
   );
 
-  const onPointerUp = useCallback((e: React.PointerEvent<HTMLElement>) => {
-    pointersRef.current.delete(e.pointerId);
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // элемент уже размонтирован — ok
-    }
-    if (dragRef.current?.pointerId === e.pointerId) dragRef.current = null;
-    // Pinch сбрасываем, когда осталось <2 указателей.
-    if (pointersRef.current.size < 2) pinchRef.current = null;
-  }, []);
+  const onPointerUp = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      pointersRef.current.delete(e.pointerId);
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // элемент уже размонтирован — ok
+      }
+      if (dragRef.current?.pointerId === e.pointerId) dragRef.current = null;
+      // Переход pinch → drag: если из двух пальцев остался один — пусть
+      // не «застревает», а продолжает как drag с текущей позиции.
+      if (pinchRef.current && pointersRef.current.size === 1) {
+        pinchRef.current = null;
+        const rect = canvasRef.current?.getBoundingClientRect();
+        if (rect && rect.width > 0 && rect.height > 0) {
+          const [remainingId, pt] = Array.from(pointersRef.current.entries())[0];
+          dragRef.current = {
+            pointerId: remainingId,
+            clientX: pt.x,
+            clientY: pt.y,
+            startXPct: placement.xPct,
+            startYPct: placement.yPct,
+            rectW: rect.width,
+            rectH: rect.height,
+          };
+        }
+      } else if (pointersRef.current.size < 2) {
+        pinchRef.current = null;
+      }
+    },
+    [canvasRef, placement.xPct, placement.yPct],
+  );
 
   return { onPointerDown, onPointerMove, onPointerUp };
 }

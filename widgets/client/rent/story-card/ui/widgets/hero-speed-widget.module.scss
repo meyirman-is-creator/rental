@@ -1,62 +1,203 @@
+/* Все размеры — px от натуральных 1080×1920. Плашка меняет свой
+   размер под каждый вариант, но общий стиль (тёмный фон + border) один. */
+
 .wrap {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 26px 42px;
+  gap: 6px;
+  padding: 22px 28px 26px;
   border-radius: 32px;
-  background: rgba(0, 0, 0, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 40px -20px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
   color: #fff;
+  position: relative;
 }
 
-.hero {
+/* ─────────────────── classic (полудуга) ─────────────────── */
+
+.labelTop {
+  min-height: 22px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: #F17C17;
+  text-transform: uppercase;
+}
+
+.gauge {
+  width: 560px;
+  height: 320px;
+  display: block;
+}
+
+.readout {
   display: inline-flex;
   align-items: baseline;
   gap: 10px;
+  margin-top: -30px;
 }
 
 .value {
-  font-size: 140px;
+  font-size: 120px;
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.03em;
   color: #fff;
-  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  font-variant-numeric: tabular-nums;
 }
 
 .unit {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.85);
   text-transform: uppercase;
 }
 
-.badge {
+/* ─────────────────── digital (минимализм) ─────────────────── */
+
+.wrap[data-variant="digital"] {
+  padding: 32px 60px 34px;
+  min-width: 420px;
+}
+
+.digitalLabel {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.digitalBig {
+  font-size: 180px;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  color: #fff;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+  /* Оранжевая нижняя черта — акцент, отделяет цифру от подписи */
+  border-bottom: 4px solid #F17C17;
+  padding: 0 20px 12px;
+}
+
+.digitalUnit {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  margin-top: 12px;
+}
+
+.digitalTop {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
-  padding: 8px 16px;
+  margin-top: 16px;
+  padding: 8px 20px;
   border-radius: 999px;
-  background: rgba(241, 124, 23, 0.92); /* AZV orange */
+  background: rgba(241, 124, 23, 0.9);
   color: #fff;
 }
 
-.badgeLabel {
+.digitalTopPrefix {
   font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.digitalTopValue {
+  font-size: 22px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.digitalTopUnit {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ─────────────────── radial (полный круг) ─────────────────── */
+
+.wrap[data-variant="radial"] {
+  padding: 24px 24px 28px;
+  min-width: 520px;
+}
+
+.radialSvg {
+  width: 480px;
+  height: 480px;
+  display: block;
+}
+
+.radialCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.radialLabel {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #F17C17;
+  text-transform: uppercase;
+}
+
+.radialValue {
+  font-size: 140px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #fff;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.radialUnit {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+}
+
+.radialTop {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(241, 124, 23, 0.85);
+  color: #fff;
+  margin-top: 8px;
+}
+
+.radialTopPrefix {
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.badgeValue {
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.badgeUnit {
-  font-size: 14px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.85);
+.radialTopValue {
+  font-size: 20px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
 }

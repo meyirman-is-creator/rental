@@ -7,18 +7,36 @@
   "back": "返回",
   "photo": {
     "title": "为快拍拍一张照片",
+    "headerTitle": "分享行程到 Stories，即可获得奖励",
     "subtitle": "照片将成为卡片背景。9:16 竖屏，与 Stories 一致。",
     "frameHint": "9:16",
     "takePhoto": "拍照",
     "fromGallery": "从相册选择"
   },
   "editor": {
+    "headerTitle": "定制您的快拍",
     "retake": "重拍",
     "shareCta": "分享到 Stories",
     "enableCompass": "启用指南针",
     "resetLayout": "重置",
     "resetPhoto": "重置照片",
     "editCompass": "调整指南针",
+    "compassScaleUp": "放大指南针",
+    "compassScaleDown": "缩小指南针",
+    "editRoute": "调整地图",
+    "routeScaleUp": "放大地图",
+    "routeScaleDown": "缩小地图",
+    "routeSheet": {
+      "title": "调整地图",
+      "cancel": "取消",
+      "done": "完成",
+      "mapStyle": "地图样式",
+      "pathColor": "路线颜色",
+      "startPinColor": "起点颜色",
+      "endPinColor": "终点颜色",
+      "noPreview": "无预览数据",
+      "fit": "适应整条路线"
+    },
     "compassSheet": {
       "title": "调整指南针",
       "cancel": "取消",
@@ -55,7 +73,7 @@
   "chipBar": {
     "title": "小组件",
     "compass": "指南针",
-    "route": "路线",
+    "route": "地图",
     "heroSpeed": "速度",
     "distance": "距离",
     "duration": "时长",

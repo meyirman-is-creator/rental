@@ -1,27 +1,56 @@
-import React, { useId, useMemo } from "react";
-import { decodePolyline } from "@/entities/client/rent/story-card";
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  decodePolyline,
+  type CompassStyleId,
+  type RouteSettings,
+} from "@/entities/client/rent/story-card";
+import { useTheme } from "@/shared/lib/theme";
 import styles from "./route-widget.module.scss";
 
-// Маршрут: только SVG-линия и пины, без тайлов карты (промпт п.3
-// "Мапа"). Полилиния декодится клиентом (decodePolyline), проекция
-// линейная по bbox — для типичного треннга <100 км искажение mercator
-// на 43°N незаметно. Подписи-пилюли рендерим HTML-слоем поверх SVG,
-// чтобы получить нормальную типографику (в SVG text рендер шрифтов
-// хуже, особенно в html-to-image снимке).
+// Маршрут — статическая карта Mapbox с наложенной polyline и пинами.
+// Цвета полилайна, пинов и стиль карты берутся из RouteSettings (см.
+// WidgetPlacement.routeSettings); если settings пусты — падаем на
+// дефолты (стиль по теме сайта, оранж + зелёный).
 
-// Натуральные размеры в px от 1080×1920. Внутренний паддинг оставляет
-// место для пинов и подписей.
 const W = 820;
 const H = 440;
-const PAD_X = 48;
-const PAD_TOP = 88;
-const PAD_BOTTOM = 48;
+
+const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ?? "";
+const MAPBOX_BASE = "https://api.mapbox.com/styles/v1/mapbox";
+
+const DEFAULT_PATH_COLOR = "#F17C17";
+const DEFAULT_START_PIN = "#F17C17";
+const DEFAULT_END_PIN = "#3DDC84";
+
+function styleIdFor(id: CompassStyleId | undefined, theme: "dark" | "light"): string {
+  const effective = id ?? (theme === "dark" ? "dark" : "light");
+  switch (effective) {
+    case "dark":
+      return "dark-v11";
+    case "light":
+      return "light-v11";
+    case "streets":
+      return "streets-v12";
+    case "satellite":
+      return "satellite-streets-v12";
+    default:
+      return "streets-v12";
+  }
+}
+
+// mapbox path-{width}+{hex-without-#}-{opacity}: hex без «#».
+function stripHex(color: string): string {
+  return color.startsWith("#") ? color.slice(1) : color;
+}
 
 export interface RouteWidgetProps {
   polyline: string;
   bbox: [number, number, number, number];
   startName: string;
   endName: string;
+  settings?: RouteSettings;
 }
 
 export function RouteWidget({
@@ -29,100 +58,103 @@ export function RouteWidget({
   bbox,
   startName,
   endName,
+  settings,
 }: RouteWidgetProps) {
-  const gradId = useId();
+  const { resolved: theme } = useTheme();
   const points = useMemo(() => decodePolyline(polyline), [polyline]);
 
-  // Если polyline пустой / битый — виджет не рендерим (промпт: нет
-  // данных → виджет отсутствует, а не показывает прочерк).
-  if (points.length < 2) return null;
+  const pathColor = settings?.pathColor ?? DEFAULT_PATH_COLOR;
+  const startPinColor = settings?.startPinColor ?? DEFAULT_START_PIN;
+  const endPinColor = settings?.endPinColor ?? DEFAULT_END_PIN;
 
   const [minLon, minLat, maxLon, maxLat] = bbox;
   const bw = maxLon - minLon || 1;
   const bh = maxLat - minLat || 1;
-  const innerW = W - PAD_X * 2;
-  const innerH = H - PAD_TOP - PAD_BOTTOM;
-
+  const PAD_PCT = 0.08;
   const project = (lon: number, lat: number) => ({
-    x: PAD_X + ((lon - minLon) / bw) * innerW,
-    // Y инвертирована: pixel y растёт вниз, lat — вверх.
-    y: PAD_TOP + innerH - ((lat - minLat) / bh) * innerH,
+    xPct: PAD_PCT + ((lon - minLon) / bw) * (1 - 2 * PAD_PCT),
+    yPct: PAD_PCT + (1 - (lat - minLat) / bh) * (1 - 2 * PAD_PCT),
   });
 
-  const projected = points.map(([lon, lat]) => project(lon, lat));
-  const d = projected
-    .map((p, i) => (i === 0 ? `M${p.x} ${p.y}` : `L${p.x} ${p.y}`))
-    .join(" ");
-  const start = projected[0];
-  const end = projected[projected.length - 1];
+  const first = points[0];
+  const last = points[points.length - 1];
 
-  // Позиция подписи в % от wrap-размеров — inline-стилем.
-  const labelX = (x: number) => `${(x / W) * 100}%`;
-  const labelY = (y: number) => `${(y / H) * 100}%`;
+  const mapUrl = useMemo(() => {
+    if (!MAPBOX_TOKEN || !polyline) return null;
+    const styleId = styleIdFor(settings?.mapStyleId, theme);
+    const encoded = encodeURIComponent(polyline);
+    const path = `path-6+${stripHex(pathColor)}-1.0(${encoded})`;
+    let pins = "";
+    if (first && last) {
+      pins =
+        `,pin-s+${stripHex(startPinColor)}(${first[0]},${first[1]})` +
+        `,pin-s+${stripHex(endPinColor)}(${last[0]},${last[1]})`;
+    }
+    return (
+      `${MAPBOX_BASE}/${styleId}/static/${path}${pins}` +
+      `/auto/${W}x${H}@2x?access_token=${MAPBOX_TOKEN}`
+    );
+  }, [polyline, theme, first, last, settings?.mapStyleId, pathColor, startPinColor, endPinColor]);
+
+  const [imgReady, setImgReady] = useState(false);
+  useEffect(() => {
+    setImgReady(false);
+  }, [mapUrl]);
+
+  if (points.length < 2 || !mapUrl) return null;
+
+  const startProj = project(first[0], first[1]);
+  const endProj = project(last[0], last[1]);
 
   return (
     <div className={styles.wrap} style={{ width: W, height: H }}>
-      <svg
-        width={W}
-        height={H}
-        viewBox={`0 0 ${W} ${H}`}
-        xmlns="http://www.w3.org/2000/svg"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={mapUrl}
+        alt=""
         aria-hidden
-      >
-        <defs>
-          <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#F17C17" />
-            <stop offset="1" stopColor="#3ddc84" />
-          </linearGradient>
-        </defs>
+        draggable={false}
+        crossOrigin="anonymous"
+        onLoad={() => setImgReady(true)}
+        className={styles.map}
+        data-ready={imgReady ? "true" : "false"}
+      />
+      {!imgReady && <div className={styles.mapPlaceholder} aria-hidden />}
 
-        {/* Тонкая подложка под линией — контраст на любом фото. */}
-        <path
-          d={d}
-          stroke="rgba(0,0,0,0.5)"
-          strokeWidth={14}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-        <path
-          d={d}
-          stroke={`url(#${gradId})`}
-          strokeWidth={8}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-
-        {/* Пины — концентрические круги, чтобы был контур на любой карте. */}
-        <circle cx={start.x} cy={start.y} r={16} fill="#0a0a0a" opacity="0.6" />
-        <circle cx={start.x} cy={start.y} r={12} fill="#F17C17" stroke="#fff" strokeWidth={3} />
-        <circle cx={end.x} cy={end.y} r={16} fill="#0a0a0a" opacity="0.6" />
-        <circle cx={end.x} cy={end.y} r={12} fill="#3ddc84" stroke="#fff" strokeWidth={3} />
-      </svg>
-
-      {/* Подписи-пилюли HTML-слоем. translate центрирует относительно
-          пина; вверху для start, снизу для end — иначе перекрывают линию. */}
-      <div
-        className={styles.pill}
-        style={{
-          left: labelX(start.x),
-          top: labelY(start.y - 44),
-          transform: "translate(-50%, -100%)",
-        }}
-      >
-        {startName}
-      </div>
-      <div
-        className={styles.pill}
-        style={{
-          left: labelX(end.x),
-          top: labelY(end.y + 44),
-          transform: "translate(-50%, 0)",
-        }}
-      >
-        {endName}
-      </div>
+      {startName && (
+        <div
+          className={styles.pill}
+          style={{
+            left: `${startProj.xPct * 100}%`,
+            top: `${startProj.yPct * 100}%`,
+            transform: "translate(-50%, calc(-100% - 18px))",
+          }}
+        >
+          <span
+            className={styles.pillDot}
+            style={{ background: startPinColor }}
+            aria-hidden
+          />
+          {startName}
+        </div>
+      )}
+      {endName && (
+        <div
+          className={styles.pill}
+          style={{
+            left: `${endProj.xPct * 100}%`,
+            top: `${endProj.yPct * 100}%`,
+            transform: "translate(-50%, 18px)",
+          }}
+        >
+          <span
+            className={styles.pillDot}
+            style={{ background: endPinColor }}
+            aria-hidden
+          />
+          {endName}
+        </div>
+      )}
     </div>
   );
 }

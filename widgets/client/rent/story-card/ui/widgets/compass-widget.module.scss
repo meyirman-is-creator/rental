@@ -14,7 +14,9 @@
   width: 280px;
   height: 280px;
   border-radius: 50%;
-  overflow: hidden;
+  /* Overflow не режем: letter-pills N/E/S/W висят на границе (.ring
+     inset:-2px + translate(-50%)) и должны быть видны полностью.
+     Карта клипается своим .map (border-radius + overflow: hidden). */
   /* Плотная плашка + бордер — контраст на любом фото-фоне.
      backdrop-filter не используем: html-to-image его не переносит.
      border-color и border-width переопределяются inline из compassSettings. */

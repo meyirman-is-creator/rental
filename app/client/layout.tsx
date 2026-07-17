@@ -51,6 +51,10 @@ export default function ClientLayout({
     /^\/client\/rent\/[^/]+\/flow(?:\/|$)/.test(pathname);
 
   const isRentOverview = /^\/client\/rent\/[^/]+(?:\/|$)/.test(pathname);
+  // Story-sticker — отдельный флоу, где юзер делает фото + виджеты. Низ
+  // экрана занят share-row кнопками и safe-area, а bottom-nav только
+  // мешает — прячем.
+  const isStoryStickerFlow = /\/drive\/story-sticker(?:\/|$)/.test(pathname);
 
   const isMapActive = pathname === "/client/vehicles/map";
   const isListActive = pathname === "/client/vehicles/list";
@@ -75,7 +79,7 @@ export default function ClientLayout({
 
         {!isRentalFlow && !isRentOverview && <ClientStatusBanner />}
 
-        {!isRentalFlow && (
+        {!isRentalFlow && !isStoryStickerFlow && (
           <ClientBottomNav
             onSupportClick={() => setSupportOpen(true)}
             menuUnreadDot={menuUnreadDot}

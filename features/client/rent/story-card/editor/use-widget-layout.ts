@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import type {
   CompassSettings,
+  RouteSettings,
   WidgetKind,
   WidgetPlacement,
 } from "@/entities/client/rent/story-card";
@@ -18,6 +19,11 @@ import type {
 //   setVariant — сменить стиль варианта (для compass это стиль карты)
 //   isPresent  — helper для chip-bar (подсветка активного чипа)
 //   findByKind — helper: текущий placement виджета (нужен для чтения variant)
+//
+// LOCKED_KINDS — виджеты, которые нельзя убрать с канвы (toggle/filter
+// игнорируется). Логотип брендовый и должен присутствовать на каждой
+// расшариваемой карточке.
+const LOCKED_KINDS: ReadonlySet<WidgetKind> = new Set(["logo"]);
 
 export interface WidgetLayoutApi {
   widgets: WidgetPlacement[];
@@ -28,6 +34,8 @@ export interface WidgetLayoutApi {
   setVariant: (kind: WidgetKind, variant: string) => void;
   /** Merge поля в compassSettings placement'а с kind:"compass". */
   patchCompassSettings: (patch: Partial<CompassSettings>) => void;
+  /** Merge поля в routeSettings placement'а с kind:"route". */
+  patchRouteSettings: (patch: Partial<RouteSettings>) => void;
   isPresent: (kind: WidgetKind) => boolean;
   findByKind: (kind: WidgetKind) => WidgetPlacement | undefined;
 }
@@ -57,6 +65,8 @@ export function useWidgetLayout(initial: WidgetPlacement[]): WidgetLayoutApi {
   }, []);
 
   const toggle = useCallback((kind: WidgetKind) => {
+    // Заблокированные виды нельзя убрать с канвы (см. LOCKED_KINDS).
+    if (LOCKED_KINDS.has(kind)) return;
     setWidgets((prev) => {
       const has = prev.some((w) => w.kind === kind);
       if (has) return prev.filter((w) => w.kind !== kind);
@@ -98,6 +108,19 @@ export function useWidgetLayout(initial: WidgetPlacement[]): WidgetLayoutApi {
     [],
   );
 
+  const patchRouteSettings = useCallback(
+    (patch: Partial<RouteSettings>) => {
+      setWidgets((prev) =>
+        prev.map((w) =>
+          w.kind === "route"
+            ? { ...w, routeSettings: { ...w.routeSettings, ...patch } }
+            : w,
+        ),
+      );
+    },
+    [],
+  );
+
   const isPresent = useCallback(
     (kind: WidgetKind) => widgets.some((w) => w.kind === kind),
     [widgets],
@@ -116,6 +139,7 @@ export function useWidgetLayout(initial: WidgetPlacement[]): WidgetLayoutApi {
     toggle,
     setVariant,
     patchCompassSettings,
+    patchRouteSettings,
     isPresent,
     findByKind,
   };

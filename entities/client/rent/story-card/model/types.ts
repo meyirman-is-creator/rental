@@ -2,9 +2,11 @@
 // чтобы не смешивать: у старого фон = солид/градиент, здесь фон = фото
 // юзера, а поверх — набор оверлей-виджетов.
 
-/** Все известные виды виджетов. Логотип в этот список НЕ входит: он
- *  всегда есть и не редактируется. */
+/** Все известные виды виджетов. Логотип (kind:"logo") тоже — теперь
+ *  это обычный draggable виджет, а не фикс-элемент. В chip-bar он не
+ *  показывается (см. OTHER_KINDS в widget-chip-bar). */
 export type WidgetKind =
+  | "logo"
   | "compass"
   | "route"
   | "distance"
@@ -55,6 +57,26 @@ export interface CompassSettings {
   showLetters?: boolean;
 }
 
+/** Пресетные цвета для полилайна маршрута и пинов. */
+export const ROUTE_COLOR_PRESETS = [
+  "#F17C17", // AZV orange (default для path)
+  "#FFFFFF",
+  "#3DDC84", // зелёный (default для end pin)
+  "#EF4444",
+  "#0A0A0A",
+] as const;
+
+export interface RouteSettings {
+  /** Стиль карты Mapbox: "dark" | "light" | "streets" | "satellite". */
+  mapStyleId?: CompassStyleId;
+  /** Hex цвет полилайна. */
+  pathColor?: string;
+  /** Hex цвет пина старта. */
+  startPinColor?: string;
+  /** Hex цвет пина финиша. */
+  endPinColor?: string;
+}
+
 /** Одна позиция виджета на канве. Координаты — проценты от размеров
  *  канвы (см. canvas.ts), чтобы превью и офскрин-рендер совпали.
  *  variant — свободная строка per-kind (для compass это CompassStyleId). */
@@ -73,6 +95,8 @@ export interface WidgetPlacement {
   /** Настройки визуала compass-виджета (для kind:"compass"). Другие
    *  виджеты игнорируют это поле. */
   compassSettings?: CompassSettings;
+  /** Настройки визуала route-виджета (для kind:"route"). */
+  routeSettings?: RouteSettings;
 }
 
 /** Выбранное юзером фото — objectURL (createObjectURL) с натуральными
@@ -129,6 +153,44 @@ export interface StoryStatsPosition {
   heading?: number | null;
 }
 
+/** Служебное поле — состояние сборки данных на сервере, свежесть кеша
+ *  и информация для polling'а. Формируется в backend роутере
+ *  (см. app/api_v2/story_stats/router.py — `_build_response._meta`). */
+export interface StoryStatsMeta {
+  /** Общее состояние сборки:
+   *  * "ready"          — данные пришли, StoryStats заполнен;
+   *  * "polling" / "pending" — job в GLONASSSoft ещё идёт, поля пустые;
+   *  * "not_available"  — аренда не в подходящем статусе (нет start_time);
+   *  * "error" / "timeout"  — окончательный провал сборки. */
+  status:
+    | "ready"
+    | "polling"
+    | "pending"
+    | "not_available"
+    | "error"
+    | "timeout";
+  /** Свежесть snapshot'а. Только для status="ready". */
+  state?: "partial" | "final" | null;
+  /** ISO — когда последний раз положили snapshot в БД. */
+  fetched_at?: string | null;
+  /** ISO — когда последний раз обновляли (для throttle партиалов). */
+  last_refresh_at?: string | null;
+  /** Окно данных [from, to] в ISO. */
+  window?: { from: string | null; to: string | null } | null;
+  /** Источник телеметрии — сейчас всегда "glonasssoft". */
+  source?: string | null;
+  /** Прогресс sleep-loop'а в процентах (для polling / pending). */
+  progress_pct?: number;
+  /** Job cars_v2 — используем для докрутки на следующем запросе. */
+  job_id?: string | null;
+  /** Причина, если status="not_available" или "error". */
+  message?: string | null;
+  error?: {
+    code?: string | null;
+    message?: string | null;
+  } | null;
+}
+
 export interface StoryStats {
   route: StoryStatsRoute | null;
   distanceKm: number | null;
@@ -139,4 +201,6 @@ export interface StoryStats {
   currentPosition: StoryStatsPosition | null;
   weather: StoryStatsWeather | null;
   vehicle: StoryStatsVehicle | null;
+  /** Serverside meta: свежесть, состояние job'а, ошибки. */
+  _meta?: StoryStatsMeta;
 }

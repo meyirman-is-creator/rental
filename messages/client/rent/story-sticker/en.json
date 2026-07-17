@@ -7,18 +7,36 @@
   "back": "Back",
   "photo": {
     "title": "Take a shot for your story",
+    "headerTitle": "Share your trip to Stories and earn a bonus",
     "subtitle": "Your photo becomes the card background. Portrait 9:16, just like Stories.",
     "frameHint": "9:16",
     "takePhoto": "Take a photo",
     "fromGallery": "Pick from gallery"
   },
   "editor": {
+    "headerTitle": "Design your story",
     "retake": "Retake",
     "shareCta": "Share to Stories",
     "enableCompass": "Enable compass",
     "resetLayout": "Reset",
     "resetPhoto": "Reset photo",
     "editCompass": "Adjust compass",
+    "compassScaleUp": "Enlarge compass",
+    "compassScaleDown": "Shrink compass",
+    "editRoute": "Adjust map",
+    "routeScaleUp": "Enlarge map",
+    "routeScaleDown": "Shrink map",
+    "routeSheet": {
+      "title": "Adjust map",
+      "cancel": "Cancel",
+      "done": "Done",
+      "mapStyle": "Map style",
+      "pathColor": "Route color",
+      "startPinColor": "Start pin color",
+      "endPinColor": "Finish pin color",
+      "noPreview": "No data for preview",
+      "fit": "Fit to route"
+    },
     "compassSheet": {
       "title": "Adjust compass",
       "cancel": "Cancel",
@@ -55,7 +73,7 @@
   "chipBar": {
     "title": "Widgets",
     "compass": "Compass",
-    "route": "Route",
+    "route": "Map",
     "heroSpeed": "Speed",
     "distance": "Distance",
     "duration": "Time",

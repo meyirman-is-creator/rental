@@ -7,17 +7,35 @@ import styles from "./stat-card-widget.module.scss";
 // Из неё собираются DistancePill / DurationPill / AvgSpeedPill / WeatherPill —
 // каждый пресет знает, откуда брать данные и как их отформатировать. Сам
 // StatCardWidget про данные ничего не знает — чистая презентация.
+//
+// Фон плашки цикличный (none/solid/translucent), как у LogoWidget:
+// пробрасывается снаружи как placement.variant, тап на канве переключает
+// (см. story-canvas onWidgetTap).
+
+export type StatCardBackground = "none" | "solid" | "translucent";
+export const STAT_CARD_BG_CYCLE: readonly StatCardBackground[] = [
+  "none",
+  "solid",
+  "translucent",
+];
 
 interface StatCardWidgetProps {
   Icon: LucideIcon;
   label: string;
   value: string;
   unit?: string;
+  bg?: StatCardBackground;
 }
 
-export function StatCardWidget({ Icon, label, value, unit }: StatCardWidgetProps) {
+export function StatCardWidget({
+  Icon,
+  label,
+  value,
+  unit,
+  bg = "none",
+}: StatCardWidgetProps) {
   return (
-    <div className={styles.card}>
+    <div className={styles.card} data-bg={bg}>
       <div className={styles.iconWrap}>
         <Icon size={26} strokeWidth={2} aria-hidden />
       </div>
@@ -50,11 +68,35 @@ function formatMin(min: number): string {
   return m === 0 ? `${h}ч` : `${h}ч ${m}`;
 }
 
-export function DistancePill({ valueKm, label }: { valueKm: number; label: string }) {
-  return <StatCardWidget Icon={MapPin} label={label} value={formatKm(valueKm)} unit="км" />;
+export function DistancePill({
+  valueKm,
+  label,
+  bg,
+}: {
+  valueKm: number;
+  label: string;
+  bg?: StatCardBackground;
+}) {
+  return (
+    <StatCardWidget
+      Icon={MapPin}
+      label={label}
+      value={formatKm(valueKm)}
+      unit="км"
+      bg={bg}
+    />
+  );
 }
 
-export function DurationPill({ valueMin, label }: { valueMin: number; label: string }) {
+export function DurationPill({
+  valueMin,
+  label,
+  bg,
+}: {
+  valueMin: number;
+  label: string;
+  bg?: StatCardBackground;
+}) {
   const isHours = valueMin >= 60;
   return (
     <StatCardWidget
@@ -62,13 +104,28 @@ export function DurationPill({ valueMin, label }: { valueMin: number; label: str
       label={label}
       value={formatMin(valueMin)}
       unit={isHours ? undefined : "мин"}
+      bg={bg}
     />
   );
 }
 
-export function AvgSpeedPill({ valueKmh, label }: { valueKmh: number; label: string }) {
+export function AvgSpeedPill({
+  valueKmh,
+  label,
+  bg,
+}: {
+  valueKmh: number;
+  label: string;
+  bg?: StatCardBackground;
+}) {
   return (
-    <StatCardWidget Icon={Gauge} label={label} value={String(Math.round(valueKmh))} unit="км/ч" />
+    <StatCardWidget
+      Icon={Gauge}
+      label={label}
+      value={String(Math.round(valueKmh))}
+      unit="км/ч"
+      bg={bg}
+    />
   );
 }
 
@@ -85,10 +142,12 @@ export function WeatherPill({
   tempC,
   condition,
   label,
+  bg,
 }: {
   tempC: number;
   condition: string;
   label: string;
+  bg?: StatCardBackground;
 }) {
   const Icon = weatherIcon(condition);
   const sign = tempC > 0 ? "+" : "";
@@ -98,6 +157,7 @@ export function WeatherPill({
       label={label}
       value={`${sign}${Math.round(tempC)}`}
       unit="°C"
+      bg={bg}
     />
   );
 }

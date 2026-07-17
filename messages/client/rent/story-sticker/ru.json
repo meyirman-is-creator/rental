@@ -7,18 +7,36 @@
   "back": "Назад",
   "photo": {
     "title": "Сделайте кадр для сторис",
+    "headerTitle": "Поделитесь поездкой в сторис и получите бонус",
     "subtitle": "Фото станет фоном карточки. Формат 9:16 — портретный, как в Stories.",
     "frameHint": "9:16",
     "takePhoto": "Сделать фото",
     "fromGallery": "Выбрать из галереи"
   },
   "editor": {
+    "headerTitle": "Оформите сторис",
     "retake": "Переснять",
     "shareCta": "Поделиться в Stories",
     "enableCompass": "Включить компас",
     "resetLayout": "Сбросить",
     "resetPhoto": "Сбросить фото",
     "editCompass": "Настроить компас",
+    "compassScaleUp": "Увеличить компас",
+    "compassScaleDown": "Уменьшить компас",
+    "editRoute": "Настроить карту",
+    "routeScaleUp": "Увеличить карту",
+    "routeScaleDown": "Уменьшить карту",
+    "routeSheet": {
+      "title": "Настройка карты",
+      "cancel": "Отмена",
+      "done": "Готово",
+      "mapStyle": "Стиль карты",
+      "pathColor": "Цвет маршрута",
+      "startPinColor": "Цвет старта",
+      "endPinColor": "Цвет финиша",
+      "noPreview": "Нет данных для превью",
+      "fit": "Показать весь маршрут"
+    },
     "compassSheet": {
       "title": "Настройка компаса",
       "cancel": "Отмена",
@@ -55,7 +73,7 @@
   "chipBar": {
     "title": "Виджеты",
     "compass": "Компас",
-    "route": "Маршрут",
+    "route": "Карта",
     "heroSpeed": "Скорость",
     "distance": "Дистанция",
     "duration": "Время",

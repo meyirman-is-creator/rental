@@ -11,6 +11,7 @@ export type {
   WidgetPlacement,
   StoryPhoto,
   StoryStats,
+  StoryStatsMeta,
   StoryStatsRoute,
   StoryStatsWeather,
   StoryStatsVehicle,
@@ -19,12 +20,14 @@ export type {
   CompassStyleId,
   CompassArrowShape,
   CompassSettings,
+  RouteSettings,
 } from "./model/types";
 
 export {
   COMPASS_STYLE_IDS,
   COMPASS_ARROW_SHAPES,
   COMPASS_COLOR_PRESETS,
+  ROUTE_COLOR_PRESETS,
 } from "./model/types";
 
 export {

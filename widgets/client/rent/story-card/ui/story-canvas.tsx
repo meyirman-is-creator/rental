@@ -45,6 +45,8 @@ export interface StoryCanvasProps {
   renderRef?: React.RefObject<HTMLDivElement | null>;
   onWidgetMove?: (id: string, xPct: number, yPct: number) => void;
   onWidgetScale?: (id: string, scale: number) => void;
+  /** Тап по виджету без drag (для цикла фона логотипа и т.п.). */
+  onWidgetTap?: (id: string, kind: WidgetPlacement["kind"]) => void;
   /** Трансформация фото-фона (scale + смещение в % от размеров канвы). */
   photoTransform: PhotoTransform;
   /** Pointer handlers для фото-фона (pan/pinch). В render — undefined. */
@@ -76,14 +78,23 @@ function renderWidget(
   data: StoryCanvasWidgetData,
   labels: StoryCanvasLabels,
 ): React.ReactNode {
+  // Общий bg для тех виджетов, которые поддерживают цикл фона по тапу.
+  // Для остальных w.variant игнорируется (compass использует под стиль
+  // карты, route — не циклится).
+  const bg = (w.variant as "none" | "solid" | "translucent" | undefined) ?? "none";
+
   switch (w.kind) {
+    case "logo":
+      return <LogoWidget bg={bg} />;
     case "compass":
-      if (!data.compass) return null;
+      // Компас показываем всегда: без гео/mapbox рендерится без карты
+      // (тёмный диск + буквы + стрелка). Это даёт ответ "где компас?" —
+      // виджет виден на карточке независимо от разрешений.
       return (
         <CompassWidget
-          dataUrl={data.compass.dataUrl}
-          heading={data.compass.heading}
-          settings={data.compass.settings}
+          dataUrl={data.compass?.dataUrl ?? ""}
+          heading={data.compass?.heading ?? 0}
+          settings={data.compass?.settings}
         />
       );
     case "route":
@@ -94,18 +105,35 @@ function renderWidget(
           bbox={data.route.bbox}
           startName={data.route.startName}
           endName={data.route.endName}
+          settings={w.routeSettings}
         />
       );
     case "distance":
       if (!data.distance) return null;
-      return <DistancePill valueKm={data.distance.valueKm} label={labels.distance} />;
+      return (
+        <DistancePill
+          valueKm={data.distance.valueKm}
+          label={labels.distance}
+          bg={bg}
+        />
+      );
     case "duration":
       if (!data.duration) return null;
-      return <DurationPill valueMin={data.duration.valueMin} label={labels.duration} />;
+      return (
+        <DurationPill
+          valueMin={data.duration.valueMin}
+          label={labels.duration}
+          bg={bg}
+        />
+      );
     case "avgSpeed":
       if (!data.avgSpeed) return null;
       return (
-        <AvgSpeedPill valueKmh={data.avgSpeed.valueKmh} label={labels.avgSpeed} />
+        <AvgSpeedPill
+          valueKmh={data.avgSpeed.valueKmh}
+          label={labels.avgSpeed}
+          bg={bg}
+        />
       );
     case "weather":
       if (!data.weather) return null;
@@ -114,6 +142,7 @@ function renderWidget(
           tempC={data.weather.tempC}
           condition={data.weather.condition}
           label={labels.weather}
+          bg={bg}
         />
       );
     case "heroSpeed":
@@ -124,6 +153,10 @@ function renderWidget(
           topKmh={data.heroSpeed.topKmh}
           labelUnit={labels.speedUnit}
           labelTopPrefix={labels.topPrefix}
+          variant={
+            (w.variant as "classic" | "digital" | "radial" | undefined) ??
+            "classic"
+          }
         />
       );
     case "specsRow":
@@ -152,6 +185,7 @@ export function StoryCanvas({
   renderRef,
   onWidgetMove,
   onWidgetScale,
+  onWidgetTap,
   photoTransform,
   photoInteractive,
 }: StoryCanvasProps) {
@@ -243,14 +277,6 @@ export function StoryCanvas({
 
         {!photo && <div className={styles.placeholder} />}
 
-        {/* Логотип: фикс. позиция сверху по центру, не редактируется. */}
-        <div
-          className={styles.logoSlot}
-          style={{ top: `${64}px`, left: "50%", transform: "translateX(-50%)" }}
-        >
-          <LogoWidget />
-        </div>
-
         {widgets.map((w) => {
           const node = renderWidget(w, data, labels);
           if (!node) return null;
@@ -262,6 +288,9 @@ export function StoryCanvas({
               draggable={draggable}
               onMove={onWidgetMove}
               onScale={onWidgetScale}
+              onTap={
+                onWidgetTap ? (id) => onWidgetTap(id, w.kind) : undefined
+              }
             >
               {node}
             </WidgetSlot>

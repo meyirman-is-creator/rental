@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Camera, ImageIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Camera, ImageIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   useHiddenFileInput,
@@ -12,6 +13,12 @@ import styles from "./photo-picker.module.scss";
 // Экран первого шага: снять фото или выбрать из галереи. Обе кнопки
 // открывают один системный пикер — на телефоне юзер сам выберет "Камера
 // / Файлы", на десктопе откроется файловый диалог.
+//
+// Header внутри `.wrap` (кнопка назад + мотивирующий заголовок) идёт от
+// того, что общий client-app-header на этой странице скрыт (см.
+// isRentOverview в app/client/layout.tsx). Отдельный локальный header
+// внутри виджета — единственный способ вернуть навигацию назад и
+// подсказать юзеру, зачем он тут.
 
 interface Props {
   api: PhotoPickerApi;
@@ -19,10 +26,30 @@ interface Props {
 
 export function PhotoPicker({ api }: Props) {
   const t = useTranslations("clientRentStorySticker");
+  const router = useRouter();
   const { open, input } = useHiddenFileInput({ onFile: api.handleFile });
 
   return (
     <div className={styles.wrap}>
+      <header className={styles.header}>
+        <div className={styles.headerLeft}>
+          <button
+            type="button"
+            className={styles.headerIconBtn}
+            onClick={() => router.back()}
+            aria-label={t("back")}
+          >
+            <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
+          </button>
+        </div>
+        <h1 className={styles.headerTitle}>{t("photo.headerTitle")}</h1>
+        {/* Симметричный слот справа — чтобы заголовок оставался
+            визуально центрированным как на /client/wallet. */}
+        <div className={styles.headerRight}>
+          <span className={styles.headerRightSpacer} aria-hidden />
+        </div>
+      </header>
+
       <div className={styles.frame} aria-hidden>
         <div className={styles.frameInner}>
           <span className={styles.frameHint}>{t("photo.frameHint")}</span>
@@ -30,7 +57,6 @@ export function PhotoPicker({ api }: Props) {
       </div>
 
       <div className={styles.copy}>
-        <h2 className={styles.title}>{t("photo.title")}</h2>
         <p className={styles.subtitle}>{t("photo.subtitle")}</p>
       </div>
 

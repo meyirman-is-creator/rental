@@ -1,26 +1,90 @@
+/* Все размеры — px от натуральных 1080×1920. В превью канва скейлится
+   через CSS transform, поэтому эти же значения корректно смотрятся и в
+   маленьком превью, и в 1080×1920 офскрин-рендере. */
+
 .wrap {
-  /* Позиция задаётся в StoryCanvas через inline top/left, чтобы логика
-     раскладки жила в одном месте. Тут — только внутренняя геометрия
-     плашки (px от 1080×1920). */
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 18px 34px;
-  border-radius: 999px;
-  /* Тёмная плотная плашка, без backdrop-filter: он не переживает
-     html-to-image, а совпадение превью с рендером важнее блюра. */
-  background: rgba(0, 0, 0, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 18px;
+  padding: 8px 14px;
   color: #fff;
+  border-radius: 36px;
+  border: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Цикл фона: none → solid → translucent → none. Меняется тапом по
+   логотипу (см. WidgetSlot onTap в story-canvas / story-editor).
+   В обоих вариантах с фоном плашка «дышит» — 20px вертикальный паддинг. */
+.wrap[data-bg="solid"] {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.wrap[data-bg="translucent"] {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.logo {
+  /* Прозрачный PNG. Не круглим и не заливаем — знак виден силуэтом. */
+  width: 64px;
+  height: auto;
+  display: block;
+  flex: 0 0 auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+}
+
+.textCol {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
 }
 
 .mark {
   font-weight: 800;
-  font-size: 42px;
+  font-size: 34px;
   line-height: 1;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  /* Контраст на любом фоне: у логотипа есть плашка, но небольшой шэдоу
-     страхует случай, если плашка окажется на очень тёмном фото. */
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  /* tabular-nums — цифры одинаковой ширины, минута не «прыгает». */
+  font-variant-numeric: tabular-nums;
+}
+
+.time {
+  color: #fff;
+  font-weight: 700;
+}
+
+.date {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.dot {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 700;
 }

@@ -19,7 +19,6 @@ import { useTranslations } from "next-intl";
 import {
   COMPASS_ARROW_SHAPES,
   COMPASS_COLOR_PRESETS,
-  COMPASS_STYLE_IDS,
   type CompassArrowShape,
   type CompassSettings,
   type CompassStyleId,
@@ -235,7 +234,7 @@ export function CompassEditorSheet({
               {t("editor.compassSheet.mapStyle")}
             </div>
             <div className={styles.row}>
-              {COMPASS_STYLE_IDS.map((id) => {
+              {(["dark", "light"] as const).map((id) => {
                 const active = id === styleId;
                 return (
                   <button

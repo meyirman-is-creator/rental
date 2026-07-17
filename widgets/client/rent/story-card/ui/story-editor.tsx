@@ -8,7 +8,8 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Compass, ImageOff, RefreshCcw, RotateCcw } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, Compass, ImageOff, RefreshCcw, RotateCcw } from "lucide-react";
 import { SiInstagram, SiWhatsapp } from "@icons-pack/react-simple-icons";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/config";
@@ -17,6 +18,7 @@ import {
   statsToCanvasData,
   type CompassStyleId,
   type StoryCanvasWidgetData,
+  type WidgetKind,
 } from "@/entities/client/rent/story-card";
 import { buildStoryShareUrl } from "@/entities/client/rent/story-sticker";
 import {
@@ -34,7 +36,18 @@ import {
   type ShareTarget,
 } from "@/features/client/rent/story-sticker";
 import { useClientGeolocation } from "@/shared/lib/geolocation";
+import { useTheme } from "@/shared/lib/theme";
 import { CompassEditorSheet } from "./compass-editor-sheet";
+import { RouteEditorSheet } from "./route-editor-sheet";
+import { LOGO_BG_CYCLE, type LogoBackground } from "./widgets/logo-widget";
+import {
+  STAT_CARD_BG_CYCLE,
+  type StatCardBackground,
+} from "./widgets/stat-card-widget";
+import {
+  HERO_SPEED_VARIANT_CYCLE,
+  type HeroSpeedVariant,
+} from "./widgets/hero-speed-widget";
 import { StoryCanvas, type StoryCanvasLabels } from "./story-canvas";
 import { WidgetChipBar } from "./widget-chip-bar";
 import styles from "./story-editor.module.scss";
@@ -52,9 +65,15 @@ interface Props {
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN ?? "";
 
+// Дефолтные координаты (Алматы) на случай, когда гео недоступно: нужны,
+// чтобы редактор компаса всегда открывался и юзер мог настроить внешний
+// вид независимо от разрешений геолокации.
+const FALLBACK_COORDS: [number, number] = [76.9286, 43.222];
+
 export function StoryEditor({ api, rentalId }: Props) {
   const t = useTranslations("clientRentStorySticker");
   const locale = useLocale() as Locale;
+  const router = useRouter();
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const renderRef = useRef<HTMLDivElement | null>(null);
   const [previewWidth, setPreviewWidth] = useState<number>(0);
@@ -82,22 +101,37 @@ export function StoryEditor({ api, rentalId }: Props) {
     return () => ro.disconnect();
   }, []);
 
-  // Гео — существующий проектный хук. Если denied / unavailable, компас
-  // просто отсутствует в списке доступных виджетов.
+  // Гео — существующий проектный хук. Отказ / загрузка не блокирует
+   // рендер компаса: если координат нет, useCompassImage вызывается по
+   // FALLBACK_COORDS (см. ниже), и карта появляется сразу.
   const { state: geoState } = useClientGeolocation(true);
   const coords = geoState.status === "ready" ? geoState.coords : null;
-  const geoPending = geoState.status === "loading";
 
   const layout = useWidgetLayout(DEFAULT_WIDGET_PLACEMENTS);
   const compassPlacement = layout.findByKind("compass");
-  const compassStyleId = (compassPlacement?.variant ?? "dark") as CompassStyleId;
-  // Не запрашиваем карту, если компас снят с канвы — экономим квоту mapbox.
-  const compassEnabled = !!compassPlacement && !!coords;
+  const routePlacement = layout.findByKind("route");
+  // Стиль карты компаса: если юзер вручную выбрал dark/light в шторке,
+  // используем его выбор; иначе — тема сайта. streets/satellite больше
+  // не поддерживаем на UI-уровне (в чипах остались только dark/light).
+  const { resolved: themeResolved } = useTheme();
+  const variantStyleId =
+    compassPlacement?.variant === "dark" || compassPlacement?.variant === "light"
+      ? (compassPlacement.variant as CompassStyleId)
+      : null;
+  const compassStyleId: CompassStyleId =
+    variantStyleId ?? (themeResolved === "dark" ? "dark" : "light");
+  // Если гео не готово, тянем карту по FALLBACK_COORDS — так компас с
+   // картинкой появляется сразу, как только юзер добавил фото, и не ждёт
+   // разрешения геолокации. Позже, когда coords приедут, useCompassImage
+   // перезапросит с настоящей позицией. Отключаем только если компас
+   // снят с канвы — экономим квоту mapbox.
+  const [effectiveLon, effectiveLat] = coords ?? FALLBACK_COORDS;
+  const compassEnabled = !!compassPlacement;
 
   const compassImg = useCompassImage({
     cacheKey: rentalId,
-    lon: compassEnabled ? coords![0] : NaN,
-    lat: compassEnabled ? coords![1] : NaN,
+    lon: compassEnabled ? effectiveLon : NaN,
+    lat: compassEnabled ? effectiveLat : NaN,
     accessToken: MAPBOX_TOKEN,
     styleId: compassStyleId,
   });
@@ -110,15 +144,24 @@ export function StoryEditor({ api, rentalId }: Props) {
     styleId: CompassStyleId;
   } | null>(null);
   const [compassEditorOpen, setCompassEditorOpen] = useState(false);
+  const [routeEditorOpen, setRouteEditorOpen] = useState(false);
 
   const { state: headingState, request: requestHeading } = useDeviceHeading();
   const heading = headingState.status === "ready" ? headingState.heading : 0;
 
   // Stats с бэка (или мок). Виджеты route/distance/duration/... живут
   // отсюда. Провал запроса — не блокер, просто без соответствующих
-  // виджетов.
-  const statsState = useStoryStats(rentalId, locale);
-  const stats = statsState.status === "ready" ? statsState.stats : null;
+  // виджетов. Хук сам крутит polling для partial-снимков; refresh
+  // забираем сюда — будем вешать на кнопку «Обновить» и на pre-share
+  // в следующем этапе (UX-polishing).
+  const { state: statsState, refresh: _refreshStats } = useStoryStats(
+    rentalId,
+    locale,
+  );
+  const stats =
+    statsState.status === "ready" || statsState.status === "stale"
+      ? statsState.stats
+      : null;
 
   // Собираем canvasData: компас — из mapbox+heading; остальные — из stats.
   const compassSettings = compassPlacement?.compassSettings;
@@ -175,11 +218,14 @@ export function StoryEditor({ api, rentalId }: Props) {
 
   // Ждём компас и stats, иначе в Stories может уехать неполная карточка.
   // Ошибка mapbox / отказ гео / ошибка stats — не блокируют: тогда просто
-  // виджетов нет, но остальные виджеты остаются.
+  // виджетов нет, но остальные виджеты остаются. Гео больше не блокирует
+  // шэр — карта грузится по FALLBACK_COORDS сразу, coords апдейтит позже.
   const waitingForCompass =
-    compassEnabled &&
-    (geoPending || compassImg.status === "loading");
-  const waitingForStats = statsState.status === "loading";
+    compassEnabled && compassImg.status === "loading";
+  // "loading" — самый первый запрос; "polling" — сервер собирает snapshot.
+  // Оба блокируют шэр, чтобы карточка не уехала пустой.
+  const waitingForStats =
+    statsState.status === "loading" || statsState.status === "polling";
   const canShare =
     !!api.photo &&
     !api.pending &&
@@ -215,6 +261,50 @@ export function StoryEditor({ api, rentalId }: Props) {
     [canShare, render, share, rentalId, t],
   );
 
+  // Тап по виджету → циклим placement.variant. У логотипа отдельный
+   // список фонов (тот же по составу), у stat-card'ов свой. Compass /
+   // route / heroSpeed / specsRow на тап не реагируют — их фон не
+   // редактируется.
+  const onWidgetTap = useCallback(
+    (id: string, kind: string) => {
+      if (kind === "logo") {
+        const current = (layout.findByKind("logo")?.variant ?? "none") as LogoBackground;
+        const idx = LOGO_BG_CYCLE.indexOf(current);
+        const next = LOGO_BG_CYCLE[(idx + 1) % LOGO_BG_CYCLE.length];
+        layout.setVariant("logo", next);
+        return;
+      }
+      if (kind === "heroSpeed") {
+        // Циклим визуальный вариант спидометра: classic → digital → radial.
+        const current = (layout.findByKind("heroSpeed")?.variant ??
+          "classic") as HeroSpeedVariant;
+        const idx = HERO_SPEED_VARIANT_CYCLE.indexOf(current);
+        const next = HERO_SPEED_VARIANT_CYCLE[
+          (idx + 1) % HERO_SPEED_VARIANT_CYCLE.length
+        ];
+        layout.setVariant("heroSpeed", next);
+        return;
+      }
+      const STAT_KINDS = new Set([
+        "distance",
+        "duration",
+        "avgSpeed",
+        "weather",
+      ]);
+      if (STAT_KINDS.has(kind)) {
+        // Каждый stat-card имеет собственный placement и variant. Ищем
+        // конкретный виджет по kind — их per-kind singleton в лейауте.
+        const placement = layout.widgets.find((w) => w.kind === kind);
+        if (!placement) return;
+        const current = (placement.variant ?? "none") as StatCardBackground;
+        const idx = STAT_CARD_BG_CYCLE.indexOf(current);
+        const next = STAT_CARD_BG_CYCLE[(idx + 1) % STAT_CARD_BG_CYCLE.length];
+        layout.setVariant(kind as WidgetKind, next);
+      }
+    },
+    [layout],
+  );
+
   const shareBusy = composing || pending;
   const shareStatusLabel = shareBusy
     ? t("share.preparing")
@@ -226,6 +316,23 @@ export function StoryEditor({ api, rentalId }: Props) {
 
   return (
     <div className={styles.wrap}>
+      <header className={styles.header}>
+        <div className={styles.headerLeft}>
+          <button
+            type="button"
+            className={styles.headerIconBtn}
+            onClick={() => router.back()}
+            aria-label={t("back")}
+          >
+            <ArrowLeft size={20} strokeWidth={1.8} aria-hidden />
+          </button>
+        </div>
+        <h1 className={styles.headerTitle}>{t("editor.headerTitle")}</h1>
+        <div className={styles.headerRight}>
+          <span className={styles.headerRightSpacer} aria-hidden />
+        </div>
+      </header>
+
       <div className={styles.canvasWrap} ref={wrapRef}>
         {previewWidth > 0 && (
           <StoryCanvas
@@ -237,12 +344,8 @@ export function StoryEditor({ api, rentalId }: Props) {
             previewWidth={previewWidth}
             onWidgetMove={layout.move}
             onWidgetScale={layout.scale}
+            onWidgetTap={onWidgetTap}
             photoTransform={photoTx.transform}
-            photoInteractive={{
-              onPointerDown: photoTx.onPointerDown,
-              onPointerMove: photoTx.onPointerMove,
-              onPointerUp: photoTx.onPointerUp,
-            }}
           />
         )}
       </div>
@@ -251,11 +354,14 @@ export function StoryEditor({ api, rentalId }: Props) {
         data={canvasData}
         isPresent={layout.isPresent}
         onToggle={layout.toggle}
-        compassVariant={compassPlacement?.variant}
-        onSetCompassVariant={(styleId) => layout.setVariant("compass", styleId)}
-        onEditCompass={
-          coords ? () => setCompassEditorOpen(true) : undefined
-        }
+        compassPlacement={compassPlacement}
+        onScaleCompass={layout.scale}
+        // Редактор доступен всегда — если гео нет, откроется по fallback
+        // координатам (см. FALLBACK_COORDS).
+        onEditCompass={() => setCompassEditorOpen(true)}
+        routePlacement={routePlacement}
+        onScaleRoute={layout.scale}
+        onEditRoute={() => setRouteEditorOpen(true)}
       />
 
       {showEnableCompass && (
@@ -420,20 +526,32 @@ export function StoryEditor({ api, rentalId }: Props) {
         />
       )}
 
-      {coords && (
-        <CompassEditorSheet
-          open={compassEditorOpen}
-          onClose={() => setCompassEditorOpen(false)}
-          lon={coords[0]}
-          lat={coords[1]}
-          initialStyleId={compassStyleId}
-          initialSettings={compassSettings ?? {}}
+      <CompassEditorSheet
+        open={compassEditorOpen}
+        onClose={() => setCompassEditorOpen(false)}
+        lon={coords?.[0] ?? FALLBACK_COORDS[0]}
+        lat={coords?.[1] ?? FALLBACK_COORDS[1]}
+        initialStyleId={compassStyleId}
+        initialSettings={compassSettings ?? {}}
+        accessToken={MAPBOX_TOKEN}
+        onConfirm={({ dataUrl, styleId, settings }) => {
+          setCustomCompass({ dataUrl, styleId });
+          layout.setVariant("compass", styleId);
+          layout.patchCompassSettings(settings);
+          setCompassEditorOpen(false);
+        }}
+      />
+
+      {canvasData.route && (
+        <RouteEditorSheet
+          open={routeEditorOpen}
+          onClose={() => setRouteEditorOpen(false)}
+          polyline={canvasData.route.polyline}
+          initialSettings={routePlacement?.routeSettings ?? {}}
           accessToken={MAPBOX_TOKEN}
-          onConfirm={({ dataUrl, styleId, settings }) => {
-            setCustomCompass({ dataUrl, styleId });
-            layout.setVariant("compass", styleId);
-            layout.patchCompassSettings(settings);
-            setCompassEditorOpen(false);
+          onConfirm={(settings) => {
+            layout.patchRouteSettings(settings);
+            setRouteEditorOpen(false);
           }}
         />
       )}

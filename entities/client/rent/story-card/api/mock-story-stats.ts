@@ -31,4 +31,12 @@ export const MOCK_STORY_STATS: StoryStats = {
     horsePower: 510,
     zeroToHundredSec: 3.9,
   },
+  _meta: {
+    status: "ready",
+    state: "final",
+    fetched_at: new Date().toISOString(),
+    last_refresh_at: new Date().toISOString(),
+    window: null,
+    source: "mock",
+  },
 };
