@@ -1,0 +1,20 @@
+.slot {
+  position: absolute;
+  /* transform (translate -50% -50% и опциональный scale) задаётся inline
+     в WidgetSlot — здесь только позиционирование и z-index. */
+  z-index: 4;
+}
+
+.slotDraggable {
+  composes: slot;
+  /* touchAction:none — без него на мобильных touchmove превратится в
+     scroll страницы и наш pointermove не придёт. */
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.slotDraggable:active {
+  cursor: grabbing;
+}

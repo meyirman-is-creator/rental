@@ -13,6 +13,17 @@
 
 import type { StoryChannel, StoryShareStatus } from "@/entities/client/rent/story-sticker";
 
+/** Целевое приложение/формат шеринга. Натив-сторона может использовать
+ *  для роутинга в конкретную библиотеку (Instagram Stories API,
+ *  WhatsApp share extension), либо fallback'ить в системный share sheet
+ *  (expo-sharing) для неизвестных значений. */
+export type ShareTarget =
+  | "instagram_stories"
+  | "instagram_post"
+  | "instagram_reels"
+  | "whatsapp_status"
+  | "system";
+
 declare global {
   interface Window {
     ReactNativeWebView?: {
@@ -28,6 +39,9 @@ export interface SendToNativeArgs {
   mimeType: "image/jpeg";
   rentalId: string;
   channel: StoryChannel;
+  /** Опционально: конкретная цель шеринга. Если натив-сторона старая
+   *  и поля не знает — упадёт в expo-sharing (системный share sheet). */
+  target?: ShareTarget;
 }
 
 export interface ShareStoryResultDetail {

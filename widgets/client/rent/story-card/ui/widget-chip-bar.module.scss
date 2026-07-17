@@ -1,0 +1,171 @@
+.wrap {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-left: 2px;
+}
+
+.styleRow {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 2px;
+}
+
+.styleRow::-webkit-scrollbar {
+  display: none;
+}
+
+.styleTile {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.styleTile:active {
+  transform: scale(0.94);
+}
+
+.styleTile[data-active="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* CSS-эскиз каждого стиля — быстрая визуальная подсказка. Реальные тайлы
+   не грузим (иначе 4 mapbox-инстанса подряд), эскиз даёт достаточно
+   информации для выбора. */
+.style_dark {
+  background:
+    radial-gradient(circle at 30% 30%, #2a2a2a 0%, transparent 55%),
+    linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+.style_light {
+  background:
+    radial-gradient(circle at 30% 30%, #ffffff 0%, transparent 55%),
+    linear-gradient(135deg, #f4f4f5 0%, #d4d4d8 100%);
+}
+.style_streets {
+  background:
+    linear-gradient(135deg, #cfe6ff 0%, #f6efe0 55%, #d7ecd7 100%);
+}
+.style_satellite {
+  background:
+    radial-gradient(circle at 65% 35%, #6a8e5a 0%, transparent 60%),
+    linear-gradient(140deg, #2f4a2f 0%, #6b6551 60%, #8f7c56 100%);
+}
+
+.styleTileMark {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.style_light .styleTileMark {
+  background: rgba(255, 255, 255, 0.85);
+  color: #0a0a0a;
+}
+
+.editTile {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px dashed var(--line-3);
+  background: var(--surface);
+  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.12s, border-color 0.15s;
+}
+
+.editTile:active {
+  transform: scale(0.94);
+  background: var(--surface-2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.chipRow {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 4px 2px;
+}
+
+.chipRow::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.12s;
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip[data-active="true"] {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent-pressed);
+}
+
+:global([data-theme="dark"]) .chip[data-active="true"] {
+  color: #fff;
+}

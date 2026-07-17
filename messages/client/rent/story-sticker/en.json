@@ -1,10 +1,42 @@
 {
   "title": "Share your trip",
-  "subtitle": "Pick a background and post to your story",
+  "subtitle": "Take a photo and add widgets",
   "loading": "Preparing the card…",
   "loadError": "Could not load the card.",
   "retry": "Retry",
   "back": "Back",
+  "photo": {
+    "title": "Take a shot for your story",
+    "subtitle": "Your photo becomes the card background. Portrait 9:16, just like Stories.",
+    "frameHint": "9:16",
+    "takePhoto": "Take a photo",
+    "fromGallery": "Pick from gallery"
+  },
+  "editor": {
+    "retake": "Retake",
+    "shareCta": "Share to Stories",
+    "enableCompass": "Enable compass",
+    "resetLayout": "Reset",
+    "resetPhoto": "Reset photo",
+    "editCompass": "Adjust compass",
+    "compassSheet": {
+      "title": "Adjust compass",
+      "cancel": "Cancel",
+      "done": "Done",
+      "mapStyle": "Map style",
+      "arrowShape": "Arrow shape",
+      "arrowColor": "Arrow color",
+      "ringColor": "Ring color",
+      "showLetters": "Show N/E/S/W",
+      "rotation": "Rotation",
+      "rotationReset": "Reset rotation",
+      "arrow": {
+        "needle": "Needle",
+        "triangle": "Triangle",
+        "dot": "Dot"
+      }
+    }
+  },
   "background": {
     "title": "Background",
     "azvOrange": "AZV Orange",
@@ -14,9 +46,48 @@
     "night": "Night",
     "aurora": "Aurora"
   },
+  "compassStyle": {
+    "dark": "Dark",
+    "light": "Light",
+    "streets": "Streets",
+    "satellite": "Satellite"
+  },
+  "chipBar": {
+    "title": "Widgets",
+    "compass": "Compass",
+    "route": "Route",
+    "heroSpeed": "Speed",
+    "distance": "Distance",
+    "duration": "Time",
+    "avgSpeed": "Avg. speed",
+    "weather": "Weather",
+    "specsRow": "Specs"
+  },
+  "widget": {
+    "distance": "Distance",
+    "duration": "Time",
+    "avgSpeed": "Avg. speed",
+    "weather": "Weather",
+    "speedUnit": "KM/H",
+    "topPrefix": "TOP",
+    "specs": {
+      "vehicle": "Car",
+      "engine": "Engine",
+      "power": "Power",
+      "zeroToHundred": "0–60"
+    }
+  },
   "share": {
     "cta": "Share trip",
     "preparing": "Preparing image…",
+    "waitingCompass": "Waiting for the map…",
+    "waitingStats": "Waiting for data…",
+    "targets": {
+      "igStories": "Instagram Stories",
+      "igPost": "Instagram Post",
+      "igReels": "Instagram Reels",
+      "waStatus": "WhatsApp Status"
+    },
     "success": "Shared",
     "cancelled": "Cancelled",
     "error": "Sharing failed. Please try again.",

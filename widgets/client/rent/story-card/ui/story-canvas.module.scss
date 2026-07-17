@@ -1,0 +1,65 @@
+.outer {
+  /* Скруглённые углы только в preview — в render outerStyle перекрывает
+     этот стиль (rounded corners в 1080×1920 всё равно не нужны, картинка
+     уходит квадратной в Stories). */
+  background: #000;
+  box-shadow: var(--elevation-3);
+}
+
+.canvas {
+  /* Позиции виджетов внутри — абсолютные, поэтому канва — position:
+     relative (задано inline в StoryCanvas). */
+  background: #0a0a0a;
+}
+
+/* Фото-слой лежит под виджетами (z-index не указан → 0, WidgetSlot имеет
+   z-index:4). Overflow:hidden — при pan/zoom за рамки виден будет только
+   тёмный фон канвы, не выпирает наружу. */
+.photoLayer,
+.photoLayerInteractive {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.photoLayerInteractive {
+  /* touchAction:none — без него touchmove превратится в scroll и
+     pointermove не придёт. cursor:grab — визуальный feedback. */
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.photoLayerInteractive:active {
+  cursor: grabbing;
+}
+
+.photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Фото по cover на всю канву 1080×1920. Дополнительный transform:
+     translate+scale приходит inline из PhotoTransform. */
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+}
+
+.logoSlot {
+  position: absolute;
+  z-index: 5;
+}
+
+.widgetSlot {
+  position: absolute;
+  z-index: 4;
+}

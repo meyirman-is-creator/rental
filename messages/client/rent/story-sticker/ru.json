@@ -1,10 +1,42 @@
 {
   "title": "Поделиться поездкой",
-  "subtitle": "Выберите фон и опубликуйте в сторис",
+  "subtitle": "Сделайте фото и добавьте виджеты",
   "loading": "Готовим карточку…",
   "loadError": "Не удалось загрузить карточку.",
   "retry": "Повторить",
   "back": "Назад",
+  "photo": {
+    "title": "Сделайте кадр для сторис",
+    "subtitle": "Фото станет фоном карточки. Формат 9:16 — портретный, как в Stories.",
+    "frameHint": "9:16",
+    "takePhoto": "Сделать фото",
+    "fromGallery": "Выбрать из галереи"
+  },
+  "editor": {
+    "retake": "Переснять",
+    "shareCta": "Поделиться в Stories",
+    "enableCompass": "Включить компас",
+    "resetLayout": "Сбросить",
+    "resetPhoto": "Сбросить фото",
+    "editCompass": "Настроить компас",
+    "compassSheet": {
+      "title": "Настройка компаса",
+      "cancel": "Отмена",
+      "done": "Готово",
+      "mapStyle": "Стиль карты",
+      "arrowShape": "Форма стрелки",
+      "arrowColor": "Цвет стрелки",
+      "ringColor": "Цвет обода",
+      "showLetters": "Показывать N/E/S/W",
+      "rotation": "Поворот",
+      "rotationReset": "Сбросить поворот",
+      "arrow": {
+        "needle": "Игла",
+        "triangle": "Треугольник",
+        "dot": "Точка"
+      }
+    }
+  },
   "background": {
     "title": "Фон",
     "azvOrange": "AZV Orange",
@@ -14,9 +46,48 @@
     "night": "Ночь",
     "aurora": "Аврора"
   },
+  "compassStyle": {
+    "dark": "Тёмная",
+    "light": "Светлая",
+    "streets": "Улицы",
+    "satellite": "Спутник"
+  },
+  "chipBar": {
+    "title": "Виджеты",
+    "compass": "Компас",
+    "route": "Маршрут",
+    "heroSpeed": "Скорость",
+    "distance": "Дистанция",
+    "duration": "Время",
+    "avgSpeed": "Ср. скорость",
+    "weather": "Погода",
+    "specsRow": "Характеристики"
+  },
+  "widget": {
+    "distance": "Дистанция",
+    "duration": "Время",
+    "avgSpeed": "Ср. скорость",
+    "weather": "Погода",
+    "speedUnit": "КМ/Ч",
+    "topPrefix": "ТОП",
+    "specs": {
+      "vehicle": "Авто",
+      "engine": "Двигатель",
+      "power": "Мощность",
+      "zeroToHundred": "0–100"
+    }
+  },
   "share": {
     "cta": "Поделиться поездкой",
     "preparing": "Готовим картинку…",
+    "waitingCompass": "Ждём карту…",
+    "waitingStats": "Ждём данные…",
+    "targets": {
+      "igStories": "Instagram Stories",
+      "igPost": "Пост в Instagram",
+      "igReels": "Instagram Reels",
+      "waStatus": "Статус в WhatsApp"
+    },
     "success": "Готово",
     "cancelled": "Отменено",
     "error": "Не получилось поделиться. Попробуйте ещё раз.",

@@ -1,0 +1,67 @@
+.wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Не перехватывает клики — под нами живая mapbox-карта, она должна
+     получать pointer события для pan/zoom/rotate. */
+  pointer-events: none;
+  z-index: 5;
+}
+
+.disc {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  /* Фон прозрачный — карта видна под навигатором. Обод и слои букв +
+     стрелка рисуются поверх. */
+  background: transparent;
+  /* Тень наружу — контрастит бордер на фоне тайлов любого цвета. */
+  box-shadow:
+    0 0 0 9999px rgba(0, 0, 0, 0.35),
+    0 12px 28px rgba(0, 0, 0, 0.35);
+  /* Дополнительная белая обводка вокруг диска не нужна — тень заливает
+     фон вокруг. Внутри показываем ровно ту область, которая станет
+     содержимым компаса. */
+  border: 3px solid rgba(255, 255, 255, 0.95);
+  overflow: visible;
+}
+
+.ring {
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  /* transform (rotate -bearing) задаётся inline из CompassPreviewOverlay,
+     чтобы буквы «ехали» синхронно с картой при вращении. */
+}
+
+.letterSlot {
+  position: absolute;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.letter {
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 56px;
+  transform: translate(-50%, calc(-50% + 4px));
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}

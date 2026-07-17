@@ -20,4 +20,5 @@ export {
 export type {
   SendToNativeArgs,
   ShareStoryResultDetail,
+  ShareTarget,
 } from "./lib/rn-bridge";

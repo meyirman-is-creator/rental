@@ -1,11 +1,43 @@
 {
   "_review": "kz strings — draft, needs native speaker review",
   "title": "Сапарды бөлісу",
-  "subtitle": "Фонды таңдап, сторисқа жариялаңыз",
+  "subtitle": "Фото түсіріп, виджеттер қосыңыз",
   "loading": "Карточка дайындалып жатыр…",
   "loadError": "Карточканы жүктеу мүмкін болмады.",
   "retry": "Қайталау",
   "back": "Артқа",
+  "photo": {
+    "title": "Сторис үшін кадр түсіріңіз",
+    "subtitle": "Фото карточканың фоны болады. Формат 9:16 — портреттік, Stories сияқты.",
+    "frameHint": "9:16",
+    "takePhoto": "Фото түсіру",
+    "fromGallery": "Галереядан таңдау"
+  },
+  "editor": {
+    "retake": "Қайта түсіру",
+    "shareCta": "Stories-ке бөлісу",
+    "enableCompass": "Компасты қосу",
+    "resetLayout": "Қалпына келтіру",
+    "resetPhoto": "Фотоны қалпына келтіру",
+    "editCompass": "Компасты баптау",
+    "compassSheet": {
+      "title": "Компасты баптау",
+      "cancel": "Бас тарту",
+      "done": "Дайын",
+      "mapStyle": "Карта стилі",
+      "arrowShape": "Тіл пішіні",
+      "arrowColor": "Тіл түсі",
+      "ringColor": "Жиек түсі",
+      "showLetters": "N/E/S/W көрсету",
+      "rotation": "Бұрылыс",
+      "rotationReset": "Бұрылысты қалпына келтіру",
+      "arrow": {
+        "needle": "Ине",
+        "triangle": "Үшбұрыш",
+        "dot": "Нүкте"
+      }
+    }
+  },
   "background": {
     "title": "Фон",
     "azvOrange": "AZV Orange",
@@ -15,9 +47,48 @@
     "night": "Түн",
     "aurora": "Аврора"
   },
+  "compassStyle": {
+    "dark": "Қара",
+    "light": "Ашық",
+    "streets": "Көшелер",
+    "satellite": "Спутник"
+  },
+  "chipBar": {
+    "title": "Виджеттер",
+    "compass": "Компас",
+    "route": "Маршрут",
+    "heroSpeed": "Жылдамдық",
+    "distance": "Қашықтық",
+    "duration": "Уақыт",
+    "avgSpeed": "Орт. жылдамдық",
+    "weather": "Ауа райы",
+    "specsRow": "Сипаттамалар"
+  },
+  "widget": {
+    "distance": "Қашықтық",
+    "duration": "Уақыт",
+    "avgSpeed": "Орт. жылдамдық",
+    "weather": "Ауа райы",
+    "speedUnit": "КМ/С",
+    "topPrefix": "ТОП",
+    "specs": {
+      "vehicle": "Көлік",
+      "engine": "Қозғалтқыш",
+      "power": "Қуат",
+      "zeroToHundred": "0–100"
+    }
+  },
   "share": {
     "cta": "Сапарды бөлісу",
     "preparing": "Сурет дайындалып жатыр…",
+    "waitingCompass": "Картаны күтіп жатырмыз…",
+    "waitingStats": "Деректерді күтіп жатырмыз…",
+    "targets": {
+      "igStories": "Instagram Stories",
+      "igPost": "Instagram-ға пост",
+      "igReels": "Instagram Reels",
+      "waStatus": "WhatsApp статус"
+    },
     "success": "Жіберілді",
     "cancelled": "Тоқтатылды",
     "error": "Бөлісу сәтсіз аяқталды. Қайталап көріңіз.",

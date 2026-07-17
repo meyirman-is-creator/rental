@@ -1,10 +1,42 @@
 {
   "title": "分享你的行程",
-  "subtitle": "选择背景并发布到快拍",
+  "subtitle": "拍一张照片并添加小组件",
   "loading": "正在准备卡片…",
   "loadError": "无法加载卡片。",
   "retry": "重试",
   "back": "返回",
+  "photo": {
+    "title": "为快拍拍一张照片",
+    "subtitle": "照片将成为卡片背景。9:16 竖屏，与 Stories 一致。",
+    "frameHint": "9:16",
+    "takePhoto": "拍照",
+    "fromGallery": "从相册选择"
+  },
+  "editor": {
+    "retake": "重拍",
+    "shareCta": "分享到 Stories",
+    "enableCompass": "启用指南针",
+    "resetLayout": "重置",
+    "resetPhoto": "重置照片",
+    "editCompass": "调整指南针",
+    "compassSheet": {
+      "title": "调整指南针",
+      "cancel": "取消",
+      "done": "完成",
+      "mapStyle": "地图样式",
+      "arrowShape": "指针形状",
+      "arrowColor": "指针颜色",
+      "ringColor": "外环颜色",
+      "showLetters": "显示 N/E/S/W",
+      "rotation": "旋转",
+      "rotationReset": "重置旋转",
+      "arrow": {
+        "needle": "指针",
+        "triangle": "三角形",
+        "dot": "圆点"
+      }
+    }
+  },
   "background": {
     "title": "背景",
     "azvOrange": "AZV 橙色",
@@ -14,9 +46,48 @@
     "night": "夜晚",
     "aurora": "极光"
   },
+  "compassStyle": {
+    "dark": "深色",
+    "light": "浅色",
+    "streets": "街道",
+    "satellite": "卫星"
+  },
+  "chipBar": {
+    "title": "小组件",
+    "compass": "指南针",
+    "route": "路线",
+    "heroSpeed": "速度",
+    "distance": "距离",
+    "duration": "时长",
+    "avgSpeed": "平均速度",
+    "weather": "天气",
+    "specsRow": "参数"
+  },
+  "widget": {
+    "distance": "距离",
+    "duration": "时长",
+    "avgSpeed": "平均速度",
+    "weather": "天气",
+    "speedUnit": "公里/时",
+    "topPrefix": "峰值",
+    "specs": {
+      "vehicle": "车辆",
+      "engine": "引擎",
+      "power": "功率",
+      "zeroToHundred": "0–100"
+    }
+  },
   "share": {
     "cta": "分享行程",
     "preparing": "正在准备图片…",
+    "waitingCompass": "正在等待地图…",
+    "waitingStats": "正在等待数据…",
+    "targets": {
+      "igStories": "Instagram Stories",
+      "igPost": "Instagram 动态",
+      "igReels": "Instagram Reels",
+      "waStatus": "WhatsApp 状态"
+    },
     "success": "已分享",
     "cancelled": "已取消",
     "error": "分享失败，请重试。",

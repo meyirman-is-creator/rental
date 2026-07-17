@@ -1,0 +1,58 @@
+/* Размеры — px от натуральных 1080×1920. */
+
+.card {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 28px;
+  min-width: 260px;
+  border-radius: 28px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.iconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  flex: 0 0 auto;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.valueRow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.value {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+
+.unit {
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}

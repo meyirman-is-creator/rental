@@ -1,0 +1,299 @@
+/* ─────────────────────────── Общая композиция ─────────────────────────── */
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  /* Единая внутренняя ширина всех секций — canvas центрируется, controls
+     занимает всю ширину сцены. max-width уместен для планшетов, чтобы
+     страница не растягивалась во весь экран. */
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: calc(24px + 64px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Canvas — самая яркая секция, идёт первой. Небольшой отступ по бокам
+   для тени, без внутреннего фона (StoryCanvas сам с скруглёнными углами). */
+.canvasWrap {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* ─────────────────────────── Chip-bar / hint ──────────────────────────── */
+
+.hint {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, transform 0.12s;
+}
+
+.hint:active {
+  transform: scale(0.98);
+  background: var(--surface-2);
+}
+
+/* ─────────────────────────── Controls block ───────────────────────────── */
+
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Toolbar редактирования: три квадратных таба с иконкой сверху и
+   мелкой подписью снизу. Общая surface-плашка с бордером визуально
+   объединяет три кнопки как единую группу. */
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.toolBtn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border-radius: var(--r-md);
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.12s,
+    opacity 0.15s;
+}
+
+.toolBtn:not(:disabled):hover {
+  background: var(--surface-2);
+  color: var(--text-1);
+}
+
+.toolBtn:not(:disabled):active {
+  transform: scale(0.96);
+  background: var(--surface-3);
+  color: var(--accent);
+}
+
+.toolBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Плашка статуса шеринга — между toolbar и share row. */
+.shareStatus {
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ─────────────────────────── Share slider ─────────────────────────── */
+
+/* Горизонтальный слайдер круглых брендовых кнопок. На узком экране
+   скроллится, снап по центру каждого тайла. */
+.shareRow {
+  display: flex;
+  gap: 14px;
+  padding: 8px 4px 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  justify-content: center;
+}
+
+.shareRow::-webkit-scrollbar {
+  display: none;
+}
+
+.shareTile {
+  flex: 0 0 auto;
+  width: 88px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s, opacity 0.15s;
+  scroll-snap-align: center;
+}
+
+.shareTile:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.shareTile:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Круглая брендовая кнопка. Градиенты Instagram/WhatsApp через data-brand. */
+.shareCircle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: filter 0.15s, box-shadow 0.15s;
+}
+
+.shareTile[data-brand="instagram"] .shareCircle {
+  background: linear-gradient(
+    135deg,
+    #405de6 0%,
+    #833ab4 22%,
+    #c13584 45%,
+    #e1306c 66%,
+    #fd1d1d 82%,
+    #f77737 100%
+  );
+}
+
+.shareTile[data-brand="whatsapp"] .shareCircle {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+}
+
+.shareTile:not(:disabled):active .shareCircle {
+  filter: brightness(0.92);
+}
+
+.shareTileLabel {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-2);
+  /* Максимум две строки; для длинных названий (Instagram Stories) —
+     переносим по слову. */
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* ─────────────────────────── Desktop fallback ─────────────────────────── */
+
+/* Панель скачивания + QR при браузере без share API. */
+.fallback {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+}
+
+:global([data-theme="dark"]) .fallback {
+  background: #1c1c1c;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.fallbackHint {
+  font-size: 13px;
+  color: var(--text-3);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.fallbackActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fallbackDownload {
+  flex: 1 1 auto;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+}
+
+.fallbackLink {
+  flex: 1 1 auto;
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--text-1);
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fallbackClose {
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+/* ─────────────────────────── Служебное ─────────────────────────── */
+
+.hiddenInput {
+  position: absolute;
+  left: -99999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

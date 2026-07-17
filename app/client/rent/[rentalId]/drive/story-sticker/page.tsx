@@ -1,4 +1,4 @@
-import { ClientRentStoryStickerPage } from "@/page-layers/client/rent/story-sticker";
+import { ClientRentStoryCardPage } from "@/page-layers/client/rent/story-card";
 
 interface Props {
   params: Promise<{ rentalId: string }>;
@@ -6,12 +6,11 @@ interface Props {
 
 // /client/rent/[rentalId]/drive/story-sticker
 //
-// Отдельный роут, не встраиваем в /drive: у /drive нет своего page.tsx —
-// он специально 404, чтобы status-router на /client/rent/[rentalId]
-// сам решал, куда пустить юзера. Story-sticker — sibling-роут внутри
-// /drive/, чтобы кнопка на drive-панели могла делать router.push сюда,
-// а сам /client/rent/[rentalId]/drive остаётся невалидным без rentalId.
+// URL исторический (кнопка на drive-панели уже сюда линкуется), внутри
+// теперь новая story-card фича: фото-фон + виджеты. Старый page-layer
+// story-sticker пока лежит рядом до полного закрытия кейсов новой
+// фичей — снесём отдельным PR.
 export default async function Page({ params }: Props) {
   const { rentalId } = await params;
-  return <ClientRentStoryStickerPage rentalId={rentalId} />;
+  return <ClientRentStoryCardPage rentalId={rentalId} />;
 }

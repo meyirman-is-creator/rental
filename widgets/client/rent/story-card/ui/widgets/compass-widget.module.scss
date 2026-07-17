@@ -1,0 +1,87 @@
+/* Все размеры — px от натуральных 1080×1920. В превью канва скейлится
+   через CSS transform, поэтому эти же значения корректно смотрятся и в
+   маленьком превью, и в 1080×1920 офскрин-рендере. */
+
+.wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.disc {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  overflow: hidden;
+  /* Плотная плашка + бордер — контраст на любом фото-фоне.
+     backdrop-filter не используем: html-to-image его не переносит.
+     border-color и border-width переопределяются inline из compassSettings. */
+  background: rgba(0, 0, 0, 0.42);
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.map {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.mapImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ring {
+  position: absolute;
+  /* Кольцо чуть больше карты, буквы висят на его границе. */
+  inset: -2px;
+  pointer-events: none;
+}
+
+.letterSlot {
+  position: absolute;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.letter {
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-block;
+  /* Внутренний контр-поворот выставляется inline (heading от JS). */
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 56px;
+  /* Центрируем: острие смотрит вверх. Иглa нарисована так, чтобы центр
+     тяжести (кружок) совпадал с центром круга. */
+  transform: translate(-50%, calc(-50% + 4px));
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+/* Атрибуция убрана по требованию: карточка визуально чище без надписи
+   под компасом. При выкатке в прод нужно будет разместить общий кредит
+   Mapbox где-то в статике приложения (About / About the app), чтобы
+   не нарушать правила использования тайлов. */

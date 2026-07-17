@@ -24,6 +24,7 @@ import {
   isInReactNativeWebView,
   sendShareStoryToNative,
   subscribeShareStoryResult,
+  type ShareTarget,
 } from "../lib/rn-bridge";
 import type { CompositeResult } from "./use-composite-canvas";
 
@@ -41,6 +42,9 @@ export interface ShareStoryArgs {
   desktopShareUrl: string;
   /** Имя файла для десктопного download-фолбэка. */
   downloadFilename?: string;
+  /** Куда шерить: Instagram Stories/Post/Reels, WhatsApp Status, или
+   *  системный share sheet. Прокидывается натив-стороне через RN-мост. */
+  target?: ShareTarget;
 }
 
 export interface ShareStoryResult {
@@ -86,6 +90,7 @@ export function useShareStory() {
         composite,
         desktopShareUrl,
         downloadFilename = "azv-story.jpg",
+        target,
       } = args;
 
       setState((s) => ({ ...s, pending: true, desktopFallback: null }));
@@ -114,6 +119,7 @@ export function useShareStory() {
             mimeType: "image/jpeg",
             rentalId,
             channel,
+            target,
           });
         } catch {
           return finish("native_webview", "error");

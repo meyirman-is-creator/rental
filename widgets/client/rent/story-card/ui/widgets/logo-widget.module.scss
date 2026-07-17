@@ -1,0 +1,26 @@
+.wrap {
+  /* Позиция задаётся в StoryCanvas через inline top/left, чтобы логика
+     раскладки жила в одном месте. Тут — только внутренняя геометрия
+     плашки (px от 1080×1920). */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 34px;
+  border-radius: 999px;
+  /* Тёмная плотная плашка, без backdrop-filter: он не переживает
+     html-to-image, а совпадение превью с рендером важнее блюра. */
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.mark {
+  font-weight: 800;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  /* Контраст на любом фоне: у логотипа есть плашка, но небольшой шэдоу
+     страхует случай, если плашка окажется на очень тёмном фото. */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
