@@ -14,11 +14,14 @@ import {
   PiCaretRightBold,
   PiSunDuotone,
   PiMoonDuotone,
+  PiArrowCounterClockwiseBold,
 } from "react-icons/pi";
 import { useTheme } from "@/shared/lib/theme";
 import {
   LOCALE_LABELS,
   getStoredLocale,
+  hasManualLocaleChoice,
+  resetLocaleToAuto,
   setLocale,
 } from "@/shared/lib/locale";
 import { locales, type Locale } from "@/i18n/config";
@@ -54,6 +57,7 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
   if (!open) return null;
 
   const currentLocale = getStoredLocale();
+  const isManual = hasManualLocaleChoice();
 
   const items: SupportItem[] = [
     {
@@ -171,6 +175,17 @@ export function MechanicSupport({ open, onClose }: MechanicSupportProps) {
                 {LOCALE_SHORT[loc]}
               </button>
             ))}
+            {isManual && (
+              <button
+                type="button"
+                className={styles.langReset}
+                onClick={resetLocaleToAuto}
+                aria-label={tActions("resetLanguage")}
+                title={tActions("resetLanguage")}
+              >
+                <PiArrowCounterClockwiseBold size={16} aria-hidden />
+              </button>
+            )}
           </div>
         </div>
 

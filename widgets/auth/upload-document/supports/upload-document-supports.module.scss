@@ -224,6 +224,34 @@
   }
 }
 
+.langReset {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin-left: 4px;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  color: var(--text-2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent-pressed);
+    border-style: solid;
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
 /* ─── Items list ──────────────────────────────────────── */
 .body {
   display: flex;

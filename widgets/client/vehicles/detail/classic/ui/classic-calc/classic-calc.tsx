@@ -65,6 +65,7 @@ export function ClassicCalc({
   const locale = useLocale();
   const [open, setOpen] = useState(true);
   const [flipped, setFlipped] = useState(false);
+  const minHours = Math.max(1, car.hourly_min_hours || 1);
 
   const handleTopUp = () => {
     const amount = Math.max(1, Math.round(pricing.total));
@@ -115,28 +116,36 @@ export function ClassicCalc({
               </p>
 
               {tariff === "hour" && (
-                <div className={styles.timeSelector}>
-                  <button
-                    type="button"
-                    className={styles.timeBtn}
-                    onClick={() => setHours(Math.max(1, hours - 1))}
-                    aria-label="−"
-                  >
-                    <MdRemove size={24} aria-hidden />
-                  </button>
-                  <div className={styles.timeValue}>
-                    <span className={styles.timeNum}>{hours}</span>
-                    <span className={styles.timeUnit}>{pluralHours(hours, t)}</span>
+                <>
+                  <div className={styles.timeSelector}>
+                    <button
+                      type="button"
+                      className={styles.timeBtn}
+                      onClick={() => setHours(Math.max(minHours, hours - 1))}
+                      disabled={hours <= minHours}
+                      aria-label="−"
+                    >
+                      <MdRemove size={24} aria-hidden />
+                    </button>
+                    <div className={styles.timeValue}>
+                      <span className={styles.timeNum}>{hours}</span>
+                      <span className={styles.timeUnit}>{pluralHours(hours, t)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className={styles.timeBtn}
+                      onClick={() => setHours(hours + 1)}
+                      aria-label="+"
+                    >
+                      <MdAdd size={24} aria-hidden />
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className={styles.timeBtn}
-                    onClick={() => setHours(hours + 1)}
-                    aria-label="+"
-                  >
-                    <MdAdd size={24} aria-hidden />
-                  </button>
-                </div>
+                  {minHours > 1 && (
+                    <p className={styles.calcMinHint}>
+                      {t("minRentHours", { hours: minHours })}
+                    </p>
+                  )}
+                </>
               )}
 
               {tariff === "day" && (

@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { mapUserMeToMiddlewareMe } from "@/entities/auth/me";
 import {
   LOCALE_COOKIE_KEY,
+  LOCALE_MANUAL_FLAG_KEY,
   detectLocaleFromAcceptLanguage,
 } from "@/shared/lib/locale";
 import type { Locale } from "@/i18n/config";
@@ -303,16 +304,19 @@ function isSecondMvdReject(role: string | null): boolean {
 }
 
 /**
- * Автодетект локали из `Accept-Language` на КАЖДОМ входе в приложение.
- * Парсим язык телефона/браузера и подкладываем в `request.cookies`, чтобы
- * `getRequestConfig` этого же запроса взял свежую локаль (а не старую из
- * прошлой сессии). Возвращённое значение затем пишется на ответе как
- * session cookie — она умирает при закрытии приложения, поэтому на новом
- * входе снова прогоняется детект и подхватывается язык, актуальный на этот
- * момент. Ручной свитчер продолжает работать в пределах SPA-сессии до
- * ближайшей полной перезагрузки страницы.
+ * Автодетект локали из `Accept-Language` на входе в приложение.
+ * Работает, только если пользователь ещё НЕ выбрал язык руками (нет флага
+ * `locale_manual`). Как только флаг проставлен свитчером — уважаем выбор
+ * и ничего не перезаписываем, пока флаг не будет снят через reset.
+ *
+ * Если автодетект применим — парсим язык телефона/браузера и подкладываем
+ * в `request.cookies`, чтобы `getRequestConfig` этого же запроса взял
+ * свежую локаль. Возвращённое значение затем пишется на ответе как session
+ * cookie: она умирает при закрытии приложения, поэтому при новом входе
+ * снова прогоняется детект и подхватывается актуальный язык системы.
  */
-function resolveAutoLocale(request: NextRequest): Locale {
+function resolveAutoLocale(request: NextRequest): Locale | null {
+  if (request.cookies.get(LOCALE_MANUAL_FLAG_KEY)?.value) return null;
   const detected = detectLocaleFromAcceptLanguage(
     request.headers.get("accept-language"),
   );

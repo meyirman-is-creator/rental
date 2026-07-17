@@ -17,7 +17,8 @@
     "themeToggle": "Сменить тему",
     "themeLight": "Светлая тема",
     "themeDark": "Тёмная тема",
-    "themeAuto": "Авто (день/ночь)"
+    "themeAuto": "Авто (день/ночь)",
+    "resetLanguage": "Язык системы"
   },
   "bodyTypes": {
     "SEDAN": "Седан",

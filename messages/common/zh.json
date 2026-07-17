@@ -17,7 +17,8 @@
     "themeToggle": "切换主题",
     "themeLight": "浅色主题",
     "themeDark": "深色主题",
-    "themeAuto": "自动（昼/夜）"
+    "themeAuto": "自动（昼/夜）",
+    "resetLanguage": "系统语言"
   },
   "bodyTypes": {
     "SEDAN": "轿车",

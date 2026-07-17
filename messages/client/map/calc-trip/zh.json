@@ -39,6 +39,7 @@
     "additionalReserveDay": "额外1天汽车租赁储备金",
     "balanceNote": "之前充值的余额在租赁结束后保留在您的账户中。",
     "backToCalc": "返回计算器",
-    "contactManagerDiscount": "联系经理获取折扣"
+    "contactManagerDiscount": "联系经理获取折扣",
+    "minRentHours": "最短租赁时间 — {hours} 小时"
   }
 }

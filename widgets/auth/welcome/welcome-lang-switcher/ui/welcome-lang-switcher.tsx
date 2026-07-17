@@ -1,8 +1,13 @@
 "use client";
 
-import { Globe, ChevronRight, Check } from "lucide-react";
+import { Globe, ChevronRight, Check, RotateCcw } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { locales, type Locale } from "@/i18n/config";
-import { LOCALE_LABELS } from "@/shared/lib/locale";
+import {
+  LOCALE_LABELS,
+  hasManualLocaleChoice,
+  resetLocaleToAuto,
+} from "@/shared/lib/locale";
 import styles from "./welcome-lang-switcher.module.scss";
 
 const LOCALE_FLAGS: Record<Locale, string> = {
@@ -29,6 +34,8 @@ export function WelcomeLangSwitcher({
   onLocaleChange,
   languageAriaLabel,
 }: WelcomeLangSwitcherProps) {
+  const tActions = useTranslations("common.actions");
+  const isManual = hasManualLocaleChoice();
   return (
     <div className={styles.langWrap}>
       <button
@@ -67,6 +74,23 @@ export function WelcomeLangSwitcher({
                 )}
               </button>
             ))}
+            {isManual && (
+              <>
+                <div className={styles.langDivider} aria-hidden />
+                <button
+                  type="button"
+                  className={styles.langResetOption}
+                  onClick={resetLocaleToAuto}
+                >
+                  <span className={styles.langFlag}>
+                    <RotateCcw size={14} strokeWidth={2} aria-hidden />
+                  </span>
+                  <span className={styles.langLabel}>
+                    {tActions("resetLanguage")}
+                  </span>
+                </button>
+              </>
+            )}
           </div>
         </>
       )}

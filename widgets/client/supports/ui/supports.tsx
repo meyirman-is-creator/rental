@@ -14,10 +14,17 @@ import {
   ChevronRight,
   Sun,
   Moon,
+  RotateCcw,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useTheme } from "@/shared/lib/theme";
-import { getStoredLocale, setLocale, LOCALE_LABELS } from "@/shared/lib/locale";
+import {
+  getStoredLocale,
+  hasManualLocaleChoice,
+  resetLocaleToAuto,
+  setLocale,
+  LOCALE_LABELS,
+} from "@/shared/lib/locale";
 import { locales, type Locale } from "@/i18n/config";
 import styles from "./supports.module.scss";
 
@@ -83,6 +90,7 @@ export function ClientMapSupports({
   const supportItems = useSupportItems(t);
 
   const currentLocale = getStoredLocale();
+  const isManual = hasManualLocaleChoice();
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -170,6 +178,17 @@ export function ClientMapSupports({
                 {LOCALE_SHORT[loc]}
               </button>
             ))}
+            {isManual && (
+              <button
+                type="button"
+                className={styles.langReset}
+                onClick={resetLocaleToAuto}
+                aria-label={tCommon("resetLanguage")}
+                title={tCommon("resetLanguage")}
+              >
+                <RotateCcw size={16} strokeWidth={2} aria-hidden />
+              </button>
+            )}
           </div>
         </div>
 

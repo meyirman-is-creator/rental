@@ -39,6 +39,7 @@
     "additionalReserveDay": "Reserve for additional 1 day car rental",
     "balanceNote": "The remaining balance is kept in your account after the rental ends within the specified period.",
     "backToCalc": "Back to calculator",
-    "contactManagerDiscount": "Contact manager for a discount"
+    "contactManagerDiscount": "Contact manager for a discount",
+    "minRentHours": "Minimum rental time — {hours} h"
   }
 }

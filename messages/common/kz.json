@@ -17,7 +17,8 @@
     "themeToggle": "Тақырыпты ауыстыру",
     "themeLight": "Ашық тақырып",
     "themeDark": "Қараңғы тақырып",
-    "themeAuto": "Авто (күн/түн)"
+    "themeAuto": "Авто (күн/түн)",
+    "resetLanguage": "Жүйе тілі"
   },
   "bodyTypes": {
     "SEDAN": "Седан",

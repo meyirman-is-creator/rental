@@ -17,7 +17,8 @@
     "themeToggle": "Toggle theme",
     "themeLight": "Light theme",
     "themeDark": "Dark theme",
-    "themeAuto": "Auto (day/night)"
+    "themeAuto": "Auto (day/night)",
+    "resetLanguage": "System language"
   },
   "bodyTypes": {
     "SEDAN": "Sedan",

@@ -1,6 +1,12 @@
 import { type Locale, locales, defaultLocale } from "@/i18n/config";
 
 export const LOCALE_COOKIE_KEY = "locale";
+/**
+ * Маркер «пользователь выбрал язык руками, не перезаписывать автодетектом».
+ * Отдельный флаг, потому что сервер видит только значение cookie `locale`
+ * и по нему не может отличить ручной выбор от предыдущего автодетекта.
+ */
+export const LOCALE_MANUAL_FLAG_KEY = "locale_manual";
 export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 /**
@@ -20,8 +26,37 @@ export function getStoredLocale(): Locale {
   return locales.includes(value as Locale) ? (value as Locale) : defaultLocale;
 }
 
+/**
+ * Есть ли ручной выбор языка. UI использует, чтобы показать/спрятать
+ * кнопку «сбросить на язык системы»: если пользователь ничего не менял,
+ * приложение и так следует за системой — сбрасывать нечего.
+ */
+export function hasManualLocaleChoice(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.cookie
+    .split("; ")
+    .some((c) => c.startsWith(`${LOCALE_MANUAL_FLAG_KEY}=`));
+}
+
+/**
+ * Ручной выбор языка. Пишем и значение, и флаг `locale_manual` — последний
+ * говорит middleware'у «не трогай, юзер выбрал сам». Оба cookie — годовые:
+ * пока флаг жив, автодетект отключён.
+ */
 export function setLocale(locale: Locale) {
   document.cookie = `${LOCALE_COOKIE_KEY}=${locale};path=/;max-age=${LOCALE_COOKIE_MAX_AGE}`;
+  document.cookie = `${LOCALE_MANUAL_FLAG_KEY}=1;path=/;max-age=${LOCALE_COOKIE_MAX_AGE}`;
+  window.location.reload();
+}
+
+/**
+ * Отменить ручной выбор и вернуться к автодетекту из языка системы.
+ * Стираем флаг и само значение — на следующем запросе middleware прочитает
+ * `Accept-Language` и подставит актуальный язык телефона.
+ */
+export function resetLocaleToAuto() {
+  document.cookie = `${LOCALE_MANUAL_FLAG_KEY}=;path=/;max-age=0`;
+  document.cookie = `${LOCALE_COOKIE_KEY}=;path=/;max-age=0`;
   window.location.reload();
 }
 
