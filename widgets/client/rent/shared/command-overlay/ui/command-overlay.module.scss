@@ -4,30 +4,36 @@
   z-index: 1000;
   display: grid;
   place-items: center;
-  background: rgba(8, 6, 4, 0.68);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(10, 10, 10, 0.42);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   padding: 24px;
   animation: fadeIn 0.18s ease-out;
+}
+
+:global([data-theme="dark"]) .backdrop {
+  background: rgba(0, 0, 0, 0.62);
 }
 
 .card {
   width: 100%;
   max-width: 340px;
   padding: 32px 24px;
-  border-radius: 24px;
-  background: var(--bg-1, #ffffff);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  border-radius: var(--r-2xl, 20px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--elevation-3);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
   text-align: center;
   animation: pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--text-1);
 }
 
 .spin {
-  color: var(--brand, #e0592b);
+  color: var(--accent);
   animation: rotate 0.9s linear infinite;
 }
 
@@ -37,8 +43,8 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: var(--success-soft, #daf5d8);
-  color: var(--success, #33903c);
+  background: var(--success-soft);
+  color: var(--success);
 }
 
 .iconFail {
@@ -47,40 +53,45 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: var(--danger-soft, #fbe2e4);
-  color: var(--danger, #c1272d);
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 .title {
   margin: 6px 0 0;
   font-size: 18px;
   font-weight: 700;
-  color: var(--text-1, #171717);
+  color: var(--text-1);
 }
 
 .subtitle {
   margin: 0;
   font-size: 14px;
-  color: var(--text-2, #55606a);
+  color: var(--text-2);
 }
 
 .error {
   margin: 4px 0 0;
   font-size: 13px;
-  color: var(--danger, #c1272d);
+  color: var(--danger);
   word-break: break-word;
 }
 
 .dismiss {
   margin-top: 12px;
   padding: 12px 24px;
-  border-radius: 14px;
+  border-radius: var(--r-lg, 14px);
   border: none;
-  background: var(--brand, #e0592b);
-  color: #fff;
+  background: var(--accent);
+  color: #ffffff;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 6px 16px -10px var(--accent-glow);
+  transition: background 0.15s ease, transform 0.12s ease;
+
+  &:hover { background: var(--accent-pressed); }
+  &:active { transform: scale(0.98); background: var(--accent-pressed); }
 }
 
 @keyframes fadeIn {

@@ -12,7 +12,7 @@
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 14px 14px 130px;
+  padding: 14px 14px 170px;
   // Safe-area сверху: во время активной аренды (страница с пультом
   // ключа) app-header скрыт, контент упирается в статус-бар iPhone.
   // Берём ЗАМОРОЖЕННОЕ значение из CSS-переменной (см. useSafeAreaFreeze
