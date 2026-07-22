@@ -89,38 +89,37 @@ export function InteriorStep({
       : t("photo.next");
   const primaryDisabled = slots.baseRemaining > 0 || !slots.baseEntry?.ok;
 
-  // Телеметрия и manual close_locks нужны только на after-фазе:
-  //   - на before рент ещё RESERVED, endpoint `/command` возвращает 409
-  //     `rental_not_in_use`, слайдер физически не работает;
-  //   - двери на before уже открыл автомат при подписи
-  //     `rental_main_contract` (open_locks), клиенту нечего дёргать;
-  //   - на after перед exterior/complete полезно уметь ручной
-  //     close_locks retry (Bug 8 разрешил его после guide.ack).
-  const telemetry = useRentTelemetry(rentalId, {
-    enabled: phase === "after",
-  });
+  // Телеметрия нужна и на before, и на after: на before рисуем
+  // LockStatusBar (mode="open"), чтобы клиент видел статус дверей перед
+  // посадкой в машину для фото салона и мог вручную дослать open_locks,
+  // если автомат при подписи договора не сработал; на after LockStatusBar
+  // намеренно убран — здесь двери в момент финиша аренды должны быть
+  // просто открыты, а VehicleStateCard остаётся для контроля состояния.
+  const telemetry = useRentTelemetry(rentalId);
   const cmd = useSendRentCommand(rentalId);
   useTrackClientCommand(cmd.pending, cmd.error);
-  const closeLocksPending = cmd.pending === "close_locks";
+  const openLocksPending = cmd.pending === "open_locks";
 
   return (
     <div className={styles.wrap} data-scroll-container>
       <MyPhotosPanel items={slots.panelItems} />
 
       <div className={styles.body}>
+        {phase === "before" ? (
+          <LockStatusBar
+            data={telemetry.data}
+            pending={openLocksPending}
+            onClose={() => void cmd.send("open_locks")}
+            mode="open"
+          />
+        ) : null}
+
         {phase === "after" ? (
-          <>
-            <LockStatusBar
-              data={telemetry.data}
-              pending={closeLocksPending}
-              onClose={() => void cmd.send("close_locks")}
-            />
-            <VehicleStateCard
-              data={telemetry.data}
-              pending={telemetry.pending}
-              onRefresh={() => void telemetry.hardRefresh()}
-            />
-          </>
+          <VehicleStateCard
+            data={telemetry.data}
+            pending={telemetry.pending}
+            onRefresh={() => void telemetry.hardRefresh()}
+          />
         ) : null}
 
         <CarSlotsGrid
@@ -162,7 +161,7 @@ export function InteriorStep({
       <StepFooter
         primaryLabel={primaryLabel}
         onPrimary={onContinue}
-        primaryLoading={phase === "after" ? closeLocksPending : false}
+        primaryLoading={phase === "before" ? openLocksPending : false}
         primaryDisabled={primaryDisabled}
         progress={progress ?? undefined}
         hint={slots.error ? <span className={styles.err}>{slots.error}</span> : null}
