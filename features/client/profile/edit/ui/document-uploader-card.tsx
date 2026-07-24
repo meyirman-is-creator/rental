@@ -54,7 +54,16 @@ export function DocumentUploaderCard({
       </div>
       <div className={styles.body}>
         <div className={styles.label}>
-          {t(`edit.documentLabels.${documentKey}`)}
+          {t(
+            `edit.documentLabels.${
+              // Иностранцу `id_front` физически = паспорт (бэковый alias
+              // passport → id_front). Показываем «Паспорт», а не
+              // «Удостоверение — лицевая сторона».
+              !isCitizenKz && documentKey === "id_front"
+                ? "passport"
+                : documentKey
+            }`,
+          )}
         </div>
         <div className={styles.reasonRow}>
           <span className={styles.reasonLabel}>{t("edit.reasonLabel")}</span>
@@ -89,6 +98,7 @@ export function DocumentUploaderCard({
         open={overlayOpen}
         documentKey={documentKey}
         control={control}
+        isCitizenKz={isCitizenKz}
         onClose={() => setOverlayOpen(false)}
         onFilePicked={handlePicked}
       />

@@ -64,7 +64,8 @@
       "id_back": "身份证 — 背面",
       "drivers_license": "驾驶证",
       "selfie": "自拍",
-      "selfie_with_license": "手持驾驶证自拍"
+      "selfie_with_license": "手持驾驶证自拍",
+      "passport": "护照"
     },
     "reasons": {
       "BLURRY": "照片模糊",

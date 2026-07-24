@@ -64,7 +64,8 @@
       "id_back": "Удостоверение — обратная сторона",
       "drivers_license": "Водительские права",
       "selfie": "Селфи",
-      "selfie_with_license": "Селфи с правами"
+      "selfie_with_license": "Селфи с правами",
+      "passport": "Паспорт"
     },
     "reasons": {
       "BLURRY": "Размытое фото",

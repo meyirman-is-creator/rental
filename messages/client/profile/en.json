@@ -64,7 +64,8 @@
       "id_back": "ID card — back",
       "drivers_license": "Driver's license",
       "selfie": "Selfie",
-      "selfie_with_license": "Selfie with license"
+      "selfie_with_license": "Selfie with license",
+      "passport": "Passport"
     },
     "reasons": {
       "BLURRY": "Blurry photo",

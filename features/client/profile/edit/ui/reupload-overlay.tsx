@@ -15,6 +15,9 @@ interface ReuploadOverlayProps {
   open: boolean;
   documentKey: KycDocumentField;
   control: UploadControl;
+  /** Гражданство: для иностранцев `id_front` — это паспорт, а не УЛ.
+   *  Влияет на подставляемые title/description ключи. */
+  isCitizenKz: boolean;
   onClose: () => void;
   onFilePicked: (file: File) => void;
 }
@@ -28,6 +31,7 @@ export function ReuploadOverlay({
   open,
   documentKey,
   control,
+  isCitizenKz,
   onClose,
   onFilePicked,
 }: ReuploadOverlayProps) {
@@ -55,8 +59,8 @@ export function ReuploadOverlay({
     consentDocTitle: tPhoto("consentDocTitle"),
   };
 
-  const titleKey = documentTitleKey(documentKey);
-  const descKey = documentDescKey(documentKey);
+  const titleKey = documentTitleKey(documentKey, isCitizenKz);
+  const descKey = documentDescKey(documentKey, isCitizenKz);
 
   return (
     <div className={styles.overlay} role="dialog" aria-modal="true">
@@ -104,32 +108,41 @@ export function ReuploadOverlay({
   );
 }
 
-function documentTitleKey(key: KycDocumentField): string {
+function documentTitleKey(
+  key: KycDocumentField,
+  isCitizenKz: boolean,
+): string {
   switch (key) {
     case "id_front":
-      return "rkStep1Title";
+      // У иностранца `id_front` физически = паспорт (бэковый alias
+      // passport → id_front). Показываем «Сфотографируйте ваш паспорт»,
+      // а не «удостоверение личности».
+      return isCitizenKz ? "rkStep1Title" : "foreignStep1Title";
     case "id_back":
       return "rkStep2Title";
     case "drivers_license":
-      return "rkStep3Title";
+      return isCitizenKz ? "rkStep3Title" : "foreignStep3Title";
     case "selfie":
-      return "rkStep5Title";
+      return isCitizenKz ? "rkStep5Title" : "foreignStep5Title";
     case "selfie_with_license":
-      return "rkStep5Title";
+      return isCitizenKz ? "rkStep5Title" : "foreignStep5Title";
   }
 }
 
-function documentDescKey(key: KycDocumentField): string {
+function documentDescKey(
+  key: KycDocumentField,
+  isCitizenKz: boolean,
+): string {
   switch (key) {
     case "id_front":
-      return "rkStep1Desc";
+      return isCitizenKz ? "rkStep1Desc" : "foreignStep1Desc";
     case "id_back":
       return "rkStep2Desc";
     case "drivers_license":
-      return "rkStep3Desc";
+      return isCitizenKz ? "rkStep3Desc" : "foreignStep3Desc";
     case "selfie":
-      return "rkStep5Desc";
+      return isCitizenKz ? "rkStep5Desc" : "foreignStep5Desc";
     case "selfie_with_license":
-      return "rkStep5Desc";
+      return isCitizenKz ? "rkStep5Desc" : "foreignStep5Desc";
   }
 }

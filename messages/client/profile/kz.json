@@ -64,7 +64,8 @@
       "id_back": "Жеке куәлік — артқы жағы",
       "drivers_license": "Жүргізуші куәлігі",
       "selfie": "Селфи",
-      "selfie_with_license": "Куәлікпен селфи"
+      "selfie_with_license": "Куәлікпен селфи",
+      "passport": "Паспорт"
     },
     "reasons": {
       "BLURRY": "Бұлыңғыр сурет",
