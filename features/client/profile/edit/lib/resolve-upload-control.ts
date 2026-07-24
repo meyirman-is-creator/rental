@@ -5,6 +5,12 @@ import {
   type StepConfig,
 } from "@/features/auth/upload-document/upload-photos/model/steps-config";
 
+// Дефолтный шаблон под трафаретом, когда в step-config не нашлось
+// профильного изображения (edge-case: иностранный id_front приходит как
+// «passport» и т.п.). Без него DocumentPhotoStep не рендерился и оверлей
+// «Перезагрузить» открывался пустым.
+const FALLBACK_DOCUMENT_TEMPLATE = "/upload-document/id.png";
+
 /**
  * Как рендерить контрол перезаливки:
  * - `camera-selfie` — фронтальная камера, стенсил лица.
@@ -33,7 +39,19 @@ function findStep(
   // Электронный набор — про PDF, template'ов у него нет, для camera-режима бесполезен.
   // Для иностранцев — свой набор.
   const source = isCitizenKz ? KZ_PHOTO_STEPS : FOREIGN_STEPS;
-  return source.find((s) => s.fileKey === key);
+  // У иностранцев `id_front` физически = паспорт (см. FILE_KEY_TO_FIELD:
+  // `passport → documentFrontUrl`). Реджект приходит как `id_front`, а
+  // step-config иностранца хранит его под ключом `passport`. Без alias'а
+  // step не находился → templateImage = undefined → в ReuploadOverlay
+  // условие рендера `camera-document` не срабатывало и оверлей открывался
+  // пустым.
+  const lookupKey =
+    !isCitizenKz && key === "id_front" ? "passport" : (key as string);
+  const found = source.find((s) => s.fileKey === lookupKey);
+  if (found) return found;
+  // Fallback: ищем в другом наборе — вдруг данные пришли не по режиму.
+  const other = isCitizenKz ? FOREIGN_STEPS : KZ_PHOTO_STEPS;
+  return other.find((s) => s.fileKey === lookupKey);
 }
 
 function isPdfUrl(url: string | null | undefined): boolean {
@@ -72,6 +90,9 @@ export function resolveUploadControl(
   return {
     kind: "camera-document",
     stencilType: "document",
-    templateImage: step?.templateImage,
+    // DocumentPhotoStep требует непустой templateImage — иначе оверлей
+    // «Перезагрузить» открывался бы пустым (см. bug: иностранный id_front
+    // и электронный режим без снапшота step-config).
+    templateImage: step?.templateImage ?? FALLBACK_DOCUMENT_TEMPLATE,
   };
 }

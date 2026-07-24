@@ -76,13 +76,16 @@ export function ReuploadOverlay({
           />
         )}
 
-        {control.kind === "camera-document" && control.templateImage && (
+        {control.kind === "camera-document" && (
           <DocumentPhotoStep
             {...commonProps}
             title={tPhoto(titleKey)}
             description={tPhoto(descKey)}
             buttonText={tPhoto("takePhoto")}
-            templateImage={control.templateImage}
+            // `resolveUploadControl` гарантирует непустой templateImage
+            // (падение на дефолтный шаблон), поэтому дополнительный гейт
+            // тут — только оверхед, из-за него оверлей открывался пустым.
+            templateImage={control.templateImage ?? "/upload-document/id.png"}
             onPhotoTaken={onFilePicked}
           />
         )}
