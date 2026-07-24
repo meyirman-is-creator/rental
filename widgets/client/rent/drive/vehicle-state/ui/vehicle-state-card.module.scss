@@ -25,6 +25,36 @@
   gap: 12px;
 }
 
+// compact-режим: вся шапка становится кликабельной (тап раскрывает
+// ленту). Ресетим button-стили, чтобы визуально осталось как header.
+.headBtn {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.headRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.chevron {
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(-180deg);
+}
+
 .headLeft {
   display: flex;
   align-items: center;

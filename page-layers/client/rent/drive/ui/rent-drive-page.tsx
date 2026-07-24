@@ -10,6 +10,7 @@ import type { RentalNextStep } from "@/entities/client/rent/flow";
 import { AFTER_PHASE_STEPS } from "@/entities/client/rent/flow";
 import { useRentState } from "@/features/client/rent/flow/state/use-rent-state";
 import { useStartReturn } from "@/features/client/rent/drive/start-return/hooks/use-start-return";
+import { useCancelReturn } from "@/features/client/rent/drive/start-return/hooks/use-cancel-return";
 import { useRentTelemetry } from "@/features/client/rent/drive/telemetry/hooks/use-rent-telemetry";
 import { useRentRoute } from "@/features/client/rent/drive/route/hooks/use-rent-route";
 import { ExtendSheet } from "@/widgets/client/rent/drive/extend-sheet/ui/extend-sheet";
@@ -49,6 +50,7 @@ function RentDrivePageInner({ rentalId }: Props) {
   const stateRentalId = data?.return_started_at != null ? rentalId : "";
   const { state } = useRentState(stateRentalId);
   const { run: startRet, pending: returning } = useStartReturn(rentalId);
+  const { run: cancelRet, pending: cancelingReturn } = useCancelReturn(rentalId);
   const {
     data: telemetry,
     pending: telemetryPending,
@@ -78,6 +80,19 @@ function RentDrivePageInner({ rentalId }: Props) {
   // оценки живёт на CompleteStep во /flow. Кнопка ниже роутит туда.
   const onGoToReview = () => {
     router.push(`/client/rent/${rentalId}/flow`);
+  };
+
+  // «Возобновить аренду» — откат случайного «Завершить». Бэк снимает
+  // return_started_at обратно в NULL. Confirm не показываем: гейт
+  // canResume уже не даёт нажать после selfie/interior/guide, так что
+  // случайное нажатие обратимо (можно снова тапнуть «Продолжить возврат»).
+  const onResumeRent = async () => {
+    if (cancelingReturn) return;
+    try {
+      await cancelRet();
+    } catch {
+      /* тост поднимается через useRentMutation → Redux */
+    }
   };
 
   const { car, is_owner, started_at, tariff } = data;
@@ -193,6 +208,17 @@ function RentDrivePageInner({ rentalId }: Props) {
   const primaryDisabled = canFinishHere ? false : returning;
   const primaryClick = canFinishHere ? onGoToReview : onReturn;
 
+  // Условие показа «Возобновить аренду»: возврат стартовал, но клиент
+  // ещё не сделал ни одного шага, откатить который бэк уже не сможет:
+  //   рентер: after-selfie ok=false;
+  //   owner:  первое after-interior фото ещё не загружено;
+  //   обе роли: guide не прочитан (после ack замки уже запечатаны).
+  // Условия зеркалят серверный гейт cancel_return().
+  const canResume =
+    returnAlreadyStarted &&
+    !guideRead &&
+    (is_owner ? !interiorHasPhoto : !selfieDone);
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
@@ -208,6 +234,18 @@ function RentDrivePageInner({ rentalId }: Props) {
           returnStarted={returnAlreadyStarted}
         />
 
+        {/* Realtime-состояние машины: рендерим ВСЕГДА — клиент видит
+            актуальные замки/окна/капот с момента входа на Drive,
+            зеркально механическому /mechanic/inspection/{id}. До
+            старта возврата — compact-режим (только шапка + status-pill
+            + «Обновить»); во время возврата — полная лента чек-листа. */}
+        <VehicleStateCard
+          data={telemetry}
+          pending={telemetryPending}
+          onRefresh={() => void refreshTelemetry()}
+          compact={!returnAlreadyStarted}
+        />
+
         {/* Во время возврата таймер в `.main` — отсчитывает остаток,
             переключаясь в овертайм-накопление за лимитом. До возврата
             он переезжает вниз, в слот ProgressHeader. */}
@@ -221,15 +259,13 @@ function RentDrivePageInner({ rentalId }: Props) {
               canExtend={canExtend}
               onExtend={() => setExtendOpen(true)}
             />
-            {/* Realtime-состояние машины: пока пользователь готовит
-                машину к сдаче, видит что закрыто/заперто. Polling уже
-                идёт через useRentTelemetry, refresh() триггерит
-                немедленный fetch. */}
-            <VehicleStateCard
-              data={telemetry}
-              pending={telemetryPending}
-              onRefresh={() => void refreshTelemetry()}
-            />
+            <Link
+              href={`/client/rent/${rentalId}/drive/story-sticker`}
+              className={styles.shareTrip}
+            >
+              <Share2 size={16} strokeWidth={2} aria-hidden />
+              <span>{tShare("drivePanel.cta")}</span>
+            </Link>
           </>
         ) : null}
 
@@ -276,13 +312,18 @@ function RentDrivePageInner({ rentalId }: Props) {
               onExtend={() => setExtendOpen(true)}
             />
           )}
-          <Link
-            href={`/client/rent/${rentalId}/drive/story-sticker`}
-            className={styles.shareTrip}
-          >
-            <Share2 size={16} strokeWidth={2} aria-hidden />
-            <span>{tShare("drivePanel.cta")}</span>
-          </Link>
+          {canResume ? (
+            <button
+              type="button"
+              className={styles.resumeBtn}
+              onClick={onResumeRent}
+              disabled={cancelingReturn}
+            >
+              {cancelingReturn
+                ? t("resume.pending")
+                : t("resume.cta")}
+            </button>
+          ) : null}
           <button
             type="button"
             className={styles.primary}

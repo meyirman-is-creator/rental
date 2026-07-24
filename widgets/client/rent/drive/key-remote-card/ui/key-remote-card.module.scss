@@ -199,21 +199,51 @@
   justify-content: center;
 }
 
-/* Watermark по референсу: спящий экран показывает лёгкое AZV
-   на полной opacity, при активации ключа — почти исчезает (0.05). */
+/* Watermark по референсу: спящий экран показывает лёгкое AZV +
+   подсказку «Готов к старту» на полной opacity, при активации ключа
+   — почти исчезает (0.05) и вместо него выходит displayActive. */
 .watermark {
   position: absolute;
   inset: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.09);
+  gap: 3px;
+  padding: 4px;
+  color: rgba(255, 255, 255, 0.55);
   font-family: inherit;
-  font-weight: 800;
-  font-size: clamp(13px, 3.4vw, 22px);
-  letter-spacing: 0.32em;
   opacity: 1;
   transition: opacity 0.4s ease;
+}
+
+.watermarkBrand {
+  font-weight: 800;
+  font-size: clamp(11px, 2.8vw, 18px);
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1;
+}
+
+.watermarkSub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  font-size: clamp(8px, 1.9vw, 11px);
+  letter-spacing: 0.02em;
+  color: rgba(74, 222, 128, 0.85);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.watermarkDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 5px rgba(74, 222, 128, 0.7);
+  flex-shrink: 0;
 }
 
 .watermarkFaded {
@@ -330,16 +360,17 @@
 /* Координаты по референс-макету (в % от keyFrame). */
 
 .hitLogo {
-  left: 39.2%;
-  top: 15%;
-  width: 22%;
-  border: 3.5px solid rgba(255, 255, 255, 0.6);
+  left: 37%;
+  top: 13.3%;
+  width: 27%;
+  border: 3.5px solid #ff0000;
   background: rgba(255, 255, 255, 0.24);
 }
 
 .hitLogo:hover:not(:disabled),
 .hitLogo:focus-visible:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.95);
+  border-color: #cc0000;
+  background: rgba(255, 0, 0, 0.12);
 }
 
 .hitUnlock {
@@ -393,9 +424,9 @@
 .leaderLogo {
   left: 50%;
   top: 4%;
-  height: 10.5%;
+  height: 9.5%;
   width: 0;
-  border-left: 2.5px dashed #b8b0a7;
+  border-left: 3.5px dashed #ff0000;
   transform: translateX(-50%);
 }
 
@@ -418,7 +449,7 @@
 }
 
 :global([data-theme="dark"]) .leaderLogo {
-  border-left-color: #fff;
+  border-left-color: #ff5252;
 }
 :global([data-theme="dark"]) .leaderUnlock {
   border-left-color: rgba(74, 222, 128, 0.55);
@@ -431,7 +462,7 @@
    (DOM-порядок: .hit → .leader → .hint). */
 .hit:hover:not(:disabled) + .leaderLogo,
 .hit:focus-visible:not(:disabled) + .leaderLogo {
-  border-left-color: #1b1a18;
+  border-left-color: #b30000;
 }
 .hit:hover:not(:disabled) + .leaderUnlock,
 .hit:focus-visible:not(:disabled) + .leaderUnlock {
@@ -444,7 +475,7 @@
 
 :global([data-theme="dark"]) .hit:hover:not(:disabled) + .leaderLogo,
 :global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leaderLogo {
-  border-left-color: var(--text-1);
+  border-left-color: #ff7e8e;
 }
 :global([data-theme="dark"]) .hit:hover:not(:disabled) + .leaderUnlock,
 :global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leaderUnlock {
@@ -486,6 +517,11 @@
   left: 50%;
   top: -1.5%;
   transform: translateX(-50%);
+  color: #b30000;
+}
+
+:global([data-theme="dark"]) .hintLogo {
+  color: #ff7e8e;
 }
 
 .hintUnlock {
@@ -513,7 +549,7 @@
 /* Активный лейбл — насыщеннее при hover/focus на соседнем .hit. */
 .hit:hover:not(:disabled) + .leader + .hintLogo,
 .hit:focus-visible:not(:disabled) + .leader + .hintLogo {
-  color: #000;
+  color: #7a0000;
 }
 .hit:hover:not(:disabled) + .leader + .hintUnlock,
 .hit:focus-visible:not(:disabled) + .leader + .hintUnlock {
@@ -526,7 +562,7 @@
 
 :global([data-theme="dark"]) .hit:hover:not(:disabled) + .leader + .hintLogo,
 :global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leader + .hintLogo {
-  color: #fff;
+  color: #ffa2ae;
 }
 :global([data-theme="dark"]) .hit:hover:not(:disabled) + .leader + .hintUnlock,
 :global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leader + .hintUnlock {
@@ -539,7 +575,7 @@
 
 :global([data-theme="dark"]) .hit:hover:not(:disabled) + .leader + .hintLogo,
 :global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leader + .hintLogo {
-  color: #fff;
+  color: #ffa2ae;
 }
 :global([data-theme="dark"]) .hit:hover:not(:disabled) + .leader + .hintUnlock,
 :global([data-theme="dark"]) .hit:focus-visible:not(:disabled) + .leader + .hintUnlock {

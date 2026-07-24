@@ -53,6 +53,11 @@
   },
   "returnCta": "归还车辆",
   "returnContinueCta": "继续归还",
+  "resume": {
+    "cta": "恢复租赁",
+    "pending": "正在恢复…",
+    "confirm": "恢复租赁？车辆将重新计入行程。"
+  },
   "afterPhase": {
     "selfie": "结束自拍",
     "interior": "结束内饰",
@@ -74,8 +79,8 @@
     "labels": {
       "lock": "锁门",
       "unlock": "开锁",
-      "showKey": "出示钥匙",
-      "hideKey": "收起钥匙"
+      "showKey": "交出钥匙",
+      "hideKey": "收回钥匙"
     },
     "state": {
       "lockedTitle": "车门已锁",
@@ -96,7 +101,8 @@
     "open": "开锁",
     "close": "上锁",
     "display": {
-      "readyStatus": "可以启动"
+      "readyStatus": "可以启动",
+      "readyToStart": "准备就绪"
     },
     "tap": {
       "open": "开锁",
@@ -134,6 +140,8 @@
       "rearRight": "右后"
     },
     "details": {
+      "ok": "正常",
+      "unknown": "无数据",
       "engineOn": "引擎运转",
       "ignitionOn": "点火开启",
       "doorOpen": "开: {values}",

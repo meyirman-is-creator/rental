@@ -5,6 +5,7 @@ export { signRentContract } from "./sign-contract";
 export { ackRentGuide } from "./ack-guide";
 export { startRentalRide } from "./start-ride";
 export { startReturn } from "./start-return";
+export { cancelReturn } from "./cancel-return";
 export { extendRental } from "./extend";
 export { completeRental } from "./complete";
 export { uploadRentPhotos } from "./upload-photos";

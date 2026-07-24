@@ -133,7 +133,11 @@ export function KeyRemoteCard({
             <div
               className={`${styles.watermark} ${issued ? styles.watermarkFaded : ""}`}
             >
-              <span>AZV</span>
+              <span className={styles.watermarkBrand}>AZV</span>
+              <span className={styles.watermarkSub}>
+                <span className={styles.watermarkDot} aria-hidden />
+                {t("display.readyToStart")}
+              </span>
             </div>
             <div
               className={`${styles.displayActive} ${issued ? styles.displayActiveOn : ""}`}

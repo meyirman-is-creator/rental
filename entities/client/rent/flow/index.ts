@@ -46,6 +46,7 @@ export {
   ackRentGuide,
   startRentalRide,
   startReturn,
+  cancelReturn,
   extendRental,
   completeRental,
   uploadRentPhotos,

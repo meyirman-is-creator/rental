@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, Minus, RotateCcw, X } from "lucide-react";
+import { Check, ChevronDown, Minus, RotateCcw, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { RentTelemetry } from "@/entities/client/rent/drive";
 import { computeChecks, summarize, type VehicleCheck } from "../lib/checks";
@@ -20,6 +20,14 @@ export interface VehicleStateCardProps {
   pending: boolean;
   /** Хендлер кнопки «Обновить». */
   onRefresh: () => void;
+  /**
+   * Компактный режим: показываем только шапку (title + status-pill +
+   * refresh + chevron). Лента чек-листа скрыта, но раскрывается тапом
+   * по шапке. Используется на Drive до старта возврата — клиенту
+   * важен агрегированный статус, а полная лента с 7 плашками
+   * загромождает основной пульт.
+   */
+  compact?: boolean;
 }
 
 // Карточка realtime-состояния машины для клиента (Drive: во время
@@ -30,8 +38,13 @@ export function VehicleStateCard({
   data,
   pending,
   onRefresh,
+  compact = false,
 }: VehicleStateCardProps) {
   const t = useTranslations("clientRentDrive.vehicleState");
+  // Локальный expanded для compact-режима: тап по шапке раскрывает ленту
+  // прямо на месте, без роутинга. В полном режиме флаг игнорируется.
+  const [expanded, setExpanded] = useState(false);
+  const showMarquee = !compact || expanded;
 
   const checks = computeChecks(data, (key) => t(key));
   const summary = summarize(data, pending);
@@ -109,17 +122,20 @@ export function VehicleStateCard({
     }, AUTOSCROLL_RESUME_MS);
   }, []);
 
-  return (
-    <section className={styles.card} aria-label={t("title")}>
-      <header className={styles.head}>
-        <div className={styles.headLeft}>
-          <h3 className={styles.title}>{t("title")}</h3>
-          <span className={pillCls}>{pillText}</span>
-        </div>
+  const headContent = (
+    <>
+      <div className={styles.headLeft}>
+        <h3 className={styles.title}>{t("title")}</h3>
+        <span className={pillCls}>{pillText}</span>
+      </div>
+      <div className={styles.headRight}>
         <button
           type="button"
           className={styles.refreshBtn}
-          onClick={handleRefreshClick}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleRefreshClick();
+          }}
           disabled={refreshDisabled}
           aria-busy={pending || undefined}
           aria-label={t("refresh")}
@@ -136,31 +152,58 @@ export function VehicleStateCard({
             className={pending ? styles.spin : undefined}
           />
         </button>
-      </header>
-
-      <div
-        className={styles.marquee}
-        ref={marqueeRef}
-        aria-label={t("title")}
-        onTouchStart={pauseAutoscroll}
-        onPointerDown={pauseAutoscroll}
-        onWheel={pauseAutoscroll}
-        onMouseEnter={pauseAutoscroll}
-      >
-        <ul className={styles.track}>
-          {checks.map((c) => (
-            <CheckRow key={`a-${c.key}`} check={c} translate={(k) => t(k)} />
-          ))}
-          {checks.map((c) => (
-            <CheckRow
-              key={`b-${c.key}`}
-              check={c}
-              translate={(k) => t(k)}
-              ariaHidden
-            />
-          ))}
-        </ul>
+        {compact ? (
+          <ChevronDown
+            size={16}
+            strokeWidth={2.4}
+            aria-hidden
+            className={`${styles.chevron} ${expanded ? styles.chevronOpen : ""}`}
+          />
+        ) : null}
       </div>
+    </>
+  );
+
+  return (
+    <section className={styles.card} aria-label={t("title")}>
+      {compact ? (
+        <button
+          type="button"
+          className={`${styles.head} ${styles.headBtn}`}
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+        >
+          {headContent}
+        </button>
+      ) : (
+        <header className={styles.head}>{headContent}</header>
+      )}
+
+      {showMarquee ? (
+        <div
+          className={styles.marquee}
+          ref={marqueeRef}
+          aria-label={t("title")}
+          onTouchStart={pauseAutoscroll}
+          onPointerDown={pauseAutoscroll}
+          onWheel={pauseAutoscroll}
+          onMouseEnter={pauseAutoscroll}
+        >
+          <ul className={styles.track}>
+            {checks.map((c) => (
+              <CheckRow key={`a-${c.key}`} check={c} translate={(k) => t(k)} />
+            ))}
+            {checks.map((c) => (
+              <CheckRow
+                key={`b-${c.key}`}
+                check={c}
+                translate={(k) => t(k)}
+                ariaHidden
+              />
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -183,12 +226,17 @@ function CheckRow({
         ? styles.iconBad
         : styles.iconUnknown;
 
+  // Дефолтный sub-текст, чтобы пустая правая половина плашки не смотрелась
+  // как забытая строка перевода: ok → «в порядке», unknown → «нет данных».
+  // BAD рендерит конкретное описание проблемы (что открыто/поднято/включено).
   const detail =
     check.status === "bad" && check.detailKey
       ? check.values
         ? translate(check.detailKey).replace("{values}", check.values)
         : translate(check.detailKey)
-      : null;
+      : check.status === "ok"
+        ? translate("details.ok")
+        : translate("details.unknown");
 
   return (
     <li className={styles.row} aria-hidden={ariaHidden || undefined}>
