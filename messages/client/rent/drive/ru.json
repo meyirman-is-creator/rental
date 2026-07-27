@@ -146,7 +146,7 @@
       "ignitionOn": "зажигание включено",
       "doorOpen": "открыто: {values}",
       "centralUnlocked": "центральный замок не заперт",
-      "windowOpen": "открыто: {values}",
+      "windowOpen": "открыто: {values}. Закройте люк, если он есть в машине",
       "hoodOpen": "открыт",
       "trunkOpen": "открыт",
       "handbrakeOff": "опущен",

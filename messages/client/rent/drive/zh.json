@@ -146,7 +146,7 @@
       "ignitionOn": "点火开启",
       "doorOpen": "开: {values}",
       "centralUnlocked": "中央锁未锁",
-      "windowOpen": "开: {values}",
+      "windowOpen": "开: {values}。如果车辆配备天窗,请一并关闭",
       "hoodOpen": "已开",
       "trunkOpen": "已开",
       "handbrakeOff": "放下",

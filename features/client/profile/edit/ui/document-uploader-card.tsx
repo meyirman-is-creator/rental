@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { DocThumb } from "@/widgets/client/profile/documents-section";
 import type {
   DocumentRejectionReasonCode,
   KycDocumentField,
 } from "@/entities/auth/me";
-import { resolveUploadControl } from "../lib";
-import { ReuploadOverlay } from "./reupload-overlay";
 import styles from "./document-uploader-card.module.scss";
 
 interface DocumentUploaderCardProps {
@@ -18,14 +17,8 @@ interface DocumentUploaderCardProps {
   currentUrl: string | null;
   isCitizenKz: boolean;
   pending: boolean;
-  onFilePicked: (file: File) => void;
 }
 
-/**
- * Карточка одного отклонённого документа. Показывает превью старого файла,
- * причину отклонения, кнопку «Перезагрузить», которая открывает fullscreen
- * оверлей с существующим Step-компонентом (SelfieStep/DocumentPhotoStep/PdfUploadStep).
- */
 export function DocumentUploaderCard({
   documentKey,
   reasonCode,
@@ -33,19 +26,12 @@ export function DocumentUploaderCard({
   currentUrl,
   isCitizenKz,
   pending,
-  onFilePicked,
 }: DocumentUploaderCardProps) {
   const t = useTranslations("clientProfile");
-  const [overlayOpen, setOverlayOpen] = useState(false);
+  const router = useRouter();
 
-  const control = resolveUploadControl(documentKey, currentUrl, isCitizenKz);
-
-  const handlePicked = (file: File) => {
-    setOverlayOpen(false);
-    onFilePicked(file);
-  };
-
-  const showComment = reasonCode === "OTHER" && comment && comment.trim().length > 0;
+  const showComment =
+    reasonCode === "OTHER" && comment && comment.trim().length > 0;
 
   return (
     <div className={styles.card}>
@@ -56,7 +42,7 @@ export function DocumentUploaderCard({
         <div className={styles.label}>
           {t(
             `edit.documentLabels.${
-              // Иностранцу `id_front` физически = паспорт (бэковый alias
+              // Иностранцу id_front физически = паспорт (бэковый alias
               // passport → id_front). Показываем «Паспорт», а не
               // «Удостоверение — лицевая сторона».
               !isCitizenKz && documentKey === "id_front"
@@ -80,7 +66,7 @@ export function DocumentUploaderCard({
           <button
             type="button"
             className={styles.reuploadBtn}
-            onClick={() => setOverlayOpen(true)}
+            onClick={() => router.push(`/client/profile/edit/${documentKey}`)}
             disabled={pending}
           >
             {t("edit.reupload")}
@@ -93,15 +79,6 @@ export function DocumentUploaderCard({
           {t("edit.pending")}
         </div>
       )}
-
-      <ReuploadOverlay
-        open={overlayOpen}
-        documentKey={documentKey}
-        control={control}
-        isCitizenKz={isCitizenKz}
-        onClose={() => setOverlayOpen(false)}
-        onFilePicked={handlePicked}
-      />
     </div>
   );
 }

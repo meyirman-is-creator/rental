@@ -55,6 +55,9 @@ export default function ClientLayout({
   // экрана занят share-row кнопками и safe-area, а bottom-nav только
   // мешает — прячем.
   const isStoryStickerFlow = /\/drive\/story-sticker(?:\/|$)/.test(pathname);
+  // Profile edit + подстраницы reupload: свой сценарий, без нижнего чрома,
+  // чтобы Step-компоненты и «Перезагрузить» не перекрывались баннером/навбаром.
+  const isProfileEdit = pathname.startsWith("/client/profile/edit");
 
   const isMapActive = pathname === "/client/vehicles/map";
   const isListActive = pathname === "/client/vehicles/list";
@@ -77,9 +80,9 @@ export default function ClientLayout({
           {children}
         </main>
 
-        {!isRentalFlow && !isRentOverview && <ClientStatusBanner />}
+        {!isRentalFlow && !isRentOverview && !isProfileEdit && <ClientStatusBanner />}
 
-        {!isRentalFlow && !isStoryStickerFlow && (
+        {!isRentalFlow && !isStoryStickerFlow && !isProfileEdit && (
           <ClientBottomNav
             onSupportClick={() => setSupportOpen(true)}
             menuUnreadDot={menuUnreadDot}

@@ -154,7 +154,7 @@
     "title": "End of rental",
     "subtitle": "Follow the instructions to properly complete the rental",
     "steps": {
-      "1": "Close all windows",
+      "1": "Close all windows and the sunroof if the car has one",
       "2": "Turn off the engine",
       "3": "Take all your belongings from the cabin",
       "4": "Leave the vehicle",
@@ -224,7 +224,7 @@
       "ignitionOn": "ignition is on",
       "doorOpen": "open: {values}",
       "centralUnlocked": "central lock is unlocked",
-      "windowOpen": "open: {values}",
+      "windowOpen": "open: {values}. Close the sunroof if the car has one",
       "hoodOpen": "open",
       "trunkOpen": "open",
       "handbrakeOff": "released",

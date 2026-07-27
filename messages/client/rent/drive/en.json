@@ -146,7 +146,7 @@
       "ignitionOn": "ignition on",
       "doorOpen": "open: {values}",
       "centralUnlocked": "central lock not locked",
-      "windowOpen": "open: {values}",
+      "windowOpen": "open: {values}. Close the sunroof if the car has one",
       "hoodOpen": "open",
       "trunkOpen": "open",
       "handbrakeOff": "released",

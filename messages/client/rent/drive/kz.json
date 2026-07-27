@@ -146,7 +146,7 @@
       "ignitionOn": "тұтату қосулы",
       "doorOpen": "ашық: {values}",
       "centralUnlocked": "орталық құлып бекітілмеген",
-      "windowOpen": "ашық: {values}",
+      "windowOpen": "ашық: {values}. Көлікте бар болса, люкті де жабыңыз",
       "hoodOpen": "ашық",
       "trunkOpen": "ашық",
       "handbrakeOff": "түсірілген",

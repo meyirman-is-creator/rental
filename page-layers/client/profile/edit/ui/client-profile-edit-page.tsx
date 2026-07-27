@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useLayoutEffect, useMemo } from "react";
+import React, { useEffect, useLayoutEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
@@ -28,7 +28,6 @@ export function ClientProfileEditPage() {
     pending,
     error,
     isDone,
-    upload,
   } = useResubmitFlow();
 
   // Пользователь берётся из Redux — тот же источник, что и в useResubmitFlow (useProfileData).
@@ -62,13 +61,6 @@ export function ClientProfileEditPage() {
     }, SUCCESS_REDIRECT_MS);
     return () => window.clearTimeout(timer);
   }, [isDone, router]);
-
-  const handleUpload = useCallback(
-    (documentKey: Parameters<typeof upload>[0]) => (file: File) => {
-      void upload(documentKey, file);
-    },
-    [upload],
-  );
 
   const isCitizenKz = user?.isCitizenKz ?? true;
 
@@ -151,7 +143,6 @@ export function ClientProfileEditPage() {
                   currentUrl={pickCurrentUrl(user, application, r.document)}
                   isCitizenKz={isCitizenKz}
                   pending={pending.has(r.document)}
-                  onFilePicked={handleUpload(r.document)}
                 />
               ))}
             </div>

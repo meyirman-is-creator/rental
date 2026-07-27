@@ -154,7 +154,7 @@
     "title": "租赁结束",
     "subtitle": "请遵循说明以正确结束租赁",
     "steps": {
-      "1": "关闭所有车窗",
+      "1": "关闭所有车窗,如果车辆配备天窗也请关闭",
       "2": "熄火",
       "3": "带走您在车内的所有物品",
       "4": "离开车辆",
@@ -224,7 +224,7 @@
       "ignitionOn": "点火已打开",
       "doorOpen": "打开:{values}",
       "centralUnlocked": "中控未锁",
-      "windowOpen": "打开:{values}",
+      "windowOpen": "打开:{values}。如果车辆配备天窗,请一并关闭",
       "hoodOpen": "打开",
       "trunkOpen": "打开",
       "handbrakeOff": "已释放",
